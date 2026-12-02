@@ -7,7 +7,7 @@ import { RGBELoader } from './vendor/three/RGBELoader.js';
 const $ = id => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 const fmt = (x, d = 1) => x == null || !Number.isFinite(x) ? '–' : x.toFixed(d);
-const V = 8;
+const V = 9;
 // Studio of the offline stills, in scene units (metres, Z up). Light intensities are matched to the stills by eye.
 const STUDIO = { exposure: .8, room: [.16, .172, .184], floor: [.205, .215, .22], env: .35, hdriTurn: 120 * Math.PI / 180, aim: [0, -.02, .24],
   lights: [[[-.62, -.48, 1.18], [1, .965, .925], 9, true], [[.68, -.12, 1.12], [.91, .95, 1], 3, false], [[.18, .62, .88], [1, 1, 1], .6, false]] };

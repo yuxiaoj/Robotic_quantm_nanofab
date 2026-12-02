@@ -179,23 +179,34 @@
   ],
   "identity": "Benchtop March CS-1701 reactive ion etcher with a round clamshell chamber, fixed bow handle on the lid and a rear hinge; all dimensions estimated from photographs"
  },
- "align": {
-  "key": "align",
-  "title": "Alignment \u00b7 one-shot precision placement",
-  "size_bytes": 4186056,
+ "spin": {
+  "key": "spin",
+  "title": "Spin coater \u00b7 lid and keyed vacuum chuck",
+  "size_bytes": 6145944,
   "tasks": [
    {
-    "id": "align.place",
-    "title": "Set a block on a small target circle in one placement",
-    "description": "Pick up the reference block and set it down with its centre on the 4 mm target circle of the card, in one placement: no sliding on the card, no nudging and no second attempt.",
-    "seconds": 25,
+    "id": "spin.lid_open",
+    "title": "Lift the lid off the spin coater and set it on the lid pad",
+    "description": "Grip the lid by its knob, lift it clear of the bowl and set it down flat on the lid pad.",
+    "seconds": 20,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 8.76
+     "duration_s": 8.66
+    }
+   },
+   {
+    "id": "spin.chuck_mount",
+    "title": "Mount the vacuum chuck on the keyed motor shaft",
+    "description": "Carry the chuck over the motor shaft, turn it until the keyway in its hub is in line with the key on the shaft, slide it down over the key and push it onto its seat. If the keyway is not in line, the hub stops on the key.",
+    "seconds": 40,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 12.26
     }
    }
   ],
-  "identity": "Generic alignment fixture: 20 mm aluminium reference block, a plain target card labelled with one small circle, and fixed overhead and oblique cameras; not a product, no reference photographs"
+  "identity": "Benchtop spin coater modelled on the SETCAS high-speed spin coater sold by MSE Supplies (SKU BR0378, 215 x 260 x 160 mm, 1/2/4 inch vacuum chucks). Outer shape from the product photographs; shaft, key and chuck hub dimensions are estimates."
  }
 }

@@ -1,6 +1,6 @@
 # Lab instruments 007–012: live MuJoCo in your browser
 
-Seven bench-top lab setups with 13 manipulation tasks. The physics runs on the visitor's own computer
+Seven bench-top lab setups with 14 manipulation tasks. The physics runs on the visitor's own computer
 (MuJoCo 4.0.1 compiled to WebAssembly), so no server, account or installation is needed: open the page,
 pick an instrument, and choose **Run baseline** or use the manual controls.
 
@@ -12,7 +12,7 @@ pick an instrument, and choose **Run baseline** or use the manual controls.
 | Squeeze bottles and droppers | one drop from an eye-drop bottle; one drop from a glass dropper; 25 mL from a wash bottle into a beaker |
 | Plasma system with latched door | unlatch and open the door |
 | March CS-1701 clamshell chamber | break the seal and lift the lid |
-| Alignment stage | set a block on a small target circle in one placement |
+| Spin coater with keyed vacuum chuck | lift the lid off and set it on its pad; turn the chuck until its keyway is over the shaft key, slide it on and push it onto its seat |
 
 Each baseline replays the native controller's recorded commands into live physics in the browser.
 The panel shows "drift": how far the bodies stray from the native (MuJoCo 3.3.7) run of the same task.
