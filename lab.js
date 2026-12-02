@@ -64,6 +64,7 @@ export class Lab {
   reset() {
     const { mj, m, d } = this;
     mj.mj_resetData(m, d); this.guard = []; this.gripped = false; this.gripTarget = null;
+    this.peak = {};
     m.actuator_gainprm.set(this.gains); m.actuator_biasprm.set(this.bias);
     this.targets = Object.fromEntries(Object.keys(this.drives).map(k => [k, 0]));
     this.mocapTarget = [0, 0, .012]; this.quatTarget = [1, 0, 0, 0];
@@ -146,7 +147,11 @@ export class Lab {
   }
   step(seconds = .02) {
     const n = Math.max(1, Math.round(seconds / this.dt));
-    for (let k = 0; k < n; k++) { this.beforeStep(); this.mj.mj_step(this.m, this.d); this.dispense?.update(); }
+    for (let k = 0; k < n; k++) {
+      this.beforeStep(); this.mj.mj_step(this.m, this.d); this.dispense?.update();
+      // Largest effort of each drive since the last reset, taken every physics step so that short peaks are not missed.
+      for (const [name, i] of Object.entries(this.drives)) { const f = Math.abs(this.d.actuator_force[i]); if (f > (this.peak[name] || 0)) this.peak[name] = f; }
+    }
   }
   bodyContactForce(a, b) {
     const { m, d } = this; const cs = d.contact; let total = 0;
@@ -166,6 +171,8 @@ export class Lab {
     const out = { time: d.time, ncon: d.ncon, xpos: Float64Array.from(d.xpos), xquat: Float64Array.from(d.xquat), guard: this.guard.slice(-3) };
     out.q = Object.fromEntries(this.names.jnts.filter((_, i) => m.jnt_type[i] >= 2).map(n => [n, this.q(n)]));
     out.targets = { ...this.targets };
+    out.drive_force = Object.fromEntries(Object.entries(this.drives).map(([k, i]) => [k, d.actuator_force[i]]));   // N or N m applied by each drive
+    out.drive_peak = { ...this.peak };
     if (this.grip) out.fixture = { gripped: this.gripped, holding: this.gripTarget, sites: this.gripTargets.map(t => ({ name: t.name, pos: this.site(t.site) })), position: Array.from(d.mocap_pos.slice(0, 3)), target: [...this.mocapTarget], quat: Array.from(d.mocap_quat.slice(0, 4)) };
     if (this.liquid) out.liquid = this.liquid.state();
     if (this.beam) out.beam = this.beam.trace();

@@ -7,7 +7,7 @@ import { RGBELoader } from './vendor/three/RGBELoader.js';
 const $ = id => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 const fmt = (x, d = 1) => x == null || !Number.isFinite(x) ? '–' : x.toFixed(d);
-const V = 5;
+const V = 6;
 // Studio of the offline stills, in scene units (metres, Z up). Light intensities are matched to the stills by eye.
 const STUDIO = { exposure: .8, room: [.16, .172, .184], floor: [.205, .215, .22], env: .35, hdriTurn: 120 * Math.PI / 180, aim: [0, -.02, .24],
   lights: [[[-.62, -.48, 1.18], [1, .965, .925], 9, true], [[.68, -.12, 1.12], [.91, .95, 1], 3, false], [[.18, .62, .88], [1, 1, 1], .6, false]] };
@@ -297,7 +297,16 @@ function updatePanel(s) {
   if (s.fixture) rows.push(['Fixture', s.fixture.gripped ? 'holding ' + s.fixture.holding : 'open']);
   if (s.liquid) { for (const [k, v] of Object.entries(s.liquid.volumes_mL)) rows.push([k + ' liquid', fmt(v, 1) + ' mL']); rows.push(['Spilled', fmt(s.liquid.spilled_mL, 2) + ' mL']); }
   if (s.beam) { const b = s.beam; rows.push(['Beam', b.on_target ? 'on target card' : b.on_mirror ? 'misses card' : 'misses mirror']); if (b.spot_uv_m) rows.push(['Spot (u, v)', `${fmt(b.spot_uv_m[0] * 1e3, 2)}, ${fmt(b.spot_uv_m[1] * 1e3, 2)} mm`]); }
-  if (s.seal) rows.push(['Lid seal', (s.seal.stuck ? 'sealed' : 'released') + ` · holding ${fmt(-s.seal.seal_torque_N_m, 2)} of ${fmt(s.seal.breakaway_torque_N_m, 1)} N·m`]);
+  const op = info.meta.opening;
+  if (op && s.drive_force && op.main_joint in s.drive_force) {
+    // Effort the hand (the bench drive) is applying right now, and the largest so far since the last reset.
+    const tq = s.drive_force[op.main_joint], arm = op.handle_arm_m;
+    const peak = s.drive_peak?.[op.main_joint] ?? Math.abs(tq);
+    const at = x => arm ? ` · ${fmt(x / arm, 0)} N at the handle` : '';
+    const word = op.kind === 'hinged_lid' ? 'Lifting' : 'Opening';
+    rows.push([word + ' effort now', `${fmt(tq, 1)} N·m${at(tq)}`], ['Largest effort so far', `${fmt(peak, 1)} N·m${at(peak)}`]);
+  }
+  if (s.seal) rows.push(['Lid seal', s.seal.stuck ? `stuck · resisting with ${fmt(-s.seal.seal_torque_N_m, 1)} of ${fmt(s.seal.breakaway_torque_N_m, 1)} N·m` : 'let go · the lid weight still has to be lifted']);
   if (s.vacuum) rows.push(['Vacuum', (s.vacuum.suction_on ? 'ON' : 'off') + ` · button ${fmt(s.vacuum.button_force_N, 2)} N · cup ${fmt(s.vacuum.cup_contact_N, 2)} N`]);
   if (s.dispense) {
     for (const [k, t] of Object.entries(s.dispense.tools)) if (t.force_N > .01 || t.pendant_uL > 0 || t.drops) rows.push([k, `${fmt(t.force_N, 1)}/${fmt(t.threshold_N, 1)} N${t.pendant_uL > 0 ? ' · drop ' + fmt(t.pendant_uL, 1) + ' µL' : ''}${t.drops ? ' · ' + t.drops + ' drops' : ''}`]);

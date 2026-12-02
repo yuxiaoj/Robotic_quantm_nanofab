@@ -82,5 +82,23 @@
    0.8
   ],
   "scale": 2.1
+ },
+ "opening": {
+  "kind": "latched_door",
+  "main_joint": "door_angle",
+  "main_axis": "vertical (z), hinge on the right edge",
+  "open_rad": 1.6580627893946132,
+  "full_swing_rad": 1.9198621771937625,
+  "latch_joint": "latch_angle",
+  "latch_axis": "vertical (z), at the door's left edge",
+  "latch_release_rad": 1.0821041362364843,
+  "latch_travel_rad": 1.3962634015954636,
+  "latch_spring_N_m_rad": 1.0,
+  "handle_site": "latch_handle",
+  "hook_geom": "latch__Hook",
+  "keeper_geom": "base__Latch_keeper_lip",
+  "door_mass_kg": 14.0,
+  "door_friction_N_m": 2.0,
+  "description": "Swing the latch lever outwards past about 62 degrees so its hook clears the keeper lip, then swing the door open about its hinge. While latched, the hook meets the keeper lip in contact; nothing is locked by software."
  }
 }

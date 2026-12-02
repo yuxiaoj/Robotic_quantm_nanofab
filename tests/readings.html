@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>live readings during baselines</title><pre id="out"></pre>
+<script type="module">
+// Records the values behind the "Live readings" panel every 0.2 s of simulated time during each baseline.
+const out=[];window.results=out;
+const w=new Worker('../worker.js',{type:'module'});
+let n=0;const pending=new Map();
+w.onmessage=e=>{const d=e.data;if(d.reply!=null&&pending.has(d.reply)){pending.get(d.reply)(d);pending.delete(d.reply);}};
+const msg=(op,p={})=>new Promise((res,rej)=>{const id=++n;pending.set(id,d=>d.type==='error'?rej(Error(d.message)):res(d));w.postMessage({op,id,...p});});
+const catalog=await (await fetch('../catalog.json')).json();const only=new URLSearchParams(location.search).get('keys');
+const pick=s=>{const r={t:+s.time.toFixed(3)};
+  for(const [k,v] of Object.entries(s.drive_force||{})){r['effort:'+k]=v;r['q:'+k]=s.q[k];}
+  if(s.vacuum){r['vacuum:button_force_N']=s.vacuum.button_force_N;r['vacuum:suction_on']=+s.vacuum.suction_on;r['vacuum:cup_contact_N']=s.vacuum.cup_contact_N;}
+  if(s.seal){r['seal:stuck']=+s.seal.stuck;r['seal:torque_N_m']=s.seal.seal_torque_N_m;}
+  if(s.dispense){for(const [k,t] of Object.entries(s.dispense.tools)){r[`squeeze:${k}:force_N`]=t.force_N;r[`squeeze:${k}:pendant_uL`]=t.pendant_uL;r[`squeeze:${k}:flowing`]=+t.flowing;}
+    for(const [k,v] of Object.entries(s.dispense.received_mL))r['received_mL:'+k]=v;r['dispense:spilled_mL']=s.dispense.spilled_mL;}
+  if(s.liquid){for(const [k,v] of Object.entries(s.liquid.volumes_mL))r['liquid_mL:'+k]=v;r['liquid:spilled_mL']=s.liquid.spilled_mL;}
+  if(s.fixture)r['fixture:gripped']=+s.fixture.gripped;
+  r.contacts=s.ncon;return r;};
+for(const [key,c] of Object.entries(catalog)){
+  if(only&&!only.split(',').includes(key))continue;
+  try{await msg('load',{key,paused:true});
+    for(const t of c.tasks){let d=await msg('baseline',{task:t.id,paused:true});const series=[];
+      for(;;){d=await msg('stepFast',{ticks:10});series.push(pick(d.state));if(d.state.run.done)break;}
+      out.push({task:t.id,series});}
+  }catch(e){out.push({key,error:e.message});}
+}
+out.push('DONE');
+</script>

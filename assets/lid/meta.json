@@ -68,5 +68,22 @@
    0.22
   ],
   "scale": 1.05
+ },
+ "opening": {
+  "kind": "hinged_lid",
+  "main_joint": "lid_angle",
+  "main_axis": "horizontal (x), hinge at the rear on the parting plane",
+  "open_rad": 1.6580627893946132,
+  "full_swing_rad": 1.7453292519943295,
+  "handle_site": "lid_handle",
+  "lid_mass_kg": 5.0,
+  "hinge_to_centre_m": 0.172,
+  "handle_arm_m": 0.34795976778932364,
+  "closed_gravity_torque_N_m": 8.4366,
+  "friction_N_m": 0.3,
+  "breakaway_torque_N_m": 14.736600000000001,
+  "breakaway_handle_force_N": 42.351447966600695,
+  "free_handle_force_N": 25.10807515335991,
+  "description": "Lift the lid by its handle. Cracking it open takes the most force: the O-ring seal adds 6 N m to the gravity torque (about 8.4 N m when closed), so roughly 15 N m in all. The seal lets go within 1.5 degrees; after that the lid lifts smoothly against gravity alone, which falls to zero near 81 degrees. Past that the lid falls back against its stop at 100 degrees and stays open."
  }
 }
