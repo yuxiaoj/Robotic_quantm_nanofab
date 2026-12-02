@@ -441,3 +441,6 @@ class Dispenser {
       landings: this.landings.slice(-8).map(l => ({ target: l.target, uL: l.volume_m3 * 1e9, offset_mm: l.offset_m == null ? null : l.offset_m * 1e3 })) };
   }
 }
+
+// The instrument hooks alone, for the robot page (robot/lab-mechanics.js).
+export { Liquid, Beam, Vacuum, Seal, Dispenser };

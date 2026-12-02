@@ -28,3 +28,8 @@ The folder is a static site. Any static host works; nothing needs to be built.
 `tests/physics.html` replays every baseline without drawing and reports the drift per task.
 
 Third-party components and their licences are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Robot floor stand
+
+`robot/` shows the same seven setups with a YAM-7 Duo (two 7-axis arms on a floor stand) and two Sharpa Wave
+hands, with live physics and manual control of the arms and fingers. Tasks are not graded on that page.

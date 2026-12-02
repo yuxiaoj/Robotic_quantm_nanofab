@@ -11,3 +11,9 @@ Both components are unmodified upstream distributions.
 
 Product names identify the reference equipment the models were reconstructed from. This is not
 manufacturer CAD and is not endorsed by any manufacturer; physical parameters are estimates unless cited.
+
+## Robot floor-stand page (`robot/`)
+
+- YAM-7 arm model (I2RT) and Sharpa Wave hand model: licences and sources in `robot/robotics/workcells/hardware/`
+  (`yam7.LICENSE`, `sharpa.LICENSE`, `SOURCES.json`).
+- three.js, meshoptimizer and three-gpu-pathtracer builds in `robot/vendor/`, with their licence files.
