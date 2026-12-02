@@ -74,6 +74,7 @@ export class Lab {
     }
     this.liquid?.reset(); this.vacuum?.reset(); this.dispense?.reset(); this.seal?.reset();
     mj.mj_forward(m, d);
+    if (this.beam?.show()) mj.mj_forward(m, d);
     if (this.grip) { for (const t of this.gripTargets) d.eq_active[t.weld] = 0; this.homeFixture(); }
   }
   homeFixture(site) {
@@ -92,6 +93,7 @@ export class Lab {
     this.gripped = false; this.gripTarget = null;
     if (this.grip) for (const t of this.gripTargets) if (d.eq_active[t.weld]) { this.gripped = true; this.gripTarget = t.name; }
     this.mj.mj_forward(m, d);
+    if (this.beam?.show()) this.mj.mj_forward(m, d);
   }
 
   command(action) {
@@ -148,7 +150,7 @@ export class Lab {
   step(seconds = .02) {
     const n = Math.max(1, Math.round(seconds / this.dt));
     for (let k = 0; k < n; k++) {
-      this.beforeStep(); this.mj.mj_step(this.m, this.d); this.dispense?.update();
+      this.beforeStep(); this.mj.mj_step(this.m, this.d); this.dispense?.update(); this.beam?.show();
       // Largest effort of each drive since the last reset, taken every physics step so that short peaks are not missed.
       for (const [name, i] of Object.entries(this.drives)) { const f = Math.abs(this.d.actuator_force[i]); if (f > (this.peak[name] || 0)) this.peak[name] = f; }
     }
@@ -273,6 +275,15 @@ class Beam {
   constructor(sim, spec) {
     this.sim = sim; this.spec = spec; const n = norm(spec.direction); this.dir = spec.direction.map(x => x / n);
     this.body = sim.names.body[spec.mirror_body];
+    // The beam path is not drawn. The only visible part is the spot: a marker body (mocap) moved onto the target card.
+    this.marker = spec.spot_marker ? sim.m.body_mocapid[sim.names.body[spec.spot_marker]] : -1;
+    this.park = spec.spot_marker_park_m || [0, 0, -1];
+  }
+  show() {
+    if (this.marker < 0) return false;
+    const b = this.trace(), sp = this.spec;
+    this.sim.d.mocap_pos.set(b.on_target ? add(b.spot, mul(sp.target_normal, sp.spot_marker_offset_m ?? 1e-4)) : this.park, 3 * this.marker);
+    return true;
   }
   trace() {
     const s = this.sim, sp = this.spec, d0 = this.dir, R = s.xmat(this.body), nl = sp.normal_local;

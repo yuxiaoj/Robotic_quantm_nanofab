@@ -59,6 +59,7 @@
     <material name="tape" specular="0.255" rgba="0.835294 0.823529 0.74902 1"/>
     <material name="vermiculite" specular="0.26" rgba="0.45098 0.384314 0.254902 1"/>
     <material name="mirror" specular="0.75" rgba="0.909804 0.92549 0.937255 1"/>
+    <material name="laser" specular="0.25" rgba="1 0.0941176 0.0941176 1"/>
   </asset>
 
   <worldbody>
@@ -93,10 +94,10 @@
         <geom name="km100__Back_plate" class="contact" size="0.022225 0.0061 0.022225" pos="0 0 0.022225" type="box"/>
         <body name="mirror_gimbal" pos="-0.0174625 0.0086 0.0396875">
           <inertial pos="0 0 0" mass="0.001" diaginertia="1e-08 1e-08 1e-08"/>
-          <joint name="mirror_yaw_angle" pos="0 0 0" axis="0 0 1" springref="-0.1" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solimpfriction="0.99999 0.999999 1e-06" stiffness="2" range="-0.07 0.075" damping="0.002"/>
+          <joint name="mirror_yaw_angle" pos="0 0 0" axis="0 0 1" springref="-0.1" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solreffriction="0.002" solimpfriction="0.99999 0.999999 1e-06" stiffness="2" range="-0.07 0.075" damping="0.002"/>
           <body name="mirror_plate">
             <inertial pos="0.0174625 0.00725 -0.0174625" mass="0.0448" diaginertia="7.71326e-06 1.47527e-05 7.71326e-06"/>
-            <joint name="mirror_pitch_angle" pos="0 0 0" axis="1 0 0" springref="-0.1" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solimpfriction="0.99999 0.999999 1e-06" stiffness="2" range="-0.07 0.075" damping="0.002"/>
+            <joint name="mirror_pitch_angle" pos="0 0 0" axis="1 0 0" springref="-0.1" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solreffriction="0.002" solimpfriction="0.99999 0.999999 1e-06" stiffness="2" range="-0.07 0.075" damping="0.002"/>
             <geom name="mirror_plate__Front_plate" class="contact" size="0.022225 0.00475 0.022225" pos="0.0174625 0.00725 -0.0174625" type="box"/>
             <geom name="mirror_plate__yaw_seat_pad" class="contact" size="0.0026 0.00025 0.0026" pos="0.034925 0.00225 0" type="box" contype="0" conaffinity="8" condim="1" solref="0.002" solimp="0.99999 0.999999 1e-06"/>
             <geom name="mirror_plate__pitch_seat_pad" class="contact" size="0.0026 0.00025 0.0026" pos="0 0.00225 -0.034925" type="box" contype="0" conaffinity="8" condim="1" solref="0.002" solimp="0.99999 0.999999 1e-06"/>
@@ -105,38 +106,41 @@
         </body>
         <body name="yaw_spindle" pos="0.0174625 0.0091 0.0396875">
           <inertial pos="0 0 0" mass="0.004" diaginertia="1e-07 1e-07 1e-07"/>
-          <joint name="yaw_spindle_travel" pos="0 0 0" axis="0 1 0" type="slide" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solimpfriction="0.99999 0.999999 1e-06" range="-0.003 0.003" damping="0.5"/>
+          <joint name="yaw_spindle_travel" pos="0 0 0" axis="0 1 0" type="slide" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solreffriction="0.002" solimpfriction="0.99999 0.999999 1e-06" range="-0.003 0.003" damping="0.5"/>
           <geom name="yaw_spindle__yaw_ball_tip" class="contact" size="0.0015" contype="8" conaffinity="0" condim="1" solref="0.002" solimp="0.99999 0.999999 1e-06"/>
           <body name="yaw_knob" pos="0 -0.0295 0">
             <inertial pos="0 0 0" mass="0.006" diaginertia="2e-06 2e-06 2e-06"/>
-            <joint name="yaw_knob_angle" pos="0 0 0" axis="0 1 0" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solimpfriction="0.99999 0.999999 1e-06" range="-55.4108 51.4529" damping="0.0002" frictionloss="0.0115798"/>
+            <joint name="yaw_knob_angle" pos="0 0 0" axis="0 1 0" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solreffriction="0.002" solimpfriction="0.99999 0.999999 1e-06" range="-13.8527 12.8632" damping="0.0002" frictionloss="0.012"/>
             <geom name="yaw_knob__yaw_knob" class="contact" size="0.00635 0.00475" quat="0.707107 -0.707107 0 0" type="cylinder"/>
             <site name="yaw_knob_grip" pos="0 -0.00475 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
           </body>
         </body>
         <body name="pitch_spindle" pos="-0.0174625 0.0091 0.0047625">
           <inertial pos="0 0 0" mass="0.004" diaginertia="1e-07 1e-07 1e-07"/>
-          <joint name="pitch_spindle_travel" pos="0 0 0" axis="0 1 0" type="slide" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solimpfriction="0.99999 0.999999 1e-06" range="-0.003 0.003" damping="0.5"/>
+          <joint name="pitch_spindle_travel" pos="0 0 0" axis="0 1 0" type="slide" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solreffriction="0.002" solimpfriction="0.99999 0.999999 1e-06" range="-0.003 0.003" damping="0.5"/>
           <geom name="pitch_spindle__pitch_ball_tip" class="contact" size="0.0015" contype="8" conaffinity="0" condim="1" solref="0.002" solimp="0.99999 0.999999 1e-06"/>
           <body name="pitch_knob" pos="0 -0.0295 0">
             <inertial pos="0 0 0" mass="0.006" diaginertia="2e-06 2e-06 2e-06"/>
-            <joint name="pitch_knob_angle" pos="0 0 0" axis="0 1 0" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solimpfriction="0.99999 0.999999 1e-06" range="-55.4108 51.4529" damping="0.0002" frictionloss="0.0115798"/>
+            <joint name="pitch_knob_angle" pos="0 0 0" axis="0 1 0" solreflimit="0.002" solimplimit="0.99999 0.999999 1e-06" solreffriction="0.002" solimpfriction="0.99999 0.999999 1e-06" range="-13.8527 12.8632" damping="0.0002" frictionloss="0.012"/>
             <geom name="pitch_knob__pitch_knob" class="contact" size="0.00635 0.00475" quat="0.707107 -0.707107 0 0" type="cylinder"/>
             <site name="pitch_knob_grip" pos="0 -0.00475 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
           </body>
         </body>
       </body>
     </body>
+    <body name="beam_spot" pos="0 0.233 0.1016" mocap="true">
+      <inertial pos="0 0.233 0.1016" mass="0" diaginertia="0 0 0"/>
+    </body>
   </worldbody>
 
   <equality>
-    <joint name="yaw_screw" joint1="yaw_knob_angle" joint2="yaw_spindle_travel" polycoef="0 19789.6 0 0 0" solref="0.002" solimp="0.99999 0.999999 1e-06"/>
-    <joint name="pitch_screw" joint1="pitch_knob_angle" joint2="pitch_spindle_travel" polycoef="0 19789.6 0 0 0" solref="0.002" solimp="0.99999 0.999999 1e-06"/>
+    <joint name="yaw_screw" joint1="yaw_knob_angle" joint2="yaw_spindle_travel" polycoef="0 4947.39 0 0 0" solref="0.002" solimp="0.99999 0.999999 1e-06"/>
+    <joint name="pitch_screw" joint1="pitch_knob_angle" joint2="pitch_spindle_travel" polycoef="0 4947.39 0 0 0" solref="0.002" solimp="0.99999 0.999999 1e-06"/>
   </equality>
 
   <actuator>
-    <general name="yaw_knob_angle_drive" joint="yaw_knob_angle" ctrlrange="-55.4108 51.4529" forcerange="-0.05 0.05" biastype="affine" biasprm="0 -1 -0.004"/>
-    <general name="pitch_knob_angle_drive" joint="pitch_knob_angle" ctrlrange="-55.4108 51.4529" forcerange="-0.05 0.05" biastype="affine" biasprm="0 -1 -0.004"/>
+    <general name="yaw_knob_angle_drive" joint="yaw_knob_angle" ctrlrange="-13.8527 12.8632" forcerange="-0.05 0.05" biastype="affine" biasprm="0 -1 -0.004"/>
+    <general name="pitch_knob_angle_drive" joint="pitch_knob_angle" ctrlrange="-13.8527 12.8632" forcerange="-0.05 0.05" biastype="affine" biasprm="0 -1 -0.004"/>
   </actuator>
 
   <sensor>

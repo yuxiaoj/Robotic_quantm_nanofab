@@ -2,11 +2,12 @@
  "beaker": {
   "key": "beaker",
   "title": "Griffin beaker \u00b7 polypropylene wet bench",
-  "size_bytes": 8004752,
+  "size_bytes": 8004856,
   "tasks": [
    {
     "id": "beaker.place",
     "title": "Move a filled beaker onto a marked spot",
+    "description": "Grip the filled beaker, carry it to the marked ring without spilling and set it down upright.",
     "seconds": 14,
     "native": {
      "success": true,
@@ -16,12 +17,13 @@
    },
    {
     "id": "beaker.pour",
-    "title": "Pour 150 mL into a second beaker",
-    "seconds": 36,
+    "title": "Pour all the liquid into a second beaker, slowly",
+    "description": "Hold the spout over the receiver mouth, tip the beaker slowly until it is fully tilted and empty, then set it back upright where it started.",
+    "seconds": 60,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 22.48
+     "duration_s": 40.4
     }
    }
   ],
@@ -30,26 +32,28 @@
  "mirror": {
   "key": "mirror",
   "title": "Kinematic mirror mount \u00b7 optical table",
-  "size_bytes": 20717392,
+  "size_bytes": 20732616,
   "tasks": [
    {
     "id": "mirror.center",
-    "title": "Center a laser spot on a target with two mirror knobs",
-    "seconds": 10,
+    "title": "Bring a laser spot to the centre of a target with two mirror knobs",
+    "description": "The red spot starts somewhere on the target card. Turn the horizontal and vertical adjuster knobs until the spot rests on the centre of the crosshair, without losing it off the card.",
+    "seconds": 12,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 1.76
+     "duration_s": 2.0
     }
    },
    {
     "id": "mirror.steer",
     "title": "Steer a laser spot to a marked target point",
-    "seconds": 10,
+    "description": "The red spot starts somewhere on the target card. Turn the two adjuster knobs until it rests on the seeded goal point of the mm scale, without losing it off the card.",
+    "seconds": 12,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 1.6
+     "duration_s": 1.22
     }
    }
   ],
@@ -58,11 +62,12 @@
  "wafer": {
   "key": "wafer",
   "title": "150 mm wafer transfer \u00b7 cassettes, tweezers and vacuum wand",
-  "size_bytes": 9272788,
+  "size_bytes": 9273272,
   "tasks": [
    {
     "id": "wafer.tweezer_transfer",
     "title": "Move a wafer between cassettes with wafer tweezers",
+    "description": "Pick up the wafer tweezers, grip the seeded wafer by its edge, lift it out of cassette A and seat it in the seeded slot of cassette B without knocking the cassette or the other wafers, then withdraw the tool.",
     "seconds": 40,
     "native": {
      "success": true,
@@ -73,6 +78,7 @@
    {
     "id": "wafer.wand_transfer",
     "title": "Move a wafer between cassettes with the vacuum wand, button held and cup in contact throughout",
+    "description": "Put the wand cup on the back of the seeded wafer, press and hold the button, carry the wafer to the seeded slot of cassette B with the button held and the cup in contact all the way, then release and withdraw.",
     "seconds": 45,
     "native": {
      "success": true,
@@ -83,6 +89,7 @@
    {
     "id": "wafer.cassette_load",
     "title": "Carry the loaded cassette tilted back and seat it in the etch-tool station",
+    "description": "Lift the loaded cassette, carry it tilted back with the open side up so no wafer slides out, bring it level just above the station and seat its H-bar in the nest.",
     "seconds": 30,
     "native": {
      "success": true,
@@ -96,11 +103,12 @@
  "squeeze": {
   "key": "squeeze",
   "title": "Squeeze bottles and droppers",
-  "size_bytes": 7722856,
+  "size_bytes": 7723476,
   "tasks": [
    {
     "id": "squeeze.eyedrop_place",
     "title": "Carry an eye-drop bottle with a light grip and squeeze one drop into a well",
+    "description": "Pick up the seeded eye-drop bottle, carry it to the seeded well with only a light holding grip, squeeze over the well until exactly one drop falls, then relax the grip.",
     "seconds": 30,
     "native": {
      "success": true,
@@ -111,6 +119,7 @@
    {
     "id": "squeeze.pipette_place",
     "title": "Carry a glass dropper with a light grip and squeeze one drop into a well",
+    "description": "Lift the glass dropper out of its bottle, carry it to the seeded well with a light grip on the bulb, squeeze over the well until exactly one drop falls, then relax the grip.",
     "seconds": 30,
     "native": {
      "success": true,
@@ -121,6 +130,7 @@
    {
     "id": "squeeze.wash_aim",
     "title": "Bring the wash-bottle nozzle to a beaker mouth and squeeze 25 mL in",
+    "description": "Carry the wash bottle with a light grip, bring its nozzle close over the beaker mouth, squeeze 25 mL into the beaker without spilling, then relax the grip.",
     "seconds": 30,
     "native": {
      "success": true,
@@ -134,11 +144,12 @@
  "door": {
   "key": "door",
   "title": "Plasma system \u00b7 latched front chamber door",
-  "size_bytes": 9321512,
+  "size_bytes": 9321704,
   "tasks": [
    {
     "id": "door.open",
     "title": "Release the latch lever and swing the chamber door open",
+    "description": "Swing the latch lever out until its hook clears the keeper, then swing the door open about its side hinge and leave it standing open. Do not force the door against the latch or let it swing back shut.",
     "seconds": 12,
     "native": {
      "success": true,
@@ -152,11 +163,12 @@
  "lid": {
   "key": "lid",
   "title": "March CS-1701 \u00b7 clamshell chamber lid",
-  "size_bytes": 8259892,
+  "size_bytes": 8260364,
   "tasks": [
    {
     "id": "lid.open",
     "title": "Break the seal and lift the clamshell chamber lid open",
+    "description": "Pull the lid handle hard enough to break the O-ring seal, then lift the lid smoothly past vertical until it rests open against its stop. Do not let it fall back shut.",
     "seconds": 10,
     "native": {
      "success": true,
@@ -170,11 +182,12 @@
  "align": {
   "key": "align",
   "title": "Alignment \u00b7 one-shot precision placement",
-  "size_bytes": 4185764,
+  "size_bytes": 4186056,
   "tasks": [
    {
     "id": "align.place",
     "title": "Set a block on a small target circle in one placement",
+    "description": "Pick up the reference block and set it down with its centre on the 4 mm target circle of the card, in one placement: no sliding on the card, no nudging and no second attempt.",
     "seconds": 25,
     "native": {
      "success": true,

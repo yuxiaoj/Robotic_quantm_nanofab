@@ -363,6 +363,19 @@
  ],
  "identity": "Squeeze-to-dispense set: Eisco-style 500 mL LDPE wash bottle, Nalgene-style 15 mL LDPE eye-drop bottle in three softnesses, and a Uline S-26490-style glass dropper in a 2 oz amber Boston round bottle; no reference photographs",
  "key": "squeeze",
+ "overview": {
+  "position": [
+   0.3,
+   -1.15,
+   0.85
+  ],
+  "target": [
+   0.0,
+   -0.01,
+   0.085
+  ],
+  "scale": 0.66
+ },
  "multiccd": true,
  "drives": {
   "wash_pad_left_travel": 0,
@@ -472,11 +485,12 @@
   "dropper_pad_left_travel_drive",
   "dropper_pad_right_travel_drive"
  ],
- "size_bytes": 7722856,
+ "size_bytes": 7723476,
  "tasks": [
   {
    "id": "squeeze.eyedrop_place",
    "title": "Carry an eye-drop bottle with a light grip and squeeze one drop into a well",
+   "description": "Pick up the seeded eye-drop bottle, carry it to the seeded well with only a light holding grip, squeeze over the well until exactly one drop falls, then relax the grip.",
    "seconds": 30,
    "native": {
     "success": true,
@@ -487,6 +501,7 @@
   {
    "id": "squeeze.pipette_place",
    "title": "Carry a glass dropper with a light grip and squeeze one drop into a well",
+   "description": "Lift the glass dropper out of its bottle, carry it to the seeded well with a light grip on the bulb, squeeze over the well until exactly one drop falls, then relax the grip.",
    "seconds": 30,
    "native": {
     "success": true,
@@ -497,6 +512,7 @@
   {
    "id": "squeeze.wash_aim",
    "title": "Bring the wash-bottle nozzle to a beaker mouth and squeeze 25 mL in",
+   "description": "Carry the wash bottle with a light grip, bring its nozzle close over the beaker mouth, squeeze 25 mL into the beaker without spilling, then relax the grip.",
    "seconds": 30,
    "native": {
     "success": true,
@@ -504,18 +520,5 @@
     "duration_s": 17.74
    }
   }
- ],
- "overview": {
-  "position": [
-   0.3,
-   -1.15,
-   0.85
-  ],
-  "target": [
-   0.0,
-   -0.01,
-   0.085
-  ],
-  "scale": 0.66
- }
+ ]
 }

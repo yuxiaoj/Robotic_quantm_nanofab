@@ -98,34 +98,6 @@
  "controls": [],
  "identity": "Generic 250 mL Griffin low-form borosilicate beaker and 400 mL receiving beaker on a generic polypropylene wet bench; no reference photographs",
  "key": "beaker",
- "multiccd": true,
- "drives": {},
- "joint_ranges": {},
- "actuator_ctrlrange": {},
- "actuator_names": [],
- "size_bytes": 8004752,
- "tasks": [
-  {
-   "id": "beaker.place",
-   "title": "Move a filled beaker onto a marked spot",
-   "seconds": 14,
-   "native": {
-    "success": true,
-    "failure": null,
-    "duration_s": 7.04
-   }
-  },
-  {
-   "id": "beaker.pour",
-   "title": "Pour 150 mL into a second beaker",
-   "seconds": 36,
-   "native": {
-    "success": true,
-    "failure": null,
-    "duration_s": 22.48
-   }
-  }
- ],
  "overview": {
   "position": [
    0.62,
@@ -138,5 +110,35 @@
    0.27
   ],
   "scale": 1.18
- }
+ },
+ "multiccd": true,
+ "drives": {},
+ "joint_ranges": {},
+ "actuator_ctrlrange": {},
+ "actuator_names": [],
+ "size_bytes": 8004856,
+ "tasks": [
+  {
+   "id": "beaker.place",
+   "title": "Move a filled beaker onto a marked spot",
+   "description": "Grip the filled beaker, carry it to the marked ring without spilling and set it down upright.",
+   "seconds": 14,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 7.04
+   }
+  },
+  {
+   "id": "beaker.pour",
+   "title": "Pour all the liquid into a second beaker, slowly",
+   "description": "Hold the spout over the receiver mouth, tip the beaker slowly until it is fully tilted and empty, then set it back upright where it started.",
+   "seconds": 60,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 40.4
+   }
+  }
+ ]
 }

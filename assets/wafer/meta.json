@@ -98,6 +98,19 @@
  ],
  "identity": "150 mm wafer handling set: Entegris 182-style 25-slot PP cassettes, SEMI-flat 150 mm silicon wafers, Excelta 691-SA-PI-style wafer tweezers, WHS-V6-200 cordless vacuum wand with a WHS-V1-AP4NST tip, and a generic etch-tool cassette load station with an H-bar nest; no reference photographs",
  "key": "wafer",
+ "overview": {
+  "position": [
+   0.35,
+   -1.35,
+   1.05
+  ],
+  "target": [
+   0.04,
+   0.03,
+   0.12
+  ],
+  "scale": 1.04
+ },
  "multiccd": false,
  "drives": {
   "tweezer_jaw_angle": 0,
@@ -132,11 +145,12 @@
   "wand_button_travel_drive",
   "wand_suction"
  ],
- "size_bytes": 9272788,
+ "size_bytes": 9273272,
  "tasks": [
   {
    "id": "wafer.tweezer_transfer",
    "title": "Move a wafer between cassettes with wafer tweezers",
+   "description": "Pick up the wafer tweezers, grip the seeded wafer by its edge, lift it out of cassette A and seat it in the seeded slot of cassette B without knocking the cassette or the other wafers, then withdraw the tool.",
    "seconds": 40,
    "native": {
     "success": true,
@@ -147,6 +161,7 @@
   {
    "id": "wafer.wand_transfer",
    "title": "Move a wafer between cassettes with the vacuum wand, button held and cup in contact throughout",
+   "description": "Put the wand cup on the back of the seeded wafer, press and hold the button, carry the wafer to the seeded slot of cassette B with the button held and the cup in contact all the way, then release and withdraw.",
    "seconds": 45,
    "native": {
     "success": true,
@@ -157,6 +172,7 @@
   {
    "id": "wafer.cassette_load",
    "title": "Carry the loaded cassette tilted back and seat it in the etch-tool station",
+   "description": "Lift the loaded cassette, carry it tilted back with the open side up so no wafer slides out, bring it level just above the station and seat its H-bar in the nest.",
    "seconds": 30,
    "native": {
     "success": true,
@@ -164,18 +180,5 @@
     "duration_s": 14.7
    }
   }
- ],
- "overview": {
-  "position": [
-   0.35,
-   -1.35,
-   1.05
-  ],
-  "target": [
-   0.04,
-   0.03,
-   0.12
-  ],
-  "scale": 1.04
- }
+ ]
 }

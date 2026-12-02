@@ -83,24 +83,6 @@
  ],
  "identity": "Generic alignment fixture: 20 mm aluminium reference block, a plain target card labelled with one small circle, and fixed overhead and oblique cameras; not a product, no reference photographs",
  "key": "align",
- "multiccd": true,
- "drives": {},
- "joint_ranges": {},
- "actuator_ctrlrange": {},
- "actuator_names": [],
- "size_bytes": 4185764,
- "tasks": [
-  {
-   "id": "align.place",
-   "title": "Set a block on a small target circle in one placement",
-   "seconds": 25,
-   "native": {
-    "success": true,
-    "failure": null,
-    "duration_s": 8.76
-   }
-  }
- ],
  "overview": {
   "position": [
    -0.55,
@@ -113,5 +95,24 @@
    0.13
   ],
   "scale": 0.68
- }
+ },
+ "multiccd": true,
+ "drives": {},
+ "joint_ranges": {},
+ "actuator_ctrlrange": {},
+ "actuator_names": [],
+ "size_bytes": 4186056,
+ "tasks": [
+  {
+   "id": "align.place",
+   "title": "Set a block on a small target circle in one placement",
+   "description": "Pick up the reference block and set it down with its centre on the 4 mm target circle of the card, in one placement: no sliding on the card, no nudging and no second attempt.",
+   "seconds": 25,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 8.76
+   }
+  }
+ ]
 }

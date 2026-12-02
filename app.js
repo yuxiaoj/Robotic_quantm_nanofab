@@ -7,7 +7,7 @@ import { RGBELoader } from './vendor/three/RGBELoader.js';
 const $ = id => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 const fmt = (x, d = 1) => x == null || !Number.isFinite(x) ? '–' : x.toFixed(d);
-const V = 6;
+const V = 7;
 // Studio of the offline stills, in scene units (metres, Z up). Light intensities are matched to the stills by eye.
 const STUDIO = { exposure: .8, room: [.16, .172, .184], floor: [.205, .215, .22], env: .35, hdriTurn: 120 * Math.PI / 180, aim: [0, -.02, .24],
   lights: [[[-.62, -.48, 1.18], [1, .965, .925], 9, true], [[.68, -.12, 1.12], [.91, .95, 1], 3, false], [[.18, .62, .88], [1, 1, 1], .6, false]] };
@@ -120,10 +120,8 @@ function bind(gltf, inf) {
   }
   const fx = inf.meta.fixture ? new THREE.Group() : null;
   if (fx) { fx.add(new THREE.Mesh(new THREE.SphereGeometry(.004, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff8c00, transparent: true, opacity: .8 })), new THREE.AxesHelper(.03)); root.add(fx); }
-  const beam = inf.meta.beam ? { a: rod(0xff2020, .0005), b: rod(0xff2020, .0005), spot: new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff3030 })) } : null;
-  if (beam) root.add(beam.a, beam.b, beam.spot);
   const stream = inf.meta.liquid ? rod(0x6fb4ff, .0025, .7) : null; if (stream) { stream.visible = false; root.add(stream); }
-  model = { root, nodes, water, fx, beam, stream };
+  model = { root, nodes, water, fx, stream };
   // Frame the instrument like its overview still: same direction and target, 60 mm lens on a 36 mm sensor.
   const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
   const r = Math.max(size.x, size.y, size.z), ov = inf.meta.overview;
@@ -159,12 +157,6 @@ function applyState(s) {
     model.fx.position.set(...s.fixture.position); model.fx.quaternion.set(s.fixture.quat[1], s.fixture.quat[2], s.fixture.quat[3], s.fixture.quat[0]);
     model.fx.children[0].material.color.set(s.fixture.gripped ? 0x22aa44 : 0xff8c00);
   }
-  if (model.beam && s.beam) {
-    const b = s.beam, end = b.spot || (b.reflected ? b.mirror_hit.map((x, i) => x + .4 * b.reflected[i]) : null);
-    segment(model.beam.a, b.source, b.mirror_hit || b.source.map((x, i) => x + .5 * (inf_beam_dir()[i])));
-    if (b.mirror_hit && end) segment(model.beam.b, b.mirror_hit, end); else model.beam.b.visible = false;
-    model.beam.spot.visible = !!b.spot; if (b.spot) { model.beam.spot.position.set(...b.spot); model.beam.spot.scale.setScalar(Math.max(b.spot_radius_m, .0006)); }
-  }
   if (model.stream) {
     const f = s.liquid?.flow; model.stream.visible = !!f;
     if (f) segment(model.stream, f.from, f.to || [f.from[0], f.from[1], info.meta.deck_height_m ?? 0]);
@@ -175,7 +167,6 @@ function applyState(s) {
     if (camera.fov !== c.fovy) { camera.fov = c.fovy; camera.updateProjectionMatrix(); }
   }
 }
-const inf_beam_dir = () => info.meta.beam.direction;
 
 let lastApplied = null, lastPanel = 0, cameraView = null;
 renderer.setAnimationLoop(() => {
@@ -229,7 +220,7 @@ async function select(key) {
 
 function buildTasks(c) {
   $('tasks').replaceChildren(...c.tasks.map(t => h('div', { className: 'task' },
-    h('div', {}, h('b', { textContent: t.title }), h('small', { textContent: `${t.id} · native baseline ${t.native.success ? 'succeeds' : 'fails'} in ${t.native.duration_s} s` })),
+    h('div', {}, h('b', { textContent: t.title }), ...(t.description ? [h('p', { textContent: t.description })] : []), h('small', { textContent: `${t.id} · native baseline ${t.native.success ? 'succeeds' : 'fails'} in ${t.native.duration_s} s` })),
     h('button', { className: 'primary', textContent: 'Run baseline', onclick: () => { $('run').hidden = false; $('runtext').textContent = 'Starting…'; rpc('baseline', { task: t.id }).catch(e => showError(e.message)); } }))));
 }
 

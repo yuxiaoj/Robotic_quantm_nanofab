@@ -6,8 +6,8 @@ pick an instrument, and choose **Run baseline** or use the manual controls.
 
 | Instrument | Tasks |
 | --- | --- |
-| Wet bench with beakers | place a beaker; pour between beakers |
-| Kinematic mirror mount with HeNe laser | centre the beam; steer the beam |
+| Wet bench with beakers | place a filled beaker upright on a mark; pour all the liquid into a second beaker, slowly, with the two beakers aligned |
+| Kinematic mirror mount with HeNe laser | the red spot starts at a random place on the target card: bring it to the centre, or to a marked point, with the two knobs (the beam path itself is not drawn) |
 | 150 mm wafer transfer | move a wafer with tweezers; move a wafer with the vacuum wand (button held, cup in contact); carry a loaded cassette tilted back and seat it |
 | Squeeze bottles and droppers | one drop from an eye-drop bottle; one drop from a glass dropper; 25 mL from a wash bottle into a beaker |
 | Plasma system with latched door | unlatch and open the door |

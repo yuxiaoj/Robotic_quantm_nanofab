@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--li
 button:hover{border-color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 button:disabled{opacity:.5;cursor:default}
 .task{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.task b{font-weight:600;font-size:13px}.task small{display:block;color:var(--muted);font-size:11px}
+.task b{font-weight:600;font-size:13px}.task small{display:block;color:var(--muted);font-size:11px}.task p{margin:3px 0;font-size:12px;line-height:1.35;color:var(--muted)}
 .progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 6px}.progress i{display:block;height:100%;width:0;background:var(--accent)}
 #runtext{font-size:12px}.ok{color:var(--ok)}.bad{color:var(--bad)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:12px}dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}

@@ -10,6 +10,23 @@
   "reseal_rad": 0.005235987755982988,
   "description": "O-ring stiction: a closing torque of 6 N m with the lid shut, falling linearly to zero at 1.5 degrees. It returns when the lid is shut again (below 0.3 degrees)."
  },
+ "opening": {
+  "kind": "hinged_lid",
+  "main_joint": "lid_angle",
+  "main_axis": "horizontal (x), hinge at the rear on the parting plane",
+  "open_rad": 1.6580627893946132,
+  "full_swing_rad": 1.7453292519943295,
+  "handle_site": "lid_handle",
+  "lid_mass_kg": 5.0,
+  "hinge_to_centre_m": 0.172,
+  "handle_arm_m": 0.34795976778932364,
+  "closed_gravity_torque_N_m": 8.4366,
+  "friction_N_m": 0.3,
+  "breakaway_torque_N_m": 14.736600000000001,
+  "breakaway_handle_force_N": 42.351447966600695,
+  "free_handle_force_N": 25.10807515335991,
+  "description": "Lift the lid by its handle. Cracking it open takes the most force: the O-ring seal adds 6 N m to the gravity torque (about 8.4 N m when closed), so roughly 15 N m in all. The seal lets go within 1.5 degrees; after that the lid lifts smoothly against gravity alone, which falls to zero near 81 degrees. Past that the lid falls back against its stop at 100 degrees and stays open."
+ },
  "controls": [
   {
    "name": "Chamber lid",
@@ -24,6 +41,19 @@
  ],
  "identity": "Benchtop March CS-1701 reactive ion etcher with a round clamshell chamber, fixed bow handle on the lid and a rear hinge; all dimensions estimated from photographs",
  "key": "lid",
+ "overview": {
+  "position": [
+   -0.95,
+   -1.25,
+   0.95
+  ],
+  "target": [
+   0.0,
+   0.22,
+   0.22
+  ],
+  "scale": 1.05
+ },
  "multiccd": true,
  "drives": {
   "lid_angle": 0
@@ -43,11 +73,12 @@
  "actuator_names": [
   "lid_angle_drive"
  ],
- "size_bytes": 8259892,
+ "size_bytes": 8260364,
  "tasks": [
   {
    "id": "lid.open",
    "title": "Break the seal and lift the clamshell chamber lid open",
+   "description": "Pull the lid handle hard enough to break the O-ring seal, then lift the lid smoothly past vertical until it rests open against its stop. Do not let it fall back shut.",
    "seconds": 10,
    "native": {
     "success": true,
@@ -55,35 +86,5 @@
     "duration_s": 3.3
    }
   }
- ],
- "overview": {
-  "position": [
-   -0.95,
-   -1.25,
-   0.95
-  ],
-  "target": [
-   0.0,
-   0.22,
-   0.22
-  ],
-  "scale": 1.05
- },
- "opening": {
-  "kind": "hinged_lid",
-  "main_joint": "lid_angle",
-  "main_axis": "horizontal (x), hinge at the rear on the parting plane",
-  "open_rad": 1.6580627893946132,
-  "full_swing_rad": 1.7453292519943295,
-  "handle_site": "lid_handle",
-  "lid_mass_kg": 5.0,
-  "hinge_to_centre_m": 0.172,
-  "handle_arm_m": 0.34795976778932364,
-  "closed_gravity_torque_N_m": 8.4366,
-  "friction_N_m": 0.3,
-  "breakaway_torque_N_m": 14.736600000000001,
-  "breakaway_handle_force_N": 42.351447966600695,
-  "free_handle_force_N": 25.10807515335991,
-  "description": "Lift the lid by its handle. Cracking it open takes the most force: the O-ring seal adds 6 N m to the gravity torque (about 8.4 N m when closed), so roughly 15 N m in all. The seal lets go within 1.5 degrees; after that the lid lifts smoothly against gravity alone, which falls to zero near 81 degrees. Past that the lid falls back against its stop at 100 degrees and stays open."
- }
+ ]
 }
