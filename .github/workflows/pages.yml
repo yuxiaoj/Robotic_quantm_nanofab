@@ -22,7 +22,7 @@ jobs:
       - name: Stage the site
         run: |
           mkdir -p "$RUNNER_TEMP/site"
-          cp -a index.html style.css *.js catalog.json README.md THIRD_PARTY.md assets vendor tests "$RUNNER_TEMP/site/"
+          cp -a index.html style.css *.js catalog.json README.md THIRD_PARTY.md assets vendor tests robot "$RUNNER_TEMP/site/"
           touch "$RUNNER_TEMP/site/.nojekyll"
       - uses: actions/upload-pages-artifact@v3
         with:
