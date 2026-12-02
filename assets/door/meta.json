@@ -1,0 +1,73 @@
+{
+ "title": "Plasma system \u00b7 latched front chamber door",
+ "fixture_control_rates": {
+  "latch_angle": 1.5,
+  "door_angle": 0.6
+ },
+ "controls": [
+  {
+   "name": "Chamber door",
+   "link": "door",
+   "kind": "position",
+   "limits": null,
+   "units": "rad",
+   "kp": 300.0,
+   "kv": 0.0,
+   "force": 30.0
+  },
+  {
+   "name": "Latch lever",
+   "link": "latch",
+   "kind": "position",
+   "limits": null,
+   "units": "rad",
+   "kp": 40.0,
+   "kv": 0.0,
+   "force": 5.0
+  }
+ ],
+ "identity": "Floor-standing Nordson MARCH plasma cabinet with a latched front chamber door, after the photo of CAE listing 9199727 (listed as \"March CS-1701\"); exact model unverified, all dimensions estimated from one photograph",
+ "key": "door",
+ "multiccd": true,
+ "drives": {
+  "door_angle": 0,
+  "latch_angle": 1
+ },
+ "joint_ranges": {
+  "door_angle": [
+   0.0,
+   1.919862177
+  ],
+  "latch_angle": [
+   0.0,
+   1.396263402
+  ]
+ },
+ "actuator_ctrlrange": {
+  "door_angle_drive": [
+   0.0,
+   1.919862177
+  ],
+  "latch_angle_drive": [
+   0.0,
+   1.396263402
+  ]
+ },
+ "actuator_names": [
+  "door_angle_drive",
+  "latch_angle_drive"
+ ],
+ "size_bytes": 9321512,
+ "tasks": [
+  {
+   "id": "door.open",
+   "title": "Release the latch lever and swing the chamber door open",
+   "seconds": 12,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 4.6
+   }
+  }
+ ]
+}

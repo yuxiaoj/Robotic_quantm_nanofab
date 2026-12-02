@@ -1,0 +1,104 @@
+{
+ "title": "Alignment \u00b7 one-shot precision placement",
+ "deck_height_m": 0.03,
+ "fixture": {
+  "body": "block",
+  "mocap": "hand_fixture",
+  "weld": "block_fixture_weld",
+  "grip_site": "block_grip",
+  "home_offset_m": [
+   0,
+   0,
+   0.06
+  ],
+  "capture_radius_m": 0.002,
+  "linear_speed_m_s": 0.05,
+  "angular_speed_rad_s": 0.8,
+  "workspace_m": [
+   [
+    -0.27,
+    -0.2,
+    0.03
+   ],
+   [
+    0.27,
+    0.2,
+    0.3
+   ]
+  ],
+  "refusal": "Move the fixture to the block grip site before gripping",
+  "description": "Invisible bench fixture: a mocap weld that holds the block once gripped at the centre of its top face. Disable fixtures to use a robot."
+ },
+ "controls": [],
+ "alignment": {
+  "block": "block",
+  "card": "target_card",
+  "target_site": "target",
+  "block_size_m": 0.02,
+  "block_height_m": 0.012,
+  "card_thickness_m": 0.004,
+  "target_circle_diameter_m": 0.004,
+  "target_line_width_m": 0.0004,
+  "description": "The block must be set down, once, with its centre on the small target circle (4 mm diameter). The circle is the only mark on the card: there are no rulers or scales, and the block may be at any yaw."
+ },
+ "cameras": [
+  {
+   "name": "top_camera",
+   "position_m": [
+    0.06,
+    0.0,
+    0.312
+   ],
+   "target_m": [
+    0.06,
+    0.0,
+    0.03
+   ],
+   "fovy_deg": 32.0,
+   "resolution": [
+    1280,
+    1280
+   ],
+   "mm_per_pixel_at_target": 0.12634718559997474
+  },
+  {
+   "name": "oblique_camera",
+   "position_m": [
+    0.06,
+    -0.26,
+    0.23
+   ],
+   "target_m": [
+    0.06,
+    0.0,
+    0.036
+   ],
+   "fovy_deg": 30.0,
+   "resolution": [
+    1280,
+    960
+   ],
+   "mm_per_pixel_at_target": 0.18108954653982792
+  }
+ ],
+ "identity": "Generic alignment fixture: 20 mm aluminium reference block, a plain target card labelled with one small circle, and fixed overhead and oblique cameras; not a product, no reference photographs",
+ "key": "align",
+ "multiccd": true,
+ "drives": {},
+ "joint_ranges": {},
+ "actuator_ctrlrange": {},
+ "actuator_names": [],
+ "size_bytes": 4185764,
+ "tasks": [
+  {
+   "id": "align.place",
+   "title": "Set a block on a small target circle in one placement",
+   "seconds": 25,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 8.76
+   }
+  }
+ ]
+}

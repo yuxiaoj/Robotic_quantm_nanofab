@@ -1,0 +1,30 @@
+# Lab instruments 007–012: live MuJoCo in your browser
+
+Seven bench-top lab setups with 13 manipulation tasks. The physics runs on the visitor's own computer
+(MuJoCo 4.0.1 compiled to WebAssembly), so no server, account or installation is needed: open the page,
+pick an instrument, and choose **Run baseline** or use the manual controls.
+
+| Instrument | Tasks |
+| --- | --- |
+| Wet bench with beakers | place a beaker; pour between beakers |
+| Kinematic mirror mount with HeNe laser | centre the beam; steer the beam |
+| 150 mm wafer transfer | move a wafer with tweezers; move a wafer with the vacuum wand (button held, cup in contact); carry a loaded cassette tilted back and seat it |
+| Squeeze bottles and droppers | one drop from an eye-drop bottle; one drop from a glass dropper; 25 mL from a wash bottle into a beaker |
+| Plasma system with latched door | unlatch and open the door |
+| March CS-1701 clamshell chamber | break the seal and lift the lid |
+| Alignment stage | set a block on a small target circle in one placement |
+
+Each baseline replays the native controller's recorded commands into live physics in the browser.
+The panel shows "drift": how far the bodies stray from the native (MuJoCo 3.3.7) run of the same task.
+
+## Hosting
+
+The folder is a static site. Any static host works; nothing needs to be built.
+
+- **GitHub Pages:** push this folder to a repository's `main` branch and set *Settings → Pages → Source* to
+  *GitHub Actions*. The included workflow (`.github/workflows/pages.yml`) publishes it.
+- **Local check:** `python3 -m http.server 8000` in this folder, then open http://127.0.0.1:8000/.
+
+`tests/physics.html` replays every baseline without drawing and reports the drift per task.
+
+Third-party components and their licences are listed in [THIRD_PARTY.md](THIRD_PARTY.md).

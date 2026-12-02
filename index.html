@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Instruments 007–012</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css?v=4">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<header>
+  <div class="brand">Lab instruments <span>007–012 · live MuJoCo in your browser</span></div>
+  <div id="engine">Loading…</div>
+</header>
+<main>
+  <nav id="instruments" aria-label="Instruments"></nav>
+  <section id="stage">
+    <div id="canvas"></div>
+    <img id="poster" alt="">
+    <div id="loading" hidden><div class="bar"><i></i></div><span>Loading…</span></div>
+    <div id="hud">
+      <label>View <select id="view"><option value="orbit">Free orbit</option></select></label>
+      <span id="clock"></span>
+    </div>
+    <p id="hint">Drag to orbit · scroll to zoom · right-drag to pan</p>
+  </section>
+  <aside id="panel">
+    <h1 id="title">Choose an instrument</h1>
+    <p id="identity"></p>
+    <section>
+      <h2>Tasks</h2>
+      <div id="tasks"></div>
+      <div id="run" hidden>
+        <div class="progress"><i></i></div>
+        <div id="runtext"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Live readings</h2>
+      <dl id="readings"></dl>
+    </section>
+    <section>
+      <h2>Manual control</h2>
+      <div class="row"><button id="reset">Reset</button><button id="pause">Pause</button></div>
+      <div id="manual"></div>
+    </section>
+    <p class="note">Physics runs on this computer: MuJoCo 4.0.1 (WebAssembly) steps the same models as the native benchmark at 1 ms. Each baseline replays the native controller's recorded commands into live physics; “drift” is how far the bodies stray from the native run.</p>
+  </aside>
+</main>
+<script type="module" src="./app.js?v=4"></script>
+</body>
+</html>

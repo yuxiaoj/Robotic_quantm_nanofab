@@ -1,0 +1,188 @@
+{
+ "beaker": {
+  "key": "beaker",
+  "title": "Griffin beaker \u00b7 polypropylene wet bench",
+  "size_bytes": 8004752,
+  "tasks": [
+   {
+    "id": "beaker.place",
+    "title": "Move a filled beaker onto a marked spot",
+    "seconds": 14,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 7.04
+    }
+   },
+   {
+    "id": "beaker.pour",
+    "title": "Pour 150 mL into a second beaker",
+    "seconds": 36,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 22.48
+    }
+   }
+  ],
+  "identity": "Generic 250 mL Griffin low-form borosilicate beaker and 400 mL receiving beaker on a generic polypropylene wet bench; no reference photographs"
+ },
+ "mirror": {
+  "key": "mirror",
+  "title": "Kinematic mirror mount \u00b7 optical table",
+  "size_bytes": 20717392,
+  "tasks": [
+   {
+    "id": "mirror.center",
+    "title": "Center a laser spot on a target with two mirror knobs",
+    "seconds": 10,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 1.76
+    }
+   },
+   {
+    "id": "mirror.steer",
+    "title": "Steer a laser spot to a marked target point",
+    "seconds": 10,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 1.6
+    }
+   }
+  ],
+  "identity": "Thorlabs KM100-style kinematic mirror mount for \u00d81\" optics on a \u00d81/2\" TR post, PH2 post holder and BA1S base, on an optical-table section with a HeNe laser and an alignment target"
+ },
+ "wafer": {
+  "key": "wafer",
+  "title": "150 mm wafer transfer \u00b7 cassettes, tweezers and vacuum wand",
+  "size_bytes": 9272788,
+  "tasks": [
+   {
+    "id": "wafer.tweezer_transfer",
+    "title": "Move a wafer between cassettes with wafer tweezers",
+    "seconds": 40,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 16.88
+    }
+   },
+   {
+    "id": "wafer.wand_transfer",
+    "title": "Move a wafer between cassettes with the vacuum wand, button held and cup in contact throughout",
+    "seconds": 45,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 20.78
+    }
+   },
+   {
+    "id": "wafer.cassette_load",
+    "title": "Carry the loaded cassette tilted back and seat it in the etch-tool station",
+    "seconds": 30,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 14.7
+    }
+   }
+  ],
+  "identity": "150 mm wafer handling set: Entegris 182-style 25-slot PP cassettes, SEMI-flat 150 mm silicon wafers, Excelta 691-SA-PI-style wafer tweezers, WHS-V6-200 cordless vacuum wand with a WHS-V1-AP4NST tip, and a generic etch-tool cassette load station with an H-bar nest; no reference photographs"
+ },
+ "squeeze": {
+  "key": "squeeze",
+  "title": "Squeeze bottles and droppers",
+  "size_bytes": 7722856,
+  "tasks": [
+   {
+    "id": "squeeze.eyedrop_place",
+    "title": "Carry an eye-drop bottle with a light grip and squeeze one drop into a well",
+    "seconds": 30,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 6.82
+    }
+   },
+   {
+    "id": "squeeze.pipette_place",
+    "title": "Carry a glass dropper with a light grip and squeeze one drop into a well",
+    "seconds": 30,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 11.8
+    }
+   },
+   {
+    "id": "squeeze.wash_aim",
+    "title": "Bring the wash-bottle nozzle to a beaker mouth and squeeze 25 mL in",
+    "seconds": 30,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 17.74
+    }
+   }
+  ],
+  "identity": "Squeeze-to-dispense set: Eisco-style 500 mL LDPE wash bottle, Nalgene-style 15 mL LDPE eye-drop bottle in three softnesses, and a Uline S-26490-style glass dropper in a 2 oz amber Boston round bottle; no reference photographs"
+ },
+ "door": {
+  "key": "door",
+  "title": "Plasma system \u00b7 latched front chamber door",
+  "size_bytes": 9321512,
+  "tasks": [
+   {
+    "id": "door.open",
+    "title": "Release the latch lever and swing the chamber door open",
+    "seconds": 12,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 4.6
+    }
+   }
+  ],
+  "identity": "Floor-standing Nordson MARCH plasma cabinet with a latched front chamber door, after the photo of CAE listing 9199727 (listed as \"March CS-1701\"); exact model unverified, all dimensions estimated from one photograph"
+ },
+ "lid": {
+  "key": "lid",
+  "title": "March CS-1701 \u00b7 clamshell chamber lid",
+  "size_bytes": 8259892,
+  "tasks": [
+   {
+    "id": "lid.open",
+    "title": "Break the seal and lift the clamshell chamber lid open",
+    "seconds": 10,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 3.3
+    }
+   }
+  ],
+  "identity": "Benchtop March CS-1701 reactive ion etcher with a round clamshell chamber, fixed bow handle on the lid and a rear hinge; all dimensions estimated from photographs"
+ },
+ "align": {
+  "key": "align",
+  "title": "Alignment \u00b7 one-shot precision placement",
+  "size_bytes": 4185764,
+  "tasks": [
+   {
+    "id": "align.place",
+    "title": "Set a block on a small target circle in one placement",
+    "seconds": 25,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 8.76
+    }
+   }
+  ],
+  "identity": "Generic alignment fixture: 20 mm aluminium reference block, a plain target card labelled with one small circle, and fixed overhead and oblique cameras; not a product, no reference photographs"
+ }
+}

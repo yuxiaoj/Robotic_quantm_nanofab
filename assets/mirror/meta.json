@@ -1,0 +1,160 @@
+{
+ "title": "Kinematic mirror mount \u00b7 optical table",
+ "fixture_control_rates": {
+  "yaw_knob_angle": 12.0,
+  "pitch_knob_angle": 12.0
+ },
+ "beam": {
+  "source_site": "laser_aperture",
+  "direction": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "wavelength_m": 6.328e-07,
+  "waist_radius_m": 0.00049,
+  "divergence_half_angle_rad": 0.00085,
+  "mirror_body": "mirror_plate",
+  "mirror_site": "mirror_surface",
+  "normal_local": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "clear_aperture_radius_m": 0.0115,
+  "target_site": "target_center",
+  "target_u": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "target_v": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "target_normal": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "target_half_size_m": [
+   0.03,
+   0.03
+  ],
+  "nominal_path_m": [
+   [
+    -0.0959,
+    -0.06280032649651492,
+    0.1016
+   ],
+   [
+    0.0,
+    -0.06280032649651492,
+    0.1016
+   ],
+   [
+    0.0,
+    0.2295,
+    0.1016
+   ]
+  ],
+  "model": "Geometric ray: laser -> mirror plane (clear aperture) -> target plane; no diffraction or obstruction tests"
+ },
+ "controls": [
+  {
+   "name": "Horizontal adjuster",
+   "link": "yaw_knob",
+   "kind": "position",
+   "limits": null,
+   "units": "rad",
+   "kp": 1.0,
+   "kv": 0.004,
+   "force": 0.05,
+   "display_scale": 0.15915494309189535,
+   "display_unit": "rev"
+  },
+  {
+   "name": "Vertical adjuster",
+   "link": "pitch_knob",
+   "kind": "position",
+   "limits": null,
+   "units": "rad",
+   "kp": 1.0,
+   "kv": 0.004,
+   "force": 0.05,
+   "display_scale": 0.15915494309189535,
+   "display_unit": "rev"
+  }
+ ],
+ "identity": "Thorlabs KM100-style kinematic mirror mount for \u00d81\" optics on a \u00d81/2\" TR post, PH2 post holder and BA1S base, on an optical-table section with a HeNe laser and an alignment target",
+ "key": "mirror",
+ "multiccd": true,
+ "drives": {
+  "yaw_knob_angle": 0,
+  "pitch_knob_angle": 1
+ },
+ "joint_ranges": {
+  "mirror_yaw_angle": [
+   -0.07,
+   0.075
+  ],
+  "mirror_pitch_angle": [
+   -0.07,
+   0.075
+  ],
+  "yaw_spindle_travel": [
+   -0.003,
+   0.003
+  ],
+  "yaw_knob_angle": [
+   -55.41076806,
+   51.45285606
+  ],
+  "pitch_spindle_travel": [
+   -0.003,
+   0.003
+  ],
+  "pitch_knob_angle": [
+   -55.41076806,
+   51.45285606
+  ]
+ },
+ "actuator_ctrlrange": {
+  "yaw_knob_angle_drive": [
+   -55.41076806,
+   51.45285606
+  ],
+  "pitch_knob_angle_drive": [
+   -55.41076806,
+   51.45285606
+  ]
+ },
+ "actuator_names": [
+  "yaw_knob_angle_drive",
+  "pitch_knob_angle_drive"
+ ],
+ "size_bytes": 20717392,
+ "tasks": [
+  {
+   "id": "mirror.center",
+   "title": "Center a laser spot on a target with two mirror knobs",
+   "seconds": 10,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 1.76
+   }
+  },
+  {
+   "id": "mirror.steer",
+   "title": "Steer a laser spot to a marked target point",
+   "seconds": 10,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 1.6
+   }
+  }
+ ]
+}

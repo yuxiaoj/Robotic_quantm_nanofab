@@ -1,0 +1,59 @@
+{
+ "title": "March CS-1701 \u00b7 clamshell chamber lid",
+ "fixture_control_rates": {
+  "lid_angle": 0.6
+ },
+ "seal": {
+  "joint": "lid_angle",
+  "breakaway_torque_N_m": 6.0,
+  "release_rad": 0.026179938779914945,
+  "reseal_rad": 0.005235987755982988,
+  "description": "O-ring stiction: a closing torque of 6 N m with the lid shut, falling linearly to zero at 1.5 degrees. It returns when the lid is shut again (below 0.3 degrees)."
+ },
+ "controls": [
+  {
+   "name": "Chamber lid",
+   "link": "lid",
+   "kind": "position",
+   "limits": null,
+   "units": "rad",
+   "kp": 300.0,
+   "kv": 20.0,
+   "force": 24.0
+  }
+ ],
+ "identity": "Benchtop March CS-1701 reactive ion etcher with a round clamshell chamber, fixed bow handle on the lid and a rear hinge; all dimensions estimated from photographs",
+ "key": "lid",
+ "multiccd": true,
+ "drives": {
+  "lid_angle": 0
+ },
+ "joint_ranges": {
+  "lid_angle": [
+   0.0,
+   1.745329252
+  ]
+ },
+ "actuator_ctrlrange": {
+  "lid_angle_drive": [
+   0.0,
+   1.745329252
+  ]
+ },
+ "actuator_names": [
+  "lid_angle_drive"
+ ],
+ "size_bytes": 8259892,
+ "tasks": [
+  {
+   "id": "lid.open",
+   "title": "Break the seal and lift the clamshell chamber lid open",
+   "seconds": 10,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 3.3
+   }
+  }
+ ]
+}

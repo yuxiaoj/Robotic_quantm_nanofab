@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>drift by body</title><pre id="out"></pre>
+<script type="module">
+const out=[];window.results=out;const q=new URLSearchParams(location.search);const key=q.get('key'),task=q.get('task');
+const w=new Worker('../worker.js',{type:'module'});
+let n=0;const pending=new Map();
+w.onmessage=e=>{const d=e.data;if(d.reply!=null&&pending.has(d.reply)){pending.get(d.reply)(d);pending.delete(d.reply);}};
+const msg=(op,p={})=>new Promise((res,rej)=>{const id=++n;pending.set(id,d=>d.type==='error'?rej(Error(d.message)):res(d));w.postMessage({op,id,...p});});
+try{
+const rec=await (await fetch(`../assets/${key}/tasks/${task}.json`)).json();const ref=rec.native_poses;
+await msg('load',{key,paused:true});let d=await msg('baseline',{task,paused:true});let r=0;
+for(;;){d=await msg('stepFast',{ticks:5});const s=d.state;
+  while(r<ref.length-1&&ref[r+1][0]<=s.time+1e-6)r++;const xs=ref[r][1];
+  const per=[];for(let b=0;b<xs.length/3;b++){let m=0;for(let k=0;k<3;k++)m=Math.max(m,Math.abs(xs[3*b+k]-s.xpos[3*b+3+k]));per.push(m);}
+  const top=per.map((v,i)=>[+(v*1e3).toFixed(2),i+1]).sort((a,b)=>b[0]-a[0]).slice(0,4);
+  const pos=(q.get("bodies")||"").split(",").filter(Boolean).map(b=>Array.from(s.xpos.slice(3*b,3*b+3)).map(v=>+v.toFixed(4)));
+  out.push({t:+s.time.toFixed(2),ref_t:ref[r][0],top,pos,fixture:s.fixture&&{g:s.fixture.gripped,h:s.fixture.holding},guard:s.guard});
+  if(s.run.done)break;}
+}catch(e){out.push({error:e.message});}
+out.push('DONE');
+</script>
