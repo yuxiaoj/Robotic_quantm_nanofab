@@ -2,11 +2,20 @@ import * as THREE from 'three';
 import { GLTFLoader } from './vendor/three/GLTFLoader.js';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 import { RoomEnvironment } from './vendor/three/RoomEnvironment.js';
+import { RGBELoader } from './vendor/three/RGBELoader.js';
 
 const $ = id => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 const fmt = (x, d = 1) => x == null || !Number.isFinite(x) ? '–' : x.toFixed(d);
-const V = 4;
+const V = 5;
+// Studio of the offline stills, in scene units (metres, Z up). Light intensities are matched to the stills by eye.
+const STUDIO = { exposure: .8, room: [.16, .172, .184], floor: [.205, .215, .22], env: .35, hdriTurn: 120 * Math.PI / 180, aim: [0, -.02, .24],
+  lights: [[[-.62, -.48, 1.18], [1, .965, .925], 9, true], [[.68, -.12, 1.12], [.91, .95, 1], 3, false], [[.18, .62, .88], [1, 1, 1], .6, false]] };
+
+// Tuning knobs for the studio, e.g. ?key=10&fill=4&rear=1&env=.4&exp=.9&tm=aces (defaults are the values above).
+{ const q = new URLSearchParams(location.search), num = (k, d) => q.has(k) ? +q.get(k) : d;
+  STUDIO.exposure = num('exp', STUDIO.exposure); STUDIO.env = num('env', STUDIO.env); STUDIO.tm = q.get('tm') || 'aces';
+  ['key', 'fill', 'rear'].forEach((k, i) => { STUDIO.lights[i][2] = num(k, STUDIO.lights[i][2]); }); }
 
 // ------------------------------------------------------------------ worker RPC
 const worker = new Worker(`./worker.js?v=${V}`, { type: 'module' });
@@ -27,21 +36,38 @@ THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
 const low = new URLSearchParams(location.search).get('quality') === 'low';
 const renderer = new THREE.WebGLRenderer({ antialias: !low });
 renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
-renderer.shadowMap.enabled = !low; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// The live view copies the studio of the offline stills (tools/photographic_studio.py): filmic display transform, a plain
+// dark-grey room, a large grey floor, the same studio HDRI for reflections and three lights in the same places.
+renderer.toneMapping = STUDIO.tm === 'aces' ? THREE.ACESFilmicToneMapping : THREE.AgXToneMapping; renderer.toneMappingExposure = STUDIO.exposure;
+renderer.shadowMap.enabled = !low; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 $('canvas').append(renderer.domElement);
 const scene = new THREE.Scene();
+scene.background = new THREE.Color().setRGB(...STUDIO.room, THREE.LinearSRGBColorSpace);
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture; renderer.shadowMap.autoUpdate = false;
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, .6));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0002;
-scene.add(sun, sun.target);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;   // until the studio HDRI has loaded
+if (!low) new RGBELoader().load(`./assets/lighting/studio_small_09_1k.hdr?v=${V}`, tex => {
+  // The scene is Z up and the stills turn the HDRI 120 degrees about the vertical: bake that into the environment map.
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(10, 64, 32), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide }));
+  dome.rotation.set(Math.PI / 2, 0, 0); const turn = new THREE.Group(); turn.rotation.z = STUDIO.hdriTurn; turn.add(dome);
+  const s = new THREE.Scene(); s.add(turn);
+  scene.environment = pmrem.fromScene(s, 0, .1, 100).texture; tex.dispose(); renderer.shadowMap.needsUpdate = true;
+});
+const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 96), new THREE.MeshStandardMaterial({ roughness: .49, metalness: 0, envMapIntensity: STUDIO.env }));
+floor.material.color.setRGB(...STUDIO.floor, THREE.LinearSRGBColorSpace); floor.position.z = -.001; floor.receiveShadow = true; scene.add(floor);
+const lights = STUDIO.lights.map(([pos, color, intensity, shadow]) => {
+  const l = new THREE.SpotLight(new THREE.Color().setRGB(...color, THREE.LinearSRGBColorSpace), intensity, 0, 1.0, 1, 2);
+  l.position.set(...pos); l.target.position.set(...STUDIO.aim); l.castShadow = shadow && !low;
+  if (l.castShadow) { l.shadow.mapSize.set(4096, 4096); l.shadow.bias = -.00008; l.shadow.normalBias = .0015; l.shadow.radius = 5; l.shadow.blurSamples = 16; }
+  scene.add(l, l.target); return l;
+});
 const camera = new THREE.PerspectiveCamera(40, 1, .005, 50);
 const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
-function resize() { const r = $('stage').getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
+function resize() {
+  const r = $('stage').getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height);
+  // 60 mm lens on a 36 mm wide sensor (33.4 degrees across); on a tall window keep that across the height instead.
+  camera.fov = 2 * Math.atan(.3 / Math.max(1, camera.aspect)) * 180 / Math.PI; camera.updateProjectionMatrix();
+}
 new ResizeObserver(resize).observe($('stage')); resize();
-function setBackground() { scene.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--stage').trim() || '#e9ecef'); }
-setBackground(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setBackground);
 
 let model = null; // {root, nodes:[{node, id, offset}], water:[...], fx, beam, stream}
 const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpP = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
@@ -81,7 +107,7 @@ function bind(gltf, inf) {
     nodes.push({ node, id, offset });
   });
   for (const n of nodes) { root.attach(n.node); n.node.matrixAutoUpdate = false; }
-  root.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+  root.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; for (const m of [].concat(o.material)) if ('envMapIntensity' in m) m.envMapIntensity = STUDIO.env; } });
   window.debugOffsets = debug;
   // Liquid: hide the static water mesh and draw a level fill per container from the live volume.
   const water = [];
@@ -98,12 +124,26 @@ function bind(gltf, inf) {
   if (beam) root.add(beam.a, beam.b, beam.spot);
   const stream = inf.meta.liquid ? rod(0x6fb4ff, .0025, .7) : null; if (stream) { stream.visible = false; root.add(stream); }
   model = { root, nodes, water, fx, beam, stream };
-  // Frame the instrument.
+  // Frame the instrument like its overview still: same direction and target, 60 mm lens on a 36 mm sensor.
   const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
-  const r = Math.max(size.x, size.y, size.z);
-  controls.target.copy(mid); camera.position.copy(mid).add(new THREE.Vector3(.55 * r, -1.05 * r, .7 * r)); camera.near = r / 500; camera.far = r * 30; camera.updateProjectionMatrix(); controls.update();
-  sun.position.copy(mid).add(new THREE.Vector3(r, -r * .6, r * 1.6)); sun.target.position.copy(mid);
-  const sc = sun.shadow.camera; sc.left = sc.bottom = -r; sc.right = sc.top = r; sc.near = r * .1; sc.far = r * 5; sc.updateProjectionMatrix();
+  const r = Math.max(size.x, size.y, size.z), ov = inf.meta.overview;
+  if (ov) {
+    const t = new THREE.Vector3(...ov.target), d = new THREE.Vector3(...ov.position).sub(t).normalize();
+    controls.target.copy(t); camera.position.copy(t).addScaledVector(d, ov.scale * 60 / 36 * 1.2 * 1.06); camera.userData.lens = true;
+  } else { controls.target.copy(mid); camera.position.copy(mid).add(new THREE.Vector3(.55 * r, -1.05 * r, .7 * r)); }
+  camera.near = r / 200; camera.far = 150; resize(); controls.update();
+  // The stills' light rig is laid out for a bench-top instrument about 0.75 m across. For a larger one move the lights
+  // out in proportion and raise their intensity with the square of the distance, so the lighting looks the same.
+  const f = Math.max(1, r / .75), aim = new THREE.Vector3(...STUDIO.aim).multiplyScalar(f);
+  lights.forEach((l, i) => {
+    const [pos, , intensity] = STUDIO.lights[i];
+    l.position.set(...pos).sub(new THREE.Vector3(...STUDIO.aim)).multiplyScalar(f).add(aim); l.target.position.copy(aim);
+    l.intensity = intensity * f * f; l.angle = 1.15;
+  });
+  // Far away the floor fades into the room colour, like a studio sweep, so there is no horizon line.
+  const view = camera.position.distanceTo(controls.target); scene.fog = new THREE.Fog(scene.background, view * 2.5, view * 9);
+  const key = lights[0], dist = key.position.distanceTo(mid);
+  key.shadow.camera.near = Math.max(.05 * f, dist - r * 1.3); key.shadow.camera.far = dist + r * 2.5; key.shadow.camera.updateProjectionMatrix();
   renderer.shadowMap.needsUpdate = true;
 }
 
@@ -139,12 +179,16 @@ const inf_beam_dir = () => info.meta.beam.direction;
 
 let lastApplied = null, lastPanel = 0, cameraView = null;
 renderer.setAnimationLoop(() => {
-  if (latest && latest !== lastApplied) {
-    lastApplied = latest; applyState(latest); renderer.shadowMap.needsUpdate = true;
-    if (performance.now() - lastPanel > 120) { lastPanel = performance.now(); updatePanel(latest); }
-  }
-  if (cameraView == null) controls.update();
-  renderer.render(scene, camera);
+  // A physics state can arrive before the 3D model has finished loading (info is still null then). An error thrown
+  // here would stop the animation loop for good and leave the view blank, so wait for info and never let one escape.
+  try {
+    if (latest && info && latest !== lastApplied) {
+      lastApplied = latest; applyState(latest); renderer.shadowMap.needsUpdate = true;
+      if (performance.now() - lastPanel > 120) { lastPanel = performance.now(); updatePanel(latest); }
+    }
+    if (cameraView == null) controls.update();
+    renderer.render(scene, camera);
+  } catch (e) { console.error(e); }
 });
 $('view').onchange = e => {
   const v = e.target.value; cameraView = v === 'orbit' ? null : +v; controls.enabled = cameraView == null;
@@ -162,7 +206,7 @@ for (const [key, c] of Object.entries(catalog)) {
 }
 
 async function select(key) {
-  if (key === current) return; current = key; const token = ++busy;
+  if (key === current) return; current = key; const token = ++busy; info = null;
   for (const b of $('instruments').children) b.setAttribute('aria-current', b.dataset.key === key);
   const c = catalog[key]; $('title').textContent = c.title; $('identity').textContent = '';
   $('poster').src = `./assets/${key}/preview.jpg?v=${V}`; $('poster').classList.remove('hidden');
