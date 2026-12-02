@@ -89,7 +89,7 @@ export class Lab {
     for (const f of ['qpos', 'qvel', 'act', 'ctrl', 'mocap_pos', 'mocap_quat', 'eq_active']) if (s[f]?.length) d[f].set(s[f]);
     d.time = s.time || 0;
     this.targets = { ...this.targets, ...s.targets }; this.mocapTarget = [...s.mocap_target]; this.quatTarget = [...s.mocap_quat_target];
-    if (s.liquid && this.liquid) { for (const c of this.liquid.containers) c.volume = s.liquid[c.name] ?? c.volume; this.liquid.applyMass(); }
+    if (s.liquid && this.liquid) { for (const c of this.liquid.containers) { c.volume = s.liquid[c.name] ?? c.volume; c.track = []; c.accel = [0, 0, 0]; } this.liquid.applyMass(); }
     this.gripped = false; this.gripTarget = null;
     if (this.grip) for (const t of this.gripTargets) if (d.eq_active[t.weld]) { this.gripped = true; this.gripTarget = t.name; }
     this.mj.mj_forward(m, d);
@@ -195,7 +195,7 @@ class Liquid {
     this.reset();
   }
   container(spec, rings = 24, sectors = 64, rimSamples = 360) {
-    const R = spec.inner_radius_m, z0 = spec.inner_bottom_z_m, z1 = spec.rim_z_m, c = { spec, name: spec.body, R, z0, z1, H: z1 - z0 };
+    const R = spec.inner_radius_m, z0 = spec.inner_bottom_z_m, z1 = spec.rim_z_m, c = { spec, name: spec.body, R, z0, z1, H: z1 - z0, tau: Math.sqrt(R / (1.841 * 9.81)) };
     c.body = this.sim.names.body[spec.body]; c.liquidBody = this.sim.names.body[spec.body + '_liquid'];
     const cols = [];
     for (let j = 0; j < sectors; j++) {
@@ -225,7 +225,7 @@ class Liquid {
     return [vol * c.area, c.rim[i]];
   }
   reset() {
-    for (const c of this.containers) c.volume = c.spec.initial_volume_m3 || 0;
+    for (const c of this.containers) { c.volume = c.spec.initial_volume_m3 || 0; c.track = []; c.accel = [0, 0, 0]; }
     this.spilled = 0; this.transferred = {}; this.elapsed = 0; this.flow = null; this.applyMass();
   }
   applyMass() {
@@ -249,12 +249,23 @@ class Liquid {
     }
     return null;
   }
+  // Free-surface normal in the container frame: gravity minus 2 x the smoothed acceleration of the liquid centre
+  // (estimate of spilling by fast handling; see benchmarks/liquid.py).
+  surface(c, p, R, dt) {
+    const h = Math.min(Math.max(c.volume, 0) / (Math.PI * c.R * c.R), c.H), t = c.track;
+    t.push(this.world(p, R, [0, 0, c.z0 + h / 2])); if (t.length > 3) t.shift();
+    const raw = t.length === 3 ? [0, 1, 2].map(i => (t[2][i] - 2 * t[1][i] + t[0][i]) / (dt * dt)) : [0, 0, 0], k = 1 - Math.exp(-dt / c.tau);
+    c.accel = c.accel.map((a, i) => a + (raw[i] - a) * k);
+    const g = 9.81, G = 2, w = [G * c.accel[0], G * c.accel[1], Math.max(g + G * c.accel[2], .2 * g)], n = Math.hypot(...w);
+    return [0, 1, 2].map(j => (R[0][j] * w[0] + R[1][j] * w[1] + R[2][j] * w[2]) / n);
+  }
   update(dt) {
     this.elapsed += dt; if (this.elapsed < this.interval - 1e-12) return;
     dt = this.elapsed; this.elapsed = 0; let changed = false; this.flow = null;
     for (const c of this.containers) {
+      const [p, R] = this.frame(c), up = this.surface(c, p, R, dt);
       if (c.volume <= 1e-12) continue;
-      const [p, R] = this.frame(c), [held, lip] = this.retained(c, this.up(R)), excess = c.volume - held;
+      const [held, lip] = this.retained(c, up), excess = c.volume - held;
       if (excess <= 1e-12) continue;
       const flow = Math.min(excess, this.maxFlow * dt); c.volume -= flow; changed = true;
       const point = this.world(p, R, lip), target = this.destination(c, point);

@@ -172,7 +172,7 @@
   {
    "id": "wafer.cassette_load",
    "title": "Carry the loaded cassette tilted back and seat it in the etch-tool station",
-   "description": "Lift the loaded cassette, carry it tilted back with the open side up so no wafer slides out, bring it level just above the station and seat its H-bar in the nest.",
+   "description": "Lift the loaded cassette, carry it with the open side facing upward (any tilt above level) so no wafer slides out, bring it level just above the station and seat its H-bar in the nest.",
    "seconds": 30,
    "native": {
     "success": true,

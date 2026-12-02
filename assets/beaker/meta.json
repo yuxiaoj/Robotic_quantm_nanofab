@@ -121,7 +121,7 @@
   {
    "id": "beaker.place",
    "title": "Move a filled beaker onto a marked spot",
-   "description": "Grip the filled beaker, carry it to the marked ring without spilling and set it down upright.",
+   "description": "Grip the filled beaker, carry it to the marked ring and set it down upright. Tilting it or jerking it (fast starts and stops) spills the liquid.",
    "seconds": 14,
    "native": {
     "success": true,
