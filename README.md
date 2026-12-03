@@ -34,5 +34,5 @@ Third-party components and their licences are listed in [THIRD_PARTY.md](THIRD_P
 
 ## Robot floor stand
 
-`robot/` shows the first seven setups (007–012) with a YAM-7 Duo (two 7-axis arms on a floor stand) and two Sharpa Wave
+`robot/` shows all ten setups with a YAM-7 Duo (two 7-axis arms on a floor stand) and two Sharpa Wave
 hands, with live physics and manual control of the arms and fingers. Tasks are not graded on that page.

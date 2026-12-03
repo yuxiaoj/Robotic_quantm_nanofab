@@ -36,7 +36,10 @@
   "refusal": "Move the fixture to the middle of the screwdriver handle before gripping",
   "description": "Invisible bench fixture standing in for a hand. It grips the screwdriver at the middle of the handle when commanded within 3 mm of the grip site. The grip passes push and pull through a spring of 2.5 N/mm along the blade (the give of a hand); turning and sideways motion are rigid. Disable fixtures to use a robot."
  },
- "initial_joint_positions": {},
+ "initial_joint_positions": {
+  "screw4_angle": -31.41592653589793,
+  "screw4_travel": -0.0025
+ },
  "controls": [],
  "identity": "Dilution refrigerator insert opened for service, modelled on a Bluefors LD-series cryostat (mixing-chamber flange 294 mm, 4 K flange 330 mm, still flange 303 mm: published). The experiment bracket and its parts follow the reference photographs. Flange spacing and most other sizes are estimates.",
  "fridge": {

@@ -1,7 +1,7 @@
 // Instrument physics of the 007-012 assets inside the robot workcell: quasi-static liquid, laser spot,
-// button-operated vacuum wand, squeeze dispensers and the lid seal. The hook classes are the ones of the
+// button-operated vacuum wand, squeeze dispensers, the lid seal and the SMA thread catch. The hook classes are the ones of the
 // fixture page (../lab.js); this adapter gives them the names and helpers they expect from that page's Lab.
-import { Liquid, Beam, Vacuum, Seal, Dispenser } from '../lab.js?v=robot1';
+import { Liquid, Beam, Vacuum, Seal, Dispenser, Threads } from '../lab.js?v=robot2';
 
 export class Mechanism {
   constructor(sim) {
@@ -15,7 +15,7 @@ export class Mechanism {
     const force6 = sim.force;
     let scratch = null;
     const a = this.adapter = {
-      mj, m, d, meta, names, dt: m.opt.timestep, gains: sim.gains,
+      mj, m, d, meta, names, dt: m.opt.timestep, gains: sim.gains, eqStride: m.eq_data.length / Math.max(1, m.neq),
       jq: name => m.jnt_qposadr[names.jnt[name]],
       q: name => d.qpos[m.jnt_qposadr[names.jnt[name]]],
       site: name => { const i = typeof name === 'number' ? name : names.site[name]; return Array.from(d.site_xpos.slice(3 * i, 3 * i + 3)); },
@@ -45,15 +45,16 @@ export class Mechanism {
     this.vacuum = meta.vacuum ? new Vacuum(a, meta.vacuum) : null;
     this.dispense = meta.dispense ? new Dispenser(a, meta.dispense) : null;
     this.seal = meta.seal ? new Seal(a, meta.seal) : null;
+    this.threads = meta.threads ? new Threads(a, meta.threads) : null;
   }
   reset() {
     const { mj, m, d } = this.sim;
-    this.liquid?.reset(); this.vacuum?.reset(); this.dispense?.reset(); this.seal?.reset();
+    this.liquid?.reset(); this.vacuum?.reset(); this.dispense?.reset(); this.seal?.reset(); this.threads?.reset();
     mj.mj_forward(m, d);
     if (this.beam?.show()) mj.mj_forward(m, d);
   }
   command() {}
-  before_step() { this.liquid?.update(this.adapter.dt); this.vacuum?.update(); this.seal?.update(); }
+  before_step() { this.liquid?.update(this.adapter.dt); this.vacuum?.update(); this.seal?.update(); this.threads?.update(); }
   after_step() { this.dispense?.update(); this.beam?.show(); }
   state() {
     const out = {};
@@ -62,6 +63,7 @@ export class Mechanism {
     if (this.vacuum) out.vacuum = this.vacuum.state();
     if (this.dispense) out.dispense = this.dispense.state();
     if (this.seal) out.seal = this.seal.state();
+    if (this.threads) out.threads = this.threads.state();
     return out;
   }
 }
@@ -85,6 +87,9 @@ export function labRows(s) {
     for (const [k, v] of Object.entries(lab.dispense.received_mL)) if (v > 0) rows.push(['into ' + k, v < 1 ? fmt(v * 1000, 1) + ' µL' : fmt(v, 2) + ' mL']);
     rows.push(['Spilled', fmt(lab.dispense.spilled_mL * 1000, 1) + ' µL']);
   }
+  if (lab.threads) rows.push(['Coupling nut', lab.threads.engaged ? 'on jack ' + lab.threads.engaged + ' · ' + fmt(lab.threads.turns, 2) + ' turns' : lab.threads.at_thread_start ? 'at the first thread of ' + lab.threads.at_thread_start : 'free']);
+  for (const [name, label] of [['nut_push', 'BNC nut pushed in'], ['screw1_travel', 'Screw 1 from the plate'], ['screw2_travel', 'Screw 2 from the plate'], ['screw3_travel', 'Screw 3 from the plate'], ['screw4_travel', 'Screw 4 from the plate']])
+    if (name in (s.q || {})) rows.push([label, fmt((name === 'nut_push' ? 1 : -1) * s.q[name] * 1000, 2) + ' mm']);
   for (const name of ['door_angle', 'latch_angle', 'lid_angle'])
     if (name in (s.q || {})) rows.push([name.replace('_', ' '), fmt(s.q[name] * 180 / Math.PI, 1) + '°']);
   return rows;

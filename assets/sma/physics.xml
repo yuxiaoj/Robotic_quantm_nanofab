@@ -283,7 +283,7 @@
       <site name="plug_rear" pos="0 -0.022 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
       <body name="sma_nut">
         <inertial pos="0 -0.0042 0" mass="0.0015" diaginertia="1e-07 1e-07 1e-07"/>
-        <joint name="sma_nut_spin" pos="0 0 0" axis="0 1 0" solreffriction="0.002" solimpfriction="0.99 0.99" armature="2e-07" damping="1e-05" frictionloss="0.001"/>
+        <joint name="sma_nut_spin" pos="0 0 0" axis="0 1 0" solreffriction="0.002" solimpfriction="0.9999 0.9999" armature="2e-07" damping="1e-05" frictionloss="0.002"/>
         <geom name="sma_nut__Nut_wall_0" class="contact" size="0.000775 0.0042 0.000806476" pos="0.003225 -0.0042 0" type="box" contype="1" conaffinity="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
         <geom name="sma_nut__Nut_wall_1" class="contact" size="0.000775 0.0042 0.000806476" pos="0.00279293 -0.0042 -0.0016125" quat="0.965926 0 0.258819 0" type="box" contype="1" conaffinity="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
         <geom name="sma_nut__Nut_wall_2" class="contact" size="0.000775 0.0042 0.000806476" pos="0.0016125 -0.0042 -0.00279293" quat="0.866025 0 0.5 0" type="box" contype="1" conaffinity="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
