@@ -26,8 +26,9 @@ export class Lab {
     else m.opt.disableflags &= ~mj.mjtDisableBit.mjDSBL_MULTICCD.value;
     this.dt = m.opt.timestep;
     this.names = {};
-    for (const [kind, count] of [['body', m.nbody], ['jnt', m.njnt], ['site', m.nsite], ['eq', m.neq], ['actuator', m.nu], ['cam', m.ncam], ['geom', m.ngeom]]) {
+    for (const [kind, count] of [['body', m.nbody], ['jnt', m.njnt], ['site', m.nsite], ['eq', m.neq], ['actuator', m.nu], ['cam', m.ncam], ['geom', m.ngeom], ['tendon', m.ntendon || 0]]) {
       const map = this.names[kind] = {}; const list = this.names[kind + 's'] = [];
+      if (typeof m[kind] !== 'function') { for (let i = 0; i < count; i++) { const n = mj.mj_id2name(m, mj.mjtObj.mjOBJ_TENDON.value, i); map[n] = i; list.push(n); } continue; }
       for (let i = 0; i < count; i++) { const o = m[kind](i); map[o.name] = i; list.push(o.name); o.delete(); }
     }
     this.drives = meta.drives || {};
@@ -43,7 +44,7 @@ export class Lab {
     this.vacuum = meta.vacuum ? new Vacuum(this, meta.vacuum) : null;
     this.dispense = meta.dispense ? new Dispenser(this, meta.dispense) : null;
     this.seal = meta.seal ? new Seal(this, meta.seal) : null;
-    this.threads = meta.threads ? new Threads(this, meta.threads) : null;
+    this.threads = meta.threads ? (Array.isArray(meta.threads) ? new ThreadSets(this, meta.threads) : new Threads(this, meta.threads)) : null;
     this.force6 = new mj.DoubleBuffer(6);
     // Body poses at qpos0: the configuration in which the Blender visual model was exported.
     mj.mj_forward(m, this.d); this.rest = { xpos: Array.from(this.d.xpos), xquat: Array.from(this.d.xquat) };
@@ -451,14 +452,15 @@ class Dispenser {
 // close enough to straight; turned back to the first thread, the weld is opened again. No force is applied here.
 class Threads {
   constructor(sim, spec) {
-    const m = sim.m; this.sim = sim; this.spec = spec; this.nut = sim.names.body[spec.nut];
-    this.followers = spec.followers.map(f => ({ name: f.name, body: sim.names.body[f.body], weld: sim.names.eq[f.weld], qadr: m.jnt_qposadr[sim.names.jnt[f.joint]] }));
-    this.gap = spec.weld_gap_m ?? 2e-5;
+    const m = sim.m; this.sim = sim; this.spec = spec; this.name = spec.name || spec.nut; this.nut = sim.names.body[spec.nut];
+    this.followers = spec.followers.map(f => ({ name: f.name, body: sim.names.body[f.body], weld: sim.names.eq[f.weld], qadr: m.jnt_qposadr[sim.names.jnt[f.joint]],
+      phase: f.start_phase_rad ?? null, hold: f.hold_tendon != null ? sim.names.tendon[f.hold_tendon] : null }));
+    this.gap = spec.weld_gap_m ?? 2e-5; this.hold = spec.body_hold_N_m || null; this.seatAngle = spec.seat_angle_rad ?? 0;
     this.reset();
   }
   reset() {
     this.engaged = null; this.crossed = null; this.turned = 0; this.at = null; this.lastTwist = null; this.tilt = 0;
-    for (const f of this.followers) this.sim.d.eq_active[f.weld] = 0;
+    for (const f of this.followers) { this.sim.d.eq_active[f.weld] = 0; if (f.hold != null) this.sim.m.tendon_frictionloss[f.hold] = 0; }
   }
   // Nut relative to a follower: [axial, radial] offset of the nut's front (m), tilt (rad), twist about the axis (rad).
   relative(f) {
@@ -468,10 +470,13 @@ class Threads {
     return [rel[1], Math.hypot(rel[0], rel[2]), Math.acos(clamp(R(1, 1), -1, 1)), Math.atan2(R(0, 2), R(0, 0))];
   }
   update() {
-    const s = this.sim, d = s.d, sp = this.spec;
+    const s = this.sim, d = s.d, m = s.m, sp = this.spec, TAU = 2 * Math.PI, mod = (a, n) => ((a % n) + n) % n;
     if (this.engaged) {
-      const f = this.engaged;
-      if (d.qpos[f.qadr] < sp.release_rad) { d.eq_active[f.weld] = 0; this.engaged = null; this.at = null; this.turned = 0; this.lastTwist = null; }
+      const f = this.engaged, q = d.qpos[f.qadr];
+      if (q < sp.release_rad) {
+        d.eq_active[f.weld] = 0; this.engaged = null; this.at = null; this.turned = 0; this.lastTwist = null;
+        if (f.hold != null) m.tendon_frictionloss[f.hold] = 0;
+      } else if (f.hold != null && this.hold) m.tendon_frictionloss[f.hold] = q >= this.seatAngle - .02 ? this.hold[1] : this.hold[0];
       return;
     }
     let near = null;
@@ -480,13 +485,19 @@ class Threads {
       if (Math.abs(axial) <= sp.capture_axial_m && radial <= sp.capture_radial_m && tilt <= sp.cross_tilt_rad) { near = [f, tilt, twist]; break; }
     }
     if (!near) { this.at = null; this.turned = 0; this.lastTwist = null; return; }
-    const [f, tilt, twist] = near; this.tilt = tilt;
+    let [f, tilt, twist] = near; this.tilt = tilt;
     if (this.at !== f) { this.at = f; this.turned = 0; this.lastTwist = twist; }
-    const TAU = 2 * Math.PI, step = ((twist - this.lastTwist + Math.PI) % TAU + TAU) % TAU - Math.PI; this.lastTwist = twist;
+    const step = mod(twist - this.lastTwist + Math.PI, TAU) - Math.PI, before = this.lastTwist; this.lastTwist = twist;
     this.turned = Math.max(0, this.turned + step);
-    if (this.turned < sp.start_turn_rad) return;
+    if (f.phase == null) { if (this.turned < sp.start_turn_rad) return; }
+    else {
+      // The thread starts meet where the nut's angle passes the follower's start angle, going forward.
+      const gap = mod(f.phase - before, TAU);
+      if (!(step > 0 && gap <= step && this.turned >= sp.start_turn_rad)) return;
+      twist = before + gap;
+    }
     if (tilt > sp.max_tilt_rad) { this.crossed = f.name; this.turned = 0; return; }
-    const o = f.weld * s.eqStride, e = s.m.eq_data;
+    const o = f.weld * s.eqStride, e = m.eq_data;
     e[o] = e[o + 1] = e[o + 2] = 0; e[o + 3] = 0; e[o + 4] = -this.gap; e[o + 5] = 0;
     e[o + 6] = Math.cos(twist / 2); e[o + 7] = 0; e[o + 8] = Math.sin(twist / 2); e[o + 9] = 0; e[o + 10] = 1;
     d.eq_active[f.weld] = 1; this.engaged = f; this.turned = 0;
@@ -497,4 +508,12 @@ class Threads {
   }
 }
 
-export { Liquid, Beam, Vacuum, Seal, Dispenser, Threads };
+// Several independent thread sets in one instrument (a loose screw and a coupling nut).
+class ThreadSets {
+  constructor(sim, specs) { this.sets = {}; for (const spec of specs) { const t = new Threads(sim, spec); this.sets[t.name] = t; } }
+  reset() { for (const t of Object.values(this.sets)) t.reset(); }
+  update() { for (const t of Object.values(this.sets)) t.update(); }
+  state() { return Object.fromEntries(Object.entries(this.sets).map(([n, t]) => [n, t.state()])); }
+}
+
+export { Liquid, Beam, Vacuum, Seal, Dispenser, Threads, ThreadSets };

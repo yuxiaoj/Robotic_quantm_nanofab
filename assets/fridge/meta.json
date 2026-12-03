@@ -1,16 +1,26 @@
 {
- "title": "Dilution refrigerator insert \u00b7 screw on the cold-finger bracket",
- "deck_height_m": 0.802,
+ "title": "Dilution refrigerator \u00b7 sample holder: screw and SMA line",
+ "deck_height_m": 0.732,
  "fixture": {
-  "body": "driver_grip",
+  "body": "screw_grip",
   "mocap": "hand_fixture",
-  "weld": "driver_fixture_weld",
-  "grip_site": "driver_grip",
+  "weld": "screw_fixture_weld",
+  "grip_site": "screw_grip",
   "targets": [
+   {
+    "body": "screw_grip",
+    "weld": "screw_fixture_weld",
+    "grip_site": "screw_grip"
+   },
    {
     "body": "driver_grip",
     "weld": "driver_fixture_weld",
     "grip_site": "driver_grip"
+   },
+   {
+    "body": "sma_grip",
+    "weld": "plug_fixture_weld",
+    "grip_site": "sma_grip"
    }
   ],
   "home_offset_m": [
@@ -28,40 +38,108 @@
     0.3
    ],
    [
-    0.6,
+    0.7,
     0.3,
     1.4
    ]
   ],
-  "refusal": "Move the fixture to the middle of the screwdriver handle before gripping",
-  "description": "Invisible bench fixture standing in for a hand. It grips the screwdriver at the middle of the handle when commanded within 3 mm of the grip site. The grip passes push and pull through a spring of 2.5 N/mm along the blade (the give of a hand); turning and sideways motion are rigid. Disable fixtures to use a robot."
- },
- "initial_joint_positions": {
-  "screw4_angle": -31.41592653589793,
-  "screw4_travel": -0.0025
+  "refusal": "Move the fixture to the head of the loose screw, the middle of the screwdriver handle, or the coupling nut of the hanging plug before gripping",
+  "description": "Invisible bench fixture standing in for a hand. It grips the loose screw by its head, the screwdriver by the middle of its handle, or the hanging plug by its coupling nut, when commanded within 3 mm of that grip point. Push and pull pass through a spring of 2.5 N/mm along the tool axis (the give of a hand); turning and sideways motion are rigid. Disable fixtures to use a robot."
  },
  "controls": [],
- "identity": "Dilution refrigerator insert opened for service, modelled on a Bluefors LD-series cryostat (mixing-chamber flange 294 mm, 4 K flange 330 mm, still flange 303 mm: published). The experiment bracket and its parts follow the reference photographs. Flange spacing and most other sizes are estimates.",
+ "identity": "Lower section of a dilution refrigerator opened for service (proportions of a Bluefors LD: mixing-chamber flange 294 mm, still flange 303 mm published; the rest scaled from the maker's LDsl presentation model), with a breadboard sample holder after the Quantum Microwave QMC-CRYOBRD datasheet. SMA parts to MIL-STD-348B and the Coaxicom 3118-1 outline; M3 socket head cap screws to ISO 4762.",
+ "threads": [
+  {
+   "name": "screw",
+   "nut": "screw",
+   "followers": [
+    {
+     "name": "hole",
+     "body": "hole",
+     "joint": "hole_angle",
+     "weld": "hole_weld",
+     "start_phase_rad": 0.0
+    }
+   ],
+   "capture_axial_m": 0.0003,
+   "capture_radial_m": 0.0003,
+   "max_tilt_rad": 0.08314123188844123,
+   "cross_tilt_rad": 0.15707963267948966,
+   "start_turn_rad": 0.05235987755982989,
+   "release_rad": -0.05
+  },
+  {
+   "name": "sma",
+   "nut": "sma_nut",
+   "followers": [
+    {
+     "name": "A2",
+     "body": "p_A2",
+     "joint": "p_A2_angle",
+     "weld": "p_A2_weld",
+     "start_phase_rad": 0.0,
+     "hold_tendon": "p_A2_body_hold"
+    },
+    {
+     "name": "A3",
+     "body": "p_A3",
+     "joint": "p_A3_angle",
+     "weld": "p_A3_weld",
+     "start_phase_rad": 0.0,
+     "hold_tendon": "p_A3_body_hold"
+    }
+   ],
+   "body_hold_N_m": [
+    0.01,
+    0.15
+   ],
+   "seat_angle_rad": 31.168557035615272,
+   "capture_axial_m": 0.0003,
+   "capture_radial_m": 0.0003,
+   "max_tilt_rad": 0.05549850524571683,
+   "cross_tilt_rad": 0.15707963267948966,
+   "start_turn_rad": 0.05235987755982989,
+   "release_rad": -0.05
+  }
+ ],
  "fridge": {
-  "screws": [
+  "screw": "screw",
+  "screw_grip": "screw_grip",
+  "screw_give_joint": "screw_grip_give",
+  "screw_joint": "screw_free",
+  "hole": {
+   "name": "hole",
+   "angle_joint": "hole_angle",
+   "travel_joint": "hole_travel",
+   "seat": "hole__Seat"
+  },
+  "fixed_screws": [
    "screw1",
    "screw2",
-   "screw3",
-   "screw4"
+   "screw3"
   ],
-  "driver": "driver",
-  "grip": "driver_grip",
-  "give_joint": "driver_grip_give",
+  "driver": {
+   "driver": "driver",
+   "grip": "driver_grip",
+   "give_joint": "driver_grip_give",
+   "free_joint": "driver_free",
+   "grip_at_m": 0.126,
+   "rest_axis_height_m": 0.009800000000000001
+  },
   "pitch_m": 0.0005,
   "travel_per_rad_m": 7.957747154594768e-05,
-  "head_height_m": 0.0024,
-  "head_radius_m": 0.0028,
-  "recess_depth_m": 0.0017,
-  "recess_slot_width_m": 0.001,
-  "blade_thickness_m": 0.0008,
-  "blade_span_m": 0.0027,
-  "recess_angle_play_rad": 0.09844615921263304,
+  "engagement_m": 0.005,
+  "turns_to_seat": 10.0,
+  "screw_length_m": 0.008,
+  "head_height_m": 0.003,
+  "head_radius_m": 0.00275,
+  "socket_depth_m": 0.0016,
+  "socket_across_flats_m": 0.00256,
+  "key_across_flats_m": 0.00248,
+  "socket_play_rad": 0.058911393966799064,
+  "clearance_hole_radius_m": 0.0017,
   "nut_factor": 0.2,
+  "torque_per_clamp_m": 0.0006000000000000001,
   "running_torque_N_m": 0.004,
   "give_N_per_m": 2500.0,
   "screw_axis": [
@@ -69,44 +147,122 @@
    1,
    0
   ],
-  "seat_plane_y_m": -0.007,
-  "thread_length_m": 0.005,
-  "driver_mass_kg": 0.045,
-  "shelf_height_m": 0.802,
+  "seat_plane_y_m": -0.0055,
+  "table_height_m": 0.732,
   "wiring_geoms": [
-   "base__Coax_line",
-   "base__Coax_plug",
-   "base__Twisted_pairs",
-   "base__Loose_coax_loops"
+   "base__Cabled",
+   "base__Sample_lines"
   ],
   "part_geoms": [
-   "base__Switch",
-   "base__Filter_block",
-   "base__Terminal_blocks",
-   "base__D_connector",
-   "base__Circuit_board",
-   "base__Sample_mount",
-   "base__Amplifier_body"
+   "base__Sample_box_block",
+   "base__Feedthrough_flange",
+   "base__Breadboard",
+   "base__Neck",
+   "base__Capped_port"
   ],
-  "description": "Four M3 x 0.5 pan-head screws (cross recess no. 1) hold the amplifier carrier plate. Each screw turns on its thread: 0.5 mm of travel per turn. Joint zero is \"just snug\": the head touches the plate with no force. Turning further clamps the plate; the torque rises by about 0.007 N m per degree. The screwdriver tip is a cross of two 0.8 mm blades that must drop into the 1.0 mm cross slot of the head."
+  "description": "The sample box is held on the breadboard by four M3 x 8 socket head cap screws (ISO 4762). The lower right one lies in its rest on the tool table. Its hole: a 3.4 mm clearance hole through the 3 mm base plate, then the tapped M3 hole of the breadboard. The screw cannot be pushed in: its tip stops on the first thread. Turned clockwise there it catches within one turn and then advances 0.5 mm per turn; after 5 mm (10 turns) the head seats. The 2.5 mm hexagon screwdriver turns it only with its tip in the hexagon socket of the head."
+ },
+ "sma": {
+  "plug": "sma_plug",
+  "nut": "sma_nut",
+  "grip": "sma_grip",
+  "give_joint": "sma_grip_give",
+  "nut_joint": "sma_nut_spin",
+  "plug_joint": "sma_plug_free",
+  "jacks": [
+   {
+    "name": "A2",
+    "site": "jack_A2",
+    "angle_joint": "p_A2_angle",
+    "travel_joint": "p_A2_travel",
+    "seat": "p_A2__Seat",
+    "follower": "p_A2",
+    "label": "port A2"
+   },
+   {
+    "name": "A3",
+    "site": "jack_A3",
+    "angle_joint": "p_A3_angle",
+    "travel_joint": "p_A3_travel",
+    "seat": "p_A3__Seat",
+    "follower": "p_A3",
+    "label": "port A3"
+   }
+  ],
+  "mating_axis": [
+   0,
+   0,
+   -1
+  ],
+  "nut_face_site": "sma_nut_face",
+  "cable_joints": [
+   "line_bend_1",
+   "line_bend_2",
+   "line_bend_3",
+   "line_bend_4",
+   "line_bend_5",
+   "line_bend_6",
+   "line_bend_7",
+   "line_bend_8",
+   "line_bend_9",
+   "line_bend_10",
+   "line_bend_11",
+   "line_bend_12",
+   "line_bend_13",
+   "line_bend_14",
+   "line_bend_15",
+   "line_bend_16",
+   "line_bend_17",
+   "line_bend_18",
+   "line_bend_19",
+   "line_bend_20",
+   "line_bend_21",
+   "line_bend_22"
+  ],
+  "cable_max_bend_rad": 0.9,
+  "cable_rest_bend_rad": 0.2792526803190927,
+  "pitch_m": 0.0007055555555555555,
+  "travel_per_rad_m": 0.00011229265429261504,
+  "seat_travel_m": 0.0035,
+  "turns_to_seat": 4.960629921259843,
+  "nut_factor": 0.2,
+  "torque_per_clamp_m": 0.00127,
+  "running_torque_N_m": 0.01,
+  "give_N_per_m": 2500.0,
+  "nut_length_m": 0.008400000000000001,
+  "hex_across_flats_m": 0.0079248,
+  "park_lift_m": 0.014,
+  "cabled_geoms": [
+   "base__Cabled",
+   "base__Capped_port"
+  ],
+  "description": "Ports A1-A4 are the front row of SMA feedthroughs on the feedthrough flange of the sample holder. A1 and A4 are cabled; A2 and A3 are open. One coax line hangs from the mixing-chamber flange with its plug free above them. The plug cannot be pushed on: its nut stops on the first thread. Held there in line with the port and turned clockwise, it catches within one turn and then advances 0.7056 mm per turn; after 3.5 mm (5 turns) it seats and the torque rises."
  },
  "key": "fridge",
  "overview": {
   "position": [
-   -1.0,
-   -3.7,
-   1.9
+   -1.05,
+   -2.2,
+   1.62
   ],
   "target": [
-   0.08,
-   0.0,
-   1.02
+   0.16,
+   -0.06,
+   1.0
   ],
-  "scale": 2.5
+  "scale": 0.98
  },
  "multiccd": true,
  "drives": {},
  "joint_ranges": {
+  "p_A2_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "p_A3_travel": [
+   -0.0003,
+   0.0042
+  ],
   "screw1_travel": [
    -0.005,
    0.0006
@@ -119,9 +275,105 @@
    -0.005,
    0.0006
   ],
-  "screw4_travel": [
-   -0.005,
-   0.0006
+  "hole_travel": [
+   -0.0003,
+   0.0057
+  ],
+  "sma_grip_give": [
+   -0.012,
+   0.012
+  ],
+  "line_bend_1": [
+   0.0,
+   0.9
+  ],
+  "line_bend_2": [
+   0.0,
+   0.9
+  ],
+  "line_bend_3": [
+   0.0,
+   0.9
+  ],
+  "line_bend_4": [
+   0.0,
+   0.9
+  ],
+  "line_bend_5": [
+   0.0,
+   0.9
+  ],
+  "line_bend_6": [
+   0.0,
+   0.9
+  ],
+  "line_bend_7": [
+   0.0,
+   0.9
+  ],
+  "line_bend_8": [
+   0.0,
+   0.9
+  ],
+  "line_bend_9": [
+   0.0,
+   0.9
+  ],
+  "line_bend_10": [
+   0.0,
+   0.9
+  ],
+  "line_bend_11": [
+   0.0,
+   0.9
+  ],
+  "line_bend_12": [
+   0.0,
+   0.9
+  ],
+  "line_bend_13": [
+   0.0,
+   0.9
+  ],
+  "line_bend_14": [
+   0.0,
+   0.9
+  ],
+  "line_bend_15": [
+   0.0,
+   0.9
+  ],
+  "line_bend_16": [
+   0.0,
+   0.9
+  ],
+  "line_bend_17": [
+   0.0,
+   0.9
+  ],
+  "line_bend_18": [
+   0.0,
+   0.9
+  ],
+  "line_bend_19": [
+   0.0,
+   0.9
+  ],
+  "line_bend_20": [
+   0.0,
+   0.9
+  ],
+  "line_bend_21": [
+   0.0,
+   0.9
+  ],
+  "line_bend_22": [
+   0.0,
+   0.9
+  ],
+  "screw_grip_give": [
+   -0.012,
+   0.012
   ],
   "driver_grip_give": [
    -0.03,
@@ -130,17 +382,28 @@
  },
  "actuator_ctrlrange": {},
  "actuator_names": [],
- "size_bytes": 16336408,
+ "size_bytes": 10826708,
  "tasks": [
   {
-   "id": "fridge.screw_in",
-   "title": "Drive the loose screw home with the screwdriver",
-   "description": "One of the four screws of the amplifier carrier plate is only started. Take the screwdriver from the tool shelf, seat its tip in that screw, keep pushing lightly while turning clockwise until the head is down, tighten to between 0.35 and 0.80 N m, and take the screwdriver away.",
-   "seconds": 60,
+   "id": "fridge.screw_mount",
+   "title": "Mount the missing screw of the sample box and tighten it",
+   "description": "Take the M3 screw from its rest on the tool table, put it in the empty hole of the sample box and turn it clockwise: it cannot be pushed in, it catches within one turn. Give it about two turns by hand and let go. Then take the 2.5 mm hexagon screwdriver, seat its tip in the socket of the head, drive the screw home (10 turns in all), tighten to between 0.35 and 0.80 N m, and put the screwdriver back on the table.",
+   "seconds": 110,
    "native": {
     "success": true,
     "failure": null,
-    "duration_s": 24.7
+    "duration_s": 36.34
+   }
+  },
+  {
+   "id": "fridge.sma_connect",
+   "title": "Connect the hanging coax line to the named port",
+   "description": "Take the hanging plug by its coupling nut, hold it straight on the open port named in the task and turn the nut clockwise: it cannot be pushed on, it catches within one turn. Run it down about five turns until it seats and tighten it by hand to between 0.10 and 0.25 N m. Turn only the nut: the plug body and the line must not turn.",
+   "seconds": 50,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 12.4
    }
   }
  ]

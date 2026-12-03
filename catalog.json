@@ -211,48 +211,59 @@
  },
  "fridge": {
   "key": "fridge",
-  "title": "Dilution refrigerator insert \u00b7 screw on the cold-finger bracket",
-  "size_bytes": 16336408,
+  "title": "Dilution refrigerator \u00b7 sample holder: screw and SMA line",
+  "size_bytes": 10826708,
   "tasks": [
    {
-    "id": "fridge.screw_in",
-    "title": "Drive the loose screw home with the screwdriver",
-    "description": "One of the four screws of the amplifier carrier plate is only started. Take the screwdriver from the tool shelf, seat its tip in that screw, keep pushing lightly while turning clockwise until the head is down, tighten to between 0.35 and 0.80 N m, and take the screwdriver away.",
-    "seconds": 60,
+    "id": "fridge.screw_mount",
+    "title": "Mount the missing screw of the sample box and tighten it",
+    "description": "Take the M3 screw from its rest on the tool table, put it in the empty hole of the sample box and turn it clockwise: it cannot be pushed in, it catches within one turn. Give it about two turns by hand and let go. Then take the 2.5 mm hexagon screwdriver, seat its tip in the socket of the head, drive the screw home (10 turns in all), tighten to between 0.35 and 0.80 N m, and put the screwdriver back on the table.",
+    "seconds": 110,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 24.7
+     "duration_s": 36.34
+    }
+   },
+   {
+    "id": "fridge.sma_connect",
+    "title": "Connect the hanging coax line to the named port",
+    "description": "Take the hanging plug by its coupling nut, hold it straight on the open port named in the task and turn the nut clockwise: it cannot be pushed on, it catches within one turn. Run it down about five turns until it seats and tighten it by hand to between 0.10 and 0.25 N m. Turn only the nut: the plug body and the line must not turn.",
+    "seconds": 50,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 12.4
     }
    }
   ],
-  "identity": "Dilution refrigerator insert opened for service, modelled on a Bluefors LD-series cryostat (mixing-chamber flange 294 mm, 4 K flange 330 mm, still flange 303 mm: published). The experiment bracket and its parts follow the reference photographs. Flange spacing and most other sizes are estimates."
+  "identity": "Lower section of a dilution refrigerator opened for service (proportions of a Bluefors LD: mixing-chamber flange 294 mm, still flange 303 mm published; the rest scaled from the maker's LDsl presentation model), with a breadboard sample holder after the Quantum Microwave QMC-CRYOBRD datasheet. SMA parts to MIL-STD-348B and the Coaxicom 3118-1 outline; M3 socket head cap screws to ISO 4762."
  },
  "lockin": {
   "key": "lockin",
   "title": "SR830 lock-in amplifier \u00b7 BNC cable",
-  "size_bytes": 14461796,
+  "size_bytes": 14643892,
   "tasks": [
    {
     "id": "lockin.bnc_connect",
     "title": "Connect the BNC cable to the named front-panel jack",
-    "description": "Pick the plug up by its coupling nut, line it up with the jack named in the task, turn the nut until its grooves are over the two studs, slide it on, push the nut in against its spring, turn it a quarter turn clockwise and let go.",
+    "description": "Pick the plug up by its coupling nut, line it up with the jack named in the task, turn the nut until its two entry grooves are over the two studs, slide it on until the studs reach the end of the grooves, turn the nut a quarter turn clockwise (the slots draw it on and it snaps into its pockets) and let go.",
     "seconds": 40,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 7.22
+     "duration_s": 6.98
     }
    },
    {
     "id": "lockin.bnc_disconnect",
     "title": "Unlock the BNC plug and lay the cable back on the mat",
-    "description": "The plug is locked on the jack named in the task. Push the coupling nut in, turn it a quarter turn anticlockwise, pull the plug straight off and lay it on the bench mat.",
+    "description": "The plug is locked on the jack named in the task. Push the coupling nut in, turn it a quarter turn anticlockwise so the studs run back along the slots, pull the plug straight off and lay it on the bench mat.",
     "seconds": 40,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 6.82
+     "duration_s": 7.02
     }
    }
   ],
@@ -261,20 +272,20 @@
  "sma": {
   "key": "sma",
   "title": "SMA patch panel \u00b7 cable to connect",
-  "size_bytes": 8747788,
+  "size_bytes": 7356728,
   "tasks": [
    {
     "id": "sma.connect",
-    "title": "Connect the SMA cable to the named jack and tighten it",
-    "description": "Pick the plug up by its coupling nut, hold it straight against the open jack named in the task, turn the nut clockwise until it catches, run it down about five turns until it seats, tighten to between 0.20 and 0.57 N m, and let go. Turn only the nut: the plug body and cable must not turn.",
-    "seconds": 50,
+    "title": "Connect the SMA cable to the named jack and tighten it with the nut driver",
+    "description": "Pick the plug up by its coupling nut, hold it straight against the open jack named in the task and turn the nut clockwise: it cannot be pushed on, it catches within one turn. Run it down about five turns by hand until it seats. Then take the slotted nut driver, lower it over the cable behind the plug, slide its socket onto the hexagon, tighten to between 0.30 and 0.60 N m, take the driver off and put it down. Turn only the nut: the plug body and cable must not turn.",
+    "seconds": 90,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 17.1
+     "duration_s": 34.76
     }
    }
   ],
-  "identity": "SMA patch panel in a desktop rack, after the reference photograph: sixteen bulkhead jacks on a clear plate, four of them cabled. SMA interface numbers from MIL-STD-348B figure 310 and vendor drawings."
+  "identity": "SMA patch panel in a desktop rack: four Coaxicom 3118-1 style bulkhead jacks on a clear plate, two of them cabled, one loose cable and a slotted 5/16 in nut driver. Interface dimensions from MIL-STD-348B figure 310 and the Coaxicom 3118-1 outline drawing."
  }
 }

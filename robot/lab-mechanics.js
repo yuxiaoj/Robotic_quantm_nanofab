@@ -1,15 +1,16 @@
 // Instrument physics of the 007-012 assets inside the robot workcell: quasi-static liquid, laser spot,
 // button-operated vacuum wand, squeeze dispensers, the lid seal and the SMA thread catch. The hook classes are the ones of the
 // fixture page (../lab.js); this adapter gives them the names and helpers they expect from that page's Lab.
-import { Liquid, Beam, Vacuum, Seal, Dispenser, Threads } from '../lab.js?v=robot2';
+import { Liquid, Beam, Vacuum, Seal, Dispenser, Threads, ThreadSets } from '../lab.js?v=robot3';
 
 export class Mechanism {
   constructor(sim) {
     const { mj, m, d, meta } = sim;
     this.sim = sim;
     const names = {};
-    for (const [kind, count] of [['body', m.nbody], ['jnt', m.njnt], ['site', m.nsite], ['eq', m.neq], ['actuator', m.nu], ['geom', m.ngeom]]) {
+    for (const [kind, count] of [['body', m.nbody], ['jnt', m.njnt], ['site', m.nsite], ['eq', m.neq], ['actuator', m.nu], ['geom', m.ngeom], ['tendon', m.ntendon || 0]]) {
       const map = names[kind] = {};
+      if (typeof m[kind] !== 'function') { for (let i = 0; i < count; i++) map[mj.mj_id2name(m, mj.mjtObj.mjOBJ_TENDON.value, i)] = i; continue; }
       for (let i = 0; i < count; i++) { const o = m[kind](i); map[o.name] = i; o.delete(); }
     }
     const force6 = sim.force;
@@ -45,7 +46,7 @@ export class Mechanism {
     this.vacuum = meta.vacuum ? new Vacuum(a, meta.vacuum) : null;
     this.dispense = meta.dispense ? new Dispenser(a, meta.dispense) : null;
     this.seal = meta.seal ? new Seal(a, meta.seal) : null;
-    this.threads = meta.threads ? new Threads(a, meta.threads) : null;
+    this.threads = meta.threads ? (Array.isArray(meta.threads) ? new ThreadSets(a, meta.threads) : new Threads(a, meta.threads)) : null;
   }
   reset() {
     const { mj, m, d } = this.sim;
@@ -87,9 +88,13 @@ export function labRows(s) {
     for (const [k, v] of Object.entries(lab.dispense.received_mL)) if (v > 0) rows.push(['into ' + k, v < 1 ? fmt(v * 1000, 1) + ' µL' : fmt(v, 2) + ' mL']);
     rows.push(['Spilled', fmt(lab.dispense.spilled_mL * 1000, 1) + ' µL']);
   }
-  if (lab.threads) rows.push(['Coupling nut', lab.threads.engaged ? 'on jack ' + lab.threads.engaged + ' · ' + fmt(lab.threads.turns, 2) + ' turns' : lab.threads.at_thread_start ? 'at the first thread of ' + lab.threads.at_thread_start : 'free']);
-  for (const [name, label] of [['nut_push', 'BNC nut pushed in'], ['screw1_travel', 'Screw 1 from the plate'], ['screw2_travel', 'Screw 2 from the plate'], ['screw3_travel', 'Screw 3 from the plate'], ['screw4_travel', 'Screw 4 from the plate']])
-    if (name in (s.q || {})) rows.push([label, fmt((name === 'nut_push' ? 1 : -1) * s.q[name] * 1000, 2) + ' mm']);
+  const threadRow = (label, t) => rows.push([label, t.engaged ? 'on ' + t.engaged + ' · ' + fmt(t.turns, 2) + ' turns' : t.at_thread_start ? 'at the first thread of ' + t.at_thread_start : 'free']);
+  if (lab.threads) {
+    if ('engaged' in lab.threads) threadRow('Coupling nut', lab.threads);
+    else for (const [k, t] of Object.entries(lab.threads)) threadRow(k === 'screw' ? 'Loose screw' : 'Coupling nut', t);
+  }
+  for (const [name, label] of [['nut_push', 'BNC nut pushed in'], ['hole_travel', 'Loose screw in its thread']])
+    if (name in (s.q || {})) rows.push([label, fmt(s.q[name] * 1000, 2) + ' mm']);
   for (const name of ['door_angle', 'latch_angle', 'lid_angle'])
     if (name in (s.q || {})) rows.push([name.replace('_', ' '), fmt(s.q[name] * 180 / Math.PI, 1) + '°']);
   return rows;

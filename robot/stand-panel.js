@@ -1,6 +1,6 @@
 // Floor setups share the instrument graders, with a separate open chip bench.
 import {instrumentReadouts} from './instrument-controls.js?v=bench9';
-import {labRows} from './lab-rows.js?v=robot2';
+import {labRows} from './lab-rows.js?v=robot3';
 const $=id=>document.getElementById(id);
 const labels={
   'bridge-rm75':'RealMan RM75-B · Sharpa Wave',
@@ -16,7 +16,7 @@ const labels={
 };
 const mount=t=>t.furniture.head?'Tilted shoulder mounts · Camera mast':
   t.profile==='panda'?'Two independent floor posts':'Shared chest on a floor stand';
-const defaults={"beaker":"place","mirror":"center","wafer":"tweezer_transfer","squeeze":"eyedrop_place","door":"open","lid":"open","spin":"lid_open","fridge":"screw_in","lockin":"bnc_connect","sma":"connect"};
+const defaults={"beaker":"place","mirror":"center","wafer":"tweezer_transfer","squeeze":"eyedrop_place","door":"open","lid":"open","spin":"lid_open","fridge":"screw_mount","lockin":"bnc_connect","sma":"connect"};
 const crossbar=p=>p.startsWith('bridge-');
 const group=p=>crossbar(p)?'Shared crossbar':p==='panda'?'Separate posts':'YAM-7 Duo';
 
