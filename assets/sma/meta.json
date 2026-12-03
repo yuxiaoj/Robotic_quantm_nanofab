@@ -1,0 +1,437 @@
+{
+ "title": "SMA patch panel \u00b7 cable to connect",
+ "deck_height_m": 0.03,
+ "fixture": {
+  "body": "sma_grip",
+  "mocap": "hand_fixture",
+  "weld": "plug_fixture_weld",
+  "grip_site": "sma_grip",
+  "targets": [
+   {
+    "body": "sma_grip",
+    "weld": "plug_fixture_weld",
+    "grip_site": "sma_grip"
+   }
+  ],
+  "home_offset_m": [
+   0,
+   0,
+   0.08
+  ],
+  "capture_radius_m": 0.003,
+  "linear_speed_m_s": 0.1,
+  "angular_speed_rad_s": 7.0,
+  "workspace_m": [
+   [
+    -0.4,
+    -0.4,
+    0.03
+   ],
+   [
+    0.42,
+    0.0,
+    0.46
+   ]
+  ],
+  "refusal": "Move the fixture to the plug's coupling nut before gripping",
+  "description": "Invisible bench fixture standing in for fingers on the coupling nut. It grips when commanded within 3 mm of the middle of the nut. Push and pull pass through a spring of 2.5 N/mm along the connector axis (the give of fingers); turning and sideways motion are rigid. Disable fixtures to use a robot."
+ },
+ "controls": [],
+ "identity": "SMA patch panel in a desktop rack, after the reference photograph: sixteen bulkhead jacks on a clear plate, four of them cabled. SMA interface numbers from MIL-STD-348B figure 310 and vendor drawings.",
+ "threads": {
+  "nut": "sma_nut",
+  "followers": [
+   {
+    "name": "R2C1",
+    "body": "j_R2C1",
+    "joint": "j_R2C1_angle",
+    "weld": "j_R2C1_weld"
+   },
+   {
+    "name": "R3C1",
+    "body": "j_R3C1",
+    "joint": "j_R3C1_angle",
+    "weld": "j_R3C1_weld"
+   },
+   {
+    "name": "R4C1",
+    "body": "j_R4C1",
+    "joint": "j_R4C1_angle",
+    "weld": "j_R4C1_weld"
+   },
+   {
+    "name": "R1C2",
+    "body": "j_R1C2",
+    "joint": "j_R1C2_angle",
+    "weld": "j_R1C2_weld"
+   },
+   {
+    "name": "R2C2",
+    "body": "j_R2C2",
+    "joint": "j_R2C2_angle",
+    "weld": "j_R2C2_weld"
+   },
+   {
+    "name": "R3C2",
+    "body": "j_R3C2",
+    "joint": "j_R3C2_angle",
+    "weld": "j_R3C2_weld"
+   },
+   {
+    "name": "R4C2",
+    "body": "j_R4C2",
+    "joint": "j_R4C2_angle",
+    "weld": "j_R4C2_weld"
+   },
+   {
+    "name": "R3C3",
+    "body": "j_R3C3",
+    "joint": "j_R3C3_angle",
+    "weld": "j_R3C3_weld"
+   },
+   {
+    "name": "R4C3",
+    "body": "j_R4C3",
+    "joint": "j_R4C3_angle",
+    "weld": "j_R4C3_weld"
+   },
+   {
+    "name": "R2C4",
+    "body": "j_R2C4",
+    "joint": "j_R2C4_angle",
+    "weld": "j_R2C4_weld"
+   },
+   {
+    "name": "R3C4",
+    "body": "j_R3C4",
+    "joint": "j_R3C4_angle",
+    "weld": "j_R3C4_weld"
+   },
+   {
+    "name": "R4C4",
+    "body": "j_R4C4",
+    "joint": "j_R4C4_angle",
+    "weld": "j_R4C4_weld"
+   }
+  ],
+  "capture_axial_m": 0.0003,
+  "capture_radial_m": 0.0003,
+  "max_tilt_rad": 0.05550199403971052,
+  "cross_tilt_rad": 0.15707963267948966,
+  "start_turn_rad": 0.17453292519943295,
+  "release_rad": -0.05
+ },
+ "sma": {
+  "plug": "sma_plug",
+  "nut": "sma_nut",
+  "grip": "sma_grip",
+  "give_joint": "sma_grip_give",
+  "nut_joint": "sma_nut_spin",
+  "jacks": [
+   {
+    "name": "R2C1",
+    "label": "row 2, column 1",
+    "site": "jack_R2C1",
+    "angle_joint": "j_R2C1_angle",
+    "travel_joint": "j_R2C1_travel",
+    "seat": "j_R2C1__Seat"
+   },
+   {
+    "name": "R3C1",
+    "label": "row 3, column 1",
+    "site": "jack_R3C1",
+    "angle_joint": "j_R3C1_angle",
+    "travel_joint": "j_R3C1_travel",
+    "seat": "j_R3C1__Seat"
+   },
+   {
+    "name": "R4C1",
+    "label": "row 4, column 1",
+    "site": "jack_R4C1",
+    "angle_joint": "j_R4C1_angle",
+    "travel_joint": "j_R4C1_travel",
+    "seat": "j_R4C1__Seat"
+   },
+   {
+    "name": "R1C2",
+    "label": "row 1, column 2",
+    "site": "jack_R1C2",
+    "angle_joint": "j_R1C2_angle",
+    "travel_joint": "j_R1C2_travel",
+    "seat": "j_R1C2__Seat"
+   },
+   {
+    "name": "R2C2",
+    "label": "row 2, column 2",
+    "site": "jack_R2C2",
+    "angle_joint": "j_R2C2_angle",
+    "travel_joint": "j_R2C2_travel",
+    "seat": "j_R2C2__Seat"
+   },
+   {
+    "name": "R3C2",
+    "label": "row 3, column 2",
+    "site": "jack_R3C2",
+    "angle_joint": "j_R3C2_angle",
+    "travel_joint": "j_R3C2_travel",
+    "seat": "j_R3C2__Seat"
+   },
+   {
+    "name": "R4C2",
+    "label": "row 4, column 2",
+    "site": "jack_R4C2",
+    "angle_joint": "j_R4C2_angle",
+    "travel_joint": "j_R4C2_travel",
+    "seat": "j_R4C2__Seat"
+   },
+   {
+    "name": "R3C3",
+    "label": "row 3, column 3",
+    "site": "jack_R3C3",
+    "angle_joint": "j_R3C3_angle",
+    "travel_joint": "j_R3C3_travel",
+    "seat": "j_R3C3__Seat"
+   },
+   {
+    "name": "R4C3",
+    "label": "row 4, column 3",
+    "site": "jack_R4C3",
+    "angle_joint": "j_R4C3_angle",
+    "travel_joint": "j_R4C3_travel",
+    "seat": "j_R4C3__Seat"
+   },
+   {
+    "name": "R2C4",
+    "label": "row 2, column 4",
+    "site": "jack_R2C4",
+    "angle_joint": "j_R2C4_angle",
+    "travel_joint": "j_R2C4_travel",
+    "seat": "j_R2C4__Seat"
+   },
+   {
+    "name": "R3C4",
+    "label": "row 3, column 4",
+    "site": "jack_R3C4",
+    "angle_joint": "j_R3C4_angle",
+    "travel_joint": "j_R3C4_travel",
+    "seat": "j_R3C4__Seat"
+   },
+   {
+    "name": "R4C4",
+    "label": "row 4, column 4",
+    "site": "jack_R4C4",
+    "angle_joint": "j_R4C4_angle",
+    "travel_joint": "j_R4C4_travel",
+    "seat": "j_R4C4__Seat"
+   }
+  ],
+  "cable_joints": [
+   "cable_bend_1",
+   "cable_bend_2",
+   "cable_bend_3",
+   "cable_bend_4",
+   "cable_bend_5",
+   "cable_bend_6",
+   "cable_bend_7",
+   "cable_bend_8",
+   "cable_bend_9",
+   "cable_bend_10",
+   "cable_bend_11",
+   "cable_bend_12",
+   "cable_bend_13",
+   "cable_bend_14",
+   "cable_bend_15",
+   "cable_bend_16",
+   "cable_bend_17",
+   "cable_bend_18",
+   "cable_bend_19",
+   "cable_bend_20"
+  ],
+  "cable_segment_m": 0.03,
+  "cable_max_bend_rad": 0.9,
+  "pitch_m": 0.0007056,
+  "travel_per_rad_m": 0.00011229972784564136,
+  "seat_travel_m": 0.0035,
+  "turns_to_seat": 4.9603174603174605,
+  "nut_factor": 0.2,
+  "torque_per_clamp_m": 0.00127,
+  "running_torque_N_m": 0.01,
+  "give_N_per_m": 2500.0,
+  "mat_height_m": 0.032,
+  "cabled_geoms": [
+   "base__Cabled"
+  ],
+  "panel_geoms": [
+   "base__Clear_plate",
+   "base__SMA_rack_panel",
+   "base__Cover_panel"
+  ],
+  "description": "Hold the nut against the first thread of the jack, in line with it, and turn it clockwise: it catches after about 10 degrees and then advances 0.7056 mm per turn. After 3.5 mm (5 turns) the connector seats and the torque rises. The nut turns freely on the plug body; the body and cable should not turn."
+ },
+ "key": "sma",
+ "overview": {
+  "position": [
+   -0.75,
+   -1.3,
+   0.85
+  ],
+  "target": [
+   0.0,
+   -0.02,
+   0.22
+  ],
+  "scale": 1.0
+ },
+ "multiccd": true,
+ "drives": {},
+ "joint_ranges": {
+  "j_R2C1_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R3C1_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R4C1_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R1C2_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R2C2_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R3C2_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R4C2_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R3C3_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R4C3_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R2C4_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R3C4_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "j_R4C4_travel": [
+   -0.0003,
+   0.0042
+  ],
+  "sma_grip_give": [
+   -0.012,
+   0.012
+  ],
+  "cable_bend_1": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_2": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_3": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_4": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_5": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_6": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_7": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_8": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_9": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_10": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_11": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_12": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_13": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_14": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_15": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_16": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_17": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_18": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_19": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_20": [
+   0.0,
+   0.9
+  ]
+ },
+ "actuator_ctrlrange": {},
+ "actuator_names": [],
+ "size_bytes": 8747788,
+ "tasks": [
+  {
+   "id": "sma.connect",
+   "title": "Connect the SMA cable to the named jack and tighten it",
+   "description": "Pick the plug up by its coupling nut, hold it straight against the open jack named in the task, turn the nut clockwise until it catches, run it down about five turns until it seats, tighten to between 0.20 and 0.57 N m, and let go. Turn only the nut: the plug body and cable must not turn.",
+   "seconds": 50,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 17.12
+   }
+  }
+ ]
+}

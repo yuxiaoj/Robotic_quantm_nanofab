@@ -1,0 +1,144 @@
+{
+ "title": "Dilution refrigerator insert \u00b7 screw on the cold-finger bracket",
+ "deck_height_m": 0.802,
+ "fixture": {
+  "body": "driver_grip",
+  "mocap": "hand_fixture",
+  "weld": "driver_fixture_weld",
+  "grip_site": "driver_grip",
+  "targets": [
+   {
+    "body": "driver_grip",
+    "weld": "driver_fixture_weld",
+    "grip_site": "driver_grip"
+   }
+  ],
+  "home_offset_m": [
+   0,
+   0,
+   0.08
+  ],
+  "capture_radius_m": 0.003,
+  "linear_speed_m_s": 0.12,
+  "angular_speed_rad_s": 7.0,
+  "workspace_m": [
+   [
+    -0.6,
+    -0.8,
+    0.3
+   ],
+   [
+    0.6,
+    0.3,
+    1.4
+   ]
+  ],
+  "refusal": "Move the fixture to the middle of the screwdriver handle before gripping",
+  "description": "Invisible bench fixture standing in for a hand. It grips the screwdriver at the middle of the handle when commanded within 3 mm of the grip site. The grip passes push and pull through a spring of 2.5 N/mm along the blade (the give of a hand); turning and sideways motion are rigid. Disable fixtures to use a robot."
+ },
+ "initial_joint_positions": {},
+ "controls": [],
+ "identity": "Dilution refrigerator insert opened for service, modelled on a Bluefors LD-series cryostat (mixing-chamber flange 294 mm, 4 K flange 330 mm, still flange 303 mm: published). The experiment bracket and its parts follow the reference photographs. Flange spacing and most other sizes are estimates.",
+ "fridge": {
+  "screws": [
+   "screw1",
+   "screw2",
+   "screw3",
+   "screw4"
+  ],
+  "driver": "driver",
+  "grip": "driver_grip",
+  "give_joint": "driver_grip_give",
+  "pitch_m": 0.0005,
+  "travel_per_rad_m": 7.957747154594768e-05,
+  "head_height_m": 0.0024,
+  "head_radius_m": 0.0028,
+  "recess_depth_m": 0.0017,
+  "recess_slot_width_m": 0.001,
+  "blade_thickness_m": 0.0008,
+  "blade_span_m": 0.0027,
+  "recess_angle_play_rad": 0.09844615921263304,
+  "nut_factor": 0.2,
+  "running_torque_N_m": 0.004,
+  "give_N_per_m": 2500.0,
+  "screw_axis": [
+   0,
+   1,
+   0
+  ],
+  "seat_plane_y_m": -0.007,
+  "thread_length_m": 0.005,
+  "driver_mass_kg": 0.045,
+  "shelf_height_m": 0.802,
+  "wiring_geoms": [
+   "base__Coax_line",
+   "base__Coax_plug",
+   "base__Twisted_pairs",
+   "base__Loose_coax_loops"
+  ],
+  "part_geoms": [
+   "base__Switch",
+   "base__Filter_block",
+   "base__Terminal_blocks",
+   "base__D_connector",
+   "base__Circuit_board",
+   "base__Sample_mount",
+   "base__Amplifier_body"
+  ],
+  "description": "Four M3 x 0.5 pan-head screws (cross recess no. 1) hold the amplifier carrier plate. Each screw turns on its thread: 0.5 mm of travel per turn. Joint zero is \"just snug\": the head touches the plate with no force. Turning further clamps the plate; the torque rises by about 0.007 N m per degree. The screwdriver tip is a cross of two 0.8 mm blades that must drop into the 1.0 mm cross slot of the head."
+ },
+ "key": "fridge",
+ "overview": {
+  "position": [
+   -1.0,
+   -3.7,
+   1.9
+  ],
+  "target": [
+   0.08,
+   0.0,
+   1.02
+  ],
+  "scale": 2.5
+ },
+ "multiccd": true,
+ "drives": {},
+ "joint_ranges": {
+  "screw1_travel": [
+   -0.005,
+   0.0006
+  ],
+  "screw2_travel": [
+   -0.005,
+   0.0006
+  ],
+  "screw3_travel": [
+   -0.005,
+   0.0006
+  ],
+  "screw4_travel": [
+   -0.005,
+   0.0006
+  ],
+  "driver_grip_give": [
+   -0.03,
+   0.03
+  ]
+ },
+ "actuator_ctrlrange": {},
+ "actuator_names": [],
+ "size_bytes": 16336408,
+ "tasks": [
+  {
+   "id": "fridge.screw_in",
+   "title": "Drive the loose screw home with the screwdriver",
+   "description": "One of the four screws of the amplifier carrier plate is only started. Take the screwdriver from the tool shelf, seat its tip in that screw, keep pushing lightly while turning clockwise until the head is down, tighten to between 0.35 and 0.80 N m, and take the screwdriver away.",
+   "seconds": 60,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 24.7
+   }
+  }
+ ]
+}

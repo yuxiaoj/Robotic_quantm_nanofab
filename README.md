@@ -1,6 +1,6 @@
-# Lab instruments 007–012: live MuJoCo in your browser
+# Lab instruments 007–015: live MuJoCo in your browser
 
-Seven bench-top lab setups with 14 manipulation tasks. The physics runs on the visitor's own computer
+Ten lab setups with 18 manipulation tasks. The physics runs on the visitor's own computer
 (MuJoCo 4.0.1 compiled to WebAssembly), so no server, account or installation is needed: open the page,
 pick an instrument, and choose **Run baseline** or use the manual controls.
 
@@ -13,6 +13,9 @@ pick an instrument, and choose **Run baseline** or use the manual controls.
 | Plasma system with latched door | unlatch and open the door |
 | March CS-1701 clamshell chamber | break the seal and lift the lid |
 | Spin coater with keyed vacuum chuck | lift the lid off and set it on its pad; turn the chuck until its keyway is over the shaft key, slide it on and push it onto its seat |
+| Dilution refrigerator, opened for service | one of the four screws that hold an amplifier on the cold-finger bracket is only started: seat the screwdriver in it, drive it home and tighten it to 0.35–0.80 N·m |
+| SR830 lock-in amplifier with a BNC cable | lock the plug onto the named front-panel jack (grooves over the studs, push, quarter turn); unlock it and lay the cable back on the mat |
+| SMA patch panel | start the cable's coupling nut on the named jack, run it down five turns and tighten it to 0.20–0.57 N·m, turning only the nut |
 
 Each baseline replays the native controller's recorded commands into live physics in the browser.
 The panel shows "drift": how far the bodies stray from the native (MuJoCo 3.3.7) run of the same task.
@@ -31,5 +34,5 @@ Third-party components and their licences are listed in [THIRD_PARTY.md](THIRD_P
 
 ## Robot floor stand
 
-`robot/` shows the same seven setups with a YAM-7 Duo (two 7-axis arms on a floor stand) and two Sharpa Wave
+`robot/` shows the first seven setups (007–012) with a YAM-7 Duo (two 7-axis arms on a floor stand) and two Sharpa Wave
 hands, with live physics and manual control of the arms and fingers. Tasks are not graded on that page.

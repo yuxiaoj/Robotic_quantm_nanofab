@@ -1,0 +1,305 @@
+<mujoco model="lockin_bnc">
+  <compiler angle="radian"/>
+
+  <option timestep="0.001" impratio="10" tolerance="1e-10" integrator="implicitfast" cone="elliptic" iterations="80">
+    <flag multiccd="enable"/>
+  </option>
+
+  <visual>
+    <global offwidth="1280" offheight="1120"/>
+  </visual>
+
+  <statistic extent="0.9" center="0 -0.1 0.1"/>
+
+  <default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/>
+    </default>
+    <default class="contact">
+      <geom contype="2" condim="4" group="3" friction="0.8 0.002" solref="0.003" solimp="0.95 0.995 0.0001" rgba="0.8 0.3 0.1 0.3"/>
+    </default>
+  </default>
+
+  <asset>
+    <material name="ivory" specular="0.29" rgba="0.847059 0.835294 0.788235 1"/>
+    <material name="white" specular="0.29" rgba="0.901961 0.901961 0.87451 1"/>
+    <material name="warm" specular="0.29" rgba="0.858824 0.827451 0.729412 1"/>
+    <material name="alloy" specular="0.675" rgba="0.72549 0.760784 0.780392 1"/>
+    <material name="steel" specular="0.71" rgba="0.819608 0.839216 0.847059 1"/>
+    <material name="brushed" specular="0.67" rgba="0.670588 0.709804 0.721569 1"/>
+    <material name="darkmetal" specular="0.625" rgba="0.266667 0.286275 0.32549 1"/>
+    <material name="black" specular="0.38" rgba="0.0901961 0.105882 0.12549 1"/>
+    <material name="rubber" specular="0.255" rgba="0.0862745 0.101961 0.117647 1"/>
+    <material name="graphite" specular="0.42" rgba="0.203922 0.219608 0.231373 1"/>
+    <material name="purple" specular="0.275" rgba="0.160784 0.2 0.403922 1"/>
+    <material name="blue" rgba="0.160784 0.337255 0.545098 1"/>
+    <material name="cyan" specular="0.49" rgba="0.172549 0.572549 0.768627 1"/>
+    <material name="bluepaint" specular="0.38" rgba="0.113725 0.329412 0.560784 1"/>
+    <material name="bronze" specular="0.65" rgba="0.690196 0.592157 0.388235 1"/>
+    <material name="orange" specular="0.36" rgba="0.709804 0.294118 0.164706 1"/>
+    <material name="copper" specular="0.625" rgba="0.733333 0.509804 0.403922 1"/>
+    <material name="gold" specular="0.655" rgba="0.788235 0.65098 0.32549 1"/>
+    <material name="ink" specular="0.265" rgba="0.0823529 0.113725 0.145098 1"/>
+    <material name="paper" specular="0.255" rgba="0.933333 0.917647 0.870588 1"/>
+    <material name="red" specular="0.35" rgba="0.741176 0.247059 0.180392 1"/>
+    <material name="green" specular="0.37" rgba="0.156863 0.466667 0.286275 1"/>
+    <material name="yellow" specular="0.355" rgba="0.847059 0.721569 0.172549 1"/>
+    <material name="violet" specular="0.375" rgba="0.4 0.376471 0.631373 1"/>
+    <material name="optic" specular="0.45" rgba="0.160784 0.231373 0.333333 1"/>
+    <material name="glass" specular="0.275" rgba="0.631373 0.756863 0.772549 1"/>
+    <material name="window" specular="0.295" rgba="0.2 0.305882 0.25098 1"/>
+    <material name="led" specular="0.3" rgba="0.486275 0.886275 0.584314 1"/>
+    <material name="screen" specular="0.275" rgba="0.282353 0.4 0.231373 1"/>
+    <material name="screenink" specular="0.25" rgba="0.0941176 0.176471 0.129412 1"/>
+    <material name="ceramic" specular="0.26" rgba="0.901961 0.87451 0.792157 1"/>
+    <material name="wafer" specular="0.6" rgba="0.243137 0.25098 0.360784 1"/>
+    <material name="wire" specular="0.3" rgba="0.160784 0.180392 0.196078 1"/>
+    <material name="foil" specular="0.7" rgba="0.701961 0.721569 0.737255 1"/>
+    <material name="etched" specular="0.325" rgba="0.615686 0.670588 0.694118 1"/>
+    <material name="tape" specular="0.255" rgba="0.835294 0.823529 0.74902 1"/>
+    <material name="vermiculite" specular="0.26" rgba="0.45098 0.384314 0.254902 1"/>
+    <material name="benchtop" specular="0.27" rgba="0.172549 0.184314 0.196078 1"/>
+    <material name="putty" specular="0.275" rgba="0.811765 0.803922 0.768627 1"/>
+    <material name="cover" specular="0.3" rgba="0.760784 0.752941 0.713726 1"/>
+    <material name="tabgrey" specular="0.275" rgba="0.333333 0.34902 0.368627 1"/>
+    <material name="slate" specular="0.275" rgba="0.227451 0.25098 0.27451 1"/>
+    <material name="keycap" specular="0.25" rgba="0.854902 0.847059 0.815686 1"/>
+    <material name="ledred" specular="0.25" rgba="1 0.164706 0.101961 1"/>
+    <material name="ledoff" specular="0.25" rgba="0.352941 0.0823529 0.0705882 1"/>
+    <material name="nickel" specular="0.725" rgba="0.788235 0.796078 0.8 1"/>
+    <material name="ptfe" specular="0.25" rgba="0.933333 0.933333 0.909804 1"/>
+    <material name="cablejacket" specular="0.25" rgba="0.105882 0.113725 0.12549 1"/>
+    <material name="diecast" specular="0.65" rgba="0.662745 0.678431 0.686275 1"/>
+    <material name="brassgold" specular="0.75" rgba="0.784314 0.627451 0.290196 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.4 -0.5 1.1" dir="-0.268328 0.357771 -0.894427" diffuse="0.75 0.74 0.71"/>
+    <body name="base">
+      <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
+      <geom name="base__Bench_top" class="contact" size="0.44 0.4 0.015" pos="0.05 0 0.015" type="box"/>
+      <geom name="base__Bench_mat" class="contact" size="0.38 0.13 0.001" pos="0.04 -0.25 0.031" type="box"/>
+      <geom name="base__Chassis" class="contact" size="0.2159 0.24765 0.066675" pos="0.1199 0.14765 0.110675" type="box"/>
+      <geom name="base__Foot_1" class="contact" size="0.013 0.007" pos="-0.066 -0.06 0.037" type="cylinder"/>
+      <geom name="base__Foot_2" class="contact" size="0.013 0.007" pos="0.3058 -0.06 0.037" type="cylinder"/>
+      <geom name="base__Foot_3" class="contact" size="0.013 0.007" pos="-0.066 0.3553 0.037" type="cylinder"/>
+      <geom name="base__Foot_4" class="contact" size="0.013 0.007" pos="0.3058 0.3553 0.037" type="cylinder"/>
+      <geom name="base__Knob" class="contact" size="0.01875 0.0095" pos="0.309463 -0.1095 0.0782032" quat="0.707107 -0.707107 0 0" type="cylinder"/>
+      <geom name="base__Jack_A_stud_a" class="contact" size="0.0004925 0.001 0.001" pos="-0.085024 -0.10817 0.0596906" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_A_stud_b" class="contact" size="0.0004925 0.001 0.001" pos="-0.074989 -0.10817 0.0596906" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_A_shell" class="contact" size="0.004825 0.0062" pos="-0.0800065 -0.1062 0.0596906" quat="0.707107 -0.707107 0 0" type="cylinder" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_B_stud_a" class="contact" size="0.0004925 0.001 0.001" pos="-0.0626331 -0.10817 0.0596906" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_B_stud_b" class="contact" size="0.0004925 0.001 0.001" pos="-0.0525981 -0.10817 0.0596906" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_B_shell" class="contact" size="0.004825 0.0062" pos="-0.0576156 -0.1062 0.0596906" quat="0.707107 -0.707107 0 0" type="cylinder" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_CH1_stud_a" class="contact" size="0.0004925 0.001 0.001" pos="0.0722638 -0.10817 0.0594648" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_CH1_stud_b" class="contact" size="0.0004925 0.001 0.001" pos="0.0822988 -0.10817 0.0594648" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_CH1_shell" class="contact" size="0.004825 0.0062" pos="0.0772813 -0.1062 0.0594648" quat="0.707107 -0.707107 0 0" type="cylinder" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_CH2_stud_a" class="contact" size="0.0004925 0.001 0.001" pos="0.18124 -0.10817 0.0593519" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_CH2_stud_b" class="contact" size="0.0004925 0.001 0.001" pos="0.191275 -0.10817 0.0593519" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_CH2_shell" class="contact" size="0.004825 0.0062" pos="0.186258 -0.1062 0.0593519" quat="0.707107 -0.707107 0 0" type="cylinder" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_REF_stud_a" class="contact" size="0.0004925 0.001 0.001" pos="0.253818 -0.10817 0.059239" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_REF_stud_b" class="contact" size="0.0004925 0.001 0.001" pos="0.263853 -0.10817 0.059239" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_REF_shell" class="contact" size="0.004825 0.0062" pos="0.258835 -0.1062 0.059239" quat="0.707107 -0.707107 0 0" type="cylinder" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_SINE_stud_a" class="contact" size="0.0004925 0.001 0.001" pos="0.272789 -0.10817 0.059239" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_SINE_stud_b" class="contact" size="0.0004925 0.001 0.001" pos="0.282824 -0.10817 0.059239" type="box" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Jack_SINE_shell" class="contact" size="0.004825 0.0062" pos="0.277807 -0.1062 0.059239" quat="0.707107 -0.707107 0 0" type="cylinder" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="base__Breakout_box" class="contact" size="0.062 0.035 0.017" pos="0.324981 -0.355775 0.049" type="box"/>
+      <site name="bench_surface" pos="0.05 0 0.03" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <site name="jack_A" pos="-0.0800065 -0.1124 0.0596906" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <site name="jack_B" pos="-0.0576156 -0.1124 0.0596906" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <site name="jack_CH1" pos="0.0772813 -0.1124 0.0594648" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <site name="jack_CH2" pos="0.186258 -0.1124 0.0593519" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <site name="jack_REF" pos="0.258835 -0.1124 0.059239" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <site name="jack_SINE" pos="0.277807 -0.1124 0.059239" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <site name="cable_anchor" pos="0.230981 -0.355775 0.03448" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+    </body>
+    <body name="bnc_plug" pos="-0.2 -0.185 0.03945">
+      <inertial pos="0 -0.024 0" mass="0.012" diaginertia="1.6e-06 2.5e-07 1.6e-06"/>
+      <joint name="bnc_plug_free" type="free"/>
+      <geom name="bnc_plug__Seat" class="contact" size="0.0044 0.001" pos="0 -0.01035 0" quat="0.707107 -0.707107 0 0" type="cylinder" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+      <geom name="bnc_plug__Plug_body" class="contact" size="0.005 0.01425" pos="0 -0.03075 0" quat="0.707107 -0.707107 0 0" type="cylinder" contype="1" conaffinity="3" friction="0.5 0.003"/>
+      <site name="plug_front" pos="0 0 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <site name="plug_rear" pos="0 -0.045 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <body name="bnc_nut_slide">
+        <inertial pos="0 0 0" mass="0.0005" diaginertia="2e-08 2e-08 2e-08"/>
+        <joint name="nut_push" pos="0 0 0" axis="0 1 0" type="slide" springref="-0.0015" solreflimit="0.002" solimplimit="0.999 0.9999 0.0001" stiffness="4000" range="0 0.0018" armature="0.01" damping="2"/>
+        <body name="bnc_nut">
+          <inertial pos="0 -0.008 0" mass="0.006" diaginertia="3.2e-07 3e-07 3.2e-07"/>
+          <joint name="nut_turn" pos="0 0 0" axis="0 1 0" solreffriction="0.002" solimpfriction="0.999 0.999" armature="2e-07" damping="0.0005" frictionloss="0.004"/>
+          <geom name="bnc_nut__Groove_wall_0" class="contact" size="0.00114 0.00231 0.000736837" pos="-0.00562427 -0.00231 0.00225637" quat="-0.189609 0 0.98186 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_1" class="contact" size="0.00114 0.00231 0.000736837" pos="-0.00471649 -0.00231 0.00380504" quat="-0.332942 0 0.942947 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_2" class="contact" size="0.00114 0.00231 0.000736837" pos="-0.00339485 -0.00231 0.00501982" quat="-0.468932 0 0.883234 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_3" class="contact" size="0.00114 0.00231 0.000736837" pos="-0.00177532 -0.00231 0.00579412" quat="-0.594577 0 0.804039 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_4" class="contact" size="0.00114 0.00231 0.000736837" pos="0 -0.00231 0.00606" quat="-0.707107 0 0.707107 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_5" class="contact" size="0.00114 0.00231 0.000736837" pos="0.00177532 -0.00231 0.00579412" quat="-0.804039 0 0.594577 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_6" class="contact" size="0.00114 0.00231 0.000736837" pos="0.00339485 -0.00231 0.00501982" quat="-0.883234 0 0.468932 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_7" class="contact" size="0.00114 0.00231 0.000736837" pos="0.00471649 -0.00231 0.00380504" quat="-0.942947 0 0.332942 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_8" class="contact" size="0.00114 0.00231 0.000736837" pos="0.00562427 -0.00231 0.00225637" quat="-0.98186 0 0.189609 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_9" class="contact" size="0.00114 0.00231 0.000736837" pos="0.00562427 -0.00231 -0.00225637" quat="-0.98186 0 -0.189609 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_10" class="contact" size="0.00114 0.00231 0.000736837" pos="0.00471649 -0.00231 -0.00380504" quat="-0.942947 0 -0.332942 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_11" class="contact" size="0.00114 0.00231 0.000736837" pos="0.00339485 -0.00231 -0.00501982" quat="-0.883234 0 -0.468932 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_12" class="contact" size="0.00114 0.00231 0.000736837" pos="0.00177532 -0.00231 -0.00579412" quat="-0.804039 0 -0.594577 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_13" class="contact" size="0.00114 0.00231 0.000736837" pos="0 -0.00231 -0.00606" quat="-0.707107 0 -0.707107 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_14" class="contact" size="0.00114 0.00231 0.000736837" pos="-0.00177532 -0.00231 -0.00579412" quat="-0.594577 0 -0.804039 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_15" class="contact" size="0.00114 0.00231 0.000736837" pos="-0.00339485 -0.00231 -0.00501982" quat="-0.468932 0 -0.883234 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_16" class="contact" size="0.00114 0.00231 0.000736837" pos="-0.00471649 -0.00231 -0.00380504" quat="-0.332942 0 -0.942947 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Groove_wall_17" class="contact" size="0.00114 0.00231 0.000736837" pos="-0.00562427 -0.00231 -0.00225637" quat="-0.189609 0 -0.98186 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_0" class="contact" size="0.00114 0.00155 0.000683968" pos="-0.00219704 -0.00357 -0.00564771" quat="0.564558 0 0.825393 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_1" class="contact" size="0.00114 0.00155 0.000683968" pos="-0.00365422 -0.00357 -0.00483428" quat="0.445529 0 0.895267 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_2" class="contact" size="0.00114 0.00155 0.000683968" pos="-0.00483428 -0.00357 -0.00365422" quat="0.318013 0 0.948086 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_3" class="contact" size="0.00114 0.00155 0.000683968" pos="-0.00564771 -0.00357 -0.00219704" quat="0.184438 0 0.982844 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_4" class="contact" size="0.00114 0.00155 0.000683968" pos="-0.00564771 -0.00357 0.00219704" quat="-0.184438 0 0.982844 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_5" class="contact" size="0.00114 0.00155 0.000683968" pos="-0.00483428 -0.00357 0.00365422" quat="-0.318013 0 0.948086 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_6" class="contact" size="0.00114 0.00155 0.000683968" pos="-0.00365422 -0.00357 0.00483428" quat="-0.445529 0 0.895267 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_7" class="contact" size="0.00114 0.00155 0.000683968" pos="-0.00219704 -0.00357 0.00564771" quat="-0.564558 0 0.825393 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_8" class="contact" size="0.00114 0.00155 0.000683968" pos="0.00219704 -0.00357 0.00564771" quat="-0.825393 0 0.564558 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_9" class="contact" size="0.00114 0.00155 0.000683968" pos="0.00365422 -0.00357 0.00483428" quat="-0.895267 0 0.445529 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_10" class="contact" size="0.00114 0.00155 0.000683968" pos="0.00483428 -0.00357 0.00365422" quat="-0.948086 0 0.318013 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_11" class="contact" size="0.00114 0.00155 0.000683968" pos="0.00564771 -0.00357 0.00219704" quat="-0.982844 0 0.184438 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_12" class="contact" size="0.00114 0.00155 0.000683968" pos="0.00564771 -0.00357 -0.00219704" quat="-0.982844 0 -0.184438 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_13" class="contact" size="0.00114 0.00155 0.000683968" pos="0.00483428 -0.00357 -0.00365422" quat="-0.948086 0 -0.318013 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_14" class="contact" size="0.00114 0.00155 0.000683968" pos="0.00365422 -0.00357 -0.00483428" quat="-0.895267 0 -0.445529 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Pocket_wall_15" class="contact" size="0.00114 0.00155 0.000683968" pos="0.00219704 -0.00357 -0.00564771" quat="-0.825393 0 -0.564558 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Channel_wall_0" class="contact" size="0.00114 0.0012 0.000683968" pos="-0.00564771 -0.00632 0.00219704" quat="-0.184438 0 0.982844 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Channel_wall_1" class="contact" size="0.00114 0.0012 0.000683968" pos="-0.00483428 -0.00632 0.00365422" quat="-0.318013 0 0.948086 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Channel_wall_2" class="contact" size="0.00114 0.0012 0.000683968" pos="-0.00365422 -0.00632 0.00483428" quat="-0.445529 0 0.895267 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Channel_wall_3" class="contact" size="0.00114 0.0012 0.000683968" pos="-0.00219704 -0.00632 0.00564771" quat="-0.564558 0 0.825393 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Channel_wall_4" class="contact" size="0.00114 0.0012 0.000683968" pos="0.00564771 -0.00632 -0.00219704" quat="-0.982844 0 -0.184438 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Channel_wall_5" class="contact" size="0.00114 0.0012 0.000683968" pos="0.00483428 -0.00632 -0.00365422" quat="-0.948086 0 -0.318013 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Channel_wall_6" class="contact" size="0.00114 0.0012 0.000683968" pos="0.00365422 -0.00632 -0.00483428" quat="-0.895267 0 -0.445529 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Channel_wall_7" class="contact" size="0.00114 0.0012 0.000683968" pos="0.00219704 -0.00632 -0.00564771" quat="-0.825393 0 -0.564558 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_0" class="contact" size="0.00114 0.00449 0.000779251" pos="0.00598539 -0.01201 -0.000947993" quat="0.996917 0 0.0784591 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_1" class="contact" size="0.00114 0.00449 0.000779251" pos="0.0053995 -0.01201 -0.00275118" quat="0.97237 0 0.233445 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_2" class="contact" size="0.00114 0.00449 0.000779251" pos="0.00428507 -0.01201 -0.00428507" quat="0.92388 0 0.382683 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_3" class="contact" size="0.00114 0.00449 0.000779251" pos="0.00275118 -0.01201 -0.0053995" quat="0.85264 0 0.522499 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_4" class="contact" size="0.00114 0.00449 0.000779251" pos="0.000947993 -0.01201 -0.00598539" quat="0.760406 0 0.649448 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_5" class="contact" size="0.00114 0.00449 0.000779251" pos="-0.000947993 -0.01201 -0.00598539" quat="0.649448 0 0.760406 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_6" class="contact" size="0.00114 0.00449 0.000779251" pos="-0.00275118 -0.01201 -0.0053995" quat="0.522499 0 0.85264 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_7" class="contact" size="0.00114 0.00449 0.000779251" pos="-0.00428507 -0.01201 -0.00428507" quat="0.382683 0 0.92388 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_8" class="contact" size="0.00114 0.00449 0.000779251" pos="-0.0053995 -0.01201 -0.00275118" quat="0.233445 0 0.97237 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_9" class="contact" size="0.00114 0.00449 0.000779251" pos="-0.00598539 -0.01201 -0.000947993" quat="0.0784591 0 0.996917 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_10" class="contact" size="0.00114 0.00449 0.000779251" pos="-0.00598539 -0.01201 0.000947993" quat="-0.0784591 0 0.996917 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_11" class="contact" size="0.00114 0.00449 0.000779251" pos="-0.0053995 -0.01201 0.00275118" quat="-0.233445 0 0.97237 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_12" class="contact" size="0.00114 0.00449 0.000779251" pos="-0.00428507 -0.01201 0.00428507" quat="-0.382683 0 0.92388 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_13" class="contact" size="0.00114 0.00449 0.000779251" pos="-0.00275118 -0.01201 0.0053995" quat="-0.522499 0 0.85264 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_14" class="contact" size="0.00114 0.00449 0.000779251" pos="-0.000947993 -0.01201 0.00598539" quat="-0.649448 0 0.760406 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_15" class="contact" size="0.00114 0.00449 0.000779251" pos="0.000947993 -0.01201 0.00598539" quat="-0.760406 0 0.649448 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_16" class="contact" size="0.00114 0.00449 0.000779251" pos="0.00275118 -0.01201 0.0053995" quat="-0.85264 0 0.522499 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_17" class="contact" size="0.00114 0.00449 0.000779251" pos="0.00428507 -0.01201 0.00428507" quat="-0.92388 0 0.382683 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_18" class="contact" size="0.00114 0.00449 0.000779251" pos="0.0053995 -0.01201 0.00275118" quat="-0.97237 0 0.233445 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="bnc_nut__Bore_19" class="contact" size="0.00114 0.00449 0.000779251" pos="0.00598539 -0.01201 0.000947993" quat="-0.996917 0 0.0784591 0" type="box" contype="1" conaffinity="3" friction="0.25" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <site name="plug_grip" pos="0 -0.00825 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+          <site name="nut_face" pos="0 0 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+        </body>
+      </body>
+      <body name="cable_1" pos="0 -0.04 0" quat="0.99914 0.0414523 0 0">
+        <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+        <joint name="cable_bend_1" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+        <geom name="cable_1__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+        <body name="cable_2" pos="0 -0.03 0">
+          <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+          <joint name="cable_bend_2" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+          <geom name="cable_2__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+          <body name="cable_3" pos="0 -0.03 0" quat="0.99914 -0.0414523 0 0">
+            <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+            <joint name="cable_bend_3" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+            <geom name="cable_3__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+            <body name="cable_4" pos="0 -0.03 0" quat="0.965926 0 0 0.258819">
+              <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+              <joint name="cable_bend_4" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+              <geom name="cable_4__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+              <body name="cable_5" pos="0 -0.03 0" quat="0.965926 0 0 0.258819">
+                <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                <joint name="cable_bend_5" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                <geom name="cable_5__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                <body name="cable_6" pos="0 -0.03 0" quat="0.965926 0 0 0.258819">
+                  <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                  <joint name="cable_bend_6" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                  <geom name="cable_6__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                  <body name="cable_7" pos="0 -0.03 0">
+                    <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                    <joint name="cable_bend_7" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                    <geom name="cable_7__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                    <body name="cable_8" pos="0 -0.03 0">
+                      <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                      <joint name="cable_bend_8" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                      <geom name="cable_8__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                      <body name="cable_9" pos="0 -0.03 0">
+                        <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                        <joint name="cable_bend_9" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                        <geom name="cable_9__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                        <body name="cable_10" pos="0 -0.03 0">
+                          <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                          <joint name="cable_bend_10" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                          <geom name="cable_10__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                          <body name="cable_11" pos="0 -0.03 0">
+                            <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                            <joint name="cable_bend_11" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                            <geom name="cable_11__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                            <body name="cable_12" pos="0 -0.03 0">
+                              <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                              <joint name="cable_bend_12" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                              <geom name="cable_12__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                              <body name="cable_13" pos="0 -0.03 0">
+                                <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                                <joint name="cable_bend_13" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                                <geom name="cable_13__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                                <body name="cable_14" pos="0 -0.03 0">
+                                  <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                                  <joint name="cable_bend_14" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                                  <geom name="cable_14__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                                  <body name="cable_15" pos="0 -0.03 0">
+                                    <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                                    <joint name="cable_bend_15" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                                    <geom name="cable_15__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                                    <body name="cable_16" pos="0 -0.03 0">
+                                      <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                                      <joint name="cable_bend_16" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                                      <geom name="cable_16__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                                      <body name="cable_17" pos="0 -0.03 0">
+                                        <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                                        <joint name="cable_bend_17" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                                        <geom name="cable_17__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                                        <body name="cable_18" pos="0 -0.03 0">
+                                          <inertial pos="0 -0.015 0" mass="0.00111" diaginertia="8.5e-08 1e-08 8.5e-08"/>
+                                          <joint name="cable_bend_18" pos="0 0 0" type="ball" stiffness="0.17" range="0 0.9" armature="2e-07" damping="0.004"/>
+                                          <geom name="cable_18__Jacket" class="contact" size="0.00248 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
+                                          <site name="cable_end" pos="0 -0.03 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="hand_fixture" pos="0 0 0.5" mocap="true">
+      <inertial pos="0 0 0.5" mass="0" diaginertia="0 0 0"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="bnc_plug" body2="bnc_nut"/>
+  </contact>
+
+  <equality>
+    <connect name="cable_anchor" body1="cable_18" body2="base" anchor="0 -0.03 0" solref="0.004" solimp="0.95 0.99"/>
+    <weld name="plug_fixture_weld" body1="hand_fixture" body2="bnc_nut" anchor="0 0 0" relpose="0 0 0 0 0 0 0" torquescale="1" active="false" solref="0.004" solimp="0.99 0.999 0.0001"/>
+  </equality>
+
+  <sensor>
+    <jointpos joint="nut_push" name="nut_push_position"/>
+    <jointpos joint="nut_turn" name="nut_turn_position"/>
+  </sensor>
+</mujoco>

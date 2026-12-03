@@ -1,0 +1,247 @@
+{
+ "title": "SR830 lock-in amplifier \u00b7 BNC cable",
+ "deck_height_m": 0.03,
+ "fixture": {
+  "body": "bnc_nut",
+  "mocap": "hand_fixture",
+  "weld": "plug_fixture_weld",
+  "grip_site": "plug_grip",
+  "targets": [
+   {
+    "body": "bnc_nut",
+    "weld": "plug_fixture_weld",
+    "grip_site": "plug_grip"
+   }
+  ],
+  "home_offset_m": [
+   0,
+   0,
+   0.08
+  ],
+  "capture_radius_m": 0.003,
+  "linear_speed_m_s": 0.1,
+  "angular_speed_rad_s": 3.0,
+  "workspace_m": [
+   [
+    -0.4,
+    -0.42,
+    0.03
+   ],
+   [
+    0.5,
+    0.1,
+    0.4
+   ]
+  ],
+  "refusal": "Move the fixture to the plug's coupling nut before gripping",
+  "description": "Invisible bench fixture standing in for a hand: a mocap weld that holds the plug by its coupling nut when grip is commanded within 3 mm of the grip site. Disable fixtures to use a robot."
+ },
+ "controls": [],
+ "identity": "Stanford Research Systems SR830 lock-in amplifier (17 x 5.25 x 19.5 inch; front panel laid out from the manufacturer's photograph) with one BNC cable. BNC interface dimensions from MIL-STD-348B figure 301.",
+ "bnc": {
+  "plug": "bnc_plug",
+  "nut": "bnc_nut",
+  "push_joint": "nut_push",
+  "turn_joint": "nut_turn",
+  "jacks": [
+   {
+    "name": "A",
+    "label": "A/I",
+    "site": "jack_A",
+    "shell": "base__Jack_A_shell",
+    "studs": "base__Jack_A_stud"
+   },
+   {
+    "name": "B",
+    "label": "B",
+    "site": "jack_B",
+    "shell": "base__Jack_B_shell",
+    "studs": "base__Jack_B_stud"
+   },
+   {
+    "name": "CH1",
+    "label": "CH1 OUTPUT",
+    "site": "jack_CH1",
+    "shell": "base__Jack_CH1_shell",
+    "studs": "base__Jack_CH1_stud"
+   },
+   {
+    "name": "CH2",
+    "label": "CH2 OUTPUT",
+    "site": "jack_CH2",
+    "shell": "base__Jack_CH2_shell",
+    "studs": "base__Jack_CH2_stud"
+   },
+   {
+    "name": "REF",
+    "label": "REF IN",
+    "site": "jack_REF",
+    "shell": "base__Jack_REF_shell",
+    "studs": "base__Jack_REF_stud"
+   },
+   {
+    "name": "SINE",
+    "label": "SINE OUT",
+    "site": "jack_SINE",
+    "shell": "base__Jack_SINE_shell",
+    "studs": "base__Jack_SINE_stud"
+   }
+  ],
+  "cable_joints": [
+   "cable_bend_1",
+   "cable_bend_2",
+   "cable_bend_3",
+   "cable_bend_4",
+   "cable_bend_5",
+   "cable_bend_6",
+   "cable_bend_7",
+   "cable_bend_8",
+   "cable_bend_9",
+   "cable_bend_10",
+   "cable_bend_11",
+   "cable_bend_12",
+   "cable_bend_13",
+   "cable_bend_14",
+   "cable_bend_15",
+   "cable_bend_16",
+   "cable_bend_17",
+   "cable_bend_18"
+  ],
+  "cable_segment_m": 0.03,
+  "cable_max_bend_rad": 0.9,
+  "shell_radius_m": 0.004825,
+  "bore_radius_m": 0.00492,
+  "stud_centre_from_mouth_m": 0.00423,
+  "groove_half_angle_rad": 0.23286817825808234,
+  "locked_depth_m": 0.009850000000000001,
+  "seat_depth_m": 0.009349999999999999,
+  "push_to_turn_m": 0.0010000000000000018,
+  "locked_spring_m": 0.0005000000000000017,
+  "turn_rad": 1.5707963267948966,
+  "spring_N_per_m": 4000.0,
+  "spring_preload_N": 6.0,
+  "mat_height_m": 0.032,
+  "description": "To mate: line the plug up with the jack, turn the nut until its two grooves are over the studs, slide it on until the plug seats (9.35 mm), push the nut 1.0 mm further against its spring (about 10 N), turn it a quarter turn clockwise and let go: the spring pulls the studs into the detent pockets. Locked, the nut face is 9.85 mm past the jack mouth and the spring is still compressed 0.5 mm (8 N)."
+ },
+ "key": "lockin",
+ "overview": {
+  "position": [
+   -0.55,
+   -1.25,
+   0.75
+  ],
+  "target": [
+   0.06,
+   -0.08,
+   0.08
+  ],
+  "scale": 0.98
+ },
+ "multiccd": true,
+ "drives": {},
+ "joint_ranges": {
+  "nut_push": [
+   0.0,
+   0.0018
+  ],
+  "cable_bend_1": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_2": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_3": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_4": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_5": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_6": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_7": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_8": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_9": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_10": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_11": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_12": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_13": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_14": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_15": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_16": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_17": [
+   0.0,
+   0.9
+  ],
+  "cable_bend_18": [
+   0.0,
+   0.9
+  ]
+ },
+ "actuator_ctrlrange": {},
+ "actuator_names": [],
+ "size_bytes": 14461796,
+ "tasks": [
+  {
+   "id": "lockin.bnc_connect",
+   "title": "Connect the BNC cable to the named front-panel jack",
+   "description": "Pick the plug up by its coupling nut, line it up with the jack named in the task, turn the nut until its grooves are over the two studs, slide it on, push the nut in against its spring, turn it a quarter turn clockwise and let go.",
+   "seconds": 40,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 7.22
+   }
+  },
+  {
+   "id": "lockin.bnc_disconnect",
+   "title": "Unlock the BNC plug and lay the cable back on the mat",
+   "description": "The plug is locked on the jack named in the task. Push the coupling nut in, turn it a quarter turn anticlockwise, pull the plug straight off and lay it on the bench mat.",
+   "seconds": 40,
+   "native": {
+    "success": true,
+    "failure": null,
+    "duration_s": 6.82
+   }
+  }
+ ]
+}

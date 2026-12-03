@@ -208,5 +208,73 @@
    }
   ],
   "identity": "Benchtop spin coater modelled on the SETCAS high-speed spin coater sold by MSE Supplies (SKU BR0378, 215 x 260 x 160 mm, 1/2/4 inch vacuum chucks). Outer shape from the product photographs; shaft, key and chuck hub dimensions are estimates."
+ },
+ "fridge": {
+  "key": "fridge",
+  "title": "Dilution refrigerator insert \u00b7 screw on the cold-finger bracket",
+  "size_bytes": 16336408,
+  "tasks": [
+   {
+    "id": "fridge.screw_in",
+    "title": "Drive the loose screw home with the screwdriver",
+    "description": "One of the four screws of the amplifier carrier plate is only started. Take the screwdriver from the tool shelf, seat its tip in that screw, keep pushing lightly while turning clockwise until the head is down, tighten to between 0.35 and 0.80 N m, and take the screwdriver away.",
+    "seconds": 60,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 24.7
+    }
+   }
+  ],
+  "identity": "Dilution refrigerator insert opened for service, modelled on a Bluefors LD-series cryostat (mixing-chamber flange 294 mm, 4 K flange 330 mm, still flange 303 mm: published). The experiment bracket and its parts follow the reference photographs. Flange spacing and most other sizes are estimates."
+ },
+ "lockin": {
+  "key": "lockin",
+  "title": "SR830 lock-in amplifier \u00b7 BNC cable",
+  "size_bytes": 14461796,
+  "tasks": [
+   {
+    "id": "lockin.bnc_connect",
+    "title": "Connect the BNC cable to the named front-panel jack",
+    "description": "Pick the plug up by its coupling nut, line it up with the jack named in the task, turn the nut until its grooves are over the two studs, slide it on, push the nut in against its spring, turn it a quarter turn clockwise and let go.",
+    "seconds": 40,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 7.22
+    }
+   },
+   {
+    "id": "lockin.bnc_disconnect",
+    "title": "Unlock the BNC plug and lay the cable back on the mat",
+    "description": "The plug is locked on the jack named in the task. Push the coupling nut in, turn it a quarter turn anticlockwise, pull the plug straight off and lay it on the bench mat.",
+    "seconds": 40,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 6.82
+    }
+   }
+  ],
+  "identity": "Stanford Research Systems SR830 lock-in amplifier (17 x 5.25 x 19.5 inch; front panel laid out from the manufacturer's photograph) with one BNC cable. BNC interface dimensions from MIL-STD-348B figure 301."
+ },
+ "sma": {
+  "key": "sma",
+  "title": "SMA patch panel \u00b7 cable to connect",
+  "size_bytes": 8747788,
+  "tasks": [
+   {
+    "id": "sma.connect",
+    "title": "Connect the SMA cable to the named jack and tighten it",
+    "description": "Pick the plug up by its coupling nut, hold it straight against the open jack named in the task, turn the nut clockwise until it catches, run it down about five turns until it seats, tighten to between 0.20 and 0.57 N m, and let go. Turn only the nut: the plug body and cable must not turn.",
+    "seconds": 50,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 17.12
+    }
+   }
+  ],
+  "identity": "SMA patch panel in a desktop rack, after the reference photograph: sixteen bulkhead jacks on a clear plate, four of them cabled. SMA interface numbers from MIL-STD-348B figure 310 and vendor drawings."
  }
 }

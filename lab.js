@@ -1,5 +1,5 @@
 // Browser port of benchmarks/sim.py for instruments 007-012, with the liquid, beam,
-// vacuum, dispense and lid-seal hooks (benchmarks/liquid.py, beam.py, vacuum.py, dispense.py, seal.py).
+// vacuum, dispense, lid-seal and thread hooks (benchmarks/liquid.py, beam.py, vacuum.py, dispense.py, seal.py, thread.py).
 // Physics is MuJoCo 4 WebAssembly at the model's 1 ms step; commands arrive at 50 Hz.
 // Fixtures act through actuators, a mocap weld or an adhesion actuator, never by writing qpos.
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -43,6 +43,7 @@ export class Lab {
     this.vacuum = meta.vacuum ? new Vacuum(this, meta.vacuum) : null;
     this.dispense = meta.dispense ? new Dispenser(this, meta.dispense) : null;
     this.seal = meta.seal ? new Seal(this, meta.seal) : null;
+    this.threads = meta.threads ? new Threads(this, meta.threads) : null;
     this.force6 = new mj.DoubleBuffer(6);
     // Body poses at qpos0: the configuration in which the Blender visual model was exported.
     mj.mj_forward(m, this.d); this.rest = { xpos: Array.from(this.d.xpos), xquat: Array.from(this.d.xquat) };
@@ -72,7 +73,7 @@ export class Lab {
       d.qpos[this.jq(name)] = value;
       if (name in this.drives) { this.targets[name] = value; d.ctrl[this.drives[name]] = value; }
     }
-    this.liquid?.reset(); this.vacuum?.reset(); this.dispense?.reset(); this.seal?.reset();
+    this.liquid?.reset(); this.vacuum?.reset(); this.dispense?.reset(); this.seal?.reset(); this.threads?.reset();
     mj.mj_forward(m, d);
     if (this.beam?.show()) mj.mj_forward(m, d);
     if (this.grip) { for (const t of this.gripTargets) d.eq_active[t.weld] = 0; this.homeFixture(); }
@@ -145,7 +146,7 @@ export class Lab {
       let q = half < 1e-6 ? add(mul(cur, 1 - f), mul(tgt, f)) : add(mul(cur, Math.sin((1 - f) * half)), mul(tgt, Math.sin(f * half))).map(x => x / Math.sin(half));
       d.mocap_quat.set(mul(q, 1 / norm(q)), 0);
     }
-    this.liquid?.update(dt); this.vacuum?.update(); this.seal?.update();
+    this.liquid?.update(dt); this.vacuum?.update(); this.seal?.update(); this.threads?.update();
   }
   step(seconds = .02) {
     const n = Math.max(1, Math.round(seconds / this.dt));
@@ -181,6 +182,7 @@ export class Lab {
     if (this.vacuum) out.vacuum = this.vacuum.state();
     if (this.dispense) out.dispense = this.dispense.state();
     if (this.seal) out.seal = this.seal.state();
+    if (this.threads) out.threads = this.threads.state();
     if (m.ncam) out.cameras = this.names.cams.map((name, i) => ({ name, pos: Array.from(d.cam_xpos.slice(3 * i, 3 * i + 3)), mat: Array.from(d.cam_xmat.slice(9 * i, 9 * i + 9)), fovy: m.cam_fovy[i] }));
     return out;
   }
@@ -443,4 +445,56 @@ class Dispenser {
 }
 
 // The instrument hooks alone, for the robot page (robot/lab-mechanics.js).
-export { Liquid, Beam, Vacuum, Seal, Dispenser };
+// ---------------------------------------------------------------- thread.py
+// A loose coupling nut and the threaded jacks it can be started on. Each jack has a follower (hinge + slide tied at the
+// thread pitch in the model). The nut is welded to a follower once it has been turned clockwise at the first thread,
+// close enough to straight; turned back to the first thread, the weld is opened again. No force is applied here.
+class Threads {
+  constructor(sim, spec) {
+    const m = sim.m; this.sim = sim; this.spec = spec; this.nut = sim.names.body[spec.nut];
+    this.followers = spec.followers.map(f => ({ name: f.name, body: sim.names.body[f.body], weld: sim.names.eq[f.weld], qadr: m.jnt_qposadr[sim.names.jnt[f.joint]] }));
+    this.gap = spec.weld_gap_m ?? 2e-5;
+    this.reset();
+  }
+  reset() {
+    this.engaged = null; this.crossed = null; this.turned = 0; this.at = null; this.lastTwist = null; this.tilt = 0;
+    for (const f of this.followers) this.sim.d.eq_active[f.weld] = 0;
+  }
+  // Nut relative to a follower: [axial, radial] offset of the nut's front (m), tilt (rad), twist about the axis (rad).
+  relative(f) {
+    const s = this.sim, Rf = s.xmat(f.body), Rn = s.xmat(this.nut), dp = sub(s.xpos(this.nut), s.xpos(f.body));
+    const rel = [0, 1, 2].map(j => Rf[0][j] * dp[0] + Rf[1][j] * dp[1] + Rf[2][j] * dp[2]);
+    const R = (i, j) => Rf[0][i] * Rn[0][j] + Rf[1][i] * Rn[1][j] + Rf[2][i] * Rn[2][j];
+    return [rel[1], Math.hypot(rel[0], rel[2]), Math.acos(clamp(R(1, 1), -1, 1)), Math.atan2(R(0, 2), R(0, 0))];
+  }
+  update() {
+    const s = this.sim, d = s.d, sp = this.spec;
+    if (this.engaged) {
+      const f = this.engaged;
+      if (d.qpos[f.qadr] < sp.release_rad) { d.eq_active[f.weld] = 0; this.engaged = null; this.at = null; this.turned = 0; this.lastTwist = null; }
+      return;
+    }
+    let near = null;
+    for (const f of this.followers) {
+      const [axial, radial, tilt, twist] = this.relative(f);
+      if (Math.abs(axial) <= sp.capture_axial_m && radial <= sp.capture_radial_m && tilt <= sp.cross_tilt_rad) { near = [f, tilt, twist]; break; }
+    }
+    if (!near) { this.at = null; this.turned = 0; this.lastTwist = null; return; }
+    const [f, tilt, twist] = near; this.tilt = tilt;
+    if (this.at !== f) { this.at = f; this.turned = 0; this.lastTwist = twist; }
+    const TAU = 2 * Math.PI, step = ((twist - this.lastTwist + Math.PI) % TAU + TAU) % TAU - Math.PI; this.lastTwist = twist;
+    this.turned = Math.max(0, this.turned + step);
+    if (this.turned < sp.start_turn_rad) return;
+    if (tilt > sp.max_tilt_rad) { this.crossed = f.name; this.turned = 0; return; }
+    const o = f.weld * s.eqStride, e = s.m.eq_data;
+    e[o] = e[o + 1] = e[o + 2] = 0; e[o + 3] = 0; e[o + 4] = -this.gap; e[o + 5] = 0;
+    e[o + 6] = Math.cos(twist / 2); e[o + 7] = 0; e[o + 8] = Math.sin(twist / 2); e[o + 9] = 0; e[o + 10] = 1;
+    d.eq_active[f.weld] = 1; this.engaged = f; this.turned = 0;
+  }
+  state() {
+    const f = this.engaged;
+    return { engaged: f ? f.name : null, at_thread_start: this.at ? this.at.name : null, crossed: this.crossed, turns: f ? this.sim.d.qpos[f.qadr] / (2 * Math.PI) : 0 };
+  }
+}
+
+export { Liquid, Beam, Vacuum, Seal, Dispenser, Threads };
