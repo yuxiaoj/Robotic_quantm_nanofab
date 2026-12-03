@@ -76,10 +76,12 @@
       <site name="chamber_centre" pos="0 0.33 0.345" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
       <body name="lid" pos="0 0.502 0.345">
         <inertial pos="0 -0.172 0.025" mass="5" diaginertia="0.0330417 0.0330417 0.064"/>
-        <joint name="lid_angle" pos="0 0 0" axis="-1 0 0" solreflimit="0.004" solimplimit="0.99 0.999 0.0001" range="0 1.74533" damping="0.3" frictionloss="0.3"/>
-        <geom name="lid__Lid_shell" class="contact" size="0.16 0.024" pos="0 -0.172 0.026" type="cylinder" contype="1" conaffinity="3"/>
-        <geom name="lid__Handle_bar" class="contact" size="0.061 0.006 0.006" pos="0 -0.336 0.072" type="box" contype="1" conaffinity="3" friction="0.9 0.003"/>
-        <site name="lid_handle" pos="0 -0.34 0.074" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+        <joint name="lid_angle" pos="0 0 0" axis="-1 0 0" springref="1.5708" solreflimit="0.004" solimplimit="0.99 0.999 0.0001" stiffness="3.6287" range="0 1.74533" damping="0.3" frictionloss="0.3"/>
+        <geom name="lid__Lid_shell" class="contact" size="0.16 0.014" pos="0 -0.172 0.016" type="cylinder" contype="1" conaffinity="3"/>
+        <geom name="lid__Lid_shoulder" class="contact" size="0.13 0.01" pos="0 -0.172 0.04" type="cylinder" contype="1" conaffinity="3"/>
+        <geom name="lid__Lid_top" class="contact" size="0.11 0.003" pos="0 -0.172 0.053" type="cylinder" contype="1" conaffinity="3"/>
+        <geom name="lid__Handle_bar" class="contact" size="0.061 0.006 0.006" pos="0 -0.336 0.087" type="box" contype="1" conaffinity="3" friction="0.9 0.003"/>
+        <site name="lid_handle" pos="0 -0.34 0.089" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
         <site name="lid_centre" pos="0 -0.172 0.05" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
       </body>
     </body>

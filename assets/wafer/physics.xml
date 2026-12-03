@@ -71,6 +71,10 @@
       <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
       <geom name="base__Bench_top" class="contact" size="0.45 0.258 0.015" pos="0.04 0.038 0.015" type="box"/>
       <geom name="base__ESD_tool_mat" class="contact" size="0.065 0.19 0.0015" pos="0.125 -0.01 0.0315" type="box"/>
+      <geom name="base__Tool_rest_wand_0" class="contact" size="0.028 0.006 0.014" pos="0.15 0.123 0.047" type="box" contype="1" conaffinity="3" friction="0.9 0.003"/>
+      <geom name="base__Tool_rest_wand_1" class="contact" size="0.028 0.006 0.014" pos="0.15 -0.005 0.047" type="box" contype="1" conaffinity="3" friction="0.9 0.003"/>
+      <geom name="base__Tool_rest_tweezer_0" class="contact" size="0.028 0.006 0.014" pos="0.095 -0.144 0.047" type="box" contype="1" conaffinity="3" friction="0.9 0.003"/>
+      <geom name="base__Tool_rest_tweezer_1" class="contact" size="0.028 0.006 0.014" pos="0.095 -0.052 0.047" type="box" contype="1" conaffinity="3" friction="0.9 0.003"/>
       <geom name="base__Charging_base" class="contact" size="0.037 0.0215" pos="0.14 0.242 0.0515" type="cylinder"/>
       <geom name="base__Load_station_pedestal" class="contact" size="0.12 0.116 0.017" pos="0.33 0 0.047" type="box"/>
       <geom name="base__Cassette_stage_plate" class="contact" size="0.11 0.11 0.003" pos="0.33 0 0.067" type="box"/>
@@ -454,7 +458,7 @@
       <geom name="wafer_3__disc" class="contact" size="0.075 0.0003375" type="cylinder" contype="1" conaffinity="3" friction="0.3" solref="0.002"/>
       <site name="wafer_3_center" pos="0 0 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
     </body>
-    <body name="tweezer" pos="0.095 -0.15 0.03505" quat="0.707107 0 0 0.707107">
+    <body name="tweezer" pos="0.095 -0.15 0.06305" quat="0.707107 0 0 0.707107">
       <inertial pos="0.055 0 -0.0014" mass="0.016" diaginertia="4e-07 1.9e-05 1.9e-05"/>
       <joint name="tweezer_free" type="free"/>
       <geom name="tweezer__Heel" class="contact" size="0.006 0.0045 0.002" pos="0.006 0 0" type="box" contype="1" conaffinity="3"/>
@@ -501,7 +505,7 @@
         <site name="tweezer_fingers" pos="0.108 0 -0.001725" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
       </body>
     </body>
-    <body name="wand" pos="0.15 0.145 0.04505" quat="0.707107 0 0 -0.707107">
+    <body name="wand" pos="0.15 0.145 0.07305" quat="0.707107 0 0 -0.707107">
       <inertial pos="0.098 0 0" mass="0.145" diaginertia="2.3e-05 0.00062 0.00062"/>
       <joint name="wand_free" type="free"/>
       <geom name="wand__Body" class="contact" size="0.08 0.0175 0.012" pos="0.08 0 0" type="box" contype="1" conaffinity="3"/>

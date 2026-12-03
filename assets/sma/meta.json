@@ -13,9 +13,9 @@
     "grip_site": "sma_grip"
    },
    {
-    "body": "driver_grip",
-    "weld": "driver_fixture_weld",
-    "grip_site": "driver_grip"
+    "body": "wrench_grip",
+    "weld": "wrench_fixture_weld",
+    "grip_site": "wrench_grip"
    }
   ],
   "home_offset_m": [
@@ -35,14 +35,14 @@
    [
     0.42,
     0.0,
-    0.46
+    0.52
    ]
   ],
-  "refusal": "Move the fixture to the coupling nut of the plug, or to the middle of the driver handle, before gripping",
-  "description": "Invisible bench fixture standing in for a hand. It grips the plug by its coupling nut, or the nut driver by the middle of its handle, when commanded within 3 mm of that grip point. Push and pull pass through a spring of 2.5 N/mm along the tool axis (the give of a hand); turning and sideways motion are rigid. Disable fixtures to use a robot."
+  "refusal": "Move the fixture to the coupling nut of the plug, or to the middle of the wrench handle, before gripping",
+  "description": "Invisible bench fixture standing in for a hand. It grips the plug by its coupling nut, or the torque wrench by the middle of its handle, when commanded within 3 mm of that grip point. Push and pull pass through a spring of 2.5 N/mm along the tool axis (the give of a hand); turning and sideways motion are rigid. Disable fixtures to use a robot."
  },
  "controls": [],
- "identity": "SMA patch panel in a desktop rack: four Coaxicom 3118-1 style bulkhead jacks on a clear plate, two of them cabled, one loose cable and a slotted 5/16 in nut driver. Interface dimensions from MIL-STD-348B figure 310 and the Coaxicom 3118-1 outline drawing.",
+ "identity": "SMA patch panel in a desktop rack: four Coaxicom 3118-1 style bulkhead jacks on a clear plate, two of them cabled, one loose cable and a 5/16 in break-over SMA torque wrench. Interface dimensions from MIL-STD-348B figure 310 and the Coaxicom 3118-1 outline drawing.",
  "threads": {
   "name": "sma",
   "nut": "sma_nut",
@@ -125,13 +125,7 @@
    "cable_bend_13",
    "cable_bend_14",
    "cable_bend_15",
-   "cable_bend_16",
-   "cable_bend_17",
-   "cable_bend_18",
-   "cable_bend_19",
-   "cable_bend_20",
-   "cable_bend_21",
-   "cable_bend_22"
+   "cable_bend_16"
   ],
   "cable_max_bend_rad": 0.9,
   "pitch_m": 0.0007055555555555555,
@@ -145,19 +139,39 @@
   "mat_height_m": 0.032,
   "nut_length_m": 0.008400000000000001,
   "hex_across_flats_m": 0.0079248,
-  "driver": {
-   "driver": "driver",
-   "grip": "driver_grip",
-   "give_joint": "driver_grip_give",
-   "free_joint": "driver_free",
-   "grip_at_m": 0.112,
-   "socket_depth_m": 0.008,
-   "rest_axis_height_m": 0.011,
-   "rest_under_tube_m": 0.005875,
-   "tube_length_m": 0.058
+  "wrench": {
+   "wrench": "wrench",
+   "head": "wrench_head",
+   "grip": "wrench_grip",
+   "give_joint": "wrench_grip_give",
+   "free_joint": "wrench_free",
+   "break_joint": "wrench_break",
+   "grip_at_m": 0.0972,
+   "set_torque_N_m": 0.45,
+   "break_travel_rad": 0.38,
+   "spring_N_m_per_rad": 0.1,
+   "jaw_across_flats_m": 0.0081,
+   "head_thickness_m": 0.0036,
+   "rest_axis_height_m": 0.008,
+   "overall_length_m": 0.1635,
+   "jaw_reach_m": 0.0085
   },
-  "socket_across_flats_m": 0.008140000000000001,
-  "socket_play_rad": 0.049145328201069594,
+  "wrench_use": {
+   "out": [
+    0,
+    -1,
+    0
+   ],
+   "ref": [
+    0,
+    0,
+    1
+   ],
+   "limit_rad": 0.9075712110370514,
+   "start_rad": -0.3490658503988659,
+   "seat_fraction": 0.78,
+   "retreat_m": 0.06
+  },
   "cabled_geoms": [
    "base__Cabled"
   ],
@@ -166,7 +180,7 @@
    "base__SMA_rack_panel",
    "base__Cover_panel"
   ],
-  "description": "The plug cannot be pushed on: its nut stops on the first thread. Hold the nut there, in line with the jack, and turn it clockwise: within one turn the thread starts meet and it catches, then advances 0.7056 mm per turn. After 3.5 mm (5 turns) the connector seats and the torque rises. The nut turns freely on the plug body; the body and cable should not turn. For the final torque, put the slotted 5/16 in nut driver over the cable behind the plug (slot toward the cable), slide it onto the hexagon and turn."
+  "description": "The plug cannot be pushed on: its nut stops on the first thread. Hold the nut there, in line with the jack, and turn it clockwise: within one turn the thread starts meet and it catches, then advances 0.7056 mm per turn. After 3.5 mm (5 turns) the connector seats and the torque rises. The nut turns freely on the plug body; the body and cable should not turn. For the final torque take the 5/16 in break-over torque wrench from the mat, slide its open jaw onto the hexagon from above (handle up) and turn clockwise, seen from the front, until the handle gives way: 0.45 N m."
  },
  "key": "sma",
  "overview": {
@@ -261,48 +275,28 @@
    0.0,
    0.9
   ],
-  "cable_bend_17": [
-   0.0,
-   0.9
-  ],
-  "cable_bend_18": [
-   0.0,
-   0.9
-  ],
-  "cable_bend_19": [
-   0.0,
-   0.9
-  ],
-  "cable_bend_20": [
-   0.0,
-   0.9
-  ],
-  "cable_bend_21": [
-   0.0,
-   0.9
-  ],
-  "cable_bend_22": [
-   0.0,
-   0.9
-  ],
-  "driver_grip_give": [
+  "wrench_grip_give": [
    -0.03,
    0.03
+  ],
+  "wrench_break": [
+   0.0,
+   0.38
   ]
  },
  "actuator_ctrlrange": {},
  "actuator_names": [],
- "size_bytes": 7356728,
+ "size_bytes": 7357260,
  "tasks": [
   {
    "id": "sma.connect",
-   "title": "Connect the SMA cable to the named jack and tighten it with the nut driver",
-   "description": "Pick the plug up by its coupling nut, hold it straight against the open jack named in the task and turn the nut clockwise: it cannot be pushed on, it catches within one turn. Run it down about five turns by hand until it seats. Then take the slotted nut driver, lower it over the cable behind the plug, slide its socket onto the hexagon, tighten to between 0.30 and 0.60 N m, take the driver off and put it down. Turn only the nut: the plug body and cable must not turn.",
+   "title": "Connect the SMA cable to the named jack and tighten it with the torque wrench",
+   "description": "Pick the plug up by its coupling nut, hold it straight against the open jack named in the task and turn the nut clockwise: it cannot be pushed on, it catches within one turn. Run it down about five turns by hand until it seats (hand-tight, no more than 0.25 N m). Turn only the nut: the plug body and cable must not turn. Then take the 5/16 in torque wrench from the mat, slide its open jaw onto the hexagon of the nut from above (handle up) and turn clockwise, seen from the front, until the handle gives way: that is 0.45 N m. Accepted final torque 0.30 to 0.60 N m; forcing the wrench past the end of its swing over-torques the nut. Take the wrench off the nut.",
    "seconds": 90,
    "native": {
     "success": true,
     "failure": null,
-    "duration_s": 34.76
+    "duration_s": 36.78
    }
   }
  ]

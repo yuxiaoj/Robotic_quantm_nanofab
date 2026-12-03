@@ -81,7 +81,7 @@
     <body name="base">
       <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
       <geom name="base__Bench_top" class="contact" size="0.43 0.4 0.015" pos="0.02 0.06 0.015" type="box"/>
-      <geom name="base__Bench_mat" class="contact" size="0.35 0.115 0.001" pos="0.02 -0.215 0.031" type="box"/>
+      <geom name="base__Bench_mat" class="contact" size="0.215 0.12 0.001" pos="-0.035 -0.2 0.031" type="box"/>
       <geom name="base__Rack_post_1" class="contact" size="0.011 0.011 0.235" pos="-0.2323 -0.047 0.265" type="box"/>
       <geom name="base__Rack_post_2" class="contact" size="0.011 0.011 0.235" pos="0.2323 -0.047 0.265" type="box"/>
       <geom name="base__Lower_instrument" class="contact" size="0.195 0.15 0.063" pos="0 0.13 0.093" type="box"/>
@@ -110,19 +110,23 @@
       <geom name="base__Cabled_J4_cable_3" class="contact" size="0.0018 0.0431161" pos="0.06 -0.1298 0.185" quat="0.0366964 0.316015 0.948044 0" type="capsule"/>
       <geom name="base__Cabled_J4_cable_4" class="contact" size="0.0018 0.0417013" pos="0.066 -0.1238 0.101" quat="0.0916997 -0.915272 0.39226 0" type="capsule"/>
       <geom name="base__Cable_block" class="contact" size="0.013 0.04 0.007" pos="0.2933 -0.195 0.037" type="box"/>
-      <geom name="base__Cable_clamp_base" class="contact" size="0.02 0.017 0.003" pos="0.269981 -0.300878 0.035" type="box"/>
-      <geom name="base__Tool_rest" class="contact" size="0.017 0.007 0.002935" pos="-0.15 -0.152 0.034935" type="box"/>
+      <geom name="base__Cable_clamp_base" class="contact" size="0.02 0.017 0.003" pos="0.143981 -0.300878 0.035" type="box"/>
       <site name="bench_surface" pos="0.02 0.06 0.03" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
       <site name="jack_J1" pos="-0.033 -0.0701 0.262" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
       <site name="jack_J2" pos="-0.011 -0.0701 0.262" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
-      <site name="cable_anchor" pos="0.255981 -0.300878 0.0336" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <site name="cable_anchor" pos="0.120981 -0.300878 0.0336" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
       <body name="j_J1_thread" pos="-0.033 -0.0701 0.262">
         <inertial pos="0 0 0" mass="0.0001" diaginertia="1e-09 1e-09 1e-09"/>
         <joint name="j_J1_travel" pos="0 0 0" axis="0 1 0" type="slide" solreflimit="0.002" solimplimit="0.99 0.999 0.0001" range="-0.0003 0.0042" armature="1"/>
         <body name="j_J1">
           <inertial pos="0 0 0" mass="0.0003" diaginertia="2e-09 1e-09 2e-09"/>
           <joint name="j_J1_angle" pos="0 0 0" axis="0 1 0" solreffriction="0.002" solimpfriction="0.999 0.999" armature="1e-06" damping="1e-05" frictionloss="0.01"/>
-          <geom name="j_J1__Stop" class="contact" size="0.003175 0.0003" pos="0 0.0003 0" quat="0.707107 -0.707107 0 0" type="cylinder" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J1__Stop_0" class="contact" size="0.0003" pos="0.00289917 0.0003 0.000771242" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J1__Stop_1" class="contact" size="0.0003" pos="0.00078167 0.0003 0.00289638" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J1__Stop_2" class="contact" size="0.0003" pos="-0.0021175 0.0003 0.00212513" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J1__Stop_3" class="contact" size="0.0003" pos="-0.00289917 0.0003 -0.000771242" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J1__Stop_4" class="contact" size="0.0003" pos="-0.00078167 0.0003 -0.00289638" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J1__Stop_5" class="contact" size="0.0003" pos="0.0021175 0.0003 -0.00212513" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
           <geom name="j_J1__Seat" class="contact" size="0.0003" contype="0" conaffinity="0"/>
         </body>
       </body>
@@ -132,12 +136,17 @@
         <body name="j_J2">
           <inertial pos="0 0 0" mass="0.0003" diaginertia="2e-09 1e-09 2e-09"/>
           <joint name="j_J2_angle" pos="0 0 0" axis="0 1 0" solreffriction="0.002" solimpfriction="0.999 0.999" armature="1e-06" damping="1e-05" frictionloss="0.01"/>
-          <geom name="j_J2__Stop" class="contact" size="0.003175 0.0003" pos="0 0.0003 0" quat="0.707107 -0.707107 0 0" type="cylinder" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J2__Stop_0" class="contact" size="0.0003" pos="0.00289917 0.0003 0.000771242" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J2__Stop_1" class="contact" size="0.0003" pos="0.00078167 0.0003 0.00289638" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J2__Stop_2" class="contact" size="0.0003" pos="-0.0021175 0.0003 0.00212513" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J2__Stop_3" class="contact" size="0.0003" pos="-0.00289917 0.0003 -0.000771242" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J2__Stop_4" class="contact" size="0.0003" pos="-0.00078167 0.0003 -0.00289638" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+          <geom name="j_J2__Stop_5" class="contact" size="0.0003" pos="0.0021175 0.0003 -0.00212513" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
           <geom name="j_J2__Seat" class="contact" size="0.0003" contype="0" conaffinity="0"/>
         </body>
       </body>
     </body>
-    <body name="sma_plug" pos="-0.235 -0.15 0.0360824">
+    <body name="sma_plug" pos="-0.19 -0.15 0.0360824">
       <inertial pos="0 -0.014 0" mass="0.004" diaginertia="4e-07 2e-07 4e-07"/>
       <joint name="sma_plug_free" type="free"/>
       <geom name="sma_plug__Plug_body" class="contact" size="0.003 0.0068" pos="0 -0.0152 0" quat="0.707107 -0.707107 0 0" type="cylinder" contype="1" conaffinity="3" friction="0.5 0.003"/>
@@ -222,37 +231,7 @@
                                       <inertial pos="0 -0.015 0" mass="0.00066" diaginertia="7e-08 1e-08 7e-08"/>
                                       <joint name="cable_bend_16" pos="0 0 0" type="ball" stiffness="0.1" range="0 0.9" armature="2e-07" damping="0.003"/>
                                       <geom name="cable_16__Jacket" class="contact" size="0.0016 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
-                                      <body name="cable_17" pos="0 -0.03 0">
-                                        <inertial pos="0 -0.015 0" mass="0.00066" diaginertia="7e-08 1e-08 7e-08"/>
-                                        <joint name="cable_bend_17" pos="0 0 0" type="ball" stiffness="0.1" range="0 0.9" armature="2e-07" damping="0.003"/>
-                                        <geom name="cable_17__Jacket" class="contact" size="0.0016 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
-                                        <body name="cable_18" pos="0 -0.03 0">
-                                          <inertial pos="0 -0.015 0" mass="0.00066" diaginertia="7e-08 1e-08 7e-08"/>
-                                          <joint name="cable_bend_18" pos="0 0 0" type="ball" stiffness="0.1" range="0 0.9" armature="2e-07" damping="0.003"/>
-                                          <geom name="cable_18__Jacket" class="contact" size="0.0016 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
-                                          <body name="cable_19" pos="0 -0.03 0">
-                                            <inertial pos="0 -0.015 0" mass="0.00066" diaginertia="7e-08 1e-08 7e-08"/>
-                                            <joint name="cable_bend_19" pos="0 0 0" type="ball" stiffness="0.1" range="0 0.9" armature="2e-07" damping="0.003"/>
-                                            <geom name="cable_19__Jacket" class="contact" size="0.0016 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
-                                            <body name="cable_20" pos="0 -0.03 0">
-                                              <inertial pos="0 -0.015 0" mass="0.00066" diaginertia="7e-08 1e-08 7e-08"/>
-                                              <joint name="cable_bend_20" pos="0 0 0" type="ball" stiffness="0.1" range="0 0.9" armature="2e-07" damping="0.003"/>
-                                              <geom name="cable_20__Jacket" class="contact" size="0.0016 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
-                                              <body name="cable_21" pos="0 -0.03 0">
-                                                <inertial pos="0 -0.015 0" mass="0.00066" diaginertia="7e-08 1e-08 7e-08"/>
-                                                <joint name="cable_bend_21" pos="0 0 0" type="ball" stiffness="0.1" range="0 0.9" armature="2e-07" damping="0.003"/>
-                                                <geom name="cable_21__Jacket" class="contact" size="0.0016 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
-                                                <body name="cable_22" pos="0 -0.03 0">
-                                                  <inertial pos="0 -0.015 0" mass="0.00066" diaginertia="7e-08 1e-08 7e-08"/>
-                                                  <joint name="cable_bend_22" pos="0 0 0" type="ball" stiffness="0.1" range="0 0.9" armature="2e-07" damping="0.003"/>
-                                                  <geom name="cable_22__Jacket" class="contact" size="0.0016 0.015" pos="0 -0.015 0" quat="0.707107 -0.707107 0 0" type="capsule" contype="1" conaffinity="0" friction="0.6 0.003"/>
-                                                  <site name="cable_end" pos="0 -0.03 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
-                                                </body>
-                                              </body>
-                                            </body>
-                                          </body>
-                                        </body>
-                                      </body>
+                                      <site name="cable_end" pos="0 -0.03 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
                                     </body>
                                   </body>
                                 </body>
@@ -270,29 +249,24 @@
         </body>
       </body>
     </body>
-    <body name="driver" pos="-0.15 -0.118 0.04306">
-      <inertial pos="0 -0.1076 0" mass="0.062" diaginertia="9e-05 5e-06 9e-05"/>
-      <joint name="driver_free" type="free"/>
-      <geom name="driver__Socket_wall_0" class="contact" size="0.00234982 0.004 0.00109" pos="0 -0.004 0.00516" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Socket_wall_1" class="contact" size="0.00234982 0.004 0.00109" pos="0.00446869 -0.004 0.00258" quat="0.866025 0 0.5 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Socket_wall_2" class="contact" size="0.00234982 0.004 0.00109" pos="0.00446869 -0.004 -0.00258" quat="0.5 0 0.866025 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Socket_wall_4" class="contact" size="0.00234982 0.004 0.00109" pos="-0.00446869 -0.004 -0.00258" quat="-0.5 0 0.866025 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Socket_wall_5" class="contact" size="0.00234982 0.004 0.00109" pos="-0.00446869 -0.004 0.00258" quat="-0.866025 0 0.5 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Tube_wall_0" class="contact" size="0.0023094 0.025 0.001125" pos="0 -0.033 0.005125" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Tube_wall_1" class="contact" size="0.0023094 0.025 0.001125" pos="0.00443838 -0.033 0.0025625" quat="0.866025 0 0.5 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Tube_wall_2" class="contact" size="0.0023094 0.025 0.001125" pos="0.00443838 -0.033 -0.0025625" quat="0.5 0 0.866025 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Tube_wall_4" class="contact" size="0.0023094 0.025 0.001125" pos="-0.00443838 -0.033 -0.0025625" quat="-0.5 0 0.866025 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Tube_wall_5" class="contact" size="0.0023094 0.025 0.001125" pos="-0.00443838 -0.033 0.0025625" quat="-0.866025 0 0.5 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Socket_shoulder_0" class="contact" size="0.0016 0.0006 0.000385" pos="0 -0.0086 0.003685" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Socket_shoulder_1" class="contact" size="0.0016 0.0006 0.000385" pos="0.0031913 -0.0086 0.0018425" quat="0.866025 0 0.5 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Socket_shoulder_5" class="contact" size="0.0016 0.0006 0.000385" pos="-0.0031913 -0.0086 0.0018425" quat="-0.866025 0 0.5 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
-      <geom name="driver__Handle" class="contact" size="0.011 0.041 0.011" pos="0 -0.112 0" type="box" contype="1" conaffinity="3" friction="0.6 0.003"/>
-      <geom name="driver__Neck" class="contact" size="0.00725 0.005" pos="0 -0.063 0" quat="0.707107 -0.707107 0 0" type="cylinder" contype="1" conaffinity="3" friction="0.4 0.003"/>
-      <site name="driver_tip" pos="0 0 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
-      <body name="driver_grip" pos="0 -0.112 0">
+    <body name="wrench" pos="-0.07 -0.1 0.04005" quat="0.707107 0 0 -0.707107">
+      <inertial pos="0 -0.0972 0" mass="0.085" diaginertia="0.00013 4e-06 0.00013"/>
+      <joint name="wrench_free" type="free"/>
+      <geom name="wrench__Handle" class="contact" size="0.008 0.0615 0.008" pos="0 -0.0972 0" type="box" contype="1" conaffinity="3" friction="0.6 0.003"/>
+      <site name="wrench_handle_end" pos="0 -0.1597 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      <body name="wrench_grip" pos="0 -0.0972 0">
         <inertial pos="0 0 0" mass="0.002" diaginertia="1e-07 1e-07 1e-07"/>
-        <joint name="driver_grip_give" pos="0 0 0" axis="0 1 0" type="slide" stiffness="2500" range="-0.03 0.03" armature="0.02" damping="6"/>
-        <site name="driver_grip" pos="0 0 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+        <joint name="wrench_grip_give" pos="0 0 0" axis="0 1 0" type="slide" stiffness="2500" range="-0.03 0.03" armature="0.02" damping="6"/>
+        <site name="wrench_grip" pos="0 0 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+      </body>
+      <body name="wrench_head">
+        <inertial pos="0 -0.01 0" mass="0.008" diaginertia="6e-07 2e-07 7e-07"/>
+        <joint name="wrench_break" pos="0 0 0" axis="0 0 1" springref="-4.5" solreflimit="0.002" solimplimit="0.99 0.999 0.0001" stiffness="0.1" range="0 0.38" armature="0.002" damping="0.004"/>
+        <geom name="wrench_head__Prong_-1" class="contact" size="0.0012659 0.0039 0.0018" pos="-0.0053159 -0.0001 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+        <geom name="wrench_head__Prong_1" class="contact" size="0.0012659 0.0039 0.0018" pos="0.0053159 -0.0001 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+        <geom name="wrench_head__Throat" class="contact" size="0.0044 0.00125 0.0018" pos="0 -0.006 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+        <geom name="wrench_head__Neck" class="contact" size="0.003 0.0115 0.0018" pos="0 -0.0185 0" type="box" contype="1" conaffinity="3" condim="3" friction="0.3" solref="0.002" solimp="0.995 0.9995 5e-05"/>
+        <site name="wrench_jaw" pos="0 0 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
       </body>
     </body>
     <body name="hand_fixture" pos="0 0 0.5" mocap="true">
@@ -311,9 +285,9 @@
     <joint name="j_J2_screw" joint1="j_J2_angle" joint2="j_J2_travel" polycoef="0 8905.3 0 0 0" solref="0.002" solimp="0.999 0.9999 0.0001"/>
     <weld name="j_J1_weld" body1="j_J1" body2="sma_nut" anchor="0 0 0" relpose="0 0 0 0 0 0 0" torquescale="1" active="false" solref="0.002" solimp="0.999 0.9999 0.0001"/>
     <weld name="j_J2_weld" body1="j_J2" body2="sma_nut" anchor="0 0 0" relpose="0 0 0 0 0 0 0" torquescale="1" active="false" solref="0.002" solimp="0.999 0.9999 0.0001"/>
-    <connect name="cable_anchor" body1="cable_22" body2="base" anchor="0 -0.03 0" solref="0.004" solimp="0.95 0.99"/>
+    <connect name="cable_anchor" body1="cable_16" body2="base" anchor="0 -0.03 0" solref="0.004" solimp="0.95 0.99"/>
     <weld name="plug_fixture_weld" body1="hand_fixture" body2="sma_grip" anchor="0 0 0" relpose="0 0 0 0 0 0 0" torquescale="1" active="false" solref="0.004" solimp="0.99 0.999 0.0001"/>
-    <weld name="driver_fixture_weld" body1="hand_fixture" body2="driver_grip" anchor="0 0 0" relpose="0 0 0 0 0 0 0" torquescale="1" active="false" solref="0.004" solimp="0.99 0.999 0.0001"/>
+    <weld name="wrench_fixture_weld" body1="hand_fixture" body2="wrench_grip" anchor="0 0 0" relpose="0 0 0 0 0 0 0" torquescale="1" active="false" solref="0.004" solimp="0.99 0.999 0.0001"/>
   </equality>
 
   <tendon>
@@ -334,6 +308,7 @@
     <jointpos joint="j_J2_angle" name="j_J2_angle_position"/>
     <jointpos joint="sma_nut_spin" name="sma_nut_spin_position"/>
     <jointpos joint="sma_grip_give" name="sma_grip_give_position"/>
-    <jointpos joint="driver_grip_give" name="driver_grip_give_position"/>
+    <jointpos joint="wrench_grip_give" name="wrench_grip_give_position"/>
+    <jointpos joint="wrench_break" name="wrench_break_position"/>
   </sensor>
 </mujoco>

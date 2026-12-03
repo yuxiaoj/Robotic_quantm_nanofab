@@ -179,16 +179,16 @@
     "tip_site": "dropper_tip",
     "back_site": "dropper_tip_back",
     "needs": "tip_down",
-    "threshold_force_N": 0.8,
+    "threshold_force_N": 3.0,
     "nominal_drop_m3": 5e-08,
     "reservoir_m3": 7.5e-07,
-    "pad_stiffness_N_m": 750.0,
+    "pad_stiffness_N_m": 2000.0,
     "squeeze_sites": [
      "dropper_pad_left_centre",
      "dropper_pad_right_centre"
     ],
     "squeeze_on": "round silicone bulb",
-    "holding_force_N": 0.16000000000000003
+    "holding_force_N": 0.6000000000000001
    }
   ],
   "markers": [
@@ -346,9 +346,9 @@
    "kind": "position",
    "limits": null,
    "units": "m",
-   "kp": 3000.0,
+   "kp": 8000.0,
    "kv": 0.0,
-   "force": 10.0
+   "force": 20.0
   },
   {
    "name": "Dropper bulb squeeze right",
@@ -356,9 +356,9 @@
    "kind": "position",
    "limits": null,
    "units": "m",
-   "kp": 3000.0,
+   "kp": 8000.0,
    "kv": 0.0,
-   "force": 10.0
+   "force": 20.0
   }
  ],
  "identity": "Squeeze-to-dispense set: Eisco-style 500 mL LDPE wash bottle, Nalgene-style 15 mL LDPE eye-drop bottle in three softnesses, and a Uline S-26490-style glass dropper in a 2 oz amber Boston round bottle; no reference photographs",
@@ -485,7 +485,7 @@
   "dropper_pad_left_travel_drive",
   "dropper_pad_right_travel_drive"
  ],
- "size_bytes": 7723476,
+ "size_bytes": 7688100,
  "tasks": [
   {
    "id": "squeeze.eyedrop_place",
@@ -506,7 +506,7 @@
    "native": {
     "success": true,
     "failure": null,
-    "duration_s": 11.8
+    "duration_s": 11.84
    }
   },
   {

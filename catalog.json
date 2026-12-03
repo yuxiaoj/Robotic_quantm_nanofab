@@ -62,7 +62,7 @@
  "wafer": {
   "key": "wafer",
   "title": "150 mm wafer transfer \u00b7 cassettes, tweezers and vacuum wand",
-  "size_bytes": 9273272,
+  "size_bytes": 10439320,
   "tasks": [
    {
     "id": "wafer.tweezer_transfer",
@@ -83,7 +83,7 @@
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 20.78
+     "duration_s": 20.52
     }
    },
    {
@@ -103,7 +103,7 @@
  "squeeze": {
   "key": "squeeze",
   "title": "Squeeze bottles and droppers",
-  "size_bytes": 7723476,
+  "size_bytes": 7688100,
   "tasks": [
    {
     "id": "squeeze.eyedrop_place",
@@ -124,7 +124,7 @@
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 11.8
+     "duration_s": 11.84
     }
    },
    {
@@ -163,7 +163,7 @@
  "lid": {
   "key": "lid",
   "title": "March CS-1701 \u00b7 clamshell chamber lid",
-  "size_bytes": 8260364,
+  "size_bytes": 8260444,
   "tasks": [
    {
     "id": "lid.open",
@@ -173,7 +173,7 @@
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 3.3
+     "duration_s": 3.32
     }
    }
   ],
@@ -212,28 +212,28 @@
  "fridge": {
   "key": "fridge",
   "title": "Dilution refrigerator \u00b7 sample holder: screw and SMA line",
-  "size_bytes": 10826708,
+  "size_bytes": 10928308,
   "tasks": [
    {
     "id": "fridge.screw_mount",
-    "title": "Mount the missing screw of the sample box and tighten it",
-    "description": "Take the M3 screw from its rest on the tool table, put it in the empty hole of the sample box and turn it clockwise: it cannot be pushed in, it catches within one turn. Give it about two turns by hand and let go. Then take the 2.5 mm hexagon screwdriver, seat its tip in the socket of the head, drive the screw home (10 turns in all), tighten to between 0.35 and 0.80 N m, and put the screwdriver back on the table.",
+    "title": "Start the missing screw of the sample box by hand, then tighten it with the screwdriver",
+    "description": "Take the M3 screw from its rest on the tool shelf, put it in the empty hole of the sample box and turn it clockwise by hand: it cannot be pushed in, it catches within one turn. Give it one to two turns by hand, so that it holds, and let go (at least one full turn; do not tighten it by hand). Then take the 2.5 mm hexagon screwdriver, seat its tip in the socket of the head, drive the screw home (10 turns in all) and tighten it to about 0.5 N m: accepted from 0.35 to 0.80 N m, which is 50 to 115 degrees of turning after the head touches down. Tighter than 0.80 N m is over-torqued. Take the screwdriver off the screw.",
     "seconds": 110,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 36.34
+     "duration_s": 30.14
     }
    },
    {
     "id": "fridge.sma_connect",
-    "title": "Connect the hanging coax line to the named port",
-    "description": "Take the hanging plug by its coupling nut, hold it straight on the open port named in the task and turn the nut clockwise: it cannot be pushed on, it catches within one turn. Run it down about five turns until it seats and tighten it by hand to between 0.10 and 0.25 N m. Turn only the nut: the plug body and the line must not turn.",
-    "seconds": 50,
+    "title": "Connect the hanging coax line to the named port and tighten it with the torque wrench",
+    "description": "Take the hanging plug by its coupling nut, hold it straight on the open port named in the task and turn the nut clockwise: it cannot be pushed on, it catches within one turn. Run it down about five turns by hand until it seats (hand-tight, no more than 0.25 N m). Turn only the nut: the plug body and the line must not turn. Then take the 5/16 in torque wrench from the tool shelf, slide its jaw onto the nut from the front and turn clockwise (seen from above) until the handle gives way: that is 0.45 N m. Accepted final torque 0.30 to 0.60 N m; forcing the wrench past the end of its swing over-torques the nut. Take the wrench off the nut.",
+    "seconds": 110,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 12.4
+     "duration_s": 27.18
     }
    }
   ],
@@ -272,20 +272,20 @@
  "sma": {
   "key": "sma",
   "title": "SMA patch panel \u00b7 cable to connect",
-  "size_bytes": 7356728,
+  "size_bytes": 7357260,
   "tasks": [
    {
     "id": "sma.connect",
-    "title": "Connect the SMA cable to the named jack and tighten it with the nut driver",
-    "description": "Pick the plug up by its coupling nut, hold it straight against the open jack named in the task and turn the nut clockwise: it cannot be pushed on, it catches within one turn. Run it down about five turns by hand until it seats. Then take the slotted nut driver, lower it over the cable behind the plug, slide its socket onto the hexagon, tighten to between 0.30 and 0.60 N m, take the driver off and put it down. Turn only the nut: the plug body and cable must not turn.",
+    "title": "Connect the SMA cable to the named jack and tighten it with the torque wrench",
+    "description": "Pick the plug up by its coupling nut, hold it straight against the open jack named in the task and turn the nut clockwise: it cannot be pushed on, it catches within one turn. Run it down about five turns by hand until it seats (hand-tight, no more than 0.25 N m). Turn only the nut: the plug body and cable must not turn. Then take the 5/16 in torque wrench from the mat, slide its open jaw onto the hexagon of the nut from above (handle up) and turn clockwise, seen from the front, until the handle gives way: that is 0.45 N m. Accepted final torque 0.30 to 0.60 N m; forcing the wrench past the end of its swing over-torques the nut. Take the wrench off the nut.",
     "seconds": 90,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 34.76
+     "duration_s": 36.78
     }
    }
   ],
-  "identity": "SMA patch panel in a desktop rack: four Coaxicom 3118-1 style bulkhead jacks on a clear plate, two of them cabled, one loose cable and a slotted 5/16 in nut driver. Interface dimensions from MIL-STD-348B figure 310 and the Coaxicom 3118-1 outline drawing."
+  "identity": "SMA patch panel in a desktop rack: four Coaxicom 3118-1 style bulkhead jacks on a clear plate, two of them cabled, one loose cable and a 5/16 in break-over SMA torque wrench. Interface dimensions from MIL-STD-348B figure 310 and the Coaxicom 3118-1 outline drawing."
  }
 }

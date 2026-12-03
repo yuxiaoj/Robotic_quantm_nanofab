@@ -145,7 +145,7 @@
   "wand_button_travel_drive",
   "wand_suction"
  ],
- "size_bytes": 9273272,
+ "size_bytes": 10439320,
  "tasks": [
   {
    "id": "wafer.tweezer_transfer",
@@ -166,7 +166,7 @@
    "native": {
     "success": true,
     "failure": null,
-    "duration_s": 20.78
+    "duration_s": 20.52
    }
   },
   {

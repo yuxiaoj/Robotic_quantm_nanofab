@@ -1,6 +1,6 @@
 // Physics worker: MuJoCo WebAssembly runs here, off the page's rendering thread.
 import loadMuJoCo from './vendor/mujoco/mujoco.js';
-import { Lab } from './lab.js?v=12';
+import { Lab } from './lab.js?v=13';
 
 let mj, lab = null, paused = false, run = null, lastTick = 0, lastPost = 0, simSpent = 0, wallSpent = 0, speed = 1;
 const post = (type, data = {}, transfer = []) => postMessage({ type, ...data }, transfer);
@@ -58,7 +58,7 @@ async function handle(op, id, p) {
         post('status', { message: 'Starting MuJoCo WebAssembly…' });
         mj ??= await loadMuJoCo();
         const base = new URL(`./assets/${p.key}/`, import.meta.url);
-        const [xml, meta] = await Promise.all([fetchText(new URL('physics.xml?v=12', base)), fetchText(new URL('meta.json?v=12', base)).then(JSON.parse)]);
+        const [xml, meta] = await Promise.all([fetchText(new URL('physics.xml?v=13', base)), fetchText(new URL('meta.json?v=13', base)).then(JSON.parse)]);
         lab?.dispose(); lab = new Lab(mj, xml, meta); run = null; paused = !!p.paused; lastTick = performance.now();
         post('loaded', { reply: id, key: p.key, info: { bodies: lab.names.bodys, mocap: Array.from(lab.m.body_mocapid), drives: lab.drives, ranges: driveRanges(), cameras: lab.names.cams, rest: lab.rest, meta: lab.meta } });
         break;
@@ -67,7 +67,7 @@ async function handle(op, id, p) {
       case 'pause': paused = p.value ?? !paused; lastTick = performance.now(); publish({ reply: id }); break;
       case 'reset': run = null; lab.reset(); paused = false; lastTick = performance.now(); publish({ reply: id }); break;
       case 'baseline': {
-        const rec = JSON.parse(await fetchText(new URL(`./assets/${lab.key}/tasks/${p.task}.json?v=12`, import.meta.url)));
+        const rec = JSON.parse(await fetchText(new URL(`./assets/${lab.key}/tasks/${p.task}.json?v=13`, import.meta.url)));
         lab.applyInit(rec.init); run = { task: p.task, actions: rec.actions, k: 0, native: rec.native, native_poses: rec.native_poses, ref: 0, drift: 0, maxDrift: 0 };
         paused = !!p.paused; lastTick = performance.now(); publish({ reply: id }); break;
       }

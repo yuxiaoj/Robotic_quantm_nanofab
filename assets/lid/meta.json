@@ -5,10 +5,10 @@
  },
  "seal": {
   "joint": "lid_angle",
-  "breakaway_torque_N_m": 6.0,
+  "breakaway_torque_N_m": 3.76,
   "release_rad": 0.026179938779914945,
   "reseal_rad": 0.005235987755982988,
-  "description": "O-ring stiction: a closing torque of 6 N m with the lid shut, falling linearly to zero at 1.5 degrees. It returns when the lid is shut again (below 0.3 degrees)."
+  "description": "O-ring stiction: a closing torque of 3.76 N m with the lid shut, falling linearly to zero at 1.5 degrees. It returns when the lid is shut again (below 0.3 degrees)."
  },
  "opening": {
   "kind": "hinged_lid",
@@ -19,13 +19,19 @@
   "handle_site": "lid_handle",
   "lid_mass_kg": 5.0,
   "hinge_to_centre_m": 0.172,
-  "handle_arm_m": 0.34795976778932364,
+  "handle_arm_m": 0.35145554484173386,
   "closed_gravity_torque_N_m": 8.4366,
   "friction_N_m": 0.3,
-  "breakaway_torque_N_m": 14.736600000000001,
-  "breakaway_handle_force_N": 42.351447966600695,
-  "free_handle_force_N": 25.10807515335991,
-  "description": "Lift the lid by its handle. Cracking it open takes the most force: the O-ring seal adds 6 N m to the gravity torque (about 8.4 N m when closed), so roughly 15 N m in all. The seal lets go within 1.5 degrees; after that the lid lifts smoothly against gravity alone, which falls to zero near 81 degrees. Past that the lid falls back against its stop at 100 degrees and stays open."
+  "balance_spring_closed_N_m": 5.7,
+  "balance_spring_relaxed_rad": 1.5707963267948966,
+  "breakaway_torque_N_m": 6.7966,
+  "breakaway_handle_force_N": 19.33843440444401,
+  "free_handle_force_N": 8.64006855082463,
+  "handle_lift_N": {
+   "straight_up_to_break_seal": 20.0,
+   "largest_to_keep_lifting": 10.0
+  },
+  "description": "Lift the lid by its handle. A counterbalance spring on the hinge carries most of the lid's weight: of the 8.4 N m of gravity torque with the lid shut it takes 5.7 N m, and it relaxes linearly to nothing with the lid vertical. Cracking the lid open takes the most force: the O-ring seal adds 3.76 N m, so 6.8 N m in all, which is 20 N straight up at the handle. The seal lets go within 1.5 degrees; after that the lid lifts with at most 10 N at the handle (largest near 15 to 20 degrees), less and less up to the balance point near 80 degrees. Past that the lid falls back against its stop at 100 degrees and stays open."
  },
  "controls": [
   {
@@ -73,7 +79,7 @@
  "actuator_names": [
   "lid_angle_drive"
  ],
- "size_bytes": 8260364,
+ "size_bytes": 8260444,
  "tasks": [
   {
    "id": "lid.open",
@@ -83,7 +89,7 @@
    "native": {
     "success": true,
     "failure": null,
-    "duration_s": 3.3
+    "duration_s": 3.32
    }
   }
  ]
