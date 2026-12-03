@@ -66,7 +66,7 @@ class Arm {
     this.control=s?sim.joints[s.joint].qposadr[0]+(s.component||0):null;
     this.allowedPads=new Set((sim.spec.allowed||s?.allowed||[]).map(n=>sim.geoms[n].id));
     this.setTarget(home(spec,seed,sim.spec.jitter,this.dof));
-    this.home=this.target.slice(0,this.n);this.setpoint=this.target.slice();
+    this.home=this.target.slice(0,this.n);this.setpoint=this.target.slice();this.commandRate=null;
     this.arm.forEach(({q},i)=>{sim.d.qpos[q]=this.target[i];});
     this.engaged=false;this.mask=this.hold=0;
     this.loads=[0,0];this.lastContact=null;this.contactTravel=0;
@@ -225,9 +225,19 @@ export class ArmPhysics extends Simulation {
   beforeStep(){
     super.beforeStep();
     const {ctrl,qfrc_bias,qfrc_gravcomp}=this.d;
+    for(const r of this.robots){
+      r.smooth=r.dof>=7;if(!r.smooth)continue;
+      const W=4.0,A=4.0,dt=this.opt.timestep;
+      const rate=r.commandRate??=new Float64Array(7),acc=new Float64Array(7);let peak=1e-12,over=1e-12;
+      for(let i=0;i<7;i++){acc[i]=W*W*(r.target[i]-r.setpoint[i])-2*W*rate[i];peak=Math.max(peak,Math.abs(acc[i]));}
+      const ka=Math.min(1,A/peak);
+      for(let i=0;i<7;i++){rate[i]+=acc[i]*ka*dt;over=Math.max(over,Math.abs(rate[i])/r.arm[i].rate);}
+      const kv=Math.min(1,1/over);
+      for(let i=0;i<7;i++){rate[i]*=kv;r.setpoint[i]+=rate[i]*dt;}
+    }
     for(const r of this.robots)for(let i=0;i<r.arm.length;i++){
       const {v,drive,kp,rate}=r.arm[i],max=rate*this.opt.timestep;
-      r.setpoint[i]+=clamp(r.target[i]-r.setpoint[i],-max,max);
+      if(!(r.smooth&&i<7))r.setpoint[i]+=clamp(r.target[i]-r.setpoint[i],-max,max);
       if(drive==null)continue;
       let bias=qfrc_bias[v]-qfrc_gravcomp[v];
       if(r.follower&&i>=r.dof)bias+=qfrc_bias[r.follower.v]-qfrc_gravcomp[r.follower.v];
