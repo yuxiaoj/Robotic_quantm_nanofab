@@ -212,7 +212,7 @@
  "fridge": {
   "key": "fridge",
   "title": "Dilution refrigerator \u00b7 sample holder: screw and SMA line",
-  "size_bytes": 10928308,
+  "size_bytes": 15397824,
   "tasks": [
    {
     "id": "fridge.screw_mount",
@@ -222,7 +222,7 @@
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 30.14
+     "duration_s": 28.88
     }
    },
    {
@@ -233,11 +233,11 @@
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 27.18
+     "duration_s": 26.52
     }
    }
   ],
-  "identity": "Lower section of a dilution refrigerator opened for service (proportions of a Bluefors LD: mixing-chamber flange 294 mm, still flange 303 mm published; the rest scaled from the maker's LDsl presentation model), with a breadboard sample holder after the Quantum Microwave QMC-CRYOBRD datasheet. SMA parts to MIL-STD-348B and the Coaxicom 3118-1 outline; M3 socket head cap screws to ISO 4762."
+  "identity": "Insert of a dilution refrigerator opened for service, from the room-temperature flange down to the mixing-chamber flange (proportions of a Bluefors LD: mixing-chamber flange 294 mm, still flange 303 mm, 4 K flange 330 mm published; the rest scaled from the maker's LDsl presentation model or estimated), with a breadboard sample holder after the Quantum Microwave QMC-CRYOBRD datasheet. SMA parts to MIL-STD-348B and the Coaxicom 3118-1 outline; M3 socket head cap screws to ISO 4762."
  },
  "lockin": {
   "key": "lockin",

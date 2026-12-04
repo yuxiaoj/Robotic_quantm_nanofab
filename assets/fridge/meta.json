@@ -1,6 +1,6 @@
 {
  "title": "Dilution refrigerator \u00b7 sample holder: screw and SMA line",
- "deck_height_m": 0.99,
+ "deck_height_m": 1.013,
  "fixture": {
   "body": "screw_grip",
   "mocap": "hand_fixture",
@@ -40,19 +40,19 @@
    [
     -0.6,
     -0.8,
-    0.6
+    0.7
    ],
    [
     0.7,
     0.3,
-    1.75
+    1.9
    ]
   ],
   "refusal": "Move the fixture to the head of the loose screw, the middle of the screwdriver handle, the coupling nut of the hanging plug, or the middle of the wrench handle before gripping",
   "description": "Invisible bench fixture standing in for a hand. It grips the loose screw by its head, the screwdriver or the torque wrench by the middle of its handle, or the hanging plug by its coupling nut, when commanded within 3 mm of that grip point. Push and pull pass through a spring of 2.5 N/mm along the tool axis (the give of a hand); turning and sideways motion are rigid. Disable fixtures to use a robot."
  },
  "controls": [],
- "identity": "Lower section of a dilution refrigerator opened for service (proportions of a Bluefors LD: mixing-chamber flange 294 mm, still flange 303 mm published; the rest scaled from the maker's LDsl presentation model), with a breadboard sample holder after the Quantum Microwave QMC-CRYOBRD datasheet. SMA parts to MIL-STD-348B and the Coaxicom 3118-1 outline; M3 socket head cap screws to ISO 4762.",
+ "identity": "Insert of a dilution refrigerator opened for service, from the room-temperature flange down to the mixing-chamber flange (proportions of a Bluefors LD: mixing-chamber flange 294 mm, still flange 303 mm, 4 K flange 330 mm published; the rest scaled from the maker's LDsl presentation model or estimated), with a breadboard sample holder after the Quantum Microwave QMC-CRYOBRD datasheet. SMA parts to MIL-STD-348B and the Coaxicom 3118-1 outline; M3 socket head cap screws to ISO 4762.",
  "threads": [
   {
    "name": "screw",
@@ -78,20 +78,20 @@
    "nut": "sma_nut",
    "followers": [
     {
+     "name": "A1",
+     "body": "p_A1",
+     "joint": "p_A1_angle",
+     "weld": "p_A1_weld",
+     "start_phase_rad": 0.0,
+     "hold_tendon": "p_A1_body_hold"
+    },
+    {
      "name": "A2",
      "body": "p_A2",
      "joint": "p_A2_angle",
      "weld": "p_A2_weld",
      "start_phase_rad": 0.0,
      "hold_tendon": "p_A2_body_hold"
-    },
-    {
-     "name": "A3",
-     "body": "p_A3",
-     "joint": "p_A3_angle",
-     "weld": "p_A3_weld",
-     "start_phase_rad": 0.0,
-     "hold_tendon": "p_A3_body_hold"
     }
    ],
    "body_hold_N_m": [
@@ -157,7 +157,7 @@
    0
   ],
   "seat_plane_y_m": -0.0055,
-  "table_height_m": 0.99,
+  "table_height_m": 1.013,
   "wiring_geoms": [
    "base__Cabled",
    "base__Sample_lines"
@@ -180,6 +180,15 @@
   "plug_joint": "sma_plug_free",
   "jacks": [
    {
+    "name": "A1",
+    "site": "jack_A1",
+    "angle_joint": "p_A1_angle",
+    "travel_joint": "p_A1_travel",
+    "seat": "p_A1__Seat",
+    "follower": "p_A1",
+    "label": "port A1"
+   },
+   {
     "name": "A2",
     "site": "jack_A2",
     "angle_joint": "p_A2_angle",
@@ -187,15 +196,6 @@
     "seat": "p_A2__Seat",
     "follower": "p_A2",
     "label": "port A2"
-   },
-   {
-    "name": "A3",
-    "site": "jack_A3",
-    "angle_joint": "p_A3_angle",
-    "travel_joint": "p_A3_travel",
-    "seat": "p_A3__Seat",
-    "follower": "p_A3",
-    "label": "port A3"
    }
   ],
   "mating_axis": [
@@ -258,10 +258,12 @@
    "line_bend_19",
    "line_bend_20",
    "line_bend_21",
-   "line_bend_22"
+   "line_bend_22",
+   "line_bend_23",
+   "line_bend_24"
   ],
   "cable_max_bend_rad": 0.9,
-  "cable_rest_bend_rad": 0.2792526803190927,
+  "cable_rest_bend_rad": 0.24434609527920614,
   "pitch_m": 0.0007055555555555555,
   "travel_per_rad_m": 0.00011229265429261504,
   "seat_travel_m": 0.0035,
@@ -277,30 +279,17 @@
    "base__Cabled",
    "base__Capped_port"
   ],
-  "description": "Ports A1-A4 are the front row of SMA feedthroughs on the feedthrough flange of the sample holder. A1 and A4 are cabled; A2 and A3 are open. One coax line hangs from the mixing-chamber flange with its plug free above them. The plug cannot be pushed on: its nut stops on the first thread. Held there in line with the port and turned clockwise, it catches within one turn and then advances 0.7056 mm per turn; after 3.5 mm (5 turns) it seats and the torque rises. Fingers bring it to hand-tight. The final torque is put on with the 5/16 in break-over torque wrench from the tool shelf: slid onto the nut from the front, turned clockwise (seen from above) until its handle gives way at 0.45 N m, and taken off."
+  "description": "A1 (left) and A2 (right) are the two open SMA feedthroughs at the front edge of the feedthrough flange of the sample holder, 32 mm apart. Two ports at the back (C1 and C5) are cabled, the rest capped. One coax line hangs from the mixing-chamber flange with its plug free above them. The plug cannot be pushed on: its nut stops on the first thread. Held there in line with the port and turned clockwise, it catches within one turn and then advances 0.7056 mm per turn; after 3.5 mm (5 turns) it seats and the torque rises. Fingers bring it to hand-tight. The final torque is put on with the 5/16 in break-over torque wrench from the tool shelf: slid onto the nut from the front, turned clockwise (seen from above) until its handle gives way at 0.45 N m, and taken off."
  },
  "key": "fridge",
- "overview": {
-  "position": [
-   -0.95,
-   -2.0,
-   1.72
-  ],
-  "target": [
-   0.1,
-   -0.06,
-   1.3
-  ],
-  "scale": 0.98
- },
  "multiccd": true,
  "drives": {},
  "joint_ranges": {
-  "p_A2_travel": [
+  "p_A1_travel": [
    -0.0003,
    0.0042
   ],
-  "p_A3_travel": [
+  "p_A2_travel": [
    -0.0003,
    0.0042
   ],
@@ -412,6 +401,14 @@
    0.0,
    0.9
   ],
+  "line_bend_23": [
+   0.0,
+   0.9
+  ],
+  "line_bend_24": [
+   0.0,
+   0.9
+  ],
   "screw_grip_give": [
    -0.012,
    0.012
@@ -431,7 +428,7 @@
  },
  "actuator_ctrlrange": {},
  "actuator_names": [],
- "size_bytes": 10928308,
+ "size_bytes": 15397824,
  "tasks": [
   {
    "id": "fridge.screw_mount",
@@ -441,7 +438,7 @@
    "native": {
     "success": true,
     "failure": null,
-    "duration_s": 30.14
+    "duration_s": 28.88
    }
   },
   {
@@ -452,7 +449,7 @@
    "native": {
     "success": true,
     "failure": null,
-    "duration_s": 27.18
+    "duration_s": 26.52
    }
   }
  ]
