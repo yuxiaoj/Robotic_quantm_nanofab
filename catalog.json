@@ -1,9 +1,9 @@
 {
  "mla": {
   "key": "mla",
-  "identity": "Maskless aligner · sliding window & XY wafer stage",
+  "identity": "Maskless aligner · write head, vacuum chuck & interlocked window",
   "title": "Heidelberg MLA150",
-  "summary": "Maskless aligner · sliding window & XY wafer stage",
+  "summary": "Maskless aligner · write head, vacuum chuck & interlocked window",
   "hero": "loading_bay",
   "floor": -0.0001,
   "views": [
@@ -46,6 +46,20 @@
      0.05206640064716339,
      -1.249462604522705,
      1.3491873741149902
+    ],
+    "vfov": 28.072486935852957
+   },
+   {
+    "name": "write_head",
+    "target": [
+     -0.015,
+     -0.21,
+     1.011
+    ],
+    "eye": [
+     0.12519149482250214,
+     -0.9379172921180725,
+     0.9786480069160461
     ],
     "vfov": 28.072486935852957
    },
@@ -123,43 +137,77 @@
     "width": 2592,
     "height": 2160
    },
+   "write_head": {
+    "view": "write_head",
+    "width": 2592,
+    "height": 2160
+   },
    "stage_positioned": {
     "view": "loading_bay",
     "task": "mla.position",
-    "time_s": 5.32,
+    "time_s": 5.36,
     "width": 2592,
     "height": 2160
    },
    "window_raised": {
     "view": "overview",
     "task": "mla.position",
-    "time_s": 5.32,
+    "time_s": 5.36,
+    "width": 2592,
+    "height": 2160
+   },
+   "chip_held": {
+    "view": "chuck",
+    "task": "mla.vacuum",
+    "time_s": 3.44,
     "width": 2592,
     "height": 2160
    }
   },
-  "size_bytes": 2056344,
+  "size_bytes": 2348880,
   "tasks": [
    {
     "id": "mla.position",
-    "title": "Center the wafer under the objective",
-    "description": "Close the window and move both axes to 150 mm. Keep the wafer seated.",
-    "seconds": 10,
+    "title": "Move the empty chuck under the write head",
+    "description": "Press WINDOW. The sash rises before the XY stage moves to the write position.",
+    "seconds": 15,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 5.32
+     "duration_s": 5.36
     }
    },
    {
     "id": "mla.access",
     "title": "Return to the loading position",
-    "description": "Park both axes at zero, then lower the window.",
-    "seconds": 10,
+    "description": "Press WINDOW. Both axes park before the window lowers.",
+    "seconds": 15,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 5.4
+     "duration_s": 5.44
+    }
+   },
+   {
+    "id": "mla.vacuum",
+    "title": "Seat and hold a chip",
+    "description": "Move the sample from the loading pad onto the port. Press VACUUM to hold it. Press again to release.",
+    "seconds": 15,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 3.44
+    }
+   },
+   {
+    "id": "mla.stop",
+    "title": "Stop the window and reset",
+    "description": "Turn off the bay light. Start the window, press the emergency stop during travel, then twist to reset.",
+    "seconds": 15,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 2.58
     }
    }
   ],
@@ -181,26 +229,26 @@
     "evidence": "Chapter 4.3. Front window and stage interlock."
    }
   ],
-  "estimates": "Window pocket, travel, chuck layout, stage strokes and moving masses estimated. Friction carries the free wafer. The bench runtime locks the XY axes with the window open. Optical exposure and vacuum pressure are outside the model."
+  "estimates": "Window pocket, travel, chuck layout, stage strokes and moving masses estimated. The empty platen has a 3 mm port. A seated part covering it receives a normal load from up to 60 kPa gauge suction. Switch springs, pressure response and stop behavior are simulated. The write head follows the photographed aperture housing."
  },
  "etcher_2": {
   "key": "etcher_2",
-  "identity": "XeF₂ etcher · retractable hood & clear chamber lid",
+  "identity": "XeF₂ etcher · pump, lift lid & swinging microscope",
   "title": "XACTIX XETCH X3",
-  "summary": "XeF₂ etcher · retractable hood & clear chamber lid",
+  "summary": "XeF₂ etcher · pump, lift lid & swinging microscope",
   "hero": "lid_open",
   "floor": -0.0001,
   "views": [
    {
     "name": "overview",
     "target": [
-     0.11504007080231392,
-     -0.0011080250817618528,
-     0.8719949119860819
+     0.08167720400043799,
+     -0.010432145146982357,
+     0.8719949131570016
     ],
     "eye": [
-     1.2258327007293701,
-     -3.9756627082824707,
+     1.192469835281372,
+     -3.9849867820739746,
      1.9046849012374878
     ],
     "vfov": 28.072486935852957
@@ -216,6 +264,20 @@
      0.4774596393108368,
      -1.3147484064102173,
      1.7231136560440063
+    ],
+    "vfov": 28.072486935852957
+   },
+   {
+    "name": "pressure_panel",
+    "target": [
+     0.279,
+     -0.141,
+     1.105
+    ],
+    "eye": [
+     0.3426554799079895,
+     -0.39314180612564087,
+     1.5423212051391602
     ],
     "vfov": 28.072486935852957
    },
@@ -264,14 +326,14 @@
    {
     "name": "optics",
     "target": [
-     -0.385,
-     -0.1,
-     1.295
+     -0.37,
+     -0.19,
+     1.28
     ],
     "eye": [
-     -0.7104949951171875,
-     -0.7674707174301147,
-     1.4886488914489746
+     -0.8480637073516846,
+     -1.0295264720916748,
+     1.5715022087097168
     ],
     "vfov": 28.072486935852957
    }
@@ -302,8 +364,20 @@
     "width": 2592,
     "height": 2160
    },
+   "pressure_panel": {
+    "view": "pressure_panel",
+    "width": 2592,
+    "height": 2160
+   },
    "seat": {
     "view": "seat",
+    "width": 2592,
+    "height": 2160
+   },
+   "inspection": {
+    "view": "access",
+    "task": "etcher_2.inspect",
+    "time_s": 7.9,
     "width": 2592,
     "height": 2160
    },
@@ -329,13 +403,13 @@
     "height": 2160
    }
   },
-  "size_bytes": 1980200,
+  "size_bytes": 2117888,
   "tasks": [
    {
     "id": "etcher_2.open",
     "title": "Open the vented chamber",
     "description": "Retract the hood and lift the transparent lid to the rear stop.",
-    "seconds": 10,
+    "seconds": 15,
     "native": {
      "success": true,
      "failure": null,
@@ -346,11 +420,33 @@
     "id": "etcher_2.close",
     "title": "Seat the lid and return the hood",
     "description": "Lower the lid onto the rim, then slide the hood forward.",
-    "seconds": 10,
+    "seconds": 15,
     "native": {
      "success": true,
      "failure": null,
      "duration_s": 4.36
+    }
+   },
+   {
+    "id": "etcher_2.inspect",
+    "title": "Align and focus the microscope",
+    "description": "Retract the hood, lift the lid, then swing the microscope over the sample and focus the test pattern.",
+    "seconds": 15,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 7.9
+    }
+   },
+   {
+    "id": "etcher_2.pump",
+    "title": "Pump down and vent",
+    "description": "Press the side switch with the lid seated. Below 5 kPa press again and wait for atmospheric pressure.",
+    "seconds": 15,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 7.2
     }
    }
   ],
@@ -373,13 +469,13 @@
     "evidence": "Chapter 7.11. XETCH loading cover."
    }
   ],
-  "estimates": "Frame footprint and monitor height rounded from the scanned X3 elevation. Accessories extend beyond the frame. Hood travel, pivot, mass and chamber dimensions are estimates. This is a vented load station with dry contacts."
+  "estimates": "Frame footprint and monitor height rounded from the scanned X3 elevation. Accessories extend beyond the frame. Hood travel, pivot, mass and chamber dimensions are estimates. The boom, seal resistance, pressure cycle and 5× synthetic inspection field are simulated. Pressure gates lid access."
  },
  "sink_1": {
   "key": "sink_1",
-  "identity": "Stainless wet bench · covered baths & rinse basin",
+  "identity": "Lift-off baths · DI water, nitrogen & hotplate",
   "title": "Sink 1 · WAFAB MSINK1",
-  "summary": "Stainless wet bench · covered baths & rinse basin",
+  "summary": "Lift-off baths · DI water, nitrogen & hotplate",
   "hero": "bath_open",
   "floor": -0.0001,
   "views": [
@@ -428,14 +524,42 @@
    {
     "name": "rinse",
     "target": [
-     0.51,
+     0.359,
      0.0,
      1.06
     ],
     "eye": [
-     0.8382059931755066,
-     -1.0246433019638062,
-     1.3001508712768555
+     0.6872060298919678,
+     -1.0246434211730957,
+     1.300150752067566
+    ],
+    "vfov": 28.072486935852957
+   },
+   {
+    "name": "nozzles",
+    "target": [
+     0.359,
+     -0.223,
+     1.04
+    ],
+    "eye": [
+     0.9095972776412964,
+     -1.4944714307785034,
+     1.5090272426605225
+    ],
+    "vfov": 28.072486935852957
+   },
+   {
+    "name": "hood_plate",
+    "target": [
+     0.998,
+     -0.29,
+     0.986
+    ],
+    "eye": [
+     0.7887057065963745,
+     -1.1673446893692017,
+     1.2967702150344849
     ],
     "vfov": 28.072486935852957
    },
@@ -489,6 +613,16 @@
     "width": 2592,
     "height": 2160
    },
+   "hood_plate": {
+    "view": "hood_plate",
+    "width": 2592,
+    "height": 2160
+   },
+   "nozzles": {
+    "view": "nozzles",
+    "width": 2592,
+    "height": 2160
+   },
    "rinse": {
     "view": "rinse",
     "width": 2592,
@@ -509,33 +643,55 @@
    "bath_open": {
     "view": "baths",
     "task": "sink_1.uncover",
-    "time_s": 2.1,
+    "time_s": 3.32,
     "width": 2592,
     "height": 2160
    }
   },
-  "size_bytes": 2421372,
+  "size_bytes": 2759564,
   "tasks": [
    {
     "id": "sink_1.uncover",
-    "title": "Uncover the short-soak tank",
-    "description": "Raise the short-soak lid to its stop. Keep the other covers closed.",
-    "seconds": 10,
+    "title": "Lift the short-soak cover onto the rest",
+    "description": "Lift the whole lid by the handle, carry it right and release it on the marked rest.",
+    "seconds": 15,
     "native": {
      "success": true,
      "failure": null,
-     "duration_s": 2.1
+     "duration_s": 3.32
     }
    },
    {
     "id": "sink_1.swivel",
     "title": "Position the rinse spout",
     "description": "Swing the spout 35° to the right over the basin.",
-    "seconds": 10,
+    "seconds": 15,
     "native": {
      "success": true,
      "failure": null,
      "duration_s": 0.96
+    }
+   },
+   {
+    "id": "sink_1.water",
+    "title": "DI water over the basin",
+    "description": "Lift the nozzle clear of its dock, aim into the basin and squeeze the trigger.",
+    "seconds": 15,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 2.36
+    }
+   },
+   {
+    "id": "sink_1.gas",
+    "title": "Nitrogen over the basin",
+    "description": "Lift the nozzle clear of its dock, aim into the basin and squeeze the trigger.",
+    "seconds": 15,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 2.36
     }
    }
   ],
@@ -554,16 +710,16 @@
    },
    {
     "url": "https://nanofab.utah.edu/assets/svn/__svn__/equipment/staff/benches-and-hoods/wet-benches/wafab-sn-14821-general/Manuals/14821-Operation+Manual/14821-Operation+Manual.pdf",
-    "evidence": "14821 manual, p. 2. Comparable 96-inch WAFAB front-access bench."
+    "evidence": "WAFAB 14821 manual, pp. 2, 12–13. 96-inch frame, DI at 45 psi and N₂ at 40–60 psig."
    }
   ],
-  "estimates": "Custom Berkeley cabinet dimensions are estimated. Width uses a 96-inch WAFAB reference at Utah. Depth, deck height, cutouts, pivots and loads follow photo proportions. Dry mechanical model with stationary controls on the head case."
+  "estimates": "Custom Berkeley cabinet dimensions are estimated. Width uses a 96-inch WAFAB reference at Utah. Depth, deck height, cutouts, pivots and loads follow photo proportions. Simplified tank layout and one heated plate per hood. DI water uses 170 kPa at 1.8 mm and N₂ uses 105 kPa at 1.25 mm after assumed pressure losses. Jets model momentum and drainage. No pooling or chemistry."
  },
  "sink_2": {
   "key": "sink_2",
-  "identity": "General-purpose wet bench · rinse spout & waste funnels",
+  "identity": "Waste funnels · DI water, nitrogen & hotplate",
   "title": "Sink 2 · WAFAB MSINK18",
-  "summary": "General-purpose wet bench · rinse spout & waste funnels",
+  "summary": "Waste funnels · DI water, nitrogen & hotplate",
   "hero": "funnel_open",
   "floor": -0.0001,
   "views": [
@@ -624,6 +780,34 @@
     "vfov": 28.072486935852957
    },
    {
+    "name": "nozzles",
+    "target": [
+     0.0,
+     -0.223,
+     1.04
+    ],
+    "eye": [
+     0.5505973100662231,
+     -1.4944714307785034,
+     1.5090272426605225
+    ],
+    "vfov": 28.072486935852957
+   },
+   {
+    "name": "hood_plate",
+    "target": [
+     -0.792,
+     -0.08,
+     0.986
+    ],
+    "eye": [
+     -0.6420600414276123,
+     -0.9866134524345398,
+     1.2422926425933838
+    ],
+    "vfov": 28.072486935852957
+   },
+   {
     "name": "head_case",
     "target": [
      0.0,
@@ -673,6 +857,16 @@
     "width": 2592,
     "height": 2160
    },
+   "hood_plate": {
+    "view": "hood_plate",
+    "width": 2592,
+    "height": 2160
+   },
+   "nozzles": {
+    "view": "nozzles",
+    "width": 2592,
+    "height": 2160
+   },
    "rinse": {
     "view": "rinse",
     "width": 2592,
@@ -698,13 +892,13 @@
     "height": 2160
    }
   },
-  "size_bytes": 2225084,
+  "size_bytes": 2970756,
   "tasks": [
    {
     "id": "sink_2.open",
     "title": "Raise the left funnel lid",
-    "description": "Open the left cap fully and keep the right one seated.",
-    "seconds": 10,
+    "description": "Open the left waste cap fully and keep the right one seated.",
+    "seconds": 15,
     "native": {
      "success": true,
      "failure": null,
@@ -715,11 +909,33 @@
     "id": "sink_2.swivel",
     "title": "Position the rinse spout",
     "description": "Swing the spout 35° to the right over the basin.",
-    "seconds": 10,
+    "seconds": 15,
     "native": {
      "success": true,
      "failure": null,
      "duration_s": 0.96
+    }
+   },
+   {
+    "id": "sink_2.water",
+    "title": "DI water over the basin",
+    "description": "Lift the nozzle clear of its dock, aim into the basin and squeeze the trigger.",
+    "seconds": 15,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 2.36
+    }
+   },
+   {
+    "id": "sink_2.gas",
+    "title": "Nitrogen over the basin",
+    "description": "Lift the nozzle clear of its dock, aim into the basin and squeeze the trigger.",
+    "seconds": 15,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 2.36
     }
    }
   ],
@@ -738,30 +954,30 @@
    },
    {
     "url": "https://nanofab.utah.edu/assets/svn/__svn__/equipment/staff/benches-and-hoods/wet-benches/wafab-sn-14821-general/Manuals/14821-Operation+Manual/14821-Operation+Manual.pdf",
-    "evidence": "14821 manual, p. 2. Comparable 96-inch WAFAB front-access bench."
+    "evidence": "WAFAB 14821 manual, pp. 2, 12–13. 96-inch frame, DI at 45 psi and N₂ at 40–60 psig."
    }
   ],
-  "estimates": "Custom Berkeley cabinet dimensions are estimated. Width uses a 96-inch WAFAB reference at Utah. Depth, deck height, cutouts, pivots and loads follow photo proportions. Dry mechanical model with stationary controls on the head case."
+  "estimates": "Custom Berkeley cabinet dimensions are estimated. Width uses a 96-inch WAFAB reference at Utah. Depth, deck height, cutouts, pivots and loads follow photo proportions. Simplified tank layout and one heated plate per hood. DI water uses 170 kPa at 1.8 mm and N₂ uses 105 kPa at 1.25 mm after assumed pressure losses. Jets model momentum and drainage. No pooling or chemistry."
  },
  "multi_hotplate": {
   "key": "multi_hotplate",
-  "identity": "Ceramic surfaces · individual temperature controls",
-  "title": "Six digital hotplates",
-  "summary": "Ceramic surfaces · individual temperature controls",
+  "identity": "Independent dials · sliding sample pickup stage",
+  "title": "Four digital hotplates",
+  "summary": "Independent dials · sliding sample pickup stage",
   "hero": "all_controls",
   "floor": -0.0001,
   "views": [
    {
     "name": "overview",
     "target": [
-     -0.04842411999600682,
-     -0.058987144493346376,
-     0.08260957066710625
+     -0.04843189799146238,
+     -0.05894529147477353,
+     0.08269392812861683
     ],
     "eye": [
-     0.3020876944065094,
-     -1.9450740814208984,
-     1.0506888628005981
+     0.3020799160003662,
+     -1.9450322389602661,
+     1.0507732629776
     ],
     "vfov": 28.072486935852957
    },
@@ -810,28 +1026,28 @@
    {
     "name": "dial",
     "target": [
-     0.0,
+     -0.046,
      -0.37,
      0.127
     ],
     "eye": [
-     0.09953855723142624,
-     -0.7862521409988403,
-     0.3423652648925781
+     0.048325423151254654,
+     -0.7872086763381958,
+     0.3428601622581482
     ],
     "vfov": 28.072486935852957
    },
    {
-    "name": "ceramic",
+    "name": "pickup",
     "target": [
-     0.3,
-     -0.195,
-     0.135
+     0.269,
+     -0.205,
+     0.141
     ],
     "eye": [
-     0.730292558670044,
-     -0.7832906246185303,
-     0.5888241529464722
+     0.601070761680603,
+     -0.8830223083496094,
+     0.8232934474945068
     ],
     "vfov": 28.072486935852957
    }
@@ -847,11 +1063,6 @@
     "width": 2592,
     "height": 2160
    },
-   "ceramic": {
-    "view": "ceramic",
-    "width": 2592,
-    "height": 2160
-   },
    "dial": {
     "view": "dial",
     "width": 2592,
@@ -862,12 +1073,17 @@
     "width": 2592,
     "height": 2160
    },
+   "pickup": {
+    "view": "pickup",
+    "width": 2592,
+    "height": 2160
+   },
    "upper_row": {
     "view": "upper_row",
     "width": 2592,
     "height": 2160
    },
-   "plate_5_set": {
+   "plate_4_set": {
     "view": "dial",
     "task": "multi_hotplate.adjust",
     "time_s": 1.12,
@@ -880,15 +1096,22 @@
     "time_s": 0.94,
     "width": 2592,
     "height": 2160
+   },
+   "chip_lifted": {
+    "view": "pickup",
+    "task": "multi_hotplate.pickup",
+    "time_s": 3.6,
+    "width": 2592,
+    "height": 2160
    }
   },
-  "size_bytes": 2957400,
+  "size_bytes": 1753272,
   "tasks": [
    {
     "id": "multi_hotplate.adjust",
-    "title": "Set plate 5 to 120 °C",
-    "description": "Set the lower center plate to 120 °C and leave the other five off.",
-    "seconds": 10,
+    "title": "Set plate 4 to 120 °C",
+    "description": "Turn the front right dial to 120 °C. Keep the other plates off.",
+    "seconds": 15,
     "native": {
      "success": true,
      "failure": null,
@@ -897,13 +1120,24 @@
    },
    {
     "id": "multi_hotplate.pair",
-    "title": "Set plates 4 and 6",
-    "description": "Set plate 4 to 96 °C and plate 6 to 100 °C. Leave the other plates off.",
-    "seconds": 10,
+    "title": "Set plates 3 and 4",
+    "description": "Set plate 3 to 96 °C and plate 4 to 100 °C.",
+    "seconds": 15,
     "native": {
      "success": true,
      "failure": null,
      "duration_s": 0.94
+    }
+   },
+   {
+    "id": "multi_hotplate.pickup",
+    "title": "Slide and pick up the chip",
+    "description": "Slide the stage to the right stop and lift the chip clear of the rails.",
+    "seconds": 15,
+    "native": {
+     "success": true,
+     "failure": null,
+     "duration_s": 3.6
     }
    }
   ],
@@ -934,7 +1168,7 @@
     "evidence": "Isotemp family, p. 5. Medium and large plate sizes."
    }
   ],
-  "estimates": "Representative catalog sizes. The six plates use a common numbered fascia and a stepped rack for visibility. Dial travel and thermal constants are estimates. Surface heat follows a lumped heat capacity with limited power and passive cooling toward 24 °C."
+  "estimates": "Representative catalog sizes. The four plates use a common numbered fascia and a stepped rack with a 172 mm manual pickup slide. Dial travel and thermal constants are estimates. Surface heat follows a lumped heat capacity with limited power and passive cooling toward 24 °C."
  },
  "spin": {
   "key": "spin",

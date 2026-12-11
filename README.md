@@ -2,22 +2,33 @@
 
 [Open the live gallery](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
 
-Choose from 15 stations and 29 manipulation tasks. Select **Run baseline** or
+Choose from 15 stations and 38 manipulation tasks. Select **Run baseline** or
 use the manual controls. MuJoCo 4.0.1 runs locally in your browser through WebAssembly.
-Browse 141 Blender renders and select **Inspect pose in 3D** to explore a pictured state.
+Browse 150 Blender renders and select **Inspect pose in 3D** to explore a pictured state.
 
-Open **Dimensions & sources** on the MLA150, X3, wet benches or hotplates for
-the equipment references and modeling assumptions. The custom wet bench sizes
-are estimates. The benches are dry, the etcher is vented, and each hotplate
-has an approximate heating and cooling model.
+Open **Dimensions & sources** for equipment references. The MLA starts with
+an empty chuck and a loose chip on the loading pad. Click a switch in 3D or
+use the panel to press it. The gauge reaches −60 kPa when the part covers the
+port. A second press vents it. On the X3, vent and lift the lid before swinging
+the arm. **Align microscope** centers the test field. **Fine focus** moves the
+objective. Click the image inset to enlarge it.
+
+The wet benches use a retractable 1.10 m line for each handheld nozzle.
+Move the grip fixture to a handle and grip it before lifting. Squeeze the
+trigger to regulate flow. The WAFAB manual gives supply pressures of 45 psi
+for DI water and 40–60 psig for N₂. Nozzle pressures of 170 and 105 kPa
+gauge respectively are estimates. The jet model applies recoil and impact
+loads, with immediate drainage. Chamber pressure, spring forces, heating
+and microscope optics are simulated. The camera interpolates a synthetic
+focus stack from the project's circular-pupil microscope model.
 
 | Instrument | Tasks |
 | --- | --- |
-| Heidelberg MLA150 | Center the wafer under the objective and return the interlocked XY stage to the loading position |
-| XACTIX XETCH X3 | Retract the hood, open the chamber lid and close the assembly |
-| Sink 1 · WAFAB MSINK1 | Uncover the short-soak bath and position the rinse spout |
-| Sink 2 · WAFAB MSINK18 | Open the left waste funnel and position the rinse spout |
-| Six ceramic hotplates | Set plate 5 individually or adjust plates 4 and 6 together |
+| Heidelberg MLA150 | Toggle the window and bay light, stop and reset motion, place a chip over the 3 mm port and switch vacuum on or off |
+| XACTIX XETCH X3 | Pump and vent, retract the hood, lift the lid, swing the microscope and focus the sample camera |
+| Sink 1 · WAFAB MSINK1 | Lift a bath cover onto the rest, aim DI or N₂ into the basin, swivel the tap and control the hood plate |
+| Sink 2 · WAFAB MSINK18 | Open waste funnels, use the tap, extend either spray line and control the hood plate |
+| Four digital hotplates | Set the numbered plates independently and slide the pickup stage to the right |
 | Wet bench with beakers | place a filled beaker upright on a mark; pour all the liquid into a second beaker, slowly, with the two beakers aligned |
 | Kinematic mirror mount with HeNe laser | the red spot starts at a random place on the target card: bring it to the centre, or to a marked point, with the two knobs (the beam path itself is not drawn) |
 | 150 mm wafer transfer | move a wafer with tweezers; move a wafer with the vacuum wand (button held, cup in contact); carry a loaded cassette with its open side facing up and seat it |
