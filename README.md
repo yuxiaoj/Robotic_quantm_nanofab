@@ -63,5 +63,5 @@ Third-party components and their licences are listed in [THIRD_PARTY.md](THIRD_P
 
 ## Robot floor stand
 
-`robot/` shows all ten setups with a YAM-7 Duo (two 7-axis arms on a floor stand) and two Sharpa Wave
-hands, with live physics and manual control of the arms and fingers. Tasks are not graded on that page.
+**Dual arms** opens the selected task at its starting pose. All 15 stations
+support manual arm and finger control with live physics. Python grades robot trials.
