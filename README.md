@@ -6,6 +6,12 @@ Choose from 15 stations and 38 manipulation tasks. Select **Run baseline** or
 use the manual controls. MuJoCo 4.0.1 runs locally in your browser through WebAssembly.
 Browse 150 Blender renders and select **Inspect pose in 3D** to explore a pictured state.
 
+Select **Dual arms** to operate the YAM-7 Duo and Sharpa Wave hands.
+The MLA, XETCH, both wet benches and the four-plate station stop a trial
+if either wrist camera or its bracket comes within 8 mm of a collision
+surface. Select **Reset** to retry. At Sink 1, changing from the bath
+cover to a rinse task places the stand in front of the basin.
+
 Open **Dimensions & sources** for equipment references. The MLA starts with
 an empty chuck and a loose chip on the loading pad. Click a switch in 3D or
 use the panel to press it. The gauge reaches −60 kPa when the part covers the
