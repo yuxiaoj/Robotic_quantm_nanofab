@@ -69,8 +69,10 @@ export class RobotCameras {
         ? [['Left wrist mount','left_mount'],['Right wrist mount','right_mount']]
         : [['Wrist mount','mount']];
       if(mast.length)mounts.push(['Mast camera mount','head_mount']);
+      const targets=Object.keys(spec.furniture?.overhead?.targets||{});
       select.replaceChildren(new Option('Camera · Free orbit',''),
-        group('Look through D415',[[shoulder?'Above shoulders':'Overhead','overhead'],...mast,...wrists]),
+        group('Look through D415',[[targets.length?'Shoulder · Auto':shoulder?'Above shoulders':'Overhead','overhead'],...mast,...wrists]),
+        ...(targets.length?[group('Aim shoulder camera',targets.map(t=>[t,'aim:'+t]))]:[]),
         group('Inspect mount · drag to orbit',[...mounts,[shoulder?'Shoulder camera mount':'Overhead mount','overhead_mount']]));
     }
     select.hidden=false;
@@ -94,7 +96,11 @@ export class RobotCameras {
     orbit.enabled=this.inspecting;
     // Convert MuJoCo Z-up into the viewer's Y-up coordinates.
     const world=([x,y,z])=>new THREE.Vector3(x,z,-y);
-    const fixed=this.spec.furniture?.overhead;
+    const fixed=state.overhead||this.spec.furniture?.overhead;
+    if(state.overhead) {
+      const label='Shoulder · Auto'+(view==='overhead'?' · '+fixed.label:'');
+      if(this.select.options[1].text!==label)this.select.options[1].text=label;
+    }
     const shoulder=fixed?.pos;
     if(view==='overhead_mount'||view==='head_mount'){
       if(!this.anchor){
@@ -113,7 +119,7 @@ export class RobotCameras {
       camera.up.set(0,0,-1);
     }else{
       const side=this.spec.primary?view.split('_')[0]:'robot';
-      const mount=view==='overhead'?fixed:view==='head'?this.spec.furniture.head:state.arms[side].wristCamera;
+      const mount=view==='overhead'||view.startsWith('aim:')?fixed:view==='head'?this.spec.furniture.head:state.arms[side].wristCamera;
       const lens=world(mount.pos),forward=world(mount.forward),up=world(mount.up);
       if(this.inspecting){
         camera.fov=this.savedFov;

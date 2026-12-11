@@ -12,6 +12,21 @@ if either wrist camera or its bracket comes within 8 mm of a collision
 surface. Select **Reset** to retry. At Sink 1, changing from the bath
 cover to a rinse task places the stand in front of the basin.
 
+In **Dual arms**, select **Shoulder · Auto** to center the active task.
+On the XETCH this follows the hood handle, then the lid handle and the
+exposed sample. Choose a specific part under **Aim shoulder camera**
+to follow it as it moves. The D415 case swivels with its lens. The view
+includes real obstructions such as hands and closed lids. The swivel
+tracks kinematically with a fixed 42.5° vertical field of view.
+
+Both arms use the manufacturer's joint spacing. I2RT lists an 802.7 mm
+workspace range. The modeled YAM-7 and Sharpa tool point is 803 mm
+from joint 1 with the arm straight. Reach varies with the hand pose.
+The shared stand, adapters and 1200 × 800 × 900 mm support table
+are design estimates. [I2RT specifications](https://i2rt.com/products/yam-7) ·
+[Arm geometry](https://github.com/i2rt-robotics/i2rt/tree/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/arm) ·
+[Hand geometry](https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/6eea427eb24189519f32b9f21674cd534d3f973c/wave_01)
+
 Open **Dimensions & sources** for equipment references. The MLA starts with
 an empty chuck and a loose chip on the loading pad. Click a switch in 3D or
 use the panel to press it. The gauge reaches −60 kPa when the part covers the
