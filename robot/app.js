@@ -482,7 +482,7 @@ async function openInstrument(item){++qualityRequest;displayPose=null;stopPhoto(
  for(const e of $('workspace').querySelectorAll('aside button,aside input,aside select'))e.disabled=true;
  $('physics-status').textContent='Starting live physics…';
  const assembly=item.robot||item.id==='tweezers'?item:
-   {...item,physics:'./robotics/workcells/surfaces/'+item.id+'.xml?v=stand1'};
+   {...item,physics:surfaceURL(item.id,'xml')};
  const init=runtime.open(assembly).then(s=>{
   if(token!==selection)return;physicsReady=true;state(s);
   if(modelReady)$('model-status').textContent='3D view ready';
@@ -493,7 +493,6 @@ async function openInstrument(item){++qualityRequest;displayPose=null;stopPhoto(
   checkDetailedFrame=true;
   if(model){hose?.dispose();hose=paintPads=null;motionGlass?.dispose();liveStudio?.dispose();liveStudio=null;sceneReflections?.disposeModel();scene.remove(model);disposeModel(model);model=null;poseNodes={};}
   threePromise??=setup3D();
-  preloadFinishes(item.id==='bench'?'stands/pickup':item.id);
   const loader=Promise.all([import('./vendor/three/GLTFLoader.js'),import('./vendor/meshoptimizer/meshopt_decoder.module.js')])
     .then(([{GLTFLoader},{MeshoptDecoder}])=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder));
   const mesh=Promise.all([modelBytes(item.glb,token),loader]).then(([bytes,l])=>
@@ -510,6 +509,8 @@ async function openInstrument(item){++qualityRequest;displayPose=null;stopPhoto(
     ['probe','bonder'].includes(item.id)?await import('./pads-view.js?v=bench9'):null;
   if(token!==selection){disposeModel(gltf.scene);return;}
   if(item.robot){
+   const {instrumentAppearance}=await import('./appearance.js?v=19');
+   gltf.scene.refreshDetails=instrumentAppearance(gltf.scene,item);
    robotUI.addRobot(gltf,item.robot,robot);
    displayPose=nominal;
    if(!lastState&&!nominal)await init;
@@ -519,7 +520,6 @@ async function openInstrument(item){++qualityRequest;displayPose=null;stopPhoto(
   hose=overlay?.Hose?new overlay.Hose(THREE,gltf.scene,item):null;
   paintPads=overlay?.paintPads;
   addPads(THREE,gltf.scene,item.id);
-  if(item.hide)gltf.scene.traverse(o=>{if(o.isMesh&&[].concat(o.material).some(m=>item.hide.includes(m.name)))o.visible=false;});
   model=gltf.scene;model.traverse(o=>{if(o.isMesh){o.castShadow=![].concat(o.material).some(m=>(m.transmission||0)>.1||(m.transparent&&m.opacity<.45));o.receiveShadow=true;for(const m of [].concat(o.material)){for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap'])if(m[key])m[key].anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());}}});scene.add(model);studio.areaShadows.apply(model);occlusion?.apply(model);flexibleDetails.attach(model);poseNodes={};model.traverse(o=>poseNodes[o.name]=o);
   if(item.robot)applyPoses((lastState||displayPose).poses,true);
   const bounds=new THREE.Box3();
@@ -629,7 +629,13 @@ function applyPoses(poses,paused=false){
    if(pixels>=1)drift=false;
   }
  }
- if(moved){
+ const {liquid,dispense,temperatures}=lastState?.lab||{};
+ const fluidMoving=!!(liquid?.flow||dispense?.parcels?.length);
+ const degrees=temperatures?.map(Math.round).join();
+ if(moved || fluidMoving || model.wasPouring || degrees!==model.degrees){
+  model.degrees=degrees;
+  model.wasPouring=fluidMoving;
+  model.refreshDetails?.(liquid,dispense,temperatures);
   for(const b of bodies.values())b.drawn=b.applied;
   poseRevision++;studio.dirty=true;
   // For isolated subpixel drift, refresh in the background and go straight
@@ -703,6 +709,9 @@ function buildRenderViews(item){
  select.hidden=!item.render_views?.length;select.value='';
  select.onchange=()=>{if(!select.value)return;setRenderQuality(liveMode);photograph=true;$('poster').src=select.value;$('poster').alt='Static Blender render: '+select.selectedOptions[0].textContent;$('poster').hidden=false;$('full-render').href=select.value;};
 }
+function surfaceURL(id,extension){
+ return './robotics/workcells/surfaces/'+id+'.'+extension+'?v='+(id==='afm'?'afm83':'stand1');
+}
 function buildContactView(){
  let button=$('contact-view');
  if(!button){button=document.createElement('button');button.id='contact-view';button.title='Orange wireframes show the collision shapes used by MuJoCo. Detailed visual surfaces may extend beyond them.';$('detail').after(button);}
@@ -715,8 +724,8 @@ function buildContactView(){
    if(!contactOverlay){
     const response=await fetch(current.collision,{signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error('HTTP '+response.status);
     const data=await response.json();if(token!==selection)return;
-    if(false){
-      const res=await fetch('./robotics/workcells/surfaces/'+current.id+'.json?v=stand1',{signal:AbortSignal.timeout(15000)});
+    if(!current.lab){
+      const res=await fetch(surfaceURL(current.id,'json'),{signal:AbortSignal.timeout(15000)});
       if(!res.ok)throw Error('Missing instrument housings');
       data.shapes.push(...(await res.json()).shapes);if(token!==selection)return;
     }
@@ -741,7 +750,8 @@ function buildControls(item){
  if(item.id!=='tweezers'){
   nikonPanel=new BenchPanel(item,{send,runtime,getThree:()=>THREE,inspect:name=>{stopFollowing();inspectNikon(name);}});
   const files=document.createElement('details');
-  files.innerHTML='<summary>Benchmark downloads</summary><p><a href="./robotics/instruments.tar.gz?v=bench9" download>Native MuJoCo · all six instruments</a></p><p><a href="./robotics/'+item.id+'-examples.zip?v=bench9" download>Example trajectories for this instrument</a></p>';
+  const revision=item.id==='afm'?'afm83':'bench9';
+  files.innerHTML='<summary>Benchmark downloads</summary><p><a href="./robotics/instruments.tar.gz?v=afm83" download>Native MuJoCo · all six instruments</a></p><p><a href="./robotics/'+item.id+'-examples.zip?v='+revision+'" download>Example trajectories for this instrument</a></p>';
   $('controls').append(files);
   return;
  }
@@ -912,7 +922,7 @@ const modeLink=$(floorMode?'stand-mode':dualMode?'dual-mode':robotMode?'robot-mo
 if(modeLink)modeLink.setAttribute('aria-current','page');
 if(robotMode){
  try{
-  [robotUI,robotControls]=await Promise.all([import('./robot-panel.js?v=smooth1'),import('./robot-controls.js?v=stand1')]);
+  [robotUI,robotControls]=await Promise.all([import('./robot-panel.js?v=19'),import('./robot-controls.js?v=stand1')]);
   const cells=await robotUI.gallery(instruments,openInstrument,dualMode,floorMode);
   runtime=new robotUI.RobotRuntime(...handlers);
   robotUI.preparePanel(()=>{photograph=false;$('poster').hidden=true;cameraView('table');},dualMode,floorMode);

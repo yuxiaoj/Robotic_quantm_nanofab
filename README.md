@@ -1,11 +1,23 @@
-# Lab instruments 007–015: live MuJoCo in your browser
+# Fabrication & electronics
 
-Ten lab setups with 19 manipulation tasks. The physics runs on the visitor's own computer
-(MuJoCo 4.0.1 compiled to WebAssembly), so no server, account or installation is needed: open the page,
-pick an instrument, and choose **Run baseline** or use the manual controls.
+[Open the live gallery](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
+
+Choose from 15 stations and 29 manipulation tasks. Select **Run baseline** or
+use the manual controls. MuJoCo 4.0.1 runs locally in your browser through WebAssembly.
+Browse 141 Blender renders and select **Inspect pose in 3D** to explore a pictured state.
+
+Open **Dimensions & sources** on the MLA150, X3, wet benches or hotplates for
+the equipment references and modeling assumptions. The custom wet bench sizes
+are estimates. The benches are dry, the etcher is vented, and each hotplate
+has an approximate heating and cooling model.
 
 | Instrument | Tasks |
 | --- | --- |
+| Heidelberg MLA150 | Center the wafer under the objective and return the interlocked XY stage to the loading position |
+| XACTIX XETCH X3 | Retract the hood, open the chamber lid and close the assembly |
+| Sink 1 · WAFAB MSINK1 | Uncover the short-soak bath and position the rinse spout |
+| Sink 2 · WAFAB MSINK18 | Open the left waste funnel and position the rinse spout |
+| Six ceramic hotplates | Set plate 5 individually or adjust plates 4 and 6 together |
 | Wet bench with beakers | place a filled beaker upright on a mark; pour all the liquid into a second beaker, slowly, with the two beakers aligned |
 | Kinematic mirror mount with HeNe laser | the red spot starts at a random place on the target card: bring it to the centre, or to a marked point, with the two knobs (the beam path itself is not drawn) |
 | 150 mm wafer transfer | move a wafer with tweezers; move a wafer with the vacuum wand (button held, cup in contact); carry a loaded cassette with its open side facing up and seat it |

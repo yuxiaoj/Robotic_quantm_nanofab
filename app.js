@@ -1,24 +1,20 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/three/GLTFLoader.js';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
-import { RoomEnvironment } from './vendor/three/RoomEnvironment.js';
-import { RGBELoader } from './vendor/three/RGBELoader.js';
+import { MeshoptDecoder } from './robot/vendor/meshoptimizer/meshopt_decoder.module.js';
+import { setupStudio } from './studio.js?v=19';
+import { bindDetails } from './details.js?v=19';
+import { ContactOverlay } from './robot/contact-overlay.js';
 
 const $ = id => document.getElementById(id);
 const h = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
 const fmt = (x, d = 1) => x == null || !Number.isFinite(x) ? '–' : x.toFixed(d);
-const V = 11;
-// Studio of the offline stills, in scene units (metres, Z up). Light intensities are matched to the stills by eye.
-const STUDIO = { exposure: .8, room: [.16, .172, .184], floor: [.205, .215, .22], env: .35, hdriTurn: 120 * Math.PI / 180, aim: [0, -.02, .24],
-  lights: [[[-.62, -.48, 1.18], [1, .965, .925], 9, true], [[.68, -.12, 1.12], [.91, .95, 1], 3, false], [[.18, .62, .88], [1, 1, 1], .6, false]] };
 
-// Tuning knobs for the studio, e.g. ?key=10&fill=4&rear=1&env=.4&exp=.9&tm=aces (defaults are the values above).
-{ const q = new URLSearchParams(location.search), num = (k, d) => q.has(k) ? +q.get(k) : d;
-  STUDIO.exposure = num('exp', STUDIO.exposure); STUDIO.env = num('env', STUDIO.env); STUDIO.tm = q.get('tm') || 'aces';
-  ['key', 'fill', 'rear'].forEach((k, i) => { STUDIO.lights[i][2] = num(k, STUDIO.lights[i][2]); }); }
-
+const V = 19;
+const label = value=>value.replace(/_view$/,'').replaceAll('_',' ').replace(/^./, s=>s.toUpperCase());
+const opt = (value,textContent)=>h('option',{value,textContent});
 // ------------------------------------------------------------------ worker RPC
-const worker = new Worker(`./worker.js?v=${V}`, { type: 'module' });
+const worker = new Worker('./worker.js?v=19', { type: 'module' });
 let nextId = 0, latest = null, info = null, current = null, busy = 0;
 const pending = new Map();
 worker.onmessage = ({ data: d }) => {
@@ -29,194 +25,332 @@ worker.onmessage = ({ data: d }) => {
 };
 const rpc = (op, p = {}) => new Promise((res, rej) => { const id = ++nextId; pending.set(id, d => d.type === 'error' ? rej(Error(d.message)) : res(d)); worker.postMessage({ op, id, ...p }); });
 const send = action => rpc('command', { action }).catch(e => showError(e.message));
-function showError(m) { $('runtext').innerHTML = `<span class="bad">${m}</span>`; $('run').hidden = false; }
+function showError(m) { $('runtext').replaceChildren(h('span',{className:'bad',textContent:m})); $('run').hidden=false; }
 
-// ------------------------------------------------------------------ three.js scene (Z up, metres)
-THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
-const low = new URLSearchParams(location.search).get('quality') === 'low';
-const renderer = new THREE.WebGLRenderer({ antialias: !low });
-renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace;
-// The live view copies the studio of the offline stills (tools/photographic_studio.py): filmic display transform, a plain
-// dark-grey room, a large grey floor, the same studio HDRI for reflections and three lights in the same places.
-renderer.toneMapping = STUDIO.tm === 'aces' ? THREE.ACESFilmicToneMapping : THREE.AgXToneMapping; renderer.toneMappingExposure = STUDIO.exposure;
-renderer.shadowMap.enabled = !low; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
-$('canvas').append(renderer.domElement);
-const scene = new THREE.Scene();
-scene.background = new THREE.Color().setRGB(...STUDIO.room, THREE.LinearSRGBColorSpace);
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;   // until the studio HDRI has loaded
-if (!low) new RGBELoader().load(`./assets/lighting/studio_small_09_1k.hdr?v=${V}`, tex => {
-  // The scene is Z up and the stills turn the HDRI 120 degrees about the vertical: bake that into the environment map.
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(10, 64, 32), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide }));
-  dome.rotation.set(Math.PI / 2, 0, 0); const turn = new THREE.Group(); turn.rotation.z = STUDIO.hdriTurn; turn.add(dome);
-  const s = new THREE.Scene(); s.add(turn);
-  scene.environment = pmrem.fromScene(s, 0, .1, 100).texture; tex.dispose(); renderer.shadowMap.needsUpdate = true;
-});
-const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 96), new THREE.MeshStandardMaterial({ roughness: .49, metalness: 0, envMapIntensity: STUDIO.env }));
-floor.material.color.setRGB(...STUDIO.floor, THREE.LinearSRGBColorSpace); floor.position.z = -.001; floor.receiveShadow = true; scene.add(floor);
-const lights = STUDIO.lights.map(([pos, color, intensity, shadow]) => {
-  const l = new THREE.SpotLight(new THREE.Color().setRGB(...color, THREE.LinearSRGBColorSpace), intensity, 0, 1.0, 1, 2);
-  l.position.set(...pos); l.target.position.set(...STUDIO.aim); l.castShadow = shadow && !low;
-  if (l.castShadow) { l.shadow.mapSize.set(4096, 4096); l.shadow.bias = -.00008; l.shadow.normalBias = .0015; l.shadow.radius = 5; l.shadow.blurSamples = 16; }
-  scene.add(l, l.target); return l;
-});
-const camera = new THREE.PerspectiveCamera(40, 1, .005, 50);
-const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
-function resize() {
-  const r = $('stage').getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height);
-  // 60 mm lens on a 36 mm wide sensor (33.4 degrees across); on a tall window keep that across the height instead.
-  camera.fov = 2 * Math.atan(.3 / Math.max(1, camera.aspect)) * 180 / Math.PI; camera.updateProjectionMatrix();
+
+let renderer,controls,studio,model,cameraView,view,live=true,redraw=true;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(28,1,.001,60);
+camera.up.set(0,0,1);
+async function initialize(){
+  renderer=new THREE.WebGLRenderer({antialias:false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  $('canvas').replaceChildren(renderer.domElement);
+  controls=new OrbitControls(camera,renderer.domElement);
+  controls.zoomToCursor=true;controls.minDistance=.004;controls.maxDistance=11;
+  controls.addEventListener('change',()=>redraw=true);
+  new ResizeObserver(resize).observe($('stage'));
+  studio=await setupStudio(renderer,scene,camera);
+  renderer.setAnimationLoop(frame);
 }
-new ResizeObserver(resize).observe($('stage')); resize();
-
-let model = null; // {root, nodes:[{node, id, offset}], water:[...], fx, beam, stream}
+function resize(){
+  if(!renderer||!view)return;
+  const w=$('stage').clientWidth, h=$('stage').clientHeight;
+  renderer.setSize(w,h,false);camera.aspect=w/Math.max(1,h);
+  if(cameraView==null)
+    camera.fov=2*Math.atan(Math.tan(view.vfov*Math.PI/360)*Math.max(1,1.2/camera.aspect))*180/Math.PI;
+  camera.updateProjectionMatrix();redraw=true;
+}
 const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpP = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
 const poseMatrix = (xpos, xquat, i, out = new THREE.Matrix4()) =>
   out.compose(tmpP.set(xpos[3 * i], xpos[3 * i + 1], xpos[3 * i + 2]), tmpQ.set(xquat[4 * i + 1], xquat[4 * i + 2], xquat[4 * i + 3], xquat[4 * i]), one);
-
-function segment(mesh, a, b) {
-  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), L = d.length();
-  mesh.visible = L > 1e-6; if (!mesh.visible) return;
-  mesh.position.copy(A).addScaledVector(d, .5); mesh.scale.set(1, L, 1);
-  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-}
-const rod = (color, r, opacity = 1) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 10), new THREE.MeshBasicMaterial({ color, transparent: opacity < 1, opacity }));
 
 async function fetchGLB(key, onProgress) {
   const r = await fetch(`./assets/${key}/model.glb?v=${V}`); if (!r.ok) throw Error('Could not load the 3D model');
   const total = +r.headers.get('content-length') || catalog[key].size_bytes, reader = r.body.getReader(), parts = []; let got = 0;
   for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(got / total); }
   const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
-  return new Promise((res, rej) => new GLTFLoader().parse(buf.buffer, './', res, rej));
+  return new Promise((res, rej) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buf.buffer, new URL('./',r.url).href, res, rej));
 }
 
 function bind(gltf, inf) {
-  if (model) { scene.remove(model.root); model.root.traverse(o => { o.geometry?.dispose(); }); }
+  if (model) { model.overlay?.dispose();scene.remove(model.root);model.root.traverse(o=>o.geometry?.dispose()); }
   const root = new THREE.Group(), conv = new THREE.Group();
   conv.rotation.x = Math.PI / 2; conv.add(gltf.scene); root.add(conv); scene.add(root); root.updateMatrixWorld(true);
-  const nodes = [], debug = [];
+  const nodes = [];
   inf.bodies.forEach((name, id) => {
     if (!id) return;
     const node = gltf.scene.getObjectByName(name) || gltf.scene.getObjectByName(name.replace(/[\[\].:\/ ]/g, '_'));
     if (!node) return;
     const rest = poseMatrix(inf.rest.xpos, inf.rest.xquat, id), offset = rest.clone().invert().multiply(node.matrixWorld);
     const t = new THREE.Vector3().setFromMatrixPosition(offset);
-    if (t.length() > 1e-3) debug.push([name, +t.length().toFixed(4)]);
     // Mocap display markers are re-parented to the world by the runtime; place their origin at the body.
     if (inf.mocap[id] >= 0 && t.length() > 1e-3) offset.setPosition(0, 0, 0);
     nodes.push({ node, id, offset });
   });
   for (const n of nodes) { root.attach(n.node); n.node.matrixAutoUpdate = false; }
-  root.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; for (const m of [].concat(o.material)) if ('envMapIntensity' in m) m.envMapIntensity = STUDIO.env; } });
-  window.debugOffsets = debug;
-  // Liquid: hide the static water mesh and draw a level fill per container from the live volume.
-  const water = [];
-  for (const c of inf.meta.liquid?.containers || []) {
-    const w = gltf.scene.getObjectByName(c.body + '__water'); if (w) w.visible = false;
-    const g = new THREE.CylinderGeometry(c.inner_radius_m * .985, c.inner_radius_m * .985, 1, 48); g.rotateX(Math.PI / 2);
-    const mesh = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: 0x8fc6ff, transparent: true, opacity: .55, roughness: .05, transmission: .2 }));
-    const frame = new THREE.Group(); frame.matrixAutoUpdate = false; frame.add(mesh); root.add(frame);
-    water.push({ name: c.body, id: inf.bodies.indexOf(c.body), z0: c.inner_bottom_z_m, R: c.inner_radius_m, frame, mesh });
-  }
   const fx = inf.meta.fixture ? new THREE.Group() : null;
   if (fx) { fx.add(new THREE.Mesh(new THREE.SphereGeometry(.004, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff8c00, transparent: true, opacity: .8 })), new THREE.AxesHelper(.03)); root.add(fx); }
-  const stream = inf.meta.liquid ? rod(0x6fb4ff, .0025, .7) : null; if (stream) { stream.visible = false; root.add(stream); }
-  model = { root, nodes, water, fx, stream };
-  // Frame the instrument like its overview still: same direction and target, 60 mm lens on a 36 mm sensor.
-  const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
-  const r = Math.max(size.x, size.y, size.z), ov = inf.meta.overview;
-  if (ov) {
-    const t = new THREE.Vector3(...ov.target), d = new THREE.Vector3(...ov.position).sub(t).normalize();
-    controls.target.copy(t); camera.position.copy(t).addScaledVector(d, ov.scale * 60 / 36 * 1.2 * 1.06); camera.userData.lens = true;
-  } else { controls.target.copy(mid); camera.position.copy(mid).add(new THREE.Vector3(.55 * r, -1.05 * r, .7 * r)); }
-  camera.near = r / 200; camera.far = 150; resize(); controls.update();
-  // The stills' light rig is laid out for a bench-top instrument about 0.75 m across. For a larger one move the lights
-  // out in proportion and raise their intensity with the square of the distance, so the lighting looks the same.
-  const f = Math.max(1, r / .75), aim = new THREE.Vector3(...STUDIO.aim).multiplyScalar(f);
-  lights.forEach((l, i) => {
-    const [pos, , intensity] = STUDIO.lights[i];
-    l.position.set(...pos).sub(new THREE.Vector3(...STUDIO.aim)).multiplyScalar(f).add(aim); l.target.position.copy(aim);
-    l.intensity = intensity * f * f; l.angle = 1.15;
-  });
-  // Far away the floor fades into the room colour, like a studio sweep, so there is no horizon line.
-  const view = camera.position.distanceTo(controls.target); scene.fog = new THREE.Fog(scene.background, view * 2.5, view * 9);
-  const key = lights[0], dist = key.position.distanceTo(mid);
-  key.shadow.camera.near = Math.max(.05 * f, dist - r * 1.3); key.shadow.camera.far = dist + r * 2.5; key.shadow.camera.updateProjectionMatrix();
-  renderer.shadowMap.needsUpdate = true;
+
+  if(fx)fx.visible=$('marker').checked;
+  $('marker-label').hidden=!fx;
+  model={root,nodes,fx,refresh:bindDetails(root,inf.meta)};
+  studio.configure(root,catalog[current].floor,inf.meta);
+  const preset=catalog[current].views.map(v=>opt(v.name,label(v.name)));
+  const sensors=inf.cameras.map((name,i)=>opt('#'+i,label(name)));
+  $('view').replaceChildren(h('optgroup',{label:'Orbit views'},...preset),
+    h('optgroup',{label:'Instrument cameras'},...sensors));
+  chooseView(initialView);
 }
 
-function applyState(s) {
-  if (!model) return;
-  for (const n of model.nodes) { poseMatrix(s.xpos, s.xquat, n.id, n.node.matrix).multiply(n.offset); n.node.matrixWorldNeedsUpdate = true; }
-  for (const w of model.water) {
-    const v = (s.liquid?.volumes_mL[w.name] || 0) * 1e-6, hgt = v / (Math.PI * w.R * w.R);
-    poseMatrix(s.xpos, s.xquat, w.id, w.frame.matrix); w.frame.matrixWorldNeedsUpdate = true;
-    w.mesh.visible = hgt > 2e-4; w.mesh.scale.set(1, 1, Math.max(hgt, 1e-4)); w.mesh.position.set(0, 0, w.z0 + hgt / 2);
+function chooseView(name){
+  $('view').value=name;
+  cameraView=name.startsWith('#')?Number(name.slice(1)):null;
+  controls.enabled=cameraView==null;
+  if(controls.enabled){
+    view=catalog[current].views.find(v=>v.name===name);
+    camera.position.fromArray(view.eye);controls.target.fromArray(view.target);controls.update();
   }
+  resize();lastApplied=null;
+}
+$('view').onchange=e=>chooseView(e.target.value);
+$('marker').onchange=e=>{if(model?.fx)model.fx.visible=e.target.checked;redraw=true;};
+
+const contacts=$('contact-view');
+function showContacts(on){
+  if(model?.overlay)model.overlay.root.visible=on;
+  contacts.setAttribute('aria-pressed',on);
+  contacts.textContent=on?'Hide contact shapes':'Contact shapes';
+  lastApplied=null;redraw=true;
+}
+contacts.onclick=async()=>{
+  const token=busy,show=!live||!model?.overlay?.root.visible;
+  contacts.disabled=true;
+  try{
+    if(!live)await setMode(true);
+    if(token!==busy||!info||!live)return;
+    if(!model.overlay){
+      const data=await rpc('contacts');
+      if(token!==busy||!live)return;
+      model.overlay=new ContactOverlay(THREE,scene,data);
+    }
+    showContacts(show);
+  }catch(error){if(token===busy)showError(error.message);}
+  finally{if(token===busy)contacts.disabled=false;}
+};
+
+function applyState(s) {
+  let changed=!lastApplied;
+  for (const n of model.nodes) {
+    const m=poseMatrix(s.xpos,s.xquat,n.id,tmpM).multiply(n.offset);
+    // Compare with the last displayed pose, so very slow movement still
+    // accumulates while solver noise does not redraw an idle bench.
+    if(!lastApplied||m.elements.some((v,i)=>Math.abs(v-n.node.matrix.elements[i])>(i>=12?1e-6:1e-5))){
+      n.node.matrix.copy(m);n.node.matrixWorldNeedsUpdate=true;changed=true;
+    }
+  }
+  if(s.liquid && (s.liquid.flow||lastApplied?.liquid?.flow ||
+    Object.entries(s.liquid.volumes_mL).some(([k,v])=>lastApplied?.liquid?.volumes_mL[k]!==v)))changed=true;
+  if(s.dispense?.parcels?.length || lastApplied?.dispense?.parcels?.length)changed=true;
+  if(s.temperatures?.some((t,i)=>Math.round(t)!==Math.round(lastApplied?.temperatures?.[i])))changed=true;
+  if(changed){model.root.updateMatrixWorld(true);model.refresh(s.liquid,s.dispense,s.temperatures);}
   if (model.fx && s.fixture) {
     model.fx.position.set(...s.fixture.position); model.fx.quaternion.set(s.fixture.quat[1], s.fixture.quat[2], s.fixture.quat[3], s.fixture.quat[0]);
     model.fx.children[0].material.color.set(s.fixture.gripped ? 0x22aa44 : 0xff8c00);
   }
-  if (model.stream) {
-    const f = s.liquid?.flow; model.stream.visible = !!f;
-    if (f) segment(model.stream, f.from, f.to || [f.from[0], f.from[1], info.meta.deck_height_m ?? 0]);
+  if(model.overlay?.root.visible){
+    // Shared ContactOverlay geometry is Y-up. Place it in each compiled
+    // body's world frame, including bodies with no corresponding GLB node.
+    for(const [i,group] of model.overlay.groups){
+      group.position.fromArray(s.xpos,3*i);
+      const k=i*4,q=s.xquat;
+      group.quaternion.set(q[k+1],q[k+2],q[k+3],q[k]).multiply(model.overlay.inverse);
+    }
   }
   if (cameraView != null && s.cameras) {
     const c = s.cameras[cameraView], m = c.mat;
     camera.position.set(...c.pos); camera.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(m[0], m[3], m[6]), new THREE.Vector3(m[1], m[4], m[7]), new THREE.Vector3(m[2], m[5], m[8])));
     if (camera.fov !== c.fovy) { camera.fov = c.fovy; camera.updateProjectionMatrix(); }
   }
+  return changed||model.fx?.visible;
 }
-
-let lastApplied = null, lastPanel = 0, cameraView = null;
-renderer.setAnimationLoop(() => {
-  // A physics state can arrive before the 3D model has finished loading (info is still null then). An error thrown
-  // here would stop the animation loop for good and leave the view blank, so wait for info and never let one escape.
-  try {
-    if (latest && info && latest !== lastApplied) {
-      lastApplied = latest; applyState(latest); renderer.shadowMap.needsUpdate = true;
-      if (performance.now() - lastPanel > 120) { lastPanel = performance.now(); updatePanel(latest); }
+let lastApplied,lastPanel=0;
+function frame(){
+  if(!live||!info||!latest)return;
+  const changed=latest!==lastApplied&&applyState(latest);
+  if(latest!==lastApplied){
+    if(!lastApplied||latest.paused||performance.now()-lastPanel>140){
+      lastPanel=performance.now();updatePanel(latest);
     }
-    if (cameraView == null) controls.update();
-    renderer.render(scene, camera);
-  } catch (e) { console.error(e); }
-});
-$('view').onchange = e => {
-  const v = e.target.value; cameraView = v === 'orbit' ? null : +v; controls.enabled = cameraView == null;
-  if (cameraView == null) { camera.fov = 40; camera.updateProjectionMatrix(); if (model) bindView(); }
+    lastApplied=latest;
+  }
+  const near=controls.enabled?Math.max(.00003,.016*camera.position.distanceTo(controls.target)):.0003;
+  if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix();}
+  studio.draw(changed,redraw,controls.target);
+  redraw=false;
+}
+
+const catalog=await (await fetch('./catalog.json?v='+V)).json();
+const query=new URLSearchParams(location.search);
+for(const [k,c] of Object.entries(catalog))$('instrument').append(opt(k,c.title));
+$('instrument').onchange=e=>select(e.target.value,live?null:'overview');
+$('gallery').hidden=true;$('lab').hidden=false;
+let starting,wasRunning=false,loadingKey=null,initialView='overview';
+// Match close-ups to the hardware being operated. The live buttons
+// change only the camera; Inspect pose in 3D is the explicit task reset.
+const closeUps={
+  mla:'loading_bay',etcher_2:'access',sink_1:'baths',sink_2:'funnels',multi_hotplate:'all_controls',
+  'sink_1.swivel':'rinse','sink_2.swivel':'rinse','multi_hotplate.adjust':'dial','multi_hotplate.pair':'lower_row',
+  spin:'coater',lid:'chamber',door:'latch_lever',wafer:'cassette',beaker:'beakers',
+  squeeze:'droppers',mirror:'mount',lockin:'jacks',sma:'jacks_view',fridge:'sample_view',
+  'spin.chuck_mount':'shaft_view','wafer.cassette_load':'station',
+  'squeeze.wash_aim':'wash_bottle','fridge.sma_connect':'ports_view'
 };
-let savedView = null;
-function bindView() { if (savedView) { camera.position.copy(savedView.p); controls.target.copy(savedView.t); controls.update(); } }
-
-// ------------------------------------------------------------------ catalog and selection
-const catalog = await (await fetch(`./catalog.json?v=${V}`)).json();
-for (const [key, c] of Object.entries(catalog)) {
-  const b = h('button', { onclick: () => select(key), title: c.title }, h('img', { src: `./assets/${key}/preview.jpg?v=${V}`, alt: '', loading: 'lazy' }),
-    h('span', {}, h('b', { textContent: c.title.split('·')[0].trim() }), h('small', { textContent: `${c.tasks.length} task${c.tasks.length > 1 ? 's' : ''} · ${(c.size_bytes / 2 ** 20).toFixed(0)} MB` })));
-  b.dataset.key = key; $('instruments').append(b);
+function detailView(){
+  const task=!live?catalog[current].images[$('image').value]?.task:info&&latest?.run?.task;
+  return closeUps[task]||closeUps[current];
+}
+function goLive(name){
+  initialView=name;
+  if(info)chooseView(name);
+  if(!live||!info)setMode(true);
+}
+$('overview').onclick=()=>goLive('overview');
+$('detail').onclick=()=>goLive(detailView());
+$('still').onclick=()=>{
+  if(!live&&$('image').value==='overview')return setMode(true);
+  $('image').value='overview';setMode(false);
+};
+$('detail-still').onclick=()=>{
+  const images=catalog[current].images,preset=detailView();
+  $('image').value=images[preset]?preset:Object.keys(images).find(k=>images[k].view===preset);
+  setMode(false);
+};
+function address(){
+  const q=new URLSearchParams({scene:current});
+  if(!live)q.set('still',$('image').value);
+  history.replaceState(null,'','?'+q);
+}
+function photo(n){
+  const images=catalog[current].images;
+  if(!images[n])n='overview';
+  $('image').value=n;
+  const im=images[n];
+  $('poster').src=$('full').href='./assets/'+current+'/stills/'+n+'.jpg?v='+V;
+  $('poster').alt=catalog[current].title+' · '+label(n);
+  $('hint').textContent=im.task?im.task+' · '+fmt(im.time_s,2)+' s':'Rest pose';
+  $('clock').textContent=($('image').selectedIndex+1)+' / '+$('image').length;
+  for(const button of $('photos').children)button.setAttribute('aria-current',button.value===n);
+  address();
+}
+$('image').onchange=e=>photo(e.target.value);
+function stepPhoto(dir){
+  const el=$('image');
+  photo(el.options[(el.selectedIndex+dir+el.length)%el.length].value);
+}
+$('prev').onclick=()=>stepPhoto(-1);$('next').onclick=()=>stepPhoto(1);
+$('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.querySelector('.viewport').requestFullscreen();
+$('live').onclick=()=>setMode(true);
+$('stills').onclick=()=>setMode(false);
+function select(key,still){
+  if(!Object.hasOwn(catalog,key))key=Object.keys(catalog)[0];
+  if(info&&!latest.paused)rpc('pause',{value:true});
+  busy++;current=key;info=null;lastApplied=null;loadingKey=null;wasRunning=false;$('run').hidden=true;
+  showContacts(false);contacts.disabled=false;initialView='overview';
+  $('inspect').disabled=$('controls').inert=false;
+  const c=catalog[key];
+  $('panel').scrollTop=0;$('instrument').value=key;
+  $('title').textContent=c.title;$('identity').textContent=c.summary;
+  const spec=$('spec');
+  spec.hidden=!c.dimensions;
+  spec.open=false;
+  if(c.dimensions){
+    const d=c.dimensions;
+    const size=values=>values.join(' × ')+' mm';
+    let body=d.cabinet_mm ? 'Cabinet '+size(d.cabinet_mm) :
+      'Medium plate '+size(d.medium_mm)+' · Large plate '+size(d.large_mm);
+    if(d.deck_mm)body+=' · Deck height '+d.deck_mm+' mm';
+    if(d.top_of_monitor_mm)body+=' · Height to top of monitor '+d.top_of_monitor_mm+' mm';
+    spec.replaceChildren(h('summary',{textContent:'Dimensions & sources'}),
+      h('p',{textContent:'Width × depth × height · '+body}),
+      h('p',{textContent:c.estimates}),
+      ...c.sources.map(ref=>h('p',{},h('a',{textContent:ref.evidence,href:ref.url,target:'_blank',rel:'noopener'}))));
+  }
+  $('robot').href='./robot/?task=stand.yam7-sharpa.'+c.tasks[0].id;
+  $('image').replaceChildren(...Object.keys(c.images).map(n=>opt(n,label(n))));
+  $('image').value=still&&Object.hasOwn(c.images,still)?still:'overview';
+  $('photos').replaceChildren(...Object.keys(c.images).map(n=>
+    h('button',{value:n,onclick:()=>photo(n)},
+      h('img',{loading:'lazy',alt:'',src:'./assets/'+key+'/thumbs/'+n+'.jpg?v='+V}),
+      h('span',{textContent:label(n)}))));
+  setMode(still==null);
 }
 
-async function select(key) {
-  if (key === current) return; current = key; const token = ++busy; info = null;
-  for (const b of $('instruments').children) b.setAttribute('aria-current', b.dataset.key === key);
-  const c = catalog[key]; $('title').textContent = c.title; $('identity').textContent = '';
-  $('poster').src = `./assets/${key}/preview.jpg?v=${V}`; $('poster').classList.remove('hidden');
-  $('tasks').replaceChildren(); $('manual').replaceChildren(); $('readings').replaceChildren(); $('run').hidden = true;
-  $('loading').hidden = false; const bar = $('loading').querySelector('i'), label = $('loading').querySelector('span');
-  label.textContent = 'Loading 3D model…'; bar.style.width = '0';
-  history.replaceState(null, '', '#' + key);
-  try {
-    const [loaded, gltf] = await Promise.all([rpc('load', { key }), fetchGLB(key, f => { bar.style.width = (100 * f).toFixed(0) + '%'; })]);
-    if (token !== busy) return;
-    info = loaded.info; cameraView = null; controls.enabled = true;
-    bind(gltf, info); savedView = { p: camera.position.clone(), t: controls.target.clone() };
-    $('view').replaceChildren(h('option', { value: 'orbit', textContent: 'Free orbit' }), ...info.cameras.map((n, i) => h('option', { value: i, textContent: n.replace(/_/g, ' ') })));
-    $('identity').textContent = info.meta.identity?.basis || info.meta.identity?.model || '';
-    buildTasks(c); buildManual();
-    $('poster').classList.add('hidden'); $('loading').hidden = true;
-    $('engine').textContent = 'MuJoCo 4.0.1 · WebAssembly · running on this computer';
-  } catch (e) { label.textContent = 'Failed: ' + e.message; }
+async function setMode(isLive){
+  live=isLive;const key=current,c=catalog[key];
+  $('loading').hidden=true;
+  $('controls').hidden=$('view').hidden=$('canvas').hidden=!live||!info;
+  $('album').hidden=$('collection').hidden=live;
+  $('live').setAttribute('aria-pressed',live);$('stills').setAttribute('aria-pressed',!live);
+  $('poster').hidden=live&&!!info;
+  if(!live){
+    showContacts(false);
+    if(info&&!latest.paused){wasRunning=true;rpc('pause',{value:true});}
+    photo($('image').value);return;
+  }
+  address();
+  $('hint').textContent='Drag to orbit · scroll to zoom · right-drag to pan';
+  if(info){
+    lastApplied=null;redraw=true;resize();
+    if(wasRunning){wasRunning=false;rpc('pause',{value:false});}
+    return;
+  }
+  $('clock').textContent='';
+  $('poster').src='./assets/'+key+'/preview.jpg?v='+V;
+  $('poster').alt=c.title;$('loading').hidden=false;
+  if(loadingKey===key)return;
+  $('inspect').disabled=contacts.disabled=true;
+  loadingKey=key;
+  const token=busy, bar=$('loading').querySelector('i'), status=$('loading').querySelector('span');
+  status.textContent='Opening live instrument…';bar.style.width='0';
+  try{
+    starting??=initialize().catch(e=>{starting=null;throw e;});
+    const [loaded,gltf]=await Promise.all([rpc('load',{key,paused:true}),
+      fetchGLB(key,f=>{if(token===busy)bar.style.width=Math.min(100,100*f)+'%';}),starting]);
+    if(token!==busy)return;
+    bind(gltf,loaded.info);info=loaded.info;
+    buildTasks(c);buildManual();
+    $('engine').textContent='MuJoCo 4.0.1 · running in your browser';
+    if(live)setMode(true);
+  }catch(e){
+    if(token===busy){
+      info=null;loadingKey=null;status.textContent=e.message+' · Try Rendered stills or retry Live 3D.';
+    }
+  }finally{if(busy===token)$('inspect').disabled=contacts.disabled=false;}
 }
+
+// Use the task's real commands and stop its controller at the still time.
+// A rigid pose alone wouldn't restore the latch, vacuum, thread or grip state.
+$('inspect').onclick=async()=>{
+  const token=busy, im=catalog[current].images[$('image').value];
+  wasRunning=false;
+  await setMode(true);
+  const active=()=>busy===token&&live&&info;
+  if(!active())return;
+  chooseView(im.view);
+  $('controls').inert=true;$('inspect').disabled=true;
+  try{
+    if(!im.task){
+      await rpc('reset',{paused:true});
+      if(active())$('run').hidden=true;
+      return;
+    }
+    $('loading').hidden=false;
+    const status=$('loading').querySelector('span'),bar=$('loading').querySelector('i');
+    status.textContent='Advancing to '+fmt(im.time_s,2)+' s';bar.style.width='0';
+    let {state:s}=await rpc('baseline',{task:im.task,paused:true});
+    const end=Math.min(Math.round((im.time_s-s.time)/.02),s.run.steps);
+    while(active()&&s.run.step<end){
+      s=(await rpc('stepFast',{ticks:Math.min(30,end-s.run.step)})).state;
+      if(active())bar.style.width=(100*s.run.step/end)+'%';
+    }
+  }catch(e){if(active())showError(e.message);}
+  finally{
+    if(token===busy){
+      $('controls').inert=$('inspect').disabled=false;
+      $('loading').hidden=true;buildManual();
+    }
+  }
+};
 
 function buildTasks(c) {
   $('tasks').replaceChildren(...c.tasks.map(t => h('div', { className: 'task' },
@@ -226,6 +360,10 @@ function buildTasks(c) {
 
 // ------------------------------------------------------------------ manual controls
 const sliders = []; let fxPose = null;
+function angles([w,x,y,z]){
+  const e=new THREE.Euler().setFromQuaternion(new THREE.Quaternion(x,y,z,w),'ZYX');
+  return [e.x,e.y,e.z].map(THREE.MathUtils.radToDeg);
+}
 function slider(label, min, max, step, value, toText, oninput) {
   const out = h('output'), input = h('input', { type: 'range', min, max, step, value });
   const show = () => { out.textContent = toText(+input.value); }; show();
@@ -245,20 +383,22 @@ function buildManual() {
     const ctl = controls.find(c => name.startsWith(c.link)), [lo, hi, jtype] = ranges[name];
     let label = ctl ? ctl.name : name.replace(/_/g, ' '); if (group.length > 1) label = label.replace(/ left$/i, '') + ' (both pads)';
     const hinge = jtype === 3, unit = ctl?.display_unit === 'rev' ? 'rev' : hinge ? '°' : 'mm', scale = unit === 'rev' ? 1 / (2 * Math.PI) : hinge ? 180 / Math.PI : 1000;
-    const s = slider(label, lo, hi, (hi - lo) / 400, latest?.targets?.[name] ?? 0, v => fmt(v * scale, unit === 'mm' ? 2 : unit === 'rev' ? 3 : 1) + ' ' + unit,
+    const readout=meta.plates ? v=>v===0?'Off':fmt(24+80*v,0)+' °C' :
+      v=>fmt(v * scale, unit === 'mm' ? 2 : unit === 'rev' ? 3 : 1) + ' ' + unit;
+    const s = slider(label, lo, hi, meta.plates ? 1/80 : (hi-lo)/400, latest?.targets?.[name] ?? 0, readout,
       v => send(Object.fromEntries(group.map(n => [n, v]))));
     s.name = name; sliders.push(s); drivesBox.append(s.el);
   }
   if (names.length) box.append(h('div', { className: 'group' }, h('h3', { textContent: 'Bench actuators' }), drivesBox));
   if (meta.fixture) {
-    const fx = meta.fixture, [lo, hi] = fx.workspace_m, g = h('div', { className: 'group' }, h('h3', { textContent: 'Hand fixture (invisible bench grip, orange marker)' }));
+    const fx = meta.fixture, [lo, hi] = fx.workspace_m, g = h('div', { className: 'group' }, h('h3', { textContent: 'Hand fixture' }));
     const sites = latest?.fixture?.sites || [];
-    g.append(h('div', { className: 'row' }, ...sites.map(st => h('button', { textContent: 'Go to ' + st.name.replace(/_/g, ' '), onclick: () => { const p = latest.fixture.sites.find(x => x.name === st.name).pos; fxPose.pos = p; sendPose(); } })),
+    g.append(h('div', { className: 'row' }, ...sites.map(st => h('button', { textContent: 'Go to ' + st.name.replace(/_/g, ' '), onclick: () => { $('marker').checked=true;model.fx.visible=true;redraw=true; const p = latest.fixture.sites.find(x => x.name === st.name).pos; fxPose.pos = p; sendPose(); } })),
       h('button', { id: 'gripbtn', textContent: 'Grip', onclick: () => send({ grip: !latest?.fixture?.gripped }) })));
-    fxPose = { pos: latest?.fixture?.target || [0, 0, .3], rpy: [0, 0, 0] };
+    fxPose = { pos: latest.fixture.target.slice(), rpy: angles(latest.fixture.quat) };
     const axes = ['X', 'Y', 'Z'];
     fxPose.sliders = axes.map((a, i) => slider(a, lo[i], hi[i], .0005, fxPose.pos[i], v => fmt(v * 1000, 1) + ' mm', v => { fxPose.pos[i] = v; sendPose(); }));
-    fxPose.rot = ['Roll (x)', 'Pitch (y)', 'Yaw (z)'].map((a, i) => slider(a, -180, 180, 1, 0, v => fmt(v, 0) + '°', v => { fxPose.rpy[i] = v; sendPose(true); }));
+    fxPose.rot = ['Roll (x)', 'Pitch (y)', 'Yaw (z)'].map((a, i) => slider(a, -180, 180, 1, fxPose.rpy[i], v => fmt(v, 0) + '°', v => { fxPose.rpy[i] = v; sendPose(true); }));
     g.append(...fxPose.sliders.map(s => s.el), ...fxPose.rot.map(s => s.el), h('p', { className: 'note', textContent: 'Go to a grip site, press Grip, then move or tilt. The fixture moves at its rated speed; the gripped object follows through a weld, so contacts still act.' }));
     box.append(g);
   }
@@ -282,12 +422,21 @@ function updatePanel(s) {
   $('pause').textContent = s.paused ? 'Resume' : 'Pause';
   $('clock').textContent = `t = ${fmt(s.time, 2)} s${s.paused ? ' · paused' : ''}`;
   for (const [name, i] of Object.entries(info.drives)) {
+    if(s.temperatures){
+      const plate=info.meta.plates.find(p=>p.joint===name);
+      rows.push(['Plate '+plate.number+' surface',fmt(s.temperatures[plate.number-1],1)+' °C']);
+      continue;
+    }
     const hinge = info.ranges[name][2] === 3, q = s.q[name];
     if (q != null) rows.push([name.replace(/_/g, ' '), hinge ? fmt(q * 180 / Math.PI, 1) + '°' : fmt(q * 1000, 2) + ' mm']);
   }
   if (s.fixture) rows.push(['Fixture', s.fixture.gripped ? 'holding ' + s.fixture.holding : 'open']);
   if (s.liquid) { for (const [k, v] of Object.entries(s.liquid.volumes_mL)) rows.push([k + ' liquid', fmt(v, 1) + ' mL']); rows.push(['Spilled', fmt(s.liquid.spilled_mL, 2) + ' mL']); }
   if (s.beam) { const b = s.beam; rows.push(['Beam', b.on_target ? 'on target card' : b.on_mirror ? 'misses card' : 'misses mirror']); if (b.spot_uv_m) rows.push(['Spot (u, v)', `${fmt(b.spot_uv_m[0] * 1e3, 2)}, ${fmt(b.spot_uv_m[1] * 1e3, 2)} mm`]); }
+  if(current==='mla'){
+    const parked=Math.abs(s.q.stage_x)<.0001 && Math.abs(s.q.stage_y)<.0001;
+    rows.push(['Interlock',!parked?'Park X and Y to open':s.q.sash<.6415?'Close window to move':'Stage ready']);
+  }
   const op = info.meta.opening;
   if (op && s.drive_force && op.main_joint in s.drive_force) {
     // Effort the hand (the bench drive) is applying right now, and the largest so far since the last reset.
@@ -317,9 +466,14 @@ function updatePanel(s) {
     const b = document.getElementById('gripbtn'); if (b) b.textContent = s.fixture.gripped ? 'Release' : 'Grip';
     if (fxPose && !s.run && document.activeElement?.type !== 'range') fxPose.pos = s.fixture.target.slice();
   }
-  if (s.run && !s.run.done && fxPose && s.fixture) fxPose.pos = s.fixture.target.slice();
+  if (s.run && fxPose && s.fixture) {
+    fxPose.pos=s.fixture.target.slice();
+    fxPose.rpy=angles(s.fixture.quat);
+    for(const [list,values] of [[fxPose.sliders,fxPose.pos],[fxPose.rot,fxPose.rpy]]){
+      for(const [i,sl] of list.entries()){sl.input.value=values[i];sl.show();}
+    }
+  }
   for (const sl of sliders) if (document.activeElement !== sl.input && s.targets[sl.name] != null) { sl.input.value = s.targets[sl.name]; sl.show(); }
 }
 
-const start = location.hash.slice(1);
-select(catalog[start] ? start : Object.keys(catalog)[0]);
+select(query.get('scene')||location.hash.slice(1),query.get('still'));

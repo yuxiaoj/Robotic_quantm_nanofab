@@ -46,7 +46,7 @@
     <material name="yellow" specular="0.355" rgba="0.847059 0.721569 0.172549 1"/>
     <material name="violet" specular="0.375" rgba="0.4 0.376471 0.631373 1"/>
     <material name="optic" specular="0.45" rgba="0.160784 0.231373 0.333333 1"/>
-    <material name="glass" specular="0.275" rgba="0.631373 0.756863 0.772549 1"/>
+    <material name="glass" specular="0.275" rgba="0.79 0.84 0.87 0.18"/>
     <material name="window" specular="0.295" rgba="0.2 0.305882 0.25098 1"/>
     <material name="led" specular="0.3" rgba="0.486275 0.886275 0.584314 1"/>
     <material name="screen" specular="0.275" rgba="0.282353 0.4 0.231373 1"/>
@@ -58,9 +58,13 @@
     <material name="etched" specular="0.325" rgba="0.615686 0.670588 0.694118 1"/>
     <material name="tape" specular="0.255" rgba="0.835294 0.823529 0.74902 1"/>
     <material name="vermiculite" specular="0.26" rgba="0.45098 0.384314 0.254902 1"/>
-    <material name="cream" specular="0.275" rgba="0.894118 0.878431 0.815686 1"/>
-    <material name="floor" specular="0.25" rgba="0.72549 0.737255 0.741176 1"/>
-    <material name="chamber" specular="0.675" rgba="0.603922 0.639216 0.658824 1"/>
+    <material name="cream" specular="0.265" rgba="0.858824 0.843137 0.792157 1"/>
+    <material name="chamber" specular="0.64" rgba="0.662745 0.662745 0.647059 1"/>
+    <material name="hmi" specular="0.25" rgba="0.733333 0.878431 0.917647 1"/>
+    <material name="selector" specular="0.26" rgba="0.678431 0.152941 0.188235 1"/>
+    <material name="run" specular="0.29" rgba="0 0.501961 0.384314 1"/>
+    <material name="warning" specular="0.26" rgba="0.87451 0.470588 0.0509804 1"/>
+    <material name="stop" specular="0.27" rgba="0.635294 0.113725 0.145098 1"/>
   </asset>
 
   <worldbody>
@@ -68,14 +72,26 @@
     <body name="base">
       <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
       <geom name="base__Floor" class="contact" size="0.9 0.9 0.005" pos="0 0.3 -0.005" type="box"/>
-      <geom name="base__Lower_cabinet" class="contact" size="0.32 0.435 0.25" pos="0 0.435 0.25" type="box"/>
-      <geom name="base__Control_band" class="contact" size="0.32 0.435 0.1" pos="0 0.435 0.6" type="box"/>
-      <geom name="base__Upper_cabinet_left" class="contact" size="0.04 0.41 0.315" pos="-0.26 0.41 1.045" type="box"/>
-      <geom name="base__Upper_cabinet_right" class="contact" size="0.04 0.41 0.315" pos="0.26 0.41 1.045" type="box"/>
-      <geom name="base__Upper_cabinet_sill" class="contact" size="0.22 0.41 0.035" pos="0 0.41 0.765" type="box"/>
-      <geom name="base__Upper_cabinet_header" class="contact" size="0.22 0.41 0.07" pos="0 0.41 1.29" type="box"/>
-      <geom name="base__Chamber_back_wall" class="contact" size="0.22 0.01 0.21" pos="0 0.47 1.01" type="box"/>
-      <geom name="base__Chamber_rear_volume" class="contact" size="0.22 0.17 0.21" pos="0 0.65 1.01" type="box"/>
+      <geom name="base__Lower_cabinet" class="contact" size="0.32 0.485 0.265" pos="0 0.385 0.317" type="box"/>
+      <geom name="base__Control_band" class="contact" size="0.32 0.435 0.077" pos="0 0.435 0.653" type="box"/>
+      <geom name="base__Sloping_console" class="contact" size="0.32 0.036 0.088" pos="0 -0.0201708 0.635845" quat="0.956187 -0.292755 0 0" type="box"/>
+      <geom name="base__Header" class="contact" size="0.3 0.41 0.07" pos="0 0.41 1.29" type="box"/>
+      <geom name="base__Sill" class="contact" size="0.3 0.41 0.035" pos="0 0.41 0.765" type="box"/>
+      <geom name="base__Upper_side" class="contact" size="0.044 0.41 0.21" pos="-0.256 0.41 1.01" type="box"/>
+      <geom name="base__Upper_side_2" class="contact" size="0.044 0.41 0.21" pos="0.256 0.41 1.01" type="box"/>
+      <geom name="base__Chamber_rear_volume" class="contact" size="0.2135 0.207 0.211" pos="0 0.613 1.01" type="box"/>
+      <geom name="base__Back_liner" class="contact" size="0.212 0.0045 0.21" pos="0 0.4015 1.01" type="box"/>
+      <geom name="base__Chamber_side" class="contact" size="0.009 0.198 0.208" pos="-0.203 0.198 1.01" type="box"/>
+      <geom name="base__Chamber_liner" class="contact" size="0.194 0.198 0.022" pos="0 0.198 0.822" type="box"/>
+      <geom name="base__Insulated_shelf_rack" class="contact" size="0.007 0.01 0.145" pos="-0.187 0.058 1.01" type="box"/>
+      <geom name="base__Insulated_shelf_rack_2" class="contact" size="0.007 0.01 0.145" pos="-0.187 0.333 1.01" type="box"/>
+      <geom name="base__Chamber_side_2" class="contact" size="0.009 0.198 0.208" pos="0.203 0.198 1.01" type="box"/>
+      <geom name="base__Chamber_liner_2" class="contact" size="0.194 0.198 0.022" pos="0 0.198 1.198" type="box"/>
+      <geom name="base__Insulated_shelf_rack_3" class="contact" size="0.007 0.01 0.145" pos="0.187 0.058 1.01" type="box"/>
+      <geom name="base__Insulated_shelf_rack_4" class="contact" size="0.007 0.01 0.145" pos="0.187 0.333 1.01" type="box"/>
+      <geom name="base__Electrode_shelf" class="contact" size="0.1785 0.165 0.004" pos="0 0.195 0.887" type="box"/>
+      <geom name="base__Electrode_shelf_2" class="contact" size="0.1785 0.165 0.004" pos="0 0.195 0.98" type="box"/>
+      <geom name="base__Electrode_shelf_3" class="contact" size="0.1785 0.165 0.004" pos="0 0.195 1.073" type="box"/>
       <geom name="base__Latch_keeper_base" class="contact" size="0.01 0.005 0.026" pos="-0.29 -0.005 1.05" type="box"/>
       <geom name="base__Latch_keeper_lip" class="contact" size="0.01 0.003 0.013" pos="-0.29 -0.061 1.05" type="box" friction="0.3"/>
       <site name="keeper" pos="-0.29 -0.058 1.05" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
@@ -88,9 +104,11 @@
         <body name="latch" pos="-0.532 -0.031 0.04">
           <inertial pos="0.045 0 0" mass="0.35" diaginertia="6e-05 0.0006 0.0006"/>
           <joint name="latch_angle" pos="0 0 0" axis="0 0 -1" solreflimit="0.004" solimplimit="0.99 0.999 0.0001" stiffness="1" range="0 1.39626" damping="0.05" frictionloss="0.25"/>
-          <geom name="latch__Lever" class="contact" size="0.065 0.007 0.0175" pos="0.057 0 0" type="box" contype="1" conaffinity="3"/>
+          <geom name="latch__Lever" class="contact" size="0.046 0.007 0.0175" pos="0.076 -0.012 0" type="box" contype="1" conaffinity="3"/>
+          <geom name="latch__Lever_neck" class="contact" size="0.008 0.013 0.0175" pos="0.032 -0.006 0" type="box" contype="1" conaffinity="3"/>
+          <geom name="latch__Lever_root" class="contact" size="0.022 0.007 0.0175" pos="0.01 0 0" type="box" contype="1" conaffinity="3"/>
           <geom name="latch__Hook" class="contact" size="0.017 0.007 0.012" pos="-0.021 0 0" type="box" contype="1" conaffinity="3" friction="0.3"/>
-          <site name="latch_handle" pos="0.1 -0.012 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
+          <site name="latch_handle" pos="0.1 -0.024 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
           <site name="latch_hook" pos="-0.021 0 0" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
         </body>
       </body>

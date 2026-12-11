@@ -59,10 +59,15 @@
     <material name="tape" specular="0.255" rgba="0.835294 0.823529 0.74902 1"/>
     <material name="vermiculite" specular="0.26" rgba="0.45098 0.384314 0.254902 1"/>
     <material name="benchtop" specular="0.27" rgba="0.172549 0.184314 0.196078 1"/>
-    <material name="coaterblue" specular="0.325" rgba="0.101961 0.309804 0.768627 1"/>
-    <material name="stainless" specular="0.71" rgba="0.788235 0.796078 0.8 1"/>
-    <material name="machined" specular="0.69" rgba="0.85098 0.854902 0.858824 1"/>
-    <material name="knobwhite" specular="0.25" rgba="0.913725 0.905882 0.87451 1"/>
+    <material name="coaterblue" specular="0.335" rgba="0.145098 0.290196 0.678431 1"/>
+    <material name="stainless" specular="0.74" rgba="0.709804 0.717647 0.721569 1"/>
+    <material name="machined" specular="0.735" rgba="0.792157 0.796078 0.792157 1"/>
+    <material name="knobwhite" specular="0.25" rgba="0.858824 0.847059 0.796078 1"/>
+    <material name="lcd_blue" specular="0.29" rgba="0.0313726 0.25098 0.427451 1"/>
+    <material name="lcd_white" specular="0.25" rgba="0.854902 0.917647 0.952941 1"/>
+    <material name="powerlens" specular="0.25" rgba="0.54902 0.12549 0.0784314 1"/>
+    <material name="bezel" specular="0.265" rgba="0.0784314 0.0862745 0.0980392 1"/>
+    <material name="pneumatic" specular="0.25" rgba="0.141176 0.427451 0.631373 1"/>
     <material name="silicone" specular="0.25" rgba="0.227451 0.25098 0.27451 1"/>
   </asset>
 

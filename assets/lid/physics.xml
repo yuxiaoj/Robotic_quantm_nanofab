@@ -46,7 +46,7 @@
     <material name="yellow" specular="0.355" rgba="0.847059 0.721569 0.172549 1"/>
     <material name="violet" specular="0.375" rgba="0.4 0.376471 0.631373 1"/>
     <material name="optic" specular="0.45" rgba="0.160784 0.231373 0.333333 1"/>
-    <material name="glass" specular="0.275" rgba="0.631373 0.756863 0.772549 1"/>
+    <material name="glass" specular="0.275" rgba="0.79 0.84 0.87 0.17"/>
     <material name="window" specular="0.295" rgba="0.2 0.305882 0.25098 1"/>
     <material name="led" specular="0.3" rgba="0.486275 0.886275 0.584314 1"/>
     <material name="screen" specular="0.275" rgba="0.282353 0.4 0.231373 1"/>
@@ -58,11 +58,15 @@
     <material name="etched" specular="0.325" rgba="0.615686 0.670588 0.694118 1"/>
     <material name="tape" specular="0.255" rgba="0.835294 0.823529 0.74902 1"/>
     <material name="vermiculite" specular="0.26" rgba="0.45098 0.384314 0.254902 1"/>
-    <material name="hammertone" specular="0.475" rgba="0.435294 0.560784 0.682353 1"/>
-    <material name="anodized" specular="0.55" rgba="0.105882 0.109804 0.121569 1"/>
-    <material name="benchwood" specular="0.25" rgba="0.788235 0.65098 0.419608 1"/>
-    <material name="panel" specular="0.35" rgba="0.0862745 0.0941176 0.105882 1"/>
-    <material name="ledred" specular="0.25" rgba="1 0.164706 0.101961 1"/>
+    <material name="hammertone" specular="0.315" rgba="0.380392 0.494118 0.572549 1"/>
+    <material name="anodized" specular="0.625" rgba="0.254902 0.258824 0.278431 1"/>
+    <material name="trim" specular="0.36" rgba="0.0980392 0.113725 0.137255 1"/>
+    <material name="panel" specular="0.3" rgba="0.196078 0.203922 0.227451 1"/>
+    <material name="bench" specular="0.325" rgba="0.27451 0.313726 0.376471 1"/>
+    <material name="band" specular="0.305" rgba="0.137255 0.454902 0.654902 1"/>
+    <material name="lit" specular="0.28" rgba="0.901961 0.176471 0.188235 1"/>
+    <material name="unlit" specular="0.285" rgba="0.34902 0.0980392 0.137255 1"/>
+    <material name="filter" specular="0.275" rgba="0.196078 0.0588235 0.101961 1"/>
   </asset>
 
   <worldbody>
@@ -70,8 +74,9 @@
     <body name="base">
       <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
       <geom name="base__Bench" class="contact" size="0.55 0.38 0.02" pos="0 0.26 0.02" type="box"/>
-      <geom name="base__Cabinet_body" class="contact" size="0.312 0.238 0.096" pos="0 0.262 0.14" type="box"/>
-      <geom name="base__Chamber_pedestal" class="contact" size="0.08 0.065 0.025" pos="0 0.33 0.265" type="box"/>
+      <geom name="base__Cabinet_body" class="contact" size="0.32 0.256 0.092" pos="0 0.244 0.148" type="box"/>
+      <geom name="base__RF_source_case" class="contact" size="0.099 0.185 0.093" pos="-0.437 0.199 0.143" type="box"/>
+      <geom name="base__Chamber_pedestal" class="contact" size="0.063 0.0675 0.025" pos="0 0.33 0.265" type="box"/>
       <geom name="base__Chamber_base" class="contact" size="0.16 0.0275" pos="0 0.33 0.3175" type="cylinder"/>
       <site name="chamber_centre" pos="0 0.33 0.345" size="0.0006" group="4" rgba="0.1 0.8 0.4 1"/>
       <body name="lid" pos="0 0.502 0.345">

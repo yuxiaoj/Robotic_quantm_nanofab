@@ -1,8 +1,8 @@
 // Physics worker: MuJoCo WebAssembly runs here, off the page's rendering thread.
 import loadMuJoCo from './vendor/mujoco/mujoco.js';
-import { Lab } from './lab.js?v=14';
+import { Lab } from './lab.js?v=19';
 
-let mj, lab = null, paused = false, run = null, lastTick = 0, lastPost = 0, simSpent = 0, wallSpent = 0, speed = 1;
+let mj, lab = null, paused = false, run = null, lastTick = 0, lastPost = 0, simSpent = 0, speed = 1;
 const post = (type, data = {}, transfer = []) => postMessage({ type, ...data }, transfer);
 const fetchText = async url => { const r = await fetch(url); if (!r.ok) throw Error(`Could not load ${url}: HTTP ${r.status}`); return r.text(); };
 
@@ -21,7 +21,7 @@ function publish(extra = {}) {
     s.run = { task: run.task, step: run.k, steps: run.actions.length, drift_m: run.drift, max_drift_m: run.maxDrift, done: run.k >= run.actions.length, native: run.native };
   }
   s.paused = paused; s.speed = speed; Object.assign(s, extra);
-  post('state', { state: s, reply: extra.reply }, [s.xpos.buffer, s.xquat.buffer]); lastPost = performance.now();
+  post('state', { state: s, reply: extra.reply }, [s.xpos.buffer, s.xquat.buffer]); lastPost = performance.now(); simSpent = 0;
 }
 function tick() {
   try {
@@ -38,14 +38,17 @@ function tick() {
         if (performance.now() - start > 28) break;
       }
       if (due) { lastTick = due > done ? performance.now() : lastTick + due * 20; }
-      simSpent += done * 20; wallSpent += performance.now() - start + (due ? 0 : 0);
-      if (performance.now() - lastPost > 33) {
-        const elapsed = Math.max(1, performance.now() - (tick.t0 ?? performance.now())); tick.t0 = performance.now();
-        speed = .8 * speed + .2 * Math.min(1, (done * 20) / Math.max(20, elapsed)); publish();
+      simSpent += done * 20;
+      const elapsed = performance.now() - lastPost;
+      // A finished run won't enter this branch again. Never throttle its
+      // final state, even if the last display update was only one tick ago.
+      if (paused || elapsed > 33) {
+        if (elapsed > 0) speed = .8 * speed + .2 * simSpent / elapsed;
+        publish();
       }
     } else lastTick = performance.now();
   } catch (e) { paused = true; post('error', { message: e.message }); }
-  setTimeout(tick, 4);
+  setTimeout(tick, lab && !paused ? 8 : 50);
 }
 tick();
 
@@ -56,18 +59,26 @@ async function handle(op, id, p) {
     switch (op) {
       case 'load': {
         post('status', { message: 'Starting MuJoCo WebAssembly…' });
-        mj ??= await loadMuJoCo();
         const base = new URL(`./assets/${p.key}/`, import.meta.url);
-        const [xml, meta] = await Promise.all([fetchText(new URL('physics.xml?v=14', base)), fetchText(new URL('meta.json?v=14', base)).then(JSON.parse)]);
+        const [xml, meta] = await Promise.all([fetchText(new URL('physics.xml?v=18', base)), fetchText(new URL('meta.json?v=18', base)).then(JSON.parse),
+          mj || loadMuJoCo().then(module=>{mj=module;})]);
         lab?.dispose(); lab = new Lab(mj, xml, meta); run = null; paused = !!p.paused; lastTick = performance.now();
+        publish();
         post('loaded', { reply: id, key: p.key, info: { bodies: lab.names.bodys, mocap: Array.from(lab.m.body_mocapid), drives: lab.drives, ranges: driveRanges(), cameras: lab.names.cams, rest: lab.rest, meta: lab.meta } });
         break;
       }
+      case 'contacts': post('contacts',{reply:id,shapes:contactShapes()}); break;
       case 'command': if (run) { run = null; } lab.command(p.action); paused = false; publish({ reply: id }); break;
-      case 'pause': paused = p.value ?? !paused; lastTick = performance.now(); publish({ reply: id }); break;
-      case 'reset': run = null; lab.reset(); paused = false; lastTick = performance.now(); publish({ reply: id }); break;
+      case 'pause':
+        paused = p.value ?? !paused;
+        if(!paused && run && run.k >= run.actions.length)run=null;
+        lastTick = performance.now(); publish({ reply: id }); break;
+      case 'reset': run = null; lab.reset(); paused = !!p.paused; lastTick = performance.now(); publish({ reply: id }); break;
       case 'baseline': {
-        const rec = JSON.parse(await fetchText(new URL(`./assets/${lab.key}/tasks/${p.task}.json?v=14`, import.meta.url)));
+        const path = `./assets/${lab.key}/tasks/${p.task}.json` + (lab.meta.gzip?'.gz':'');
+        const response=await fetch(new URL(path+'?v=18',import.meta.url));
+        if (!response.ok) throw Error('Could not load the task: HTTP '+response.status);
+        const rec=await (lab.meta.gzip ? new Response(response.body.pipeThrough(new DecompressionStream('gzip'))) : response).json();
         lab.applyInit(rec.init); run = { task: p.task, actions: rec.actions, k: 0, native: rec.native, native_poses: rec.native_poses, ref: 0, drift: 0, maxDrift: 0 };
         paused = !!p.paused; lastTick = performance.now(); publish({ reply: id }); break;
       }
@@ -79,6 +90,20 @@ async function handle(op, id, p) {
       }
     }
   } catch (e) { post('error', { reply: id, message: e.message }); }
+}
+// These ten workbenches all use primitive contacts. Use the compiled
+// orientations, including zaxis, euler and fromto, and include pads
+// whose contacts are defined by an explicit pair instead of a bitmask.
+function contactShapes(){
+  const m=lab.m,types=['plane','hfield','sphere','capsule','ellipsoid','cylinder','box'];
+  const paired=new Set([...m.pair_geom1,...m.pair_geom2]),shapes=[];
+  for(let i=0;i<m.ngeom;i++){
+    if(!(m.geom_contype[i]||m.geom_conaffinity[i]||paired.has(i)))continue;
+    shapes.push({name:lab.names.geoms[i],body:m.geom_bodyid[i],type:types[m.geom_type[i]],
+      size:m.geom_size.slice(3*i,3*i+3),pos:m.geom_pos.slice(3*i,3*i+3),
+      quat:m.geom_quat.slice(4*i,4*i+4)});
+  }
+  return shapes;
 }
 function driveRanges() {
   const m = lab.m, out = {};

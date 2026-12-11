@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {setupFloor} from './fab-light.js';
 import {LiveMeshes} from './live-meshes.js?v=live2';
 
 // FP16 studio probe in world axes, Blender display lookup, then GGX-filtered
@@ -126,6 +127,10 @@ void main(){
            +reflection*fresnel*mix(shade,1.,.45);
  // Limit indirect glints before downsampling the small reflected image.
  if(mirroring){gl_FragColor=vec4(min(vec3(8.),linear),diffuseColor.a);return;}
+ if(glass>0.){
+  diffuseColor.a=clamp(1.-glass+.91*rim2*rim2*rim+.20*dot(fresnel*reflection,vec3(.3333)),.08,.92);
+  linear/=diffuseColor.a;
+ }
  vec3 x=sqrt(max(vec3(0.),linear)/(linear+.45));
  #ifdef CPU
  vec3 rgb=max(vec3(0.),1.04*x-.072);
@@ -156,13 +161,6 @@ function liveMaterial(source,uniforms,average){
  }
  if(source.normalScale)m.normalScale.copy(source.normalScale);
  if(source.emissive)m.emissive.copy(source.emissive).multiplyScalar(source.emissiveIntensity);
- if(glass){
-  m.opacity=.45;m.blending=T.CustomBlending;
-  m.blendSrc=T.SrcAlphaFactor;m.blendDst=T.ConstantColorFactor;
-  m.blendColor.copy(source.color).multiplyScalar(.96*glass);
-  for(const c of ['r','g','b'])m.blendColor[c]=Math.sqrt(m.blendColor[c]);
-  m.blendSrcAlpha=T.ZeroFactor;m.blendDstAlpha=T.OneFactor;
- }
  m.onBeforeCompile=shader=>{
    Object.assign(shader.uniforms,uniforms,{coat:{value:source.clearcoat||0},glass:{value:glass},
      cutoff:{value:source.alphaTest||0},grain2:{value:(source.anisotropy||0)**2}});
@@ -224,7 +222,7 @@ export class LiveStudio {
   const add=o=>{
    if(o.isMesh)this.entries.push({o,mat:Array.isArray(o.material)?o.material.map(copy):copy(o.material)});
   };
-  model.traverse(add);add(studio.ground);
+  model.traverse(add);setupFloor(this,vertexShader);
  }
 
  shadow(renderer,scene,revision){
@@ -234,14 +232,15 @@ export class LiveStudio {
       hidden.push(o);o.visible=false;
     }
   });
-  const old=scene.overrideMaterial;
+  const old=scene.overrideMaterial, background=scene.background;
+  scene.background=new T.Color(0);
   try{
    scene.overrideMaterial=this.depthMaterial;
    renderer.setRenderTarget(this.depth);
    this.meshes.render(this.key,this.depth.height,()=>renderer.render(scene,this.key));
    this.lastShadow=performance.now();this.revision=revision;
   }finally{
-   renderer.setRenderTarget(null);scene.overrideMaterial=old;
+   renderer.setRenderTarget(null);scene.overrideMaterial=old;scene.background=background;
    for(const o of hidden)o.visible=true;
   }
  }
@@ -284,12 +283,12 @@ export class LiveStudio {
   }
  }
  render(renderer,scene,camera,revision,moving,sensorTarget=null){
-  const contact=this.studio.contact,visible=contact.visible,env=scene.environment;
+  const contact=this.studio.contact,visible=contact.visible,env=scene.environment,bg=scene.background;
   for(const e of this.entries){e.original=e.o.material;e.o.material=e.mat;}
   // No screen-space normal/depth prepass. Geometry moves invalidate shadows;
   // orbiting does not. A software device can skip the reflected geometry pass.
   try{
-   contact.visible=false;scene.environment=null;
+   contact.visible=false;scene.environment=null;scene.background=this.sweep;
    this.model.updateMatrixWorld();
    const now=performance.now();
    if(this.revision!==revision&&(!moving||now-this.lastShadow>80))this.shadow(renderer,scene,revision);
@@ -302,7 +301,7 @@ export class LiveStudio {
    if(sensorTarget)renderer.render(scene,camera);
    else this.meshes.render(camera,renderer.domElement.height,()=>renderer.render(scene,camera));
   }finally{
-   scene.environment=env;contact.visible=visible;
+   scene.environment=env;scene.background=bg;contact.visible=visible;
    for(const e of this.entries)e.o.material=e.original;
   }
  }

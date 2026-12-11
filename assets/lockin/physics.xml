@@ -65,7 +65,11 @@
     <material name="slate" specular="0.275" rgba="0.227451 0.25098 0.27451 1"/>
     <material name="keycap" specular="0.25" rgba="0.854902 0.847059 0.815686 1"/>
     <material name="ledred" specular="0.25" rgba="1 0.164706 0.101961 1"/>
-    <material name="ledoff" specular="0.25" rgba="0.352941 0.0823529 0.0705882 1"/>
+    <material name="ledoff" specular="0.28" rgba="0.282353 0.0901961 0.12549 1"/>
+    <material name="redglass" specular="0.34" rgba="0.0784314 0.0509804 0.0862745 1"/>
+    <material name="reddim" specular="0.32" rgba="0.152941 0.0705882 0.105882 1"/>
+    <material name="ledstatus" specular="0.26" rgba="0.639216 0.862745 0.368627 1"/>
+    <material name="keypad" specular="0.33" rgba="0.596078 0.588235 0.572549 1"/>
     <material name="nickel" specular="0.725" rgba="0.788235 0.796078 0.8 1"/>
     <material name="ptfe" specular="0.25" rgba="0.933333 0.933333 0.909804 1"/>
     <material name="cablejacket" specular="0.25" rgba="0.105882 0.113725 0.12549 1"/>
