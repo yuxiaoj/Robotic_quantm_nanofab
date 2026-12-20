@@ -129,6 +129,7 @@ th {background:#edf2ef; font-weight:630; color:var(--muted); white-space:nowrap}
 tr:last-child td {border:0}
 #scoresTable td:first-child {min-width:182px}
 #scoresTable td:last-child {min-width:205px}
+.film-link {display:block; width:fit-content; font-size:.88em; font-weight:530; margin-top:3px; text-decoration:underline}
 #solver {display:flex; gap:8px 14px; align-items:center; flex-wrap:wrap; margin-top:17px; font-weight:600}
 #solver select {font-size:14px; font-weight:460}
 #selection h3 {margin-top:28px}

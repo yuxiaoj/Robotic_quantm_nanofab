@@ -27,6 +27,8 @@ const labels = {
   simulator_reset:'Numerical reset',
   invalid_screw_contact:'Unresolved screw contact',
   invalid_coater_contact:'Unresolved lid contact',
+  invalid_wafer_contact:'Unresolved wafer contact',
+  spill_limit: 'Spill limit',
   infrastructure: 'Interrupted', running: 'In progress'
 };
 export function title(key) {
@@ -43,7 +45,7 @@ export function el(tag, text, classes) {
 const get = id => document.getElementById(id);
 const release = 'https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/mobile-lab-v1/';
 export function revised(entry) {
-  return entry.task.startsWith('screw.') || entry.task==='fab.coat_bake';
+  return entry.task.startsWith('screw.') || entry.task.startsWith('fab.');
 }
 const letter = seed => seed ? 'B' : 'A';
 function time(seconds) {
@@ -138,13 +140,18 @@ function decision(pass) {
 
 export function side(key, entry, trial, attempt) {
   get('goal').textContent = entry.goal;
-  get('prompt').href = './mobile/data/'+entry.task+'.txt';
+  get('prompt').href = './mobile/data/'+(entry.prompt || entry.task)+'.txt';
   get('schema').href = './mobile/data/control.json';
   const links = get('files');
   const original = revised(entry) && !key.endsWith('-checked');
-  const python=original?'mobile-lab-python.zip':'mobile-lab-python-v3.zip';
-  links.replaceChildren(source(original?'Original Python lab':'Python lab v3',release+python),
-                        source('MuJoCo',release+entry.room+'.zip'),
+  const wetV4=key.endsWith('-checked') && entry.task.endsWith('develop');
+  let runner = wetV4?'v4':'v3';
+  if (entry.room==='wafer-0') runner='v5';
+  if (original || !revised(entry)) runner='v1';
+  const python=runner==='v1'?'mobile-lab-python.zip':'mobile-lab-python-'+runner+'.zip';
+  const model=wetV4?'chip-0-v4':entry.room;
+  links.replaceChildren(source('Python lab '+runner,release+python),
+                        source('MuJoCo',release+model+'.zip'),
                         source('Blender',release+entry.room+'.blend'));
   const process = entry.task.startsWith('fab.');
   get('method').textContent = process
@@ -153,7 +160,7 @@ export function side(key, entry, trial, attempt) {
   list(get('readings'),[['Item check',decision(entry.grade.success)],...measures(entry.grade)]);
   const panel = get('outcome');
   panel.replaceChildren(el('h3','EOS-alpha trial'));
-  if (original) panel.append(el('p','Comparison only. A collision error affected this set of runs.','small'));
+  if (original) panel.append(el('p','Comparison only. This run predates the contact corrections.','small'));
   if (!trial) {
     panel.append(el('p','Robot evaluation in progress. Each trial has four hours.'));
     return;
@@ -161,7 +168,8 @@ export function side(key, entry, trial, attempt) {
   if (trial.complete) links.append(source('Trial data',release+'trial-'+key+'.zip'));
   const rows = el('dl');
   list(rows,[['First attempt',decision(trial.first)],['Within 4 hours',decision(trial.success)],
-             ['Attempts',trial.attempts.length],['Elapsed time',time(trial.elapsed_s)]]);
+             ['Attempts',trial.attempts.length],['Elapsed time',time(trial.elapsed_s)],
+             ['Robot requests',trial.calls],['Motion & camera commands',trial.moves]]);
   panel.append(rows);
   const summary = sheet(panel,'Attempt '+attempt.n+' · '+title(attempt.why));
   const g = attempt.grade;
@@ -176,9 +184,10 @@ export function side(key, entry, trial, attempt) {
   }
   list(readings,state);
   summary.append(readings);
-  const message = g.milestones.length ? g.milestones.map(title).join(' · ') : 'No graded milestone reached.';
+  const message = attempt.events.length ? attempt.events.map(x=>title(x.name)).join(' · ') : 'No graded milestone reached.';
   panel.append(el('p',message,'small'));
-  if (g.wet?.spill_ml>=0.25 && entry.task!=='fab.etch_rinse') {
+  if (attempt.note) panel.append(el('p',attempt.note,'small'));
+  if (original && g.wet?.spill_ml>=0.25 && entry.task.endsWith('develop')) {
     panel.append(el('p','This attempt exceeded the 0.25 mL spill threshold. The simulator has no wiping action, so the cleanup condition could only be restored by a reset.','small'));
   }
   if (key==='tweezer.transfer-0' && g.success) {
@@ -261,24 +270,45 @@ export function scores(catalog,results,open) {
       open(key,series);
       get('review').scrollIntoView();
     };
+    const target = el('div');
+    target.append(link);
+    const film=revised(t) && series==='checked' ? t.checked?.film : t.film;
+    if (film) {
+      const watch=source('Film · attempt '+film.attempt,'?view=highlights&trial='+key+param+'#review');
+      watch.className='film-link';
+      watch.onclick=e=>{
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        open(key,series,'highlights');
+        get('review').scrollIntoView();
+        get('film').play().catch(()=>{});
+      };
+      target.append(watch);
+    }
     const layout = t.task.startsWith('fab.') ? '—' : letter(t.seed);
-    if (!trial) return [link,layout,'Pending','Pending','—','—','—','—'];
+    if (!trial) return [target,layout,'Pending','Pending','—','—','—','—'];
     const best = trial.attempts[trial.top-1];
     const first = trial.attempts[0];
     const progress = title(best.highlight || best.why);
     const result = el('strong',decision(trial.success),trial.success ? 'pass' : 'fail');
-    return [link,layout,first.why==='success'?'Pass':title(first.why),result,trial.attempts.length-1,
+    return [target,layout,first.why==='success'?'Pass':title(first.why),result,trial.attempts.length-1,
             trial.calls,time(trial.elapsed_s),'#'+best.n+' · '+progress];
   }
   get('scoresTable').replaceChildren(table(headers,cases.map(([key,t])=>row(key,t))));
-  get('scoresTable').after(el('p','Pass requires the complete goal in one attempt. The featured replay shows the furthest graded stage. Select any attempt to see its camera observations, measured motion and reset reason. A reset with no rule violation may be requested by the agent or triggered when it ends an unfinished turn.','small'));
+  get('scoresTable').after(el('p','A pass requires the entire goal in one attempt. Requests include depth queries and planner calls. The featured replay shows the furthest graded stage. Select any attempt to see its camera views, motion and reset reason. The agent can request a reset or trigger one by ending an unfinished turn.','small'));
   const section = get('selection');
-  section.append(el('p','Assembly and spin-coating scores use fresh trials with corrected contacts. Each rerun started with a new EOS-alpha session and four-hour clock.'));
+  section.append(el('p','The six assembly trials and five fabrication trials use corrected contacts. Each rerun started with a fresh EOS-alpha session and four-hour clock.'));
   const old=sheet(section,'Earlier trials and collision corrections');
-  old.append(el('p','MuJoCo occasionally reported impossible screw penetration at the mounting hole. The resulting impulse could throw the screw. In spin-coater attempts 1, 6, 7 and 8, a spurious 54 mm lid overlap triggered the load limit. The seven original trials are excluded from the totals.'));
+  old.append(el('p','The original evaluation passed 1 of 13 trials on the first attempt and 4 of 13 within four hours. The two pickup results carry through to the current totals. The other eleven runs are available below for comparison.'));
+  old.append(el('p','MuJoCo occasionally reported impossible screw penetration at the mounting hole. The resulting impulse could throw the screw. In spin-coater attempts 1, 6, 7 and 8, a spurious 54 mm lid overlap triggered the load limit.'));
   old.append(el('p','Before solving contact forces, the simulator checks the coater rim and screws near their target holes for overlap beyond a geometric bound. It repeats suspect checks at up to three tighter tolerances. An unresolved contact or numerical instability resets the attempt. The clock keeps running. Two preliminary sets of assembly runs stopped during validation and are excluded from scoring.'));
+  old.append(el('p','In the earlier development trial the chip bounced out of a nearly stationary Style 11 basket on attempt 8. Version 4 gives that contact more compliance while retaining 0.10 sliding friction. Both development goals now state the existing 0.25 mL spill limit. Exceeding it had made cleanup impossible. Reaching it now ends the attempt immediately.'));
+  old.append(el('p','On bake-and-etch attempt 2, a false 4.55 mm overlap with locating pin 3 launched the wafer. The height check incorrectly marked it as unloaded. Version 5 requires tool contact during lift from the open chamber. A collision retry reduced peak wafer speed from 63.02 m/s to 0.019 m/s in that motion.'));
   if (results['screw.small-1']?.success) {
-    old.append(el('p','The original M2 trial on layout B passed on attempt 3. At 55.468 s the screw had cleared the holder by 0.34 µm, yet the collision check reported 1.318 mm of overlap. Replaying the same commands with a tighter contact tolerance left the screw unfastened with zero clamp load.'));
+    old.append(el('p','The original M2 trial on layout B passed on attempt 3. At 55.468 s the screw had cleared the holder by 0.34 µm, yet the collision check reported 1.318 mm of overlap. Replaying the same commands in v3 left the screw unfastened with zero clamp load.'));
+  }
+  if (results['fab.coat_bake-0']?.success) {
+    old.append(el('p','The original coat-and-bake trial passed on attempt 10. A false contact propelled the lid upward at 4.34 m/s. With corrected contacts, the recorded alignment commands left the chip 11 mm off the vacuum port. The new trial lets EOS-alpha plan from fresh observations.'));
   }
   sheetTable(old,headers,cases.filter(([,t])=>revised(t)).map(([key,t])=>row(key,t,'original')));
   for (const t of Object.values(results).filter(t=>t.recovery)) {

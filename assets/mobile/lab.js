@@ -57,7 +57,7 @@ function open(id,which='views',series='checked') {
   recording=key;
   if (revised(task) && series==='checked') {
     recording+='-checked';
-    task={...task, stills:task.checked?.stills, film:task.checked?.film};
+    task={...task, stills:null, film:null, ...task.checked};
   }
   trial=results[recording];
   attempt=trial?.attempts[trial.top-1];
@@ -291,9 +291,10 @@ function highlight(i) {
   $('from-pose').hidden=film || !trial;
   if (film) {
     screen.poster=imagePath(folder(),task.film.poster);
-    if (screen.dataset.key!==recording) {
-      screen.dataset.key=recording;
-      screen.src=DATA+recording+'.film.mp4';
+    const file=task.film.file || recording;
+    if (screen.dataset.key!==file) {
+      screen.dataset.key=file;
+      screen.src=DATA+file+'.film.mp4';
     }
     if (trial) {
       attempt=trial.attempts[task.film.attempt-1];
@@ -319,7 +320,7 @@ async function filmCaption(video, film) {
   const cuts=el('a','Cut list');
   const caption=el('span');
   const outcome=trial?title(attempt.why):'Trial in progress';
-  cuts.href=DATA+recording+'.cuts.json';
+  cuts.href=DATA+(film.file || recording)+'.cuts.json';
   $('hint').replaceChildren('Attempt '+film.attempt+' · '+outcome+' · Time-compressed recording · ',caption,' ',cuts);
   try {
     const {cuts:timing}=await json(cuts.href);
@@ -532,7 +533,7 @@ async function main() {
   [catalog,results]=await Promise.all([json('./mobile/catalog.json'),json('./mobile/results.json')]);
   tabsNav();
   $('pickup-film').hidden=!catalog.cases['tweezer.transfer-0'].film;
-  scores(catalog,results,(id,series)=>open(id,'robot',series));
+  scores(catalog,results,(id,series,view='robot')=>open(id,view,series));
   hardware(catalog.hardware);
   bind();
   const query=new URLSearchParams(location.search);
