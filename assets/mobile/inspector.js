@@ -371,9 +371,11 @@ export async function createInspector(container) {
   const observer = new ResizeObserver(invalidate);
   observer.observe(container);
 
-  function focus(position) {
+  function focus(position, turn=0) {
     const target = new THREE.Vector3().fromArray(position);
-    camera.position.sub(controls.target).add(target);
+    camera.position.sub(controls.target);
+    if (turn) camera.position.applyAxisAngle(camera.up, turn);
+    camera.position.add(target);
     controls.target.copy(target);
     controls.update();
     invalidate();

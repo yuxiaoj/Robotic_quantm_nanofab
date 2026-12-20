@@ -23,6 +23,7 @@
   <section id="review">
     <div class="heading">
       <h1>Mobile robot lab</h1>
+      <a id="pickup-film" href="?trial=tweezer.transfer-0&amp;view=highlights" hidden>Watch wafer pickup ▶</a>
       <a href="#scores">EOS-alpha results ↓</a>
       <a href="#equipment">Hardware ↓</a>
     </div>
@@ -36,20 +37,23 @@
       <section class="viewer" id="viewer" aria-label="Room inspection and replays">
         <div class="toolbar">
           <nav id="modes" aria-label="Scene source">
-            <button data-mode="views">Room views</button>
-            <button data-mode="items">Item reference</button>
-            <button data-mode="robot">Robot trial</button>
+            <button data-mode="views">Room<span> views</span></button>
+            <button data-mode="items">Item<span> reference</span><b>s</b></button>
+            <button data-mode="highlights" hidden><span>Robot </span>highlights</button>
+            <button data-mode="robot"><span>Robot </span>replay</button>
           </nav>
           <button id="expand" aria-label="Open full screen" title="Full screen">⤢</button>
         </div>
         <div id="stage">
           <div id="canvas" hidden></div>
           <img id="photo" alt="">
+          <video id="film" controls playsinline preload="metadata" hidden></video>
           <video playsinline muted preload="metadata" id="cameras" aria-label="Robot camera observations" hidden></video>
           <div id="status" role="status" hidden></div>
         </div>
         <div class="tools">
           <button id="as3d" aria-pressed="false">Inspect in 3D</button>
+          <button id="from-pose" hidden>Replay from here</button>
           <select id="angle" aria-label="Camera angle"></select>
           <select id="attempt" aria-label="Select attempt" hidden></select>
           <select id="target" aria-label="Track in 3D" hidden></select>

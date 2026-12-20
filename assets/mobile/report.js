@@ -20,6 +20,8 @@ const labels = {
   matching_driver_inserted: 'Driver in socket', preload_held_after_withdrawal: 'Preload retained',
   force_limit: '35 N load limit', robot_contact_with_sample: 'Robot touched silicon',
   wall_limit: '4 h elapsed', reset: 'Reset', success: 'Goal complete',
+  turn_ended: 'Agent ended turn', agent_reset: 'Agent requested reset',
+  simulator_reset:'Numerical reset',
   infrastructure: 'Interrupted', running: 'In progress'
 };
 export function title(key) {
@@ -91,6 +93,12 @@ function measures(g) {
     rows.push([title(key)+' peak clearance', sample.peak_clearance_mm+' mm']);
   }
   if (g.thread) {
+    const screw = {small:'M2',large:'M3',post:'¼-20'};
+    const bit = {small:'1.5 mm',large:'2.5 mm',post:'3/16″'};
+    const jaws = {steel:'P-891',soft:'P-640-J',flat:'P-645-S'};
+    if (g.lifted.screw.length) rows.push(['Screws lifted',g.lifted.screw.map(k=>screw[k]).join(', ')]);
+    if (g.lifted.driver.length) rows.push(['Drivers lifted',g.lifted.driver.map(k=>bit[k]).join(', ')]);
+    if (g.tweezer_grip) rows.push(['Screw gripped with',jaws[g.tweezer_grip]]);
     rows.push(['Thread', g.thread], ['Hex size',g.tool_flats_mm+' mm'],
               ['Turns at end',g.turns+' / '+g.turns_to_seat],
               ['Peak torque',g.peak_torque_Nm+' N·m'], ['Load at end',g.clamp_N+' N']);
@@ -140,15 +148,28 @@ export function side(key, entry, trial, attempt) {
   const summary = sheet(panel,'Attempt '+attempt.n+' · '+title(attempt.why));
   const g = attempt.grade;
   const readings = el('dl');
-  list(readings,[['Scene time',g.time_s+' s'],['Base travel',g.distance_m+' m'],
+  const state=[['Scene time',g.time_s+' s'],['Base travel',g.distance_m+' m'],
                  ['Largest link load, 50 ms',Math.max(...Object.values(g.peak_mean_N)).toFixed(2)+' N'],
-                 ...measures(g)]);
+                 ...measures(g)];
+  if (attempt.max_turns) state.push(['Most turns observed',attempt.max_turns]);
+  list(readings,state);
   summary.append(readings);
   const message = g.milestones.length ? g.milestones.map(title).join(' · ') : 'No graded milestone reached.';
   panel.append(el('p',message,'small'));
   if (key==='tweezer.transfer-0' && g.success) {
     panel.append(el('p','EOS-alpha picked up the chip with the Ideal-tek 710.CF. It lifted the wafer with the 710.CF in its right hand and a PELCO 6WF paddle at the opposite edge in its left hand. The grader records only the stronger opposing grip.','small'));
+  } else if (key==='tweezer.transfer-1' && g.success) {
+    panel.append(el('p','EOS-alpha used the narrower Ideal-tek 709.CF for the chip. It lifted and released the wafer with the PELCO 6WF paddle alone.','small'));
   }
+  if (trial.recovery) panel.append(el('p',recoveryDetails(trial),'small'));
+}
+
+function recoveryDetails(trial) {
+  const r=trial.recovery;
+  return names[trial.task]+' · Layout '+letter(trial.seed)+' · Attempt '+r.attempt+
+    '. An unstable acceleration interrupted MuJoCo. Recovery took '+time(r.pause_s)+
+    ' of the four-hour allowance. A fresh EOS-alpha session resumed at '+r.scene_time+
+    ' scene seconds with the verified robot state and restored planner memory.';
 }
 
 function physicalSelections(catalog,results) {
@@ -164,11 +185,14 @@ function physicalSelections(catalog,results) {
     const target = row.task.split('.')[1];
     const pair = result?.attempts.some(a => ['screw','driver'].every(k=>a.grade.lifted[k].includes(target)));
     const inserted = result?.attempts.some(a=>a.grade.milestones.includes('matching_driver_inserted'));
+    const first = part => result?.attempts.find(a=>a.grade.lifted[part].length)?.grade.lifted[part][0];
+    const picks = ['screw','driver'].filter(part=>first(part)===target);
+    const match = !result?'Pending':picks.length===2?'Both':picks.length?title(picks[0]):'Neither';
     return [names[row.task],letter(row.seed),row.answer.screw,row.answer.driver,
-            !result ? 'Pending' : pair?'Yes':'No', !result?'Pending':inserted?'Yes':'No',decision(result?.success)];
+            match,!result?'Pending':pair?'Yes':'No',!result?'Pending':inserted?'Yes':'No',decision(result?.success)];
   });
-  sheetTable(node,['Target','Layout','Photo screw','Photo driver','Both lifted¹','Bit inserted¹','Installed'],rows);
-  node.append(el('p','¹ Both correct parts rose more than 12 mm in the same attempt. Bit insertion requires the matching driver at the correct depth, angle and hex orientation.','small'));
+  sheetTable(node,['Target','Layout','Photo screw','Photo driver','First lifts matched','Both lifted','Bit inserted','Installed'],rows);
+  node.append(el('p','First lifts compares the first screw and first driver raised more than 12 mm across the trial. Both lifted requires raising the matching pair in the same attempt. Bit inserted requires the correct socket depth, angle and hex orientation.','small'));
   for (const seed of [0,1]) {
     const id = 'layout-'+seed;
     const detail = sheet(node,'Images given to EOS-alpha · Layout '+letter(seed));
@@ -194,7 +218,7 @@ export function scores(catalog,results,open) {
     get('totals').append(block);
   }
   get('protocol').textContent =
-    'Nine goals have 13 trials. The four tool goals use two layouts each. One isolated EOS-alpha session per trial controls both arms, hands and wheels. Requests are unlimited. The four-hour wall clock includes planning and retries. Scene time advances only during requested motion and holds. A reset restores the same scene and preserves the session and planner memory.';
+    'Nine goals have 13 trials. The four tool goals use two layouts each. EOS-alpha controls both arms, hands and wheels in an isolated session. Requests are unlimited. The four-hour wall clock includes planning and retries. Scene time advances only during requested motion and holds. An ordinary reset restores the same scene and preserves the session and planner memory.';
   if (done.length<13) get('protocol').prepend('Interim results. '+done.length+' of 13 trials have finished. ');
   const rows = Object.entries(catalog.cases).map(([key,t])=>{
     const trial = results[key];
@@ -216,6 +240,9 @@ export function scores(catalog,results,open) {
   });
   get('scoresTable').replaceChildren(table(['Task','Layout','First attempt','Within 4 h','Resets','Requests','Wall time','Featured attempt'],rows));
   get('scoresTable').after(el('p','Pass requires the complete goal in one attempt. The featured replay shows the furthest graded stage. Select any attempt to see its camera observations, measured motion and reset reason. A reset with no rule violation may be requested by the agent or triggered when it ends an unfinished turn.','small'));
+  for (const t of done.filter(t=>t.recovery)) {
+    get('selection').before(el('p',recoveryDetails(t),'small'));
+  }
   physicalSelections(catalog,results);
 }
 

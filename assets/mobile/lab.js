@@ -16,7 +16,7 @@ let catalog,results,key,task,group,trial,attempt;
 let mode,three,views,step,limit,cursor,previousTime=0,playing=false;
 let version=0, inspector, document3d, roomLoaded, tracks, items;
 let shared, initializing, busy=false;
-let cameraURL;
+let cameraURL, lastYaw;
 
 async function json(path) {
   const response = await fetch(path);
@@ -59,7 +59,9 @@ function open(id,which='views') {
   $('shuffle').hidden=!catalog.cases[task.task+'-1'];
   $('seed').value=task.seed;
   side(key,task,trial,attempt);
-  setMode(which);
+  const available=Boolean(task.stills?.length);
+  document.querySelector('[data-mode="highlights"]').hidden=!available;
+  setMode(which==='highlights' && !available?'views':which);
 }
 
 function tabsNav() {
@@ -78,7 +80,15 @@ function tabsNav() {
   }
 }
 
-function setMode(name) {
+function folder() {
+  if (mode==='items') return key;
+  if (mode==='highlights') return key+'-robot';
+  return task.room;
+}
+
+function setMode(name, still=null) {
+  $('film').pause();
+  $('film').hidden=true;
   mode=name;
   syncURL();
   const robot=mode==='robot';
@@ -86,6 +96,9 @@ function setMode(name) {
   const shots=catalog.rooms[task.room].shots;
   if (mode==='items') {
     views=task.steps.map(({view},i)=>[String(i).padStart(4,'0'),view]);
+  } else if (mode==='highlights') {
+    views=task.stills.map((row,i)=>[String(i).padStart(4,'0'),row.view]);
+    if (task.film) views.unshift([task.film.poster,{title:'▶ Watch the robot highlights'}]);
   } else {
     const main = {wafer:'robot',chip:'robot',screw:task.task.split('.')[1],tweezer:'rack'}[group];
     const order = [main, 'plan', 'room','overview','robot', ...Object.keys(shots)];
@@ -98,7 +111,7 @@ function setMode(name) {
   if (!robot) views.forEach(([id,v],i)=>{
     const b=el('button');
     b.title=v.title;
-    b.append(Object.assign(el('img'),{src:imagePath(mode==='items'?key:task.room,id,true),alt:v.title,loading:'lazy'}));
+    b.append(Object.assign(el('img'),{src:imagePath(folder(),id,true),alt:v.title,loading:'lazy'}));
     b.onclick=()=>jump(i);
     album.append(b);
   });
@@ -117,7 +130,7 @@ function setMode(name) {
   }
   step=-1;
   cursor=0;
-  show(robot && !!trial);
+  show(robot && !!trial,still?.time,still?.view);
 }
 
 async function loadScene(id) {
@@ -150,7 +163,8 @@ function readyControls(robot,waiting) {
   $('toggle').hidden=!three || mode!=='views';
   $('full').hidden=three || robot;
   $('events').hidden=!robot || waiting;
-  $('timeline').hidden=mode==='views' || waiting;
+  $('timeline').hidden=mode==='views' || mode==='highlights' || waiting;
+  $('from-pose').hidden=true;
   $('cameras').hidden=three || !robot || waiting;
   $('photo').hidden=three || (robot && !waiting);
   $('canvas').hidden=!three;
@@ -164,7 +178,7 @@ function readyControls(robot,waiting) {
   } else $('hint').textContent=three?help:'';
 }
 
-async function show(enabled, position=null) {
+async function show(enabled, position=null, view=null) {
   const id=++version;
   stop();
   three=enabled;
@@ -186,7 +200,7 @@ async function show(enabled, position=null) {
       await loadScene(id);
       if (version!==id) return;
       inspector.pose(document3d.start);
-      if (robot && !tracks) {
+      if ((robot || mode==='highlights') && !tracks) {
         const motion=await loadMotion(DATA+key+'.motion.gz');
         if (version!==id) return;
         tracks=motion;
@@ -213,6 +227,10 @@ async function show(enabled, position=null) {
     status('');
     if (robot) {
       setAttempt(position);
+      if (view && three) {
+        $('target').value='fixed';
+        inspector.view(view);
+      }
     } else {
       limit=continuous()?items.at(-1).time:views.length-1;
       $('seek').max=limit;
@@ -247,19 +265,57 @@ function mark(i) {
 function jump(i) {
   if (busy) return;
   stop();
+  if (mode==='highlights' && task.film && i===0 && three) {
+    mark(i);
+    show(false);
+    return;
+  }
   positionTo(continuous()?task.steps[i].time:i,true);
+}
+
+function highlight(i) {
+  const film=Boolean(task.film && i===0);
+  const screen=$('film');
+  screen.hidden=!film;
+  $('photo').hidden=film || three;
+  $('as3d').hidden=film || !trial;
+  $('from-pose').hidden=film || !trial;
+  if (film) {
+    screen.poster=imagePath(folder(),task.film.poster);
+    if (screen.dataset.key!==key) {
+      screen.dataset.key=key;
+      screen.src=DATA+key+'.film.mp4';
+    }
+    $('full').href=screen.src;
+    $('hint').replaceChildren('Attempt '+task.film.attempt+' · Edited highlights from recorded poses. ');
+    const cuts=el('a','Camera cuts & timestamps');
+    cuts.href=DATA+key+'.cuts.json';
+    $('hint').append(cuts);
+    return true;
+  }
+  screen.pause();
+  const info=task.stills[Number(views[i][0])];
+  if (trial) {
+    attempt=trial.attempts[info.attempt-1];
+    side(key,task,trial,attempt);
+    $('from-pose').onclick=()=>setMode('robot',info);
+    if (three) inspector.pose(tracks.at(attempt.n,info.time,info.source_move));
+  }
+  $('hint').textContent='Recorded robot pose · Attempt '+info.attempt+' · '+info.time+' s';
+  return false;
 }
 
 function stage(i) {
   mark(i);
   const [name,shot]=views[i];
   const item=mode==='items';
+  if (mode==='highlights' && highlight(i)) return;
   if (three) {
     if (item) inspector.pose(items[task.picks[i]]);
     inspector.view(shot);
     $('visible').checked=!shot.hide_robot;
   } else {
-    const path=imagePath(item?key:task.room,name);
+    const path=imagePath(folder(),name);
     $('photo').alt=shot.title;
     $('photo').src=path;
     $('full').href=path;
@@ -293,6 +349,10 @@ function setAttempt(position) {
   positionTo(start,true);
 }
 
+function yaw([,,,w,x,y,z]) {
+  return Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z));
+}
+
 function robotView(frame,reset) {
   const id=$('target').value;
   if (id==='fixed') return;
@@ -303,10 +363,17 @@ function robotView(frame,reset) {
     }
     return;
   }
-  const target=frame.pose[document3d.bodies.indexOf(id)].slice(0,3);
-  if (id==='chassis') target[2]+=.85;
+  const index=document3d.bodies.indexOf(id);
+  const target=frame.pose[index].slice(0,3);
+  let turn=0;
+  if (id==='chassis') {
+    target[2]+=.85;
+    const bearing=yaw(frame.pose[index]);
+    turn=bearing-(reset?yaw(document3d.start.pose[index]):lastYaw);
+    lastYaw=bearing;
+  }
   if (!reset) {
-    inspector.focus(target);
+    inspector.focus(target,turn);
     return;
   }
   let offset, lens;
@@ -323,6 +390,7 @@ function robotView(frame,reset) {
     lens=42;
   }
   inspector.view({eye:target.map((v,j)=>v+offset[j]),target,lens});
+  if (turn) inspector.focus(target,turn);
 }
 
 function cameraSeek(index) {
@@ -420,11 +488,18 @@ function bind() {
     else if (viewer.requestFullscreen) await viewer.requestFullscreen();
     else viewer.classList.toggle('expanded');
   };
+  $('pickup-film').onclick=e=>{
+    if (e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    open('tweezer.transfer-0','highlights');
+    $('film').play().catch(()=>{});
+  };
 }
 
 async function main() {
   [catalog,results]=await Promise.all([json('./mobile/catalog.json'),json('./mobile/results.json')]);
   tabsNav();
+  $('pickup-film').hidden=!catalog.cases['tweezer.transfer-0'].film;
   scores(catalog,results,id=>open(id,'robot'));
   hardware(catalog.hardware);
   bind();
@@ -433,7 +508,8 @@ async function main() {
   const tab=query.get('view');
   $('startup').hidden=true;
   document.querySelector('.layout').hidden=false;
-  open(Object.hasOwn(catalog.cases,id)?id:'fab.etch_rinse-0',['robot','items'].includes(tab)?tab:'views');
+  const entry=Object.hasOwn(catalog.cases,id)?id:'fab.etch_rinse-0';
+  open(entry,['robot','items','highlights'].includes(tab)?tab:'views');
   if (['#scores','#equipment'].includes(location.hash)) $(location.hash.slice(1)).scrollIntoView();
 }
 main().catch(e=>{ $('startup').textContent='The room catalog could not load. '+e.message });
