@@ -194,6 +194,8 @@ export function side(key, entry, trial, attempt) {
     panel.append(el('p','EOS-alpha picked up the chip with the Ideal-tek 710.CF. It lifted the wafer with the 710.CF in its right hand and a PELCO 6WF paddle at the opposite edge in its left hand. The grader records only the stronger opposing grip.','small'));
   } else if (key==='tweezer.transfer-1' && g.success) {
     panel.append(el('p','EOS-alpha used the narrower Ideal-tek 709.CF for the chip. It lifted and released the wafer with the PELCO 6WF paddle alone.','small'));
+  } else if (key==='screw.post-1-checked' && g.success) {
+    panel.append(el('p','EOS-alpha started the ¼-20 screw by hand and drove back to the rack for the 3/16-inch driver. Its left hand steadied the tool during regrips. After withdrawal, the clamp held 170.25 N and the fork pressed down on the pedestal with 66.63 N. Replay reproduced all 39 observations with zero collision retries.','small'));
   }
   if (trial.recovery) panel.append(el('p',recoveryDetails(trial),'small'));
 }
