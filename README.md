@@ -1,6 +1,43 @@
 # Fabrication & electronics
 
-[Open the live gallery](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
+[Rooms & tasks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html) · [Compare robot results](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html#results) · [Room viewer](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/rooms.html#new) · [Live instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
+
+## How the collections fit together
+
+A task ID identifies a goal. The same ID can have a standalone model, a furnished model, a scripted demonstration and several robot trials. The task guide counts that ID once and shows the available versions.
+
+The live gallery contains **38 goals at 15 stations**. Twelve stations have furnished versions. They include instruments 007–012, both plasma systems numbered 011, and the five Nanolab stations 016–020. A new Newport table with an OptiCool cryostat completes the **13 rooms**.
+
+| Origin of the furnished-room goals | Count | Examples |
+| --- | ---: | --- |
+| Shared with the live gallery | 33 | Mirror steering, wafer transfer, dispensing, plasma chamber opening, coater lid and chuck, Nanolab controls |
+| Added in the cleanroom rebuild | 5 | Load, unload and reseat an MLA chip. Fill a beaker using the DI nozzle at either sink. |
+| Process trials added before the room rebuild | 4 | Sink 1 partial pour, MSINK18 etch and development, spin coating |
+| New Newport table | 2 | Center the beam at the camera and sample. Balance the detector powers. |
+| **Total in furnished rooms** | **44** | |
+
+Five original tasks on 013–015 (dilution insert, lock-in amplifier and SMA panel) and two tweezer pickups on 021 have standalone models. Together with the rooms these make **51 distinct YAM-7 Duo goals**. A separate tool-selection study at 022 covers five task families with an assisted SCARA arm.
+
+The 007 full pour empties the source. The 018 partial pour leaves 100 ± 5 mL in the source. The nozzle-fill goals use a blue level mark. At MSINK18 the chip workflows use a pull-off stock cap, a loose immersion basket, a retaining dipper for nitrogen drying and waste collection. The 012 coating workflow uses a vacuum switch and a 25 µL dose. The task guide links the goals to the item demonstrations and robot recordings.
+
+## Robot scores
+
+Seed 0 furnished trials gave EOS-alpha **31/44** and Fable 5.2 **3 passes in 3 scored goals**. Four more Fable trials hit the API credit limit and 37 goals were untested. The complete etch, development and spin coating references passed. EOS-alpha timed out on all three workflows and Fable's trials were interrupted.
+
+| EOS-alpha on IDs scored in both settings | Earlier | Room, first attempt | Room, including retries |
+| --- | ---: | ---: | ---: |
+| Instruments 007–012 | 7/14 | 4/14 | 10/14 |
+| Nanolab 016–020 | 10/23 | 13/23 | 18/23 |
+| Four process goals | 1/4 | 1/4 | 1/4 |
+| **Total** | **18/41** | **18/41** | **29/41** |
+
+The two Newport goals and the MLA emergency stop have room scores only. The earlier 007–012 and Nanolab trials allowed one attempt. Round 10 also provided Relay controls and a longer time limit. The four process trials and all room trials allowed resets within 60 minutes. The comparison cannot isolate the effect of the furnishings. Select the alternative Round 7 baseline in **Robot results** to see scores with basic controls. Fixtures, demonstrations, command replays and API interruptions are excluded from the agent scores.
+
+## Model files
+
+Open **Scene files** in a room for packed Blender 4.2 scenes, MuJoCo 3.3.7 models and the Python runner with task logic and scoring. Load the `room/snapshot` keyframe in a room model. Standalone downloads for 013–015, 021 and 022 appear in the task guide. The rooms include 189 stills, 142 videos, agent prompts and measured results. [Download the Python runner](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/lab-scenes-1/new-scenes-python.zip) · [All downloads](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/lab-scenes-1)
+
+## Original live gallery
 
 Choose from 15 stations and 38 manipulation tasks. Select **Run baseline** or
 use the manual controls. MuJoCo 4.0.1 runs locally in your browser through WebAssembly.

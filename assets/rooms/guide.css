@@ -1,0 +1,134 @@
+:root {
+  color-scheme: light;
+  --back: #f3f5f2;
+  --ink: #1f302d;
+  --sub: #516560;
+  --line: #cfdbd5;
+  --accent: #156052;
+  font: 15px/1.48 "Instrument Sans", system-ui, sans-serif;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+:focus-visible {outline: 3px solid #338e80; outline-offset: 2px}
+body {background: var(--back); color: var(--ink); margin: 0}
+a {color: var(--accent); text-decoration: none; font-weight: 580}
+a:hover {text-decoration: underline}
+button, summary, select {cursor: pointer}
+button, select, input {font: inherit; color: inherit; background: white; border: 1px solid #a9bcb4; border-radius: 6px; padding: 8px 12px}
+button:hover, select:hover {border-color: var(--accent)}
+h1, h2, h3 {margin: 0; line-height: 1.18; font-weight: 650; letter-spacing: -.025em}
+h1 {font-size: clamp(33px, 4vw, 46px); letter-spacing: -.045em}
+h2 {font-size: 22px}
+h3 {font-size: 17px}
+strong {font-weight: 650}
+p {margin: 9px 0}
+img {display: block; width: 100%; object-fit: cover; background: #e3ebe6}
+.wrap {width: min(1180px, 92vw); margin: auto}
+header {background: #fcfdfa; border-bottom: 1px solid var(--line)}
+header .wrap, nav, .heading, .filters, .browse, dialog form {display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap}
+header .wrap {padding: 13px 0}
+.brand {font-size: 18px; letter-spacing: -.03em; color: var(--ink)}
+nav {gap: 3px; font-size: 14px}
+nav a {padding: 7px 13px; border-radius: 6px}
+nav a[aria-current] {background: #e1eee8; color: #125648}
+main.wrap {padding: 37px 0 64px}
+.intro {font-size: 17px; line-height: 1.55; max-width: 905px; margin: 13px 0 22px; color: #394e48}
+.download {font-size: 14px; border: 1px solid #91aba1; padding: 9px 16px; border-radius: 6px}
+.aside {color: var(--sub); max-width: 875px; margin: 13px 0}
+#groups {display: grid; grid-template-columns: repeat(4,1fr); gap: 16px}
+.group {text-align: left; display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 9px}
+.group img {aspect-ratio: 2; object-position: center}
+.group strong {display: block; font-size: 17px; letter-spacing: -.02em; padding: 12px 14px 3px}
+.group strong::after {content: ' →'; color: var(--accent)}
+.group span {font-size: 14px; line-height: 1.45; padding: 0 14px 15px; color: var(--sub)}
+.group:hover strong {color: var(--accent)}
+.group[aria-pressed=true] {border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent)}
+.browse {margin: 32px 0 7px; scroll-margin-top: 20px}
+.filters {justify-content: start; gap: 8px}
+input {width: 230px; max-width: 100%}
+#count {font-size: 14px; margin: 3px 0 14px}
+.station, .panel, .tool-study {border: 1px solid var(--line); background: white; border-radius: 9px; overflow: hidden}
+.station {margin-bottom: 10px; scroll-margin-top: 18px}
+.station-row, .tool-study {display: grid; grid-template-columns: 156px 1fr auto; align-items: center; gap: 19px; padding: 13px 18px 13px 13px}
+.station img {aspect-ratio: 1.54; border-radius: 5px}
+.station-row p, .tool-study p {max-width: 82ch; color: var(--sub); font-size: 14px; margin: 5px 0 7px}
+.links {display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; font-size: 14px}
+.expander {display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 14px; width: 100px; color: var(--accent)}
+.expander::after {content: ""; border: solid currentColor; border-width: 0 1.5px 1.5px 0; width: 6px; height: 6px; transform: rotate(45deg); margin-top: -3px}
+.expander[aria-expanded=true]::after {transform: rotate(225deg); margin-top: 3px}
+.goals {margin: 0; padding: 0 18px 0 188px; list-style: none}
+.goals li {display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line)}
+small, code {font-size: 13px; color: var(--sub)}
+small {display: block; margin-top: 2px}
+code {overflow-wrap: anywhere}
+.tool-study {margin-top: 34px; grid-template-columns: 225px 1fr}
+.tool-study img {border-radius: 6px; aspect-ratio: 1.6}
+.agents {gap: 12px}
+label {display: grid; gap: 4px; font-size: 14px; color: var(--sub); max-width: 100%}
+label select {min-width: 0; color: var(--ink); font-size: 15px}
+.outcome {border-left: 3px solid var(--accent); padding: 8px 15px; margin: 20px 0 30px; background: #e3efea; font-size: 16px}
+table {width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums}
+th, td {padding: 10px 16px; text-align: center; vertical-align: middle; border-bottom: 1px solid var(--line); overflow-wrap: anywhere}
+th {font-weight: 605}
+th:first-child {width: 41%; text-align: left}
+thead {background: #253c37; color: white; font-size: 14px}
+tbody:last-child tr:last-child > * {border-bottom: none}
+#totals tr:last-child, th[scope=rowgroup] {background: #e4eee9; color: var(--ink); font-weight: 650}
+#scores button {text-align: left; color: var(--accent); border: none; padding: 0; background: transparent}
+#scores button:hover {text-decoration: underline}
+#scores th[scope=row] {font-weight: 500}
+.passed {color: #12624a}
+.failed, .timeout {color: #944720}
+.missing {color: var(--sub)}
+.rules {margin-top: 16px; padding: 11px 0; max-width: 875px}
+.rules summary {color: var(--accent); font-weight: 580}
+.rules p {color: var(--sub)}
+.rules h3 {margin-top: 20px}
+dialog {color: var(--ink); width: min(650px,94vw); padding: 0; border: none; border-radius: 10px; max-height: 85dvh}
+dialog::backdrop {background: #10211eba}
+dialog form {position: sticky; top: 0; border-bottom: 1px solid var(--line); background: white; padding: 15px 19px; flex-wrap: nowrap}
+dialog form h2 {font-size: 18px}
+#goal-data {padding: 14px 19px 24px; overflow-wrap: anywhere}
+#goal-data h3 {font-size: 16px; margin: 20px 0 5px}
+#goal-data p {margin: 4px 0 8px; color: var(--sub)}
+@media(max-width:900px) {
+  #groups {gap: 10px; grid-template-columns: repeat(2, 1fr)}
+  .group img {aspect-ratio: 2.6}
+  .goals {padding-left: 18px}
+  .station-row {grid-template-columns: 110px 1fr auto; gap: 12px}
+  .station img {aspect-ratio: 1.1}
+  th, td {padding: 10px 8px}
+}
+@media(max-width:640px) {
+  .wrap {width: calc(100% - 28px)}
+  main.wrap {padding-top: 22px}
+  header .wrap {gap: 8px; padding: 10px 0}
+  nav {width: 100%; font-size: 13px}
+  nav a {text-align: center; padding: 6px 3px; flex: auto}
+  .download {font-size: 13px; border: none; padding: 0}
+  .intro {font-size: 15px; margin: 12px 0 17px}
+  .group strong {font-size: 15px; line-height: 1.3; padding: 9px 10px 5px}
+  .group strong::after {content: none}
+  .group span {font-size: 13px; padding: 0 10px 11px}
+  .group img {aspect-ratio: 1.85}
+  .browse {margin-top: 23px}
+  .filters, .browse input, .filters select {width: 100%}
+  input, select {font-size: 16px}
+  .station-row {grid-template-columns: 90px 1fr; align-items: start; padding: 12px}
+  .station-row .description {grid-column: 2; grid-row: 1 / 3}
+  .station-row .expander {width: 90px; align-self: end; font-size: 13px; padding: 6px 8px}
+  .links {gap: 7px 12px}
+  .tool-study {display: block; padding: 12px}
+  .tool-study img {aspect-ratio: 2.5; margin-bottom: 10px}
+  .aside {font-size: 14px}
+  label {width: 100%}
+  th:first-child {width: 34%}
+  td, th, thead {font-size: 12px; padding: 8px 5px}
+  h3, dialog form h2 {font-size: 16px}
+  h2 {font-size: 20px}
+}
+@media(max-width:370px) {
+  .station-row {grid-template-columns: 76px 1fr; gap: 9px}
+  .station-row .expander {width: 76px; gap: 5px}
+  td, th {padding-inline: 3px}
+}

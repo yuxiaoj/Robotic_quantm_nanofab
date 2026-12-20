@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms &amp; tasks · Quantum Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./rooms/guide.css">
+<script defer src="./rooms/scenes.js"></script>
+<script defer src="./rooms/prior.js"></script>
+<script defer src="./rooms/guide.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../">← Quantum Lab</a>
+    <nav aria-label="Explore">
+      <a id="catalog-tab" href="#catalog" aria-current="page">Task guide</a>
+      <a id="scores-tab" href="#results">Robot results</a>
+      <a href="./rooms.html#new">Room viewer →</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="catalog">
+    <div class="heading">
+      <h1>Rooms &amp; tasks</h1>
+      <a class="download" id="runner">Download Python task runner ↓</a>
+    </div>
+    <p class="intro">There are <strong>44 goals in 13 furnished rooms</strong>. Of these,
+      33 came from the original live gallery and nine were added to the standalone benches before the rebuild.
+      The remaining two are new tasks on the Newport optical table.</p>
+    <div id="groups" aria-label="Filter by the origin of a room goal" role="group"></div>
+    <p class="aside">The live gallery has 38 goals at 15 stations. Five of those goals (013–015) and two later
+      tweezer pickups (021) have standalone models only.
+      The <a href="#tool-choice">tool-choice study (022)</a> uses a different robot.</p>
+    <div class="browse" id="browse">
+      <h2>Station directory</h2>
+      <div class="filters">
+        <select id="filter" aria-label="Task group"><option value="">All goals</option></select>
+        <input id="search" type="search" aria-label="Search by station, task or ID" placeholder="Search station, task or ID">
+      </div>
+    </div>
+    <p class="aside" id="count" role="status"></p>
+    <div id="stations"></div>
+    <article id="tool-choice" class="tool-study">
+      <img loading="lazy" src="./rooms/tool-choice.webp" alt="Tool rack on the simulated bench">
+      <div>
+        <h2>022 · Tool choice</h2>
+        <p>A separate study with a four-joint SCARA arm. The agent picks a tool for a chip, wafer, hex screw,
+          cross-head screw or slotted screw. The arm handles approach and alignment.
+          EOS-alpha completed all 60 trials with the studio camera, 12 per task family.</p>
+        <div class="links" id="tool-links"><a href="https://yuxiaoj-cleanroom-robot-replays.smalleave1.chatgpt.site/tool-choice">View trials →</a></div>
+      </div>
+    </article>
+  </section>
+  <section id="comparison" hidden>
+    <div class="heading">
+      <h1>Robot results</h1>
+      <a class="download" href="./rooms.html#results">Watch room trials →</a>
+    </div>
+    <p class="intro">Fresh YAM-7 Duo trials with Sharpa hands, seed 0. In the rooms, each agent had
+      <strong>60 minutes per goal</strong>. A reset restored the scene and kept the conversation and remaining time.</p>
+    <div class="filters agents">
+      <label>Agent
+        <select id="agent"><option>EOS-alpha</option><option>Fable 5.2</option></select>
+      </label>
+      <label id="round-wrap">Earlier instrument round
+        <select id="round"><option value="r10">Round 10 · Relay</option><option value="r7">Rounds 7 &amp; 7.1 · Basic controls</option></select>
+      </label>
+    </div>
+    <p class="outcome" id="coverage" role="status"></p>
+    <h2>Goals scored in both settings</h2>
+    <p class="aside">Matched by task ID. The earlier instrument and Nanolab trials allowed one attempt.
+      The four process trials already allowed resets. Time limits, tools and some task criteria also changed,
+      so the score difference cannot isolate the effect of the furnishings.</p>
+    <div class="panel">
+      <table class="scores">
+        <thead><tr><th scope="col">Task group</th><th scope="col">Earlier</th><th scope="col">Room<br>first attempt</th><th scope="col">Room<br>including retries</th></tr></thead>
+        <tbody id="totals"></tbody>
+      </table>
+    </div>
+    <details id="rules" class="rules">
+      <summary>Trial rules and score definitions</summary>
+      <div id="protocols"></div>
+      <h3>Furnished rooms</h3>
+      <p>A mean load above 35 N over 50 ms on a robot link ended the attempt. An agent could also request a reset.
+        Each goal had to pass in full on one attempt. Physics advanced during requested motions and holds.
+        First-attempt scores count the first start of each scored trial. API interruptions are unscored.</p>
+      <h3>Original Zeiss and optics survey</h3>
+      <p>Jingxu’s survey already allowed retries within an hour. Physics ran continuously, including during reasoning,
+        and the force limit applied at each simulation step. Its microscope and optical-table scores are outside this comparison.</p>
+      <h3>Demos and replays</h3>
+      <p>Fixtures and item references move the objects directly. Scripted Sharpa demos use programmed robot targets.
+        A replay runs earlier commands through the furnished model. Only fresh agent trials contribute to the scores.
+        The earlier assisted Sink 1 test scored 8/12 using lift, tilt and place commands. It is a separate test.
+        <a href="https://yuxiaoj-cleanroom-robot-replays.smalleave1.chatgpt.site/sink-1">Assisted pour recordings →</a></p>
+    </details>
+    <div class="browse"><h2>Individual goals</h2>
+      <input id="score-search" type="search" aria-label="Search results" placeholder="Search station, task or ID">
+    </div>
+    <p class="aside">Select a goal for measurements, recordings and the agent prompt. A dash means no trial in that setting.</p>
+    <div class="panel">
+      <table class="scores" id="scores">
+        <thead><tr><th scope="col">Goal</th><th scope="col">Earlier</th><th scope="col">Room<br>first attempt</th><th scope="col">Room<br>including retries</th></tr></thead>
+      </table>
+    </div>
+    <p id="no-scores" hidden>No matching goals.</p>
+  </section>
+</main>
+<dialog id="record" aria-labelledby="goal-title">
+  <form method="dialog"><h2 id="goal-title"></h2><button>Close</button></form>
+  <div id="goal-data"></div>
+</dialog>
+</body>
+</html>

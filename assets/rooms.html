@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Lab · Room viewer</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: dark;
+  --paper:#eff3f6;
+  --muted:#afbac4;
+  --line:#343c43;
+  --panel:#1c2227;
+  --accent:#9dedcf;
+  font-family:"Instrument Sans",system-ui,sans-serif;
+  font-size:14px;
+}
+* {box-sizing:border-box}
+body {margin:0;background:#12171b;color:var(--paper);display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+[hidden] {display:none!important}
+button,select,summary {color:inherit;cursor:pointer;font:inherit}
+button {background:none;border:0}
+button:hover,summary:hover,select:hover {background-color:#29333c}
+:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+a {color:var(--accent);text-decoration:none}
+a:hover {text-decoration:underline}
+aside {background:#191f24;border-right:1px solid var(--line);padding:0 12px;min-width:0;max-height:100dvh;overflow:auto}
+#brand {display:block;margin:28px 10px 32px;color:var(--paper);font-size:20px;letter-spacing:-.6px;font-weight:680}
+#brand[href]::before {content:"←";margin-right:10px;color:var(--accent)}
+#room-select {display:none}
+#collection {position:sticky;top:0;z-index:1;margin-bottom:14px}
+#collection a {flex:1;text-align:center;padding:7px 5px;font-size:13px;white-space:nowrap;border-radius:4px}
+#collection [aria-current=page] {color:white;background:#46545f}
+nav {display:flex;flex-direction:column;gap:6px}
+nav button {display:flex;align-items:center;text-align:left;gap:11px;padding:9px 8px;line-height:1.3;border-radius:6px}
+nav img {width:45px;aspect-ratio:1.36;object-fit:cover;border-radius:3px}
+[aria-current=true] {color:var(--accent);background:#253b37}
+main {min-width:0;display:grid;grid-template-rows:auto minmax(208px,1fr) auto auto;height:100vh;height:100dvh}
+header,.actions,.toolbar {display:flex;align-items:center;gap:9px}
+header {justify-content:space-between;flex-wrap:wrap;padding:17px 24px}
+h1 {margin:0;font-size:23px;letter-spacing:-.5px;font-weight:590}
+.info {display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;color:var(--muted);margin-top:4px;font-size:13px}
+.selector {display:flex;padding:3px;background:#252d35;border-radius:6px}
+.selector button {color:var(--muted);border-radius:4px;padding:6px 14px}
+.selector [aria-pressed=true] {color:white;background:#46545f}
+.bordered,summary {list-style:none;border:1px solid #47535d;border-radius:6px;padding:8px 12px}
+.bordered[aria-pressed=true] {border-color:var(--accent);color:var(--accent)}
+details {position:relative}
+summary::after {content:"";display:inline-block;width:5px;height:5px;vertical-align:3px;
+                border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin-left:10px}
+summary::-webkit-details-marker {display:none}
+#files,#goals {z-index:3;position:absolute;right:0;top:44px;width:260px;background:var(--panel);
+        max-height:min(380px,56dvh);overflow:auto;
+        box-shadow:0 8px 30px #0008;border:1px solid var(--line);border-radius:8px;padding:6px}
+#files a {display:flex;justify-content:space-between;padding:8px 11px;border-radius:4px}
+#files a:hover {background:#2b3540;text-decoration:none}
+#files span,#files p {color:var(--muted);font-size:12px}
+#files p {margin:11px;line-height:1.5}
+#files p:last-child {border-top:1px solid var(--line);padding-top:12px}
+#goals {width:387px;max-height:min(615px,68dvh);text-align:left;line-height:1.5;padding:14px 18px}
+#goals p {color:var(--muted);font-size:14px;margin:0 0 12px}
+#goals dl {margin:0}
+#goals dt {font-size:13px;color:var(--accent);font-family:monospace}
+#goals dt:not(:first-child) {border-top:1px solid var(--line);padding-top:10px}
+#goals dd {margin:3px 0 12px;font-size:14px}
+#goals dd:last-child {margin-bottom:0}
+#goals .result {margin:8px 0 4px;padding-left:9px;border-left:2px solid var(--line);font-size:14px}
+#goals .reading {display:block;color:var(--muted)}
+#goals summary {color:var(--accent);padding:2px 0;border:none;width:max-content}
+#goals details[open] summary::after {transform:rotate(225deg);vertical-align:0}
+#goals details section {margin:8px 0;border-top:1px solid var(--line);padding-top:5px}
+#goals button {display:block;color:var(--accent);padding:3px 0;text-align:left}
+#goals button:hover {text-decoration:underline;background:none}
+dialog {background:var(--panel);color:var(--paper);border:1px solid var(--line);
+          border-radius:9px;width:min(790px,94vw);height:min(756px,90dvh);padding:0;overflow:hidden}
+dialog::backdrop {background:#050b10bd}
+dialog[open] {display:flex;flex-direction:column}
+dialog form {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:13px 18px;
+               border-bottom:1px solid var(--line)}
+dialog form strong {margin-right:auto}
+#context select {padding:6px 10px;border:1px solid #47535d;border-radius:6px;background:#20282e}
+#context pre {flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;
+              padding:18px;font-size:13px;line-height:1.55}
+@media (max-width:520px) {#context strong {width:100%}#context select {margin-right:auto}}
+#trials {width:min(655px,96vw)}
+#trials p {margin:12px 18px;color:var(--muted);line-height:1.5}
+#trials section {overflow:auto}
+#trials table {width:100%;border-spacing:0;text-align:left;table-layout:fixed}
+#trials th,#trials td {padding:8px 18px;overflow-wrap:anywhere}
+#trials thead {position:sticky;top:0;background:#29333c}
+#trials thead th:first-child {width:40%}
+#trials thead span {display:block;margin-top:3px;color:var(--muted);font-weight:400}
+#trials th[scope=rowgroup] {padding-top:16px;border-top:1px solid var(--line)}
+#trials th[scope=row] {color:var(--muted);font-weight:400}
+#trials a {display:block;text-decoration:underline;text-underline-offset:3px}
+#trials a[data-status="timed out"],#trials a[data-status="failed"] {color:#ffca82}
+#trials a[data-status=interrupted] {color:var(--muted)}
+#trials tbody tr:last-child > * {padding-bottom:16px}
+@media (max-width:530px) {
+  #trials th,#trials td {padding:8px 6px}
+  #trials thead th:first-child {width:34%}
+}
+.stage {display:flex;justify-content:center;align-items:stretch;min-height:0;background:#070a0d}
+figure {position:relative;flex:1;min-height:0;min-width:0;margin:0}
+.stage img,.stage video {display:block;width:100%;height:100%;object-fit:contain}
+.pane {position:absolute;inset:0;display:flex;overflow:hidden;scrollbar-width:none}
+.pane img {cursor:zoom-in;flex:none;margin:auto;user-select:none}
+.pane.zoomed {overflow:auto;overscroll-behavior:contain}
+.pane.zoomed img {cursor:grab}
+.pane.zoomed img:active {cursor:grabbing}
+#tag {position:absolute;left:12px;bottom:13px}
+#source {border-left:1px solid var(--line)}
+#tag,#photo,#room-select {border-radius:6px;padding:7px 9px;color:white;background:#161c22f2}
+#photo {position:absolute;left:12px;bottom:13px;border:1px solid #83909a;max-width:calc(100% - 24px)}
+#video-fallback {position:absolute;inset:auto 10px 60px;text-align:center;background:#161c22ee;padding:12px}
+.toolbar {padding:12px 24px}
+.step {font-size:22px;padding:0 12px;border:1px solid var(--line);border-radius:5px;line-height:29px}
+#zoom,#full {font-size:13px;white-space:nowrap}
+#zoom {border-radius:5px;padding:7px 10px;min-width:60px;color:var(--muted)}
+#zoom[aria-pressed=true] {color:var(--accent)}
+#view-control {margin-right:auto;position:relative;min-width:0;padding:7px;border-radius:5px}
+#view-control.pickable {padding-right:24px;background:#252d35}
+#view-control.pickable:hover {background:#313d47}
+#view-control:focus-within {outline:2px solid var(--accent);outline-offset:2px}
+#view-control.pickable::after {content:"";position:absolute;right:10px;top:calc(50% - 5px);
+  width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg);pointer-events:none}
+#view-select {position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#label {overflow-wrap:anywhere}
+#reel {display:flex;gap:9px;overflow:auto;scrollbar-width:thin;scrollbar-color:#58636d transparent;
+       padding:2px 24px 16px}
+.thumb {padding:0;flex:0 0 116px;min-width:0;border-radius:4px;color:var(--muted);text-align:left;align-self:start}
+.thumb img {display:block;width:100%;height:73px;object-fit:cover;border-radius:4px}
+.thumb[aria-current=true] {color:var(--accent);background:none}
+.thumb[aria-current=true] img {outline:2px solid var(--accent)}
+.thumb span {font-size:12px;display:block;padding:7px 0 3px;line-height:1.35}
+.thumb.clip {flex-basis:180px}
+.clip img {object-position:50% 48%}
+@media (min-width:691px) {
+  .actions {margin-left:auto}
+}
+@media (max-width:1100px) {
+  body {display:block}
+  aside {border:0;border-bottom:1px solid var(--line);padding:8px 24px;height:54px;
+         display:flex;align-items:center;justify-content:space-between;gap:6px}
+  #brand {font-size:16px;white-space:nowrap;margin:0}
+  #brand[href]::before {margin-right:6px}
+  #room-select {display:block;min-width:0;border:1px solid #47535d}
+  nav {display:none}
+  #collection {position:static;margin:0 0 0 auto}
+  #collection a {padding:6px 10px}
+  main {height:calc(100dvh - 54px)}
+}
+@media (max-width:690px) {
+  aside {padding-inline:12px}
+  aside {height:90px;flex-wrap:wrap}
+  #collection {order:3;flex:1 0 100%}
+  #room-select {flex:0 1 55%}
+  main {height:calc(100dvh - 90px)}
+  header,.toolbar {padding:12px}
+  h1 {font-size:20px}
+  .info {font-size:12px;gap:4px 12px}
+  header {position:relative}
+  .actions {gap:7px;flex-wrap:wrap;font-size:13px}
+  .selector button {padding-inline:9px}
+  .bordered,summary {padding-inline:8px}
+  details {position:static}
+  #files,#goals {right:12px;top:calc(100% - 4px);max-width:calc(100vw - 24px)}
+  .toolbar {gap:5px;font-size:13px}
+  #zoom {padding-inline:6px;min-width:44px}
+  #reel {padding:3px 12px 10px}
+  .thumb {flex-basis:86px}
+  .thumb img {height:56px}
+  .thumb.clip {flex-basis:calc(50% - 5px)}
+  #tag,#photo {bottom:6px;left:6px;font-size:12px;padding:5px}
+}
+@media (max-width:690px) and (orientation:portrait) {
+  .stage {flex-direction:column}
+  #source {border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:365px) {
+  .actions {font-size:12px;gap:4px}
+  .bordered,summary,.selector button {padding-inline:6px}
+}
+@media (max-height:580px) {
+  header,.toolbar {padding:8px 12px}
+  main {height:auto;grid-template-rows:auto 68dvh auto auto}
+  .stage {min-height:208px}
+}
+</style>
+</head>
+<body>
+<aside>
+  <a id="brand" href="../" title="Back to the live gallery">Quantum Lab</a>
+  <div id="collection" class="selector" role="navigation" aria-label="Room collection">
+    <a href="./tasks.html">Task guide</a>
+    <a href="#new" aria-current="page">Room viewer</a>
+  </div>
+  <nav id="rooms" aria-label="Laboratory"></nav>
+  <select id="room-select" aria-label="Choose a room"></select>
+</aside>
+<main>
+  <header>
+    <div>
+      <h1 id="title"></h1>
+      <div class="info">
+        <span id="count"></span>
+        <span id="note" hidden></span>
+        <a id="results" href="#results" aria-haspopup="dialog">Room trials</a>
+        <a id="instrument" hidden title="Open the live instrument simulator">Instrument tasks →</a>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="selector" id="tabs">
+        <button id="stills">Stills</button>
+        <button id="motion">Motion</button>
+      </div>
+      <button id="compare" class="bordered" aria-pressed="false">Compare</button>
+      <details id="tasks" name="menu"><summary>Tasks</summary><div id="goals"></div></details>
+      <details id="downloads" name="menu"><summary>Scene files</summary><div id="files"></div></details>
+    </div>
+  </header>
+  <div class="stage">
+    <figure>
+      <div class="pane"><img id="image" alt="" draggable="false"></div>
+      <span id="tag" hidden>Render</span>
+      <video id="film" controls playsinline preload="metadata" hidden></video>
+      <div id="video-fallback" hidden>Playback unavailable. Download the MP4 below.</div>
+    </figure>
+    <figure id="source" hidden>
+      <div class="pane"><img id="reference" alt="" draggable="false"></div>
+      <select id="photo" aria-label="Comparison image"></select>
+    </figure>
+  </div>
+  <div class="toolbar">
+    <button id="prev" class="step" aria-label="Previous view" title="Left arrow">‹</button>
+    <button id="next" class="step" aria-label="Next view" title="Right arrow">›</button>
+    <div id="view-control">
+      <span id="label" aria-live="polite"></span>
+      <select id="view-select" aria-label="Choose a view"></select>
+    </div>
+    <a id="grade" hidden target="_blank" rel="noopener" title="Open the measured trial result">Result</a>
+    <button id="zoom" aria-pressed="false" title="Click an image to zoom, then drag to pan">Zoom</button>
+    <a id="full" target="_blank" rel="noopener"></a>
+  </div>
+  <div id="reel"></div>
+</main>
+<dialog id="context" aria-label="Instructions given to the agent">
+  <form method="dialog">
+    <strong id="context-task"></strong>
+    <select id="context-part" aria-label="Part of the agent instructions">
+      <option value="prompt">Agent prompt</option>
+      <option value="tool">Robot tool schema</option>
+    </select>
+    <button class="bordered">Close</button>
+  </form>
+  <pre id="context-value" tabindex="0"></pre>
+</dialog>
+<dialog id="trials" aria-labelledby="trial-title">
+  <form method="dialog">
+    <strong id="trial-title">All room trials</strong>
+    <button class="bordered">Close</button>
+  </form>
+  <p><span id="trial-note"></span> <a href="./tasks.html#results">Compare earlier trials →</a></p>
+  <section tabindex="0" aria-label="Agent results">
+    <table id="scores"></table>
+  </section>
+</dialog>
+<script src="./rooms/scenes.js"></script>
+<script>
+const element = id => document.getElementById(id);
+const render = element('image');
+const reference = element('reference');
+const zoom = element('zoom');
+const select = element('room-select');
+let room, views, index, comparing = false;
+function navigate(scene, shot) {
+  location.hash = scene.id + '/' + shot.id;
+}
+const first = scene => scene.images[0];
+function button(text, thumb, click) {
+  const item = document.createElement('button');
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = thumb;
+  image.alt = '';
+  const caption = document.createElement('span');
+  caption.textContent = text;
+  item.append(image, caption);
+  item.onclick = click;
+  item.title = text;
+  return item;
+}
+for (const scene of scenes) {
+  element('rooms').append(button(scene.title, first(scene).thumb, () => navigate(scene, first(scene))));
+  select.add(new Option(scene.title, scene.id));
+}
+select.onchange = () => {
+  const next = scenes.find(scene => scene.id === select.value);
+  navigate(next,first(next));
+};
+function files() {
+  const list = element('files');
+  list.replaceChildren();
+  element('downloads').hidden = !room.files.length;
+  let group = '';
+  for (const file of room.files) {
+    if (file.group !== group) {
+      group = file.group;
+      const heading = document.createElement('p');
+      heading.textContent = group;
+      list.append(heading);
+    }
+    const link = document.createElement('a');
+    link.href = file.file;
+    const extension = file.file.split('.').pop();
+    link.download = file.file.split('/').pop();
+    const size = document.createElement('span');
+    size.textContent = file.size + ' MB';
+    link.append(file.title + ' .' + extension, size);
+    list.append(link);
+  }
+  if (room.files.some(f => f.title === 'MuJoCo')) {
+    const note = document.createElement('p');
+    note.textContent = 'Load the room/snapshot keyframe in MuJoCo for the starting poses. Use the Python task runner for live measurements and scoring.';
+    list.append(note);
+  }
+}
+function mark(panel, active) {
+  Array.from(panel.children).forEach((item,i) => item.setAttribute('aria-current',i === active));
+  panel.children[active].scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function fitImage(image) {
+  image.parentElement.classList.remove('zoomed');
+  image.style.width = '';
+  image.style.height = '';
+  image.parentElement.scrollTo(0,0);
+  syncZoom();
+}
+function syncZoom() {
+  const active = !!document.querySelector('.pane.zoomed');
+  zoom.setAttribute('aria-pressed',active);
+  zoom.textContent = active ? 'Fit' : 'Zoom';
+}
+function fit() {
+  fitImage(render);
+  fitImage(reference);
+}
+function magnify(image,event) {
+  const area = image.parentElement;
+  if (area.classList.contains('zoomed')) return fitImage(image);
+  if (!image.naturalWidth) return;
+  const {left,top,width,height} = area.getBoundingClientRect();
+  const scale = Math.min(width/image.naturalWidth,height/image.naturalHeight);
+  const factor = 2.5;
+  const w = image.naturalWidth * scale * factor;
+  const h = image.naturalHeight * scale * factor;
+  area.classList.add('zoomed');
+  image.style.width = w + 'px';
+  image.style.height = h + 'px';
+  const x = event ? event.clientX - left - width/2 : 0;
+  const y = event ? event.clientY - top - height/2 : 0;
+  area.scrollTo((w-width)/2 + factor*x,(h-height)/2 + factor*y);
+  syncZoom();
+  // Keep the fast preview while loading the fine surface detail for close-ups.
+  const shot = views[index];
+  if (image === render && shot.file?.endsWith('.png') &&
+      image.getAttribute('src') !== shot.file) {
+    const original = new Image();
+    original.src = shot.file;
+    original.decode().then(() => {
+      if (views[index] === shot && area.classList.contains('zoomed')) image.src = shot.file;
+    }).catch(() => { /* Keep the preview if the download is unavailable. */ });
+  }
+}
+for (const image of [render, reference]) {
+  const area = image.parentElement;
+  let dragging = false, start;
+  // Touch uses the pane's native scrolling. On desktop, pan with the mouse.
+  image.onpointerdown = event => {
+    dragging = false;
+    if (event.pointerType !== 'mouse' || event.button || !area.classList.contains('zoomed')) return;
+    start = {x:event.clientX,y:event.clientY,left:area.scrollLeft,top:area.scrollTop};
+    image.setPointerCapture(event.pointerId);
+  };
+  image.onpointermove = event => {
+    if (!start || !image.hasPointerCapture(event.pointerId)) return;
+    const dx = event.clientX - start.x, dy = event.clientY - start.y;
+    if (Math.abs(dx)+Math.abs(dy) > 3) dragging = true;
+    if (dragging) area.scrollTo(start.left-dx,start.top-dy);
+  };
+  image.onlostpointercapture = () => { start = null };
+  image.onclick = event => { if (!dragging) magnify(image,event) };
+}
+zoom.onclick = () => {
+  if (document.querySelector('.pane.zoomed')) return fit();
+  magnify(render);
+  if (!element('source').hidden) magnify(reference);
+};
+function photo() {
+  const id = element('photo').value;
+  fitImage(reference);
+  reference.src = room.photos[id];
+  reference.alt = room.title + ', ' + element('photo').selectedOptions[0].text;
+}
+function compare() {
+  fit();
+  const available = views === room.images && element('photo').options.length > 0;
+  element('compare').hidden = !available;
+  element('compare').setAttribute('aria-pressed',comparing);
+  element('tag').hidden = element('source').hidden = !available || !comparing;
+  if (available && comparing) photo();
+}
+function instructions(id, context) {
+  const part = element('context-part');
+  const value = element('context-value');
+  element('context-task').textContent = id;
+  part.value = 'prompt';
+  part.onchange = () => {
+    value.textContent = part.value === 'prompt' ? context.prompt : JSON.stringify(context.tool,null,2);
+    value.scrollTop = 0;
+  };
+  element('context').showModal();
+  part.onchange();
+}
+function trialTable() {
+  const dialog = element('trials');
+  const table = element('scores');
+  table.replaceChildren();
+  const group = scenes.filter(scene => scene.collection === room.collection);
+  const trials = group.flatMap(scene => Object.values(scene.results || {}).flat())
+                      .filter(result => result.agent);
+  const agents = [...new Set(trials.map(result => result.agent))].sort();
+  const note = element('trial-note');
+  note.textContent = 'YAM-7 Duo with Sharpa hands · Seed 0 · 60 min per trial including resets. ' +
+    'Select a result to watch. A dash means untested. API interruptions are unscored.';
+  function heading(row, scope, text) {
+    const cell = document.createElement('th');
+    cell.scope = scope;
+    cell.textContent = text;
+    row.append(cell);
+    return cell;
+  }
+  const head = table.createTHead().insertRow();
+  heading(head, 'col', 'Goal');
+  const goals = group.flatMap(scene => Object.keys(scene.tasks).map(id => scene.results[id]));
+  for (const agent of agents) {
+    const scored = trials.filter(row => row.agent === agent && row.status !== 'interrupted');
+    const passed = scored.filter(row => row.status === 'passed').length;
+    const score = document.createElement('span');
+    score.textContent = scored.length ? passed + '/' + scored.length + ' passed' : 'Unscored';
+    const column = heading(head, 'col', agent);
+    column.append(score);
+    const started = goals.filter(rows => rows.some(row => row.agent === agent));
+    const interrupted = started.filter(rows =>
+      !rows.some(row => row.agent === agent && row.status !== 'interrupted')).length;
+    const untested = goals.length - started.length;
+    for (const [count, status] of [[interrupted, 'interrupted'], [untested, 'untested']]) {
+      if (!count) continue;
+      const coverage = document.createElement('span');
+      coverage.textContent = count + ' ' + status;
+      column.append(coverage);
+    }
+  }
+  for (const scene of group) {
+    const body = table.createTBody();
+    heading(body.insertRow(), 'rowgroup', scene.title).colSpan = agents.length + 1;
+    for (const [task, goal] of Object.entries(scene.tasks || {})) {
+      const row = body.insertRow();
+      const name = task.split('.').pop().replaceAll('_',' ');
+      heading(row, 'row', name[0].toUpperCase() + name.slice(1)).title = goal;
+      for (const agent of agents) {
+        const cell = row.insertCell();
+        const results = (scene.results?.[task] || []).filter(item => item.agent === agent);
+        if (!results.length) cell.textContent = '—';
+        for (const result of results) {
+          const link = document.createElement('a');
+          const movie = result.film || result.cameras;
+          link.href = movie ? '#' + scene.id + '/' + movie : result.file;
+          link.dataset.status = result.status;
+          const label = result.interruption?.replace(/^API /, '') || result.status;
+          link.textContent = label[0].toUpperCase() + label.slice(1);
+          link.title = task + ' · ' + result.label + ' · ' + result.summary;
+          link.onclick = () => {
+            dialog.close();
+            element('tasks').open = false;
+          };
+          cell.append(link);
+        }
+      }
+    }
+  }
+  dialog.showModal();
+  table.parentElement.scrollTop = 0;
+}
+function attempts(result) {
+  const panel = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = 'Attempt history';
+  panel.append(summary);
+  for (const item of result.history) {
+    const section = document.createElement('section');
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+    section.append(title);
+    for (const text of item.readings) {
+      const line = document.createElement('span');
+      line.className = 'reading';
+      line.textContent = text;
+      section.append(line);
+    }
+    if (result.cameras && Number.isFinite(item.video_s)) {
+      const link = document.createElement('a');
+      link.href = '#' + room.id + '/' + result.cameras + '/' + item.video_s;
+      link.textContent = 'Observation ' + item.observation;
+      link.title = 'View the last robot observation of this attempt';
+      link.onclick = () => {
+        element('tasks').open = false;
+        if (link.hash === location.hash) show();
+      };
+      section.append(link);
+    }
+    panel.append(section);
+  }
+  return panel;
+}
+let jumpRequest, jumpUrl;
+async function jumpToObservation(video, src, seconds) {
+  video.removeAttribute('poster');
+  video.preload = 'auto';
+  const url = new URL(src,location.href);
+  const token = new AbortController();
+  jumpRequest = token;
+  // Local preview servers can omit byte ranges. Buffer the small robot
+  // recording to keep its observations seekable on those servers.
+  if (url.protocol.startsWith('http') && url.origin === location.origin) {
+    try {
+      const response = await fetch(url, {signal:token.signal});
+      if (response.ok) {
+        const blob = await response.blob();
+        if (token.signal.aborted) return;
+        jumpUrl = URL.createObjectURL(blob);
+        src = jumpUrl;
+      }
+    } catch {
+      if (token.signal.aborted) return;
+    }
+  }
+  if (token.signal.aborted) return;
+  video.src = src + '#t=' + seconds;
+  video.currentTime = seconds;
+}
+function show() {
+  if (element('context').open) element('context').close();
+  const [station, shot, seconds] = location.hash.slice(1).split('/');
+  if (station !== 'results' && element('trials').open) element('trials').close();
+  const scene = scenes.find(s => s.id === station) || scenes[0];
+  element('downloads').open = false;
+  element('tasks').open = false;
+  if (room !== scene) {
+    room = scene;
+    element('title').textContent = room.heading || room.title;
+    element('note').hidden = !room.note;
+    element('note').textContent = room.note || '';
+    mark(element('rooms'),scenes.indexOf(room));
+    select.value = room.id;
+    files();
+    const goals = element('goals');
+    goals.replaceChildren();
+    const all = Object.values(room.results || {}).flat();
+    const budgets = new Set(all.map(row => row.wallMinutes).filter(Number.isFinite));
+    if (budgets.size) {
+      const note = document.createElement('p');
+      const budget = budgets.size === 1 ? ' Each trial allows ' + [...budgets][0] + ' min including resets.' : '';
+      note.textContent = 'Agents use robot cameras in this room.' + budget;
+      if (all.some(row => row.label.includes(' replay'))) {
+        note.textContent += ' Replays reuse commands from earlier runs.';
+      }
+      if (all.some(row => row.agent)) {
+        const summary = document.createElement('button');
+        summary.textContent = 'All room trials';
+        summary.onclick = trialTable;
+        note.append(summary);
+      }
+      goals.append(note);
+    }
+    const list = document.createElement('dl');
+    goals.append(list);
+    for (const [id, goal] of Object.entries(room.tasks || {})) {
+      const task = document.createElement('dt');
+      const description = document.createElement('dd');
+      task.textContent = id;
+      task.id = 'goal-' + id;
+      description.textContent = goal;
+      const links = room.results?.[id] || [];
+      const prompts = links.filter(link => link.context);
+      for (const item of prompts) {
+        const prompt = document.createElement('button');
+        prompt.textContent = prompts.length > 1 ? 'Agent prompt · ' + item.label : 'View agent prompt';
+        prompt.onclick = () => instructions(id,item.context);
+        description.append(prompt);
+      }
+      for (const result of links) {
+        const row = document.createElement('div');
+        row.className = 'result';
+        const link = document.createElement('a');
+        link.textContent = result.label;
+        link.href = result.file;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.title = result.wallMinutes
+          ? 'Open the measured result · ' + result.wallMinutes + ' min trial'
+          : 'Open the measured result';
+        row.append(link);
+        for (const [text, target] of [['Watch', result.film], ['Robot views', result.cameras]]) {
+          if (!target) continue;
+          const watch = document.createElement('a');
+          watch.textContent = text;
+          watch.href = '#' + room.id + '/' + target;
+          watch.onclick = () => { element('tasks').open = false };
+          row.append(' · ', watch);
+        }
+        if (result.summary) {
+          const reading = document.createElement('span');
+          reading.textContent = result.summary;
+          reading.className = 'reading';
+          row.append(reading);
+        }
+        if (result.history?.length) row.append(attempts(result));
+        description.append(row);
+      }
+      list.append(task, description);
+    }
+    element('tasks').hidden = !list.childElementCount;
+    const photos = Object.keys(room.photos).map(id =>
+      new Option(room.referenceLabels?.[id] || 'Lab photo · ' + (room.photoNames?.[id] || id),id));
+    element('photo').replaceChildren(...photos);
+  }
+  const movie = room.films.some(item => item.id === shot);
+  element('count').textContent = room.movable + ' movable bodies · ' + room.cables + ' cables';
+  const group = movie ? room.films : room.images;
+  element('stills').setAttribute('aria-pressed', !movie);
+  element('motion').setAttribute('aria-pressed',movie);
+  if (views !== group) {
+    views = group;
+    const choose = element('view-select');
+    choose.hidden = views.length < 2;
+    element('view-control').classList.toggle('pickable',!choose.hidden);
+    choose.setAttribute('aria-label',movie ? 'Choose a trial' : 'Choose a view');
+    choose.replaceChildren(...views.map(v => new Option(v.title,v.id)));
+    const items = views.map(item => {
+      const tile = button(item.title,item.thumb,() => navigate(room,item));
+      tile.className = movie ? 'thumb clip' : 'thumb';
+      return tile;
+    });
+    element('reel').replaceChildren(...items);
+    element('prev').hidden = element('next').hidden = views.length < 2;
+  }
+  index = Math.max(0,views.findIndex(item => item.id === shot));
+  const view = views[index];
+  const instrument = view.instrument || room.instrument;
+  element('instrument').hidden = !instrument;
+  if (instrument) {
+    element('instrument').href = instrument;
+    element('instrument').textContent = 'Standalone instrument →';
+  }
+  mark(element('reel'),index);
+  element('label').textContent = view.title;
+  element('view-select').value = view.id;
+  if (movie && view.outcome) element('count').textContent = view.outcome;
+  const preview = view.preview || view.image === view.file;
+  const extension = view.file.split('?')[0].split('.').pop().toUpperCase();
+  element('full').textContent = (preview ? 'Open ' : 'Full ') + extension;
+  element('grade').hidden = !view.grade;
+  if (view.grade) element('grade').href = view.grade;
+  element('full').title = preview ? 'Open the preview' :
+    movie ? 'Full-resolution video' : 'Full-resolution render';
+  element('full').href = view.file;
+  document.title = room.title + ' · ' + view.title + ' · Quantum Lab';
+  const video = element('film');
+  video.pause();
+  jumpRequest?.abort();
+  if (jumpUrl) URL.revokeObjectURL(jumpUrl);
+  jumpUrl = null;
+  video.hidden = !movie;
+  zoom.hidden = render.parentElement.hidden = movie;
+  element('video-fallback').hidden = true;
+  if (movie) {
+    const start = Number(seconds);
+    const seeking = view.observations && start > 0 && Number.isFinite(start);
+    const src = view.clip || view.file;
+    if (seeking) jumpToObservation(video, src, start);
+    else {
+      video.preload = 'metadata';
+      video.poster = view.image;
+      video.src = src;
+    }
+    video.setAttribute('aria-label',view.title);
+  } else {
+    video.removeAttribute('src');
+    video.load();
+    render.src = view.image;
+    render.alt = room.title + ', rendered ' + view.title;
+    element('photo').value = room.photos[view.photo] ? view.photo : Object.keys(room.photos)[0];
+  }
+  if (shot === 'compare') comparing = true;
+  compare();
+  if (shot === 'files') element('downloads').open = true;
+  if (shot === 'tasks') {
+    element('tasks').open = true;
+    element('goal-' + seconds)?.scrollIntoView({block:'start'});
+  }
+  if (station === 'results') trialTable();
+}
+element('results').onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  trialTable();
+};
+element('trials').onclose = () => {
+  if (location.hash === '#results') history.replaceState(null, '', '#new');
+};
+element('film').onerror = () => {
+  if (element('film').error && !element('film').hidden) element('video-fallback').hidden = false;
+};
+element('stills').onclick = () => navigate(room,room.images[0]);
+element('motion').onclick = () => navigate(room,room.films[0]);
+element('view-select').onchange = event => navigate(room,views[event.target.selectedIndex]);
+element('compare').onclick = () => {comparing = !comparing; compare()};
+element('photo').onchange = photo;
+element('prev').onclick = () => navigate(room,views[(index+views.length-1)%views.length]);
+element('next').onclick = () => navigate(room,views[(index+1)%views.length]);
+document.addEventListener('click',event => {
+  if (event.target.closest('dialog')) return;
+  for (const menu of document.querySelectorAll('details[name="menu"][open]')) {
+    if (!menu.contains(event.target)) menu.open = false;
+  }
+});
+document.addEventListener('keydown',event => {
+  if (document.querySelector('dialog[open]')) return;
+  if (event.key === 'Escape') {
+    const menu = document.querySelector('details[name="menu"][open]');
+    if (menu) menu.open = false;
+    else fit();
+  }
+  if (event.target.closest('video,select,details') || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.key === 'ArrowLeft') element('prev').click();
+  if (event.key === 'ArrowRight') element('next').click();
+});
+window.addEventListener('hashchange',show);
+show();
+</script>
+</body>
+</html>
