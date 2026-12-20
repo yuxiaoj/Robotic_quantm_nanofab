@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mobile robot lab · Quantum Lab</title>
+  <meta name="description" content="Explore the cleanrooms, inspect the tools and replay EOS-alpha trials on a wheeled YAM-7 Duo with Sharpa hands.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./mobile/lab.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="./mobile/lab.js"></script>
+</head>
+<body>
+<header>
+  <nav class="bound">
+    <a class="brand" href="../">Quantum Lab</a>
+    <a href="tasks.html">Task guide</a>
+    <a href="benches.html">Revised rooms</a>
+    <a aria-current="page" href="mobile.html">Mobile lab</a>
+  </nav>
+</header>
+<main class="bound">
+  <section id="review">
+    <div class="heading">
+      <h1>Mobile robot lab</h1>
+      <a href="#scores">EOS-alpha results ↓</a>
+      <a href="#equipment">Hardware ↓</a>
+    </div>
+    <nav id="rooms" aria-label="Workspaces"></nav>
+    <p id="startup" role="status">Loading the room catalog…</p>
+    <div class="layout" hidden>
+      <div class="choose">
+        <label>Task<select id="task"></select></label>
+        <label id="shuffle" hidden>Layout<select id="seed"><option value="0">A</option><option value="1">B</option></select></label>
+      </div>
+      <section class="viewer" id="viewer" aria-label="Room inspection and replays">
+        <div class="toolbar">
+          <nav id="modes" aria-label="Scene source">
+            <button data-mode="views">Room views</button>
+            <button data-mode="items">Item reference</button>
+            <button data-mode="robot">Robot trial</button>
+          </nav>
+          <button id="expand" aria-label="Open full screen" title="Full screen">⤢</button>
+        </div>
+        <div id="stage">
+          <div id="canvas" hidden></div>
+          <img id="photo" alt="">
+          <video playsinline muted preload="metadata" id="cameras" aria-label="Robot camera observations" hidden></video>
+          <div id="status" role="status" hidden></div>
+        </div>
+        <div class="tools">
+          <button id="as3d" aria-pressed="false">Inspect in 3D</button>
+          <select id="angle" aria-label="Camera angle"></select>
+          <select id="attempt" aria-label="Select attempt" hidden></select>
+          <select id="target" aria-label="Track in 3D" hidden></select>
+          <label id="toggle" hidden><input type="checkbox" id="visible"> Robot</label>
+          <a id="full" target="_blank" rel="noopener">Full size ↗</a>
+        </div>
+        <div id="timeline" hidden>
+          <button id="play">Play</button>
+          <input type="range" id="seek" min="0" step="any" value="0" aria-label="Position in recording">
+          <output id="stamp"></output>
+          <select id="rate" aria-label="Playback speed">
+            <option value=".25">¼×</option><option value="1" selected>1×</option>
+            <option value="4">4×</option><option value="12">12×</option>
+          </select>
+        </div>
+        <p id="hint"></p>
+        <div id="album" aria-label="Images"></div>
+        <div id="events" aria-label="Jump to milestone" hidden></div>
+      </section>
+      <aside>
+        <p id="goal"></p>
+        <div class="links small"><a id="prompt">Full agent prompt ↗</a><a id="schema">Control interface ↗</a></div>
+        <section id="outcome" aria-live="polite"></section>
+        <details>
+          <summary>Item reference measurements</summary>
+          <p id="method"></p>
+          <dl id="readings"></dl>
+        </details>
+        <details open>
+          <summary>Models &amp; recordings</summary>
+          <div id="files" class="links"></div>
+          <p class="small">The Python download runs the graded simulation with wheel and hand controls. The Blender file opens with lights and cameras. The MuJoCo model includes a settled starting pose.</p>
+        </details>
+      </aside>
+    </div>
+  </section>
+  <section id="scores" class="report">
+    <h2>EOS-alpha results</h2>
+    <div id="totals"></div>
+    <p id="protocol"></p>
+    <div id="scoresTable" class="scroll"></div>
+    <div id="selection"></div>
+  </section>
+  <section class="report" id="equipment"><h2>Hardware &amp; physical checks</h2></section>
+  <footer>
+    <a href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/mobile-lab-v1">Models and trial data on GitHub ↗</a>
+    <a href="#review">Back to viewer ↑</a>
+  </footer>
+</main>
+</body>
+</html>

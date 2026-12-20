@@ -1,0 +1,290 @@
+export const names = {
+  'fab.etch_rinse': 'XETCH & DI rinse',
+  'fab.bake_etch': 'Bake & etch',
+  'fab.write_develop': 'Expose & develop',
+  'fab.coat_bake': 'Spin coat & bake',
+  'fab.develop': 'Develop a chip',
+  'tweezer.transfer': 'Lift a wafer and a chip',
+  'screw.small': 'Small sample holder',
+  'screw.large': 'Large sample holder',
+  'screw.post': 'Mount an optical post'
+};
+
+const labels = {
+  on_hotplate: 'Sample on hotplate', chip_on_MLA: 'Chip on MLA150',
+  box_opened: 'Box opened', matched: 'Both tools matched',
+  water_immersion: 'DI soak complete', chamber_open: 'Chamber opened',
+  returned: 'Sample returned', immersed: 'Timed immersion started',
+  screw_lifted: 'Matching screw lifted', driver_lifted: 'Matching driver lifted',
+  opposed_tip_contact: 'Screw gripped', delivered_with_tweezers: 'Screw at mounting hole',
+  matching_driver_inserted: 'Driver in socket', preload_held_after_withdrawal: 'Preload retained',
+  force_limit: '35 N load limit', robot_contact_with_sample: 'Robot touched silicon',
+  wall_limit: '4 h elapsed', reset: 'Reset', success: 'Goal complete',
+  infrastructure: 'Interrupted', running: 'In progress'
+};
+export function title(key) {
+  return labels[key] || key[0].toUpperCase()+key.slice(1).replaceAll('_', ' ');
+}
+
+export function el(tag, text, classes) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (classes) node.className = classes;
+  return node;
+}
+
+const get = id => document.getElementById(id);
+const release = 'https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/mobile-lab-v1/';
+const letter = seed => seed ? 'B' : 'A';
+function time(seconds) {
+  const s=Math.round(seconds);
+  if (s<3600) return Math.floor(s/60)+'m '+s%60+'s';
+  return Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m';
+}
+const source = (label, href) => Object.assign(el('a',label), {href});
+
+function list(node, rows) {
+  node.replaceChildren();
+  for (const [label,value] of rows) {
+    node.append(el('dt',label),el('dd',value));
+  }
+}
+
+function table(headings, rows) {
+  const grid = el('table');
+  const row = grid.createTHead().insertRow();
+  for (const heading of headings) row.append(el('th',heading));
+  const body = grid.createTBody();
+  for (const values of rows) {
+    const tr = body.insertRow();
+    for (const value of values) tr.insertCell().append(value);
+  }
+  return grid;
+}
+
+function sheet(parent, name) {
+  const details = el('details');
+  details.append(el('summary',name));
+  parent.append(details);
+  return details;
+}
+
+function sheetTable(parent, headings, rows) {
+  const wrap = el('div',null,'scroll');
+  wrap.append(table(headings,rows));
+  parent.append(wrap);
+}
+
+function measures(g) {
+  const rows = [];
+  for (const [key,label,unit] of [
+    ['exposure_s','MLA150 exposure','s'], ['etch_s','XETCH cycle','s'],
+    ['resist_ul','Resist deposited','µL'], ['spin_s','Spin at speed','s'],
+    ['bake_s','Bake in range','s']
+  ]) {
+    if (g[key] > 0) rows.push([label,g[key]+' '+unit]);
+  }
+  for (const key of ['chip','wafer']) {
+    const sample = g[key];
+    if (!sample) continue;
+    if (sample.picked_with) rows.push([title(key)+' strongest grip', sample.picked_with]);
+    rows.push([title(key)+' peak clearance', sample.peak_clearance_mm+' mm']);
+  }
+  if (g.thread) {
+    rows.push(['Thread', g.thread], ['Hex size',g.tool_flats_mm+' mm'],
+              ['Turns at end',g.turns+' / '+g.turns_to_seat],
+              ['Peak torque',g.peak_torque_Nm+' N·m'], ['Load at end',g.clamp_N+' N']);
+    if (g.post_bearing_N) rows.push(['Fork load',g.post_bearing_N+' N']);
+  }
+  if (g.wet?.selected) {
+    const w = g.wet;
+    const picked = w.selected;
+    if (picked.stock.length) rows.push(['Stock lifted',picked.stock.join(', ')]);
+    if (picked.beakers_ml.length) rows.push(['Beakers moved',picked.beakers_ml.join(', ')+' mL']);
+    if (picked.dippers.length) rows.push(['Dippers moved',picked.dippers.join(', ')]);
+    rows.push(['Longest immersion',w.immersion_s+' s'],['Nitrogen',w.nitrogen_s+' s'],
+              ['Waste',w.waste_ml+' mL'],['Spill',w.spill_ml+' mL']);
+  }
+  return rows;
+}
+
+function decision(pass) {
+  if (pass == null) return 'Pending';
+  return pass ? 'Pass' : 'Incomplete';
+}
+
+export function side(key, entry, trial, attempt) {
+  get('goal').textContent = entry.goal;
+  get('prompt').href = './mobile/data/'+entry.task+'.txt';
+  get('schema').href = './mobile/data/control.json';
+  const links = get('files');
+  links.replaceChildren(source('Python lab',release+'mobile-lab-python.zip'),
+                        source('MuJoCo',release+entry.room+'.zip'),
+                        source('Blender',release+entry.room+'.blend'));
+  const process = entry.task.startsWith('fab.');
+  get('method').textContent = process
+    ? 'This check places tools and samples at the stations and advances the instrument, contact and fluid models. Transfers are staged.'
+    : 'Guided fixtures move the tool handles. The contacts, free workpieces and final condition are simulated.';
+  list(get('readings'),[['Item check',decision(entry.grade.success)],...measures(entry.grade)]);
+  const panel = get('outcome');
+  panel.replaceChildren(el('h3','EOS-alpha trial'));
+  if (!trial) {
+    panel.append(el('p','Robot evaluation in progress. Each trial has four hours.'));
+    return;
+  }
+  if (trial.complete) links.append(source('Trial data',release+'trial-'+key+'.zip'));
+  const rows = el('dl');
+  list(rows,[['First attempt',decision(trial.first)],['Within 4 hours',decision(trial.success)],
+             ['Attempts',trial.attempts.length],['Elapsed time',time(trial.elapsed_s)]]);
+  panel.append(rows);
+  const summary = sheet(panel,'Attempt '+attempt.n+' · '+title(attempt.why));
+  const g = attempt.grade;
+  const readings = el('dl');
+  list(readings,[['Scene time',g.time_s+' s'],['Base travel',g.distance_m+' m'],
+                 ['Largest link load, 50 ms',Math.max(...Object.values(g.peak_mean_N)).toFixed(2)+' N'],
+                 ...measures(g)]);
+  summary.append(readings);
+  const message = g.milestones.length ? g.milestones.map(title).join(' · ') : 'No graded milestone reached.';
+  panel.append(el('p',message,'small'));
+  if (key==='tweezer.transfer-0' && g.success) {
+    panel.append(el('p','EOS-alpha picked up the chip with the Ideal-tek 710.CF. It lifted the wafer with the 710.CF in its right hand and a PELCO 6WF paddle at the opposite edge in its left hand. The grader records only the stronger opposing grip.','small'));
+  }
+}
+
+function physicalSelections(catalog,results) {
+  const node = get('selection');
+  const vision = catalog.vision.rows;
+  const count = vision.filter(row=>row.grade.both).length;
+  node.append(el('h3','Screw and driver selection'),
+    el('p','EOS-alpha identified both parts in '+count+' of '+vision.length+
+    ' image-only tests. Each fresh session received seven unlabelled views with field widths and submitted one choice per part. The physical tests start from a single robot pose and grade installation.'));
+  const rows = vision.map(row => {
+    const id = row.task+'-'+row.seed;
+    const result = results[id];
+    const target = row.task.split('.')[1];
+    const pair = result?.attempts.some(a => ['screw','driver'].every(k=>a.grade.lifted[k].includes(target)));
+    const inserted = result?.attempts.some(a=>a.grade.milestones.includes('matching_driver_inserted'));
+    return [names[row.task],letter(row.seed),row.answer.screw,row.answer.driver,
+            !result ? 'Pending' : pair?'Yes':'No', !result?'Pending':inserted?'Yes':'No',decision(result?.success)];
+  });
+  sheetTable(node,['Target','Layout','Photo screw','Photo driver','Both lifted¹','Bit inserted¹','Installed'],rows);
+  node.append(el('p','¹ Both correct parts rose more than 12 mm in the same attempt. Bit insertion requires the matching driver at the correct depth, angle and hex orientation.','small'));
+  for (const seed of [0,1]) {
+    const id = 'layout-'+seed;
+    const detail = sheet(node,'Images given to EOS-alpha · Layout '+letter(seed));
+    const folder = './mobile/vision/'+id+'/';
+    const images = el('div',null,'photos');
+    for (const v of catalog.vision[id]) {
+      const a = source(v.title+' · '+v.center_width_mm+' mm',folder+v.image);
+      a.prepend(Object.assign(el('img'), {src:a.href,alt:v.title,loading:'lazy'}));
+      images.append(a);
+    }
+    detail.append(source('Exact selection prompts',folder+'prompts.json'),images);
+  }
+}
+
+export function scores(catalog,results,open) {
+  const done = Object.values(results).filter(t=>t.complete);
+  for (const [label,n] of [
+    ['Passed on first attempt',done.filter(t=>t.first).length],
+    ['Passed within 4 hours',done.filter(t=>t.success).length]
+  ]) {
+    const block = el('div');
+    block.append(el('strong',done.length?n+' / '+done.length:'Pending'),el('span',label));
+    get('totals').append(block);
+  }
+  get('protocol').textContent =
+    'Nine goals have 13 trials. The four tool goals use two layouts each. One isolated EOS-alpha session per trial controls both arms, hands and wheels. Requests are unlimited. The four-hour wall clock includes planning and retries. Scene time advances only during requested motion and holds. A reset restores the same scene and preserves the session and planner memory.';
+  if (done.length<13) get('protocol').prepend('Interim results. '+done.length+' of 13 trials have finished. ');
+  const rows = Object.entries(catalog.cases).map(([key,t])=>{
+    const trial = results[key];
+    const link = source(names[t.task], '?trial='+key+'&view=robot#review');
+    link.onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      open(key);
+      get('review').scrollIntoView();
+    };
+    const layout = t.task.startsWith('fab.') ? '—' : letter(t.seed);
+    if (!trial) return [link,layout,'Pending','Pending','—','—','—','—'];
+    const best = trial.attempts[trial.top-1];
+    const first = trial.attempts[0];
+    const progress = title(best.highlight || best.why);
+    const result = el('strong',decision(trial.success),trial.success ? 'pass' : 'fail');
+    return [link,layout,first.why==='success'?'Pass':title(first.why),result,trial.attempts.length-1,
+            trial.calls,time(trial.elapsed_s),'#'+best.n+' · '+progress];
+  });
+  get('scoresTable').replaceChildren(table(['Task','Layout','First attempt','Within 4 h','Resets','Requests','Wall time','Featured attempt'],rows));
+  get('scoresTable').after(el('p','Pass requires the complete goal in one attempt. The featured replay shows the furthest graded stage. Select any attempt to see its camera observations, measured motion and reset reason. A reset with no rule violation may be requested by the agent or triggered when it ends an unfinished turn.','small'));
+  physicalSelections(catalog,results);
+}
+
+export function hardware({wet,tools,screws,friction,access}) {
+  const node = get('equipment');
+  const rules = sheet(node,'Wheeled robot & grading');
+  rules.append(
+    el('p','The YAM-7 Duo has two 7-axis arms, two 22-joint Sharpa hands and four driven, steerable wheels. It receives calibrated mast and wrist RGB and depth views, proprioception, simulated touch and instrument readouts. The agent can script perception and joint-space motion with robot kinematics and generic inverse kinematics. Task-specific motion commands and scene coordinates are excluded.'),
+    el('p','Each physics tick lasts 1 ms. Direct robot contact with silicon or a compressive load above 35 N on one robot link averaged over 50 ms ends the attempt. Drops, cross-threading and invalid process conditions can also end an attempt.'),
+    el('p','The fabrication rooms use 10 mm square chips and 100 mm wafers. The pickup bench uses a 5 mm square chip and a 150 mm wafer. For XETCH and MLA150, cycle completion is a proxy for processing the sample. Grading uses panel inputs, interlocks, sample position and elapsed time. Etch depth, pattern quality and wafer damage are outside the model.')
+  );
+  const wash = sheet(node,'Wet benches, glassware & chemical storage');
+  wash.append(el('p',wet.physics));
+  for (const x of wet.hardware) {
+    wash.append(el('h3',x.name),el('p',x.description),el('p',x.dimensions));
+    if (x.sizes) {
+      sheetTable(wash,['Capacity','Quantity','Bore × diameter × height (mm)'],
+        x.sizes.map(s=>[source(s.ml+' mL',s.url),s.quantity||1,s.mm.join(' × ')]));
+    }
+    wash.append(el('p',x.assumptions,'small'));
+    if (x.links) {
+      const links = el('p',null,'links small');
+      x.links.forEach((url,i)=>links.append(source('Specification '+(i+1)+' ↗',url)));
+      wash.append(links);
+    }
+  }
+  const gas = sheet(node,'Nitrogen jet & dipper retention');
+  gas.append(el('p',wet.checks.nitrogen.method));
+  sheetTable(gas,['Sample','Dipper','Peak motion','Peak rise','Peak force','Retained'],
+    wet.checks.nitrogen.rows.map(x=>[x.sample,x.dipper,x.max_motion_mm+' mm',x.max_rise_mm+' mm',
+                                   x.peak_force_N+' N',x.retained?'Yes':'No']));
+  gas.append(el('p',wet.checks.valves+' '+wet.checks.stopper));
+  const t = sheet(node,'Tweezer geometry & grip checks');
+  sheetTable(t,['Tool','Material','Length','Tip width','Mass','Tip friction μ','Spring (N·m/rad)'],
+    tools.tools.map(x=>[source(x.model,x.url),x.material,x.length_mm+' mm',x.tip_width_mm+' mm',
+                        x.mass_g+' g',x.tip_mu,x.hinge_stiffness_Nm_rad]));
+  for (const line of tools.assumptions) t.append(el('p',line));
+  sheetTable(t,['Sample','Grip','Base travel','Maximum slip','Outcome'],
+    tools.carry.map(x=>[title(x.sample),x.weak?'Weak':'Firm',x.travel_mm+' mm',x.drift_mm+' mm',
+                        x.carried?'Held':'Slipped']));
+  const contacts=sheet(node,'Sliding friction between contacting surfaces');
+  contacts.append(el('p','These coefficients come from loaded MuJoCo contacts. A higher-priority surface sets the value. At equal priority, MuJoCo takes the larger coefficient. The assumed values and spring constants are estimates for the physical hardware.'));
+  sheetTable(contacts,['Contact','Effective μ','Measurement'],
+    friction.map(x=>[x.name,Array.isArray(x.mu)?x.mu.join('–'):x.mu,x.method]));
+  const handling=sheet(node,'Jaw clearance & wafer access');
+  handling.append(el('p',access.method),el('p',access.dipper),
+    el('p','The simulated hold-down force peaked at '+access.stem_peak_N.toFixed(1)+
+      ' N. Wafer damage is outside the rigid-body model.'));
+  const stations={mla:'MLA150',etch:'XETCH',spin:'Spin coater',plate:'Hotplate',dipper:'4-inch dipper',
+                  basket:'Style 11',slots:'Style 2'};
+  sheetTable(handling,['Sample','Station','Lift (mm)','Return error (mm)'],
+    ['chip','wafer'].flatMap(k=>access[k].map(x=>[title(k),stations[x.seat] || (k==='chip'?'Box':'Carrier'),
+      x.lift_mm,x.return_error_mm])));
+  handling.append(el('p',access.robot_method),el('p',access.dual_trace.method));
+  const mount = sheet(node,'Sample holders, optical post & fasteners');
+  mount.append(el('p','Dimensions are in millimetres unless specified.'),el('p',screws.sample_holders.construction));
+  sheetTable(mount,['Target','Thread','Length','Head Ø','Hex size','Turns to seat','Torque (N·m)'],
+    screws.screws.map(x=>[names[x.task],x.thread,x.length,x.head_diameter,x.socket_AF,x.turns_to_seat,x.minimum_torque_Nm]));
+  mount.append(el('p',screws.physics),el('p',screws.drivers.construction+' '+screws.drivers.model_choices));
+  const links = el('p',null,'links small');
+  links.append(source('Metric screws',screws.standards.metric),source('Thorlabs fastener',screws.standards.imperial),
+               source('Driver dimensions',screws.drivers.source));
+  mount.append(links,el('h3','Optical assembly'));
+  sheetTable(mount,['Drawing','Part and dimensions'],['TR2','PH2E','CF125'].map(k=>{
+    const obj = screws.optical_mount[k];
+    return [source(k+' ↗',obj.drawing),obj.part];
+  }));
+  mount.append(el('p',screws.optical_mount.model_choices),el('p',screws.table.construction+' '+screws.table.model_choices));
+  const ref = el('p');
+  ref.append(source('Newport table dimensions',screws.table.source));
+  mount.append(ref);
+}

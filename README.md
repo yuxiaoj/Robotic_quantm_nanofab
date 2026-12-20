@@ -2,6 +2,12 @@
 
 [Revised rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches.html) · [All tasks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html) · [Robot results](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html#results) · [Earlier rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/rooms.html#new) · [Live instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
 
+## Mobile robot lab
+
+A wheeled YAM-7 Duo with Sharpa hands works across two cleanrooms, a sample-handling bench and an optical table. Nine goals cover chip processing, wafer transfer and wet work, tool selection and threaded installation. Each EOS-alpha trial has four hours including retries, with unlimited robot requests.
+
+[Explore the rooms and tools](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/mobile.html) · [EOS-alpha scores and replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/mobile.html#scores) · [Python source, MuJoCo models, Blender scenes and trial data](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/mobile-lab-v1)
+
 ## Revised room models
 
 All 13 rooms have updated lighting, uneven gloss, scratches and wipe marks. Select **Compare** to see the earlier room from the same camera. Choose an item in **Object measurements** to locate it on the bench. Each room has a packed Blender scene and a MuJoCo model. The Python runner includes the task logic, adjustable layouts and YAM-7 Duo / Sharpa controls. [Download the models and runner](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/lab-benches-2)
