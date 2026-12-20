@@ -19,7 +19,8 @@ const labels = {
   nitrogen_dried: 'Dried with nitrogen', dipper_loaded: 'Sample seated in dipper',
   unloaded: 'Wafer unloaded',
   screw_lifted: 'Matching screw lifted', driver_lifted: 'Matching driver lifted',
-  opposed_tip_contact: 'Screw gripped', delivered_with_tweezers: 'Screw at mounting hole',
+  opposed_tip_contact: 'Screw gripped', opposed_jaw_contact: 'Screw gripped between tapers',
+  delivered_with_tweezers: 'Screw at mounting hole',
   matching_driver_inserted: 'Driver in socket', preload_held_after_withdrawal: 'Preload retained',
   force_limit: '35 N load limit', robot_contact_with_sample: 'Robot touched silicon',
   wall_limit: '4 h elapsed', reset: 'Reset', success: 'Goal complete',
@@ -29,6 +30,9 @@ const labels = {
   invalid_coater_contact:'Unresolved lid contact',
   invalid_wafer_contact:'Unresolved wafer contact',
   spill_limit: 'Spill limit',
+  lost_resist_seal: 'Vacuum lost after dosing',
+  unrestrained_nitrogen_drying: 'Nitrogen on an unsecured sample',
+  drying_before_rinse: 'Nitrogen before rinse', overdeveloped: 'Over 65 s in developer',
   infrastructure: 'Interrupted', running: 'In progress'
 };
 export function title(key) {
@@ -128,8 +132,12 @@ function measures(g) {
     }
     if (w.developer_fraction) rows.push(['Developer in bath',(100*w.developer_fraction).toFixed(2)+'%']);
     if (w.di_ml) rows.push(['DI dispensed',w.di_ml+' mL']);
-    rows.push(['Longest supported immersion',w.immersion_s+' s'],['Nitrogen',w.nitrogen_s+' s'],
-              ['Waste',w.waste_ml+' mL'],['Spill',w.spill_ml+' mL']);
+    rows.push(['Longest supported immersion',w.immersion_s+' s']);
+    if (w.rinse_s) rows.push(['Supported DI rinse',w.rinse_s+' s']);
+    rows.push(['Nitrogen',w.nitrogen_s+' s']);
+    if (w.peak_jet_N) rows.push(['Peak nitrogen force',w.peak_jet_N+' N']);
+    if (w.film_ul) rows.push(['Liquid left on sample',w.film_ul+' µL']);
+    rows.push(['Waste',w.waste_ml+' mL'],['Spill',w.spill_ml+' mL']);
   }
   return rows;
 }
@@ -206,13 +214,20 @@ export function side(key, entry, trial, attempt) {
   } else if (key==='screw.small-1-checked' && attempt.n===1) {
     panel.append(el('p','The M2 screw seated. Peak estimated torque reached 0.0116 N·m of the 0.0150 N·m target. The bit was still in the socket when time expired.','small'));
   } else if (key==='fab.bake_etch-0-checked' && g.success) {
-    panel.append(el('p','EOS-alpha carried the wafer between the transfer station, hotplate and XETCH. After the 30 s etch it lifted the wafer with the paddle and released it on its original carrier. No collision retries were needed in this attempt.','small'));
+    panel.append(el('p','The wafer spent '+g.bake_s+' s at 90 ± 2 °C. After the 30 s XETCH cycle, EOS-alpha unloaded the wafer with a paddle and released it on its original carrier. The base travelled '+g.distance_m.toFixed(2)+' m.','small'));
+  } else if (key==='fab.etch_rinse-0-checked' && attempt.n===2) {
+    panel.append(el('p','After unloading XETCH, EOS-alpha chose the 3 L beaker and 4-inch dipper, dispensed 2.55 L of DI water at MSINK18 and immersed the wafer for 60.21 s. The dipper slipped out of its left hand during a base move. Its left wrist camera then hit the splash guard at 35.27 N averaged over 50 ms. The attempt ended before drying and return.','small'));
+  } else if (key==='fab.write_develop-0-checked' && attempt.n===1) {
+    panel.append(el('p','EOS-alpha completed the 10 s exposure and carried the chip from the MLA150 to the wet rack. The chip slipped out of the tweezers at 417.3 s. The right arm hit the wet-bench sidewall at 36.20 N averaged over 50 ms. Development was incomplete.','small'));
   } else if (key==='fab.coat_bake-0-checked' && [3,9].includes(attempt.n)) {
     const why=attempt.n===3?'The dispenser fell onto the coater bowl.':'The vacuum button was pressed twice and the chip lost suction.';
     panel.append(el('p',why+' The chip received '+g.resist_ul+' µL of resist. The spin and bake remained incomplete.','small'));
   } else if (key==='fab.develop-0-checked' && attempt.n===2) {
     panel.append(el('p','The chip spent 62.86 s under undiluted developer in a 250 mL beaker. When the Style 11 handle slipped, the basket dropped 14 mm. It lost contact with the chip for 68 ms. The timer allows a 30 ms gap and recorded 45.92 s as the longest supported interval.','small'));
     panel.append(el('p','The chip then spent 12.02 s under DI water in a 100 mL beaker. The attempt ended when EOS-alpha applied nitrogen with the chip still in the loose basket. Style 2 was required for drying.','small'));
+  } else if (key==='fab.develop-0-checked' && attempt.n===4) {
+    panel.append(el('p','EOS-alpha selected developer, a 250 mL beaker, a 100 mL DI beaker and the Style 11 basket. The chip was fully submerged in developer for 62.74 s and in DI water for 14.89 s. The right thumb hit the basket at 35.22 N averaged over 50 ms. Drying, cleanup and return were incomplete.','small'));
+    panel.append(el('p','The recorded timer credited 55.23 s of continuous support and marked the chip developed. When the basket slipped and the chip settled again, the timer treated the same bath as a new one and erased rinse eligibility.','small'));
   }
   if (trial.recovery) panel.append(el('p',recoveryDetails(trial),'small'));
 }
@@ -223,6 +238,20 @@ function recoveryDetails(trial) {
     '. An unstable acceleration interrupted MuJoCo. Recovery took '+time(r.pause_s)+
     ' of the four-hour allowance. A fresh EOS-alpha session resumed at '+r.scene_time+
     ' scene seconds with the verified robot state and restored planner memory.';
+}
+
+function cleanroomResults(node, results) {
+  const develop = results['fab.develop-0'];
+  const expose = results['fab.write_develop-0'];
+  if (!develop?.complete || !expose?.complete) return;
+  node.append(el('h3','Cleanroom workflows'));
+  const progress = [
+    ['Bake & etch','The robot completed the bake, etch and return on attempt 3. It drove 20.77 m.'],
+    ['Expose & develop','Five of seven attempts completed the MLA150 exposure. On attempt 1 the chip reached the wet rack and slipped from the tweezers.'],
+    ['Develop a chip','All four attempts that moved stock chose developer. Each selected 250 mL and 100 mL beakers and a Style 11 basket. None selected the retaining Style 2 dipper for drying.'],
+    ['Spin coat & bake','Four of ten attempts deposited the target dose. Three lost the vacuum seal. In the fourth, the dispenser fell into the bowl. None completed the spin or bake.']
+  ];
+  sheetTable(node,['Goal','Observed progress'],progress);
 }
 
 function physicalSelections(catalog,results) {
@@ -336,6 +365,7 @@ export function scores(catalog,results,open) {
   for (const t of Object.values(results).filter(t=>t.recovery)) {
     old.append(el('p',recoveryDetails(t),'small'));
   }
+  cleanroomResults(section,primary);
   physicalSelections(catalog,primary);
 }
 

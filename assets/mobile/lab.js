@@ -45,10 +45,12 @@ function syncURL() {
   else url.searchParams.delete('run');
   if (mode==='views') url.searchParams.delete('view');
   else url.searchParams.set('view',mode);
+  if (mode==='robot' && attempt) url.searchParams.set('attempt',attempt.n);
+  else url.searchParams.delete('attempt');
   history.replaceState(null,'',url);
 }
 
-function open(id,which='views',series='checked') {
+function open(id,which='views',series='checked',number) {
   key=id;
   task=catalog.cases[id];
   group=task.room.split('-')[0];
@@ -60,7 +62,7 @@ function open(id,which='views',series='checked') {
     task={...task, stills:null, film:null, ...task.checked};
   }
   trial=results[recording];
-  attempt=trial?.attempts[trial.top-1];
+  attempt=trial?.attempts[number-1] ?? trial?.attempts[trial.top-1];
   tracks=items=null;
   for (const button of $('rooms').children) pressed(button,button.dataset.room===group);
   const possible = Object.values(catalog.cases).filter(t=>t.room===task.room);
@@ -493,6 +495,7 @@ function bind() {
   $('attempt').onchange=()=>{
     stop();
     attempt=trial.attempts[Number($('attempt').value)-1];
+    syncURL();
     if (!busy) setAttempt(null);
     side(recording,task,trial,attempt);
   };
@@ -543,7 +546,8 @@ async function main() {
   document.querySelector('.layout').hidden=false;
   const entry=Object.hasOwn(catalog.cases,id)?id:'fab.etch_rinse-0';
   open(entry,['robot','items','highlights'].includes(tab)?tab:'views',
-       query.get('run')==='original'?'original':'checked');
+       query.get('run')==='original'?'original':'checked',
+       tab==='robot'?Number(query.get('attempt')):undefined);
   if (['#scores','#equipment'].includes(location.hash)) $(location.hash.slice(1)).scrollIntoView();
 }
 main().catch(e=>{ $('startup').textContent='The room catalog could not load. '+e.message });
