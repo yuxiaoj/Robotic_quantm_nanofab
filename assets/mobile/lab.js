@@ -1,5 +1,5 @@
 import {names, title, side, el, scores, hardware, revised} from './report.js';
-import {loadMotion} from './motion.js';
+import {fetchAsset, loadMotion} from './motion.js?v=2';
 
 const $ = id => document.getElementById(id);
 const DATA = './mobile/data/';
@@ -19,7 +19,7 @@ let shared, initializing, busy=false;
 let cameraURL, lastYaw;
 
 async function json(path) {
-  const response = await fetch(path);
+  const response = await fetchAsset(path);
   if (!response.ok) throw new Error(path+' · HTTP '+response.status);
   if (!path.endsWith('.gz')) return response.json();
   const bytes = new Uint8Array(await response.arrayBuffer());
@@ -225,7 +225,7 @@ async function show(enabled, position=null, view=null) {
     if (robot && !three && $('cameras').dataset.key!==recording) {
       // A Blob supports frame seeking even if a static server ignores Range requests.
       status('Loading camera observations…');
-      const response=await fetch(DATA+recording+'.mp4');
+      const response=await fetchAsset(DATA+recording+'.mp4');
       if (!response.ok) throw new Error('Camera observations unavailable');
       const clip=await response.blob();
       if (version!==id) return;
@@ -481,6 +481,16 @@ function tick(now) {
 }
 
 function bind() {
+  // Retry each broken thumbnail or still once, only if it is still on screen.
+  document.addEventListener('error',event=>{
+    const image=event.target;
+    if (!(image instanceof HTMLImageElement) || !image.src || image.dataset.retry===image.src) return;
+    const src=image.src;
+    image.dataset.retry=src;
+    setTimeout(()=>{
+      if (image.isConnected && image.src===src) image.src=src;
+    },750);
+  },true);
   $('task').onchange=$('seed').onchange=$('series').onchange=()=>{
     open($('task').value+'-'+$('seed').value,mode,$('series').value);
   };

@@ -176,8 +176,15 @@ function playback(model, coordinates) {
   return {attempts: Object.keys(attempts).map(Number), duration, at};
 }
 
-export async function loadMotion(url) {
+export async function fetchAsset(url) {
   const response = await fetch(url);
+  if (![502,503,504].includes(response.status)) return response;
+  await new Promise(resolve=>setTimeout(resolve,750));
+  return fetch(url,{cache:'reload'});
+}
+
+export async function loadMotion(url) {
+  const response = await fetchAsset(url);
   if (!response.ok) throw new Error('Motion download failed (' + response.status + ').');
   let bytes = new Uint8Array(await response.arrayBuffer());
   // Some servers send Content-Encoding and the browser decodes it for us.
