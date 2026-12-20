@@ -208,6 +208,7 @@ figure {position:relative;flex:1;min-height:0;min-width:0;margin:0}
         <span id="count"></span>
         <span id="note" hidden></span>
         <a id="results" href="#results" aria-haspopup="dialog">Room trials</a>
+        <a id="revised" href="./benches.html">Revised room</a>
         <a id="instrument" hidden title="Open the live instrument simulator">Instrument tasks →</a>
       </div>
     </div>
@@ -660,6 +661,7 @@ function show() {
   index = Math.max(0,views.findIndex(item => item.id === shot));
   const view = views[index];
   const instrument = view.instrument || room.instrument;
+  element('revised').href = './benches.html#' + room.id;
   element('instrument').hidden = !instrument;
   if (instrument) {
     element('instrument').href = instrument;

@@ -1,0 +1,2231 @@
+{
+  "scene": "lid",
+  "timestep_s": 0.001,
+  "test_s": 0.025,
+  "bodies": [
+    {
+      "name": "vernier_caliper",
+      "mass_g": 121.0,
+      "contact_shapes": 5,
+      "friction": 0.42,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 3.56103,
+      "rise_mm": 6.79251,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 140,
+      "docks_in_range": [
+        "sample"
+      ]
+    },
+    {
+      "name": "run_carrier",
+      "mass_g": 49.0,
+      "contact_shapes": 1,
+      "friction": 0.53,
+      "resting_contact": true,
+      "drift_mm": 3e-05,
+      "applied_N": 1.44207,
+      "rise_mm": 6.37649,
+      "best_view": "worktop",
+      "outside_both": false,
+      "pad_contacts_tested": 10,
+      "docks_in_range": []
+    },
+    {
+      "name": "inspection_loupe",
+      "mass_g": 58.0,
+      "contact_shapes": 15,
+      "friction": 0.49,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 1.70694,
+      "rise_mm": 6.3765,
+      "best_view": "worktop",
+      "outside_both": false,
+      "pad_contacts_tested": 150,
+      "docks_in_range": []
+    },
+    {
+      "name": "bench_timer",
+      "mass_g": 68.0,
+      "contact_shapes": 4,
+      "friction": 0.71,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 2.00124,
+      "rise_mm": 6.3765,
+      "best_view": "working",
+      "outside_both": false,
+      "pad_contacts_tested": 40,
+      "docks_in_range": []
+    },
+    {
+      "name": "cleaning_swabs",
+      "mass_g": 15.0,
+      "contact_shapes": 1,
+      "friction": 0.58,
+      "resting_contact": true,
+      "drift_mm": 3e-05,
+      "applied_N": 0.44145,
+      "rise_mm": 6.37639,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 10,
+      "docks_in_range": [
+        "sample"
+      ]
+    },
+    {
+      "name": "vial_rack",
+      "mass_g": 79.0,
+      "contact_shapes": 8,
+      "friction": 0.55,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 2.32497,
+      "rise_mm": 1.59647,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 80,
+      "docks_in_range": [
+        "sample"
+      ]
+    },
+    {
+      "name": "sample_vial_2",
+      "mass_g": 27.0,
+      "contact_shapes": 2,
+      "friction": 0.44,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 0.79461,
+      "rise_mm": 6.37655,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 20,
+      "docks_in_range": [
+        "sample"
+      ]
+    },
+    {
+      "name": "sample_vial_3",
+      "mass_g": 27.0,
+      "contact_shapes": 2,
+      "friction": 0.44,
+      "resting_contact": true,
+      "drift_mm": 1e-05,
+      "applied_N": 0.79461,
+      "rise_mm": 6.37627,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 20,
+      "docks_in_range": [
+        "sample"
+      ]
+    },
+    {
+      "name": "sample_vial_4",
+      "mass_g": 27.0,
+      "contact_shapes": 2,
+      "friction": 0.44,
+      "resting_contact": true,
+      "drift_mm": 3e-05,
+      "applied_N": 0.79461,
+      "rise_mm": 6.3765,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 20,
+      "docks_in_range": [
+        "sample"
+      ]
+    }
+  ],
+  "joints": [
+    "vernier_slide"
+  ],
+  "cables": 12,
+  "warnings": 0,
+  "docks": [
+    "sample"
+  ],
+  "equipment": [
+    {
+      "name": "impedance_matcher",
+      "mass_g": 4100.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "equipment_log",
+      "mass_g": 447.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "log_marker",
+      "mass_g": 14.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "wafer_boat",
+      "mass_g": 390.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "slot_3",
+      "mass_g": 9.57,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "slot_9",
+      "mass_g": 9.57,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "slot_20",
+      "mass_g": 9.57,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "optical_tissue",
+      "mass_g": 193.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "polyimide",
+      "mass_g": 28.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "caliper_driver",
+      "mass_g": 32.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "driver_key",
+      "mass_g": 6.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "sample_pack",
+      "mass_g": 14.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "electrode_witness",
+      "mass_g": 21.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "monitor_wafer",
+      "mass_g": 122.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "monitor_wafer_wafer",
+      "mass_g": 9.57,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "wafer_tongs",
+      "mass_g": 23.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "probe_pack",
+      "mass_g": 14.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "spanner",
+      "mass_g": 6.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "plasma_wafer",
+      "mass_g": 9.57,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "process_keyboard",
+      "mass_g": 630.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "process_mouse",
+      "mass_g": 112.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "dryer_cart",
+      "mass_g": 109900.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "dry_pump",
+      "mass_g": 28400.0,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "process_display",
+      "mass_g": 4872.8,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "process_pc",
+      "mass_g": 7300.0,
+      "cabled": true,
+      "stands": []
+    }
+  ],
+  "slide_checks": [
+    {
+      "scene": "lid",
+      "name": "vernier_slide",
+      "parent": "vernier_caliper",
+      "joint_range_mm": [
+        -16.2,
+        83.8
+      ],
+      "initial_mm": -0.0,
+      "force_N": 2.0,
+      "duration_s": 0.03,
+      "travel_mm": 7.957351,
+      "unloaded_travel_mm": -0.0,
+      "warnings": 0
+    }
+  ],
+  "title": "011 \u00b7 MARCH CS-1701",
+  "tasks": [
+    {
+      "task": "lid.open",
+      "kind": "Fixture",
+      "success": true
+    }
+  ],
+  "replays": [],
+  "grades": [
+    {
+      "task": "lid.open",
+      "controller": "fixture",
+      "source": "RoomEnv task.baseline_action()",
+      "seed": 0,
+      "success": true,
+      "time_s": 3.3199999999997454,
+      "measurements": {
+        "success": true,
+        "failure": null,
+        "peak_contact_N": 70.987438914463,
+        "angle_rad": 1.7453310552874448,
+        "angle_deg": 100.00010332108474,
+        "speed_rad_s": -5.955523245925042e-14,
+        "error_m": 0.0,
+        "hinge_friction_scale": 1.156635119600136,
+        "peak_speed_rad_s": 0.6104796115351269,
+        "end_stop_speed_rad_s": 0.44277337454828697,
+        "peak_drive_torque_N_m": {
+          "lid_angle": 8.271877727905526
+        },
+        "seal_stuck": false,
+        "seal_torque_N_m": 0.0,
+        "breakaway_drive_torque_N_m": 8.271877727905526,
+        "lifting_drive_torque_N_m": 3.6148351516448827,
+        "phase": "Lid open"
+      },
+      "max_added_body_displacement_m": 0.00019133662095110443,
+      "warnings": 0
+    }
+  ],
+  "robot_home": {
+    "scene": "lid",
+    "profile": "yam7-sharpa",
+    "initial": {},
+    "final": {},
+    "arms": {
+      "left": {
+        "peak_force_N": 0.0,
+        "peak_penetration_m": 0.0,
+        "contact_steps": 0,
+        "bilateral_steps": 0,
+        "pairs": {},
+        "unexpected": {},
+        "steps": 600,
+        "max_drift_rad": 2.1680194262966286e-19,
+        "initial_nearest": [
+          0.05,
+          null
+        ],
+        "final_nearest": [
+          0.05,
+          null
+        ],
+        "wrist_xyz_m": [
+          -0.2516222832347121,
+          -0.1138260489550499,
+          0.4143523881851099
+        ]
+      },
+      "right": {
+        "peak_force_N": 0.0,
+        "peak_penetration_m": 0.0,
+        "contact_steps": 0,
+        "bilateral_steps": 0,
+        "pairs": {},
+        "unexpected": {},
+        "steps": 600,
+        "max_drift_rad": 3.0300767148828736e-19,
+        "initial_nearest": [
+          0.05,
+          null
+        ],
+        "final_nearest": [
+          0.05,
+          null
+        ],
+        "wrist_xyz_m": [
+          0.22744100830897584,
+          -0.10352905995388971,
+          0.46152481615395574
+        ]
+      }
+    },
+    "time_s": 0.6000000000000004,
+    "warnings": 0,
+    "failure": null
+  },
+  "contact_checks": {
+    "scene": "lid",
+    "profile": "yam7-sharpa",
+    "version": "3.3.7",
+    "warnings": 0,
+    "spheres": {
+      "left": {
+        "origin": [
+          -0.2264999999997817,
+          -0.43488364847772354,
+          0.4389999999996964
+        ],
+        "base": "left_joint1",
+        "axis_shifts_m": [
+          -0.062,
+          -0.0501,
+          -0.0,
+          -0.03545,
+          -0.0,
+          -0.038,
+          -0.02565
+        ],
+        "length_m": 0.8679177686256625,
+        "radius_m": 0.868,
+        "limiting_geom": "left_pad_middle",
+        "num_geoms": 77
+      },
+      "right": {
+        "origin": [
+          0.2264999999997817,
+          -0.4348836484777236,
+          0.4389999999996964
+        ],
+        "base": "right_joint1",
+        "axis_shifts_m": [
+          0.062,
+          0.0501,
+          0.0,
+          0.03545,
+          0.0,
+          0.038,
+          0.02565
+        ],
+        "length_m": 0.867917768625663,
+        "radius_m": 0.868,
+        "limiting_geom": "right_pad_middle",
+        "num_geoms": 77
+      }
+    },
+    "pad_settings": [
+      [
+        1,
+        127,
+        0,
+        3,
+        1.0,
+        0.005,
+        0.0001
+      ]
+    ],
+    "added_order": [
+      "vernier_caliper",
+      "run_carrier",
+      "inspection_loupe",
+      "bench_timer",
+      "cleaning_swabs",
+      "vial_rack",
+      "sample_vial_2",
+      "sample_vial_3",
+      "sample_vial_4"
+    ],
+    "free": {
+      "dry_pump": {
+        "added": false,
+        "mass_g": 28400.0,
+        "position": [
+          -0.088,
+          0.224,
+          -0.86
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/backing_hose/start",
+            "to": "cable/backing_hose/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 14,
+        "root_geoms": 14,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 140
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.21027880716933345,
+          "right": 0.22713666868535276
+        },
+        "outside_both": true
+      },
+      "impedance_matcher": {
+        "added": false,
+        "mass_g": 4100.0,
+        "position": [
+          -0.12,
+          0.092,
+          -0.217
+        ],
+        "attachments": [],
+        "num_geoms": 9,
+        "root_geoms": 9,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 90
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.2595524744180697,
+          "right": -0.22705488426333598
+        },
+        "outside_both": false
+      },
+      "equipment_log": {
+        "added": false,
+        "mass_g": 447.0,
+        "position": [
+          -0.889,
+          0.056,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.10199262291674582,
+          "right": 0.2758348888120786
+        },
+        "outside_both": false
+      },
+      "log_marker": {
+        "added": false,
+        "mass_g": 14.0,
+        "position": [
+          -0.8824920093,
+          0.06831446538,
+          0.055
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.016572768975876895,
+          "right": 0.3682611088389657
+        },
+        "outside_both": true
+      },
+      "wafer_boat": {
+        "added": false,
+        "mass_g": 390.0,
+        "position": [
+          -0.668,
+          0.347,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 64,
+        "root_geoms": 64,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 640
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.01020854118503578,
+          "right": 0.2575217384517946
+        },
+        "outside_both": false
+      },
+      "slot_3": {
+        "added": false,
+        "mass_g": 9.56614963,
+        "position": [
+          -0.651431422,
+          0.29455496,
+          0.09736127019
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.01562379827224325,
+          "right": 0.28423650135830825
+        },
+        "outside_both": true
+      },
+      "slot_9": {
+        "added": false,
+        "mass_g": 9.56614963,
+        "position": [
+          -0.6613725688,
+          0.326021984,
+          0.09736127019
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.046439993963504844,
+          "right": 0.3118580930561671
+        },
+        "outside_both": true
+      },
+      "slot_20": {
+        "added": false,
+        "mass_g": 9.56614963,
+        "position": [
+          -0.6795980046,
+          0.383711528,
+          0.09736127019
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.1033090700946061,
+          "right": 0.3631856771718035
+        },
+        "outside_both": true
+      },
+      "optical_tissue": {
+        "added": false,
+        "mass_g": 193.0,
+        "position": [
+          -0.935,
+          0.407,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.19015726290442336,
+          "right": 0.5112248430848777
+        },
+        "outside_both": true
+      },
+      "polyimide": {
+        "added": false,
+        "mass_g": 28.0,
+        "position": [
+          -0.661,
+          -0.055,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.21019259295065373,
+          "right": 0.1346477869962276
+        },
+        "outside_both": false
+      },
+      "caliper_driver": {
+        "added": false,
+        "mass_g": 32.0,
+        "position": [
+          -1.093,
+          0.184,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 5,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 50
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.20655272123129997,
+          "right": 0.5814369598967567
+        },
+        "outside_both": true
+      },
+      "driver_key": {
+        "added": false,
+        "mass_g": 6.0,
+        "position": [
+          -1.102,
+          -0.03,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.15559850311397538,
+          "right": 0.5510871575544255
+        },
+        "outside_both": true
+      },
+      "sample_pack": {
+        "added": false,
+        "mass_g": 14.0,
+        "position": [
+          -0.626,
+          0.105,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.11919104268678349,
+          "right": 0.1811982913351412
+        },
+        "outside_both": false
+      },
+      "electrode_witness": {
+        "added": false,
+        "mass_g": 21.0,
+        "position": [
+          0.405,
+          0.267,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 13,
+        "root_geoms": 13,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 130
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.1008452087299534,
+          "right": -0.08697662796965866
+        },
+        "outside_both": false
+      },
+      "monitor_wafer": {
+        "added": false,
+        "mass_g": 122.0,
+        "position": [
+          0.424,
+          0.114,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 8,
+        "root_geoms": 6,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 80
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.008523079103904152,
+          "right": -0.22148684657353201
+        },
+        "outside_both": false
+      },
+      "monitor_wafer_wafer": {
+        "added": false,
+        "mass_g": 9.56614963,
+        "position": [
+          0.424,
+          0.114,
+          0.044335
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.008183085119325528,
+          "right": -0.21871225094016344
+        },
+        "outside_both": false
+      },
+      "wafer_tongs": {
+        "added": false,
+        "mass_g": 23.0,
+        "position": [
+          0.431,
+          -0.054,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.057893934723244,
+          "right": -0.3106497903560217
+        },
+        "outside_both": false
+      },
+      "probe_pack": {
+        "added": false,
+        "mass_g": 14.0,
+        "position": [
+          0.531,
+          0.343,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.25447192382724404,
+          "right": 0.029885268792971598
+        },
+        "outside_both": true
+      },
+      "spanner": {
+        "added": false,
+        "mass_g": 6.0,
+        "position": [
+          0.595,
+          0.154,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.1934469962140991,
+          "right": -0.09368623159551925
+        },
+        "outside_both": false
+      },
+      "plasma_wafer": {
+        "added": false,
+        "mass_g": 9.56614963,
+        "position": [
+          0.002,
+          0.336,
+          0.33904
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.10756749629869278,
+          "right": -0.12702549298290666
+        },
+        "outside_both": false
+      },
+      "process_display": {
+        "added": false,
+        "mass_g": 4872.798854,
+        "position": [
+          0.766,
+          0.381,
+          0.04
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/display_power/start",
+            "to": "cable/display_power/0",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/display_port/start",
+            "to": "cable/display_port/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 5,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 50
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.24496027252962016,
+          "right": 0.02139391656047307
+        },
+        "outside_both": true
+      },
+      "process_keyboard": {
+        "added": false,
+        "mass_g": 630.0,
+        "position": [
+          0.766,
+          0.013,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.11252667953782725,
+          "right": -0.21575953901926248
+        },
+        "outside_both": false
+      },
+      "process_mouse": {
+        "added": false,
+        "mass_g": 112.0,
+        "position": [
+          1.018,
+          -0.005,
+          0.04
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.39,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.4481578320070986,
+          "right": 0.05112724259144663
+        },
+        "outside_both": true
+      },
+      "process_pc": {
+        "added": false,
+        "mass_g": 7300.0,
+        "position": [
+          1.208,
+          0.328,
+          0.04
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/pc_power/start",
+            "to": "cable/pc_power/0",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/display_port/end",
+            "to": "cable/display_port/28",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.6014630657340673,
+          "right": 0.19956102776785423
+        },
+        "outside_both": true
+      },
+      "dryer_cart": {
+        "added": false,
+        "mass_g": 109900.0,
+        "position": [
+          -1.799,
+          -0.087,
+          -0.86
+        ],
+        "attachments": [],
+        "num_geoms": 29,
+        "root_geoms": 23,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.31,
+            0.0005,
+            1e-05
+          ],
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 290
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.4180886897415944,
+          "right": 0.8696660342159374
+        },
+        "outside_both": true
+      },
+      "vernier_caliper": {
+        "added": true,
+        "mass_g": 121.0,
+        "position": [
+          -1.159,
+          0.08,
+          0.04006
+        ],
+        "attachments": [],
+        "num_geoms": 14,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.42,
+            0.0005,
+            1e-05
+          ],
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 140
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 140
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.20355121282259725,
+          "right": 0.5908904348706064
+        },
+        "outside_both": true
+      },
+      "run_carrier": {
+        "added": true,
+        "mass_g": 49.0,
+        "position": [
+          -0.725,
+          0.1,
+          0.04006
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.53,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": -0.10139049619292873,
+          "right": 0.22978491151184943
+        },
+        "outside_both": false
+      },
+      "inspection_loupe": {
+        "added": true,
+        "mass_g": 58.0,
+        "position": [
+          -0.581,
+          0.002,
+          0.04006
+        ],
+        "attachments": [],
+        "num_geoms": 15,
+        "root_geoms": 15,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.49,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 150
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 150
+          }
+        ],
+        "reach_gap_m": {
+          "left": -0.22841791627552022,
+          "right": 0.09219622323226317
+        },
+        "outside_both": false
+      },
+      "bench_timer": {
+        "added": true,
+        "mass_g": 68.0,
+        "position": [
+          0.527,
+          0.228,
+          0.04006
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.71,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 40
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.15820359451278743,
+          "right": -0.0917033884443238
+        },
+        "outside_both": false
+      },
+      "cleaning_swabs": {
+        "added": true,
+        "mass_g": 15.0,
+        "position": [
+          -0.859,
+          0.276,
+          0.04006
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.58,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.10604409932563197,
+          "right": 0.4276469827050352
+        },
+        "outside_both": true
+      },
+      "vial_rack": {
+        "added": true,
+        "mass_g": 79.0,
+        "position": [
+          -1.115,
+          0.361,
+          0.04006
+        ],
+        "attachments": [],
+        "num_geoms": 8,
+        "root_geoms": 8,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.55,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 80
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 80
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.31748842190323845,
+          "right": 0.6718508895543144
+        },
+        "outside_both": true
+      },
+      "sample_vial_2": {
+        "added": true,
+        "mass_g": 27.0,
+        "position": [
+          -1.117513913,
+          0.342651096,
+          0.04412
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.44,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 20
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.34469045594630676,
+          "right": 0.7046895220610446
+        },
+        "outside_both": true
+      },
+      "sample_vial_3": {
+        "added": true,
+        "mass_g": 27.0,
+        "position": [
+          -1.081528251,
+          0.3359912088,
+          0.04412
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.44,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 20
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.317074620179416,
+          "right": 0.6747759284056073
+        },
+        "outside_both": true
+      },
+      "sample_vial_4": {
+        "added": true,
+        "mass_g": 27.0,
+        "position": [
+          -1.148624199,
+          0.3860370051,
+          0.04412
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.44,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 20
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.3944193284279621,
+          "right": 0.7513954204497192
+        },
+        "outside_both": true
+      }
+    },
+    "joints": {
+      "left_drawers_drawer_1": {
+        "type": "slide",
+        "root": "room/left_drawers",
+        "added": false
+      },
+      "left_drawers_drawer_2": {
+        "type": "slide",
+        "root": "room/left_drawers",
+        "added": false
+      },
+      "left_drawers_drawer_3": {
+        "type": "slide",
+        "root": "room/left_drawers",
+        "added": false
+      },
+      "left_drawers_drawer_4": {
+        "type": "slide",
+        "root": "room/left_drawers",
+        "added": false
+      },
+      "right_drawers_drawer_1": {
+        "type": "slide",
+        "root": "room/right_drawers",
+        "added": false
+      },
+      "right_drawers_drawer_2": {
+        "type": "slide",
+        "root": "room/right_drawers",
+        "added": false
+      },
+      "right_drawers_drawer_3": {
+        "type": "slide",
+        "root": "room/right_drawers",
+        "added": false
+      },
+      "right_drawers_drawer_4": {
+        "type": "slide",
+        "root": "room/right_drawers",
+        "added": false
+      },
+      "monitor_wafer_cover": {
+        "type": "hinge",
+        "root": "room/monitor_wafer",
+        "added": false
+      },
+      "airlock": {
+        "type": "hinge",
+        "root": "room/airlock",
+        "added": false
+      },
+      "dryer_cart_door1": {
+        "type": "hinge",
+        "root": "room/dryer_cart",
+        "added": false
+      },
+      "dryer_cart_door2": {
+        "type": "hinge",
+        "root": "room/dryer_cart",
+        "added": false
+      },
+      "vernier_slide": {
+        "type": "slide",
+        "root": "room/vernier_caliper",
+        "added": true
+      }
+    },
+    "terminals": {
+      "argon_start_plug": [
+        "argon",
+        "start"
+      ],
+      "argon_end_plug": [
+        "argon",
+        "end"
+      ],
+      "oxygen_start_plug": [
+        "oxygen",
+        "start"
+      ],
+      "oxygen_end_plug": [
+        "oxygen",
+        "end"
+      ],
+      "nitrogen_start_plug": [
+        "nitrogen",
+        "start"
+      ],
+      "nitrogen_end_plug": [
+        "nitrogen",
+        "end"
+      ],
+      "plasma_power_start_plug": [
+        "plasma_power",
+        "start"
+      ],
+      "plasma_power_end_plug": [
+        "plasma_power",
+        "end"
+      ],
+      "foreline_start_plug": [
+        "foreline",
+        "start"
+      ],
+      "foreline_end_plug": [
+        "foreline",
+        "end"
+      ],
+      "rf_feed_start_plug": [
+        "rf_feed",
+        "start"
+      ],
+      "rf_feed_end_plug": [
+        "rf_feed",
+        "end"
+      ],
+      "coolant_start_plug": [
+        "coolant",
+        "start"
+      ],
+      "coolant_end_plug": [
+        "coolant",
+        "end"
+      ],
+      "rf_power_start_plug": [
+        "rf_power",
+        "start"
+      ],
+      "rf_power_end_plug": [
+        "rf_power",
+        "end"
+      ],
+      "backing_hose_start_plug": [
+        "backing_hose",
+        "start"
+      ],
+      "backing_hose_end_plug": [
+        "backing_hose",
+        "end"
+      ],
+      "pc_power_start_plug": [
+        "pc_power",
+        "start"
+      ],
+      "pc_power_end_plug": [
+        "pc_power",
+        "end"
+      ],
+      "display_power_start_plug": [
+        "display_power",
+        "start"
+      ],
+      "display_power_end_plug": [
+        "display_power",
+        "end"
+      ],
+      "display_port_start_plug": [
+        "display_port",
+        "start"
+      ],
+      "display_port_end_plug": [
+        "display_port",
+        "end"
+      ]
+    },
+    "cables": {
+      "argon": {
+        "start": true,
+        "end": true
+      },
+      "oxygen": {
+        "start": true,
+        "end": true
+      },
+      "nitrogen": {
+        "start": true,
+        "end": true
+      },
+      "plasma_power": {
+        "start": true,
+        "end": true
+      },
+      "foreline": {
+        "start": true,
+        "end": true
+      },
+      "rf_feed": {
+        "start": true,
+        "end": true
+      },
+      "coolant": {
+        "start": true,
+        "end": true
+      },
+      "rf_power": {
+        "start": true,
+        "end": true
+      },
+      "backing_hose": {
+        "start": true,
+        "end": true
+      },
+      "pc_power": {
+        "start": true,
+        "end": true
+      },
+      "display_power": {
+        "start": true,
+        "end": true
+      },
+      "display_port": {
+        "start": true,
+        "end": true
+      }
+    },
+    "native_joints": {
+      "lid_angle": {
+        "body": "lid",
+        "type": "hinge",
+        "attachments": []
+      }
+    }
+  },
+  "contact_method": [
+    "The reset uses the default stand and object placements. Each scene has two seven-axis YAM arms with Sharpa hands. The added items follow the bodies list in the scene's physics.json.",
+    "The mask check pairs each of ten fingertip pads with each room free root's collision geometry, including any articulated parts. It checks explicit pairs, weld groups, root separation, body exclusions and contype/conaffinity in both directions.",
+    "For the added objects only, a copy of the MuJoCo integration state aligns each collider with each pad independently by translating the free joint. mj_fwdPosition at overlap must produce an active contact constraint (efc_address >= 0 and dist <= 0) for that pair. The probe records contact dimension and friction. It restores the translation after every probe. This establishes contact filtering and contact parameters. Grasp stability and trajectories require separate trials.",
+    "For each of the 77 arm and hand colliders, the reach bound sums distances between consecutive points along its joint chain and adds the last pivot-to-collider distance and the MuJoCo bounding radius. Every joint is a hinge. A point anywhere on its axis is fixed relative to the adjacent links. Fixed axis offsets bring neighboring pivots close together. The first pivot is the fixed shoulder centre. Details include the signed offsets and the resulting centre for each arm. The largest sum across all colliders is 0.867918 m, rounded up to 0.868 m. The centre and maximum length were also checked at five other joint poses per arm per room.",
+    "Each reach gap is the shortest distance from the sphere centre to any oriented bounding box of the item's colliders at reset, minus the sphere radius. Strictly positive gaps on both sides exclude direct contact in that position, even before considering joint limits or obstacles. Reachability for the remaining objects is unresolved. Indirect movement, moving the stand or changing an object's position can change this result.",
+    "Free counts include named room/ roots once per scene and exclude native instrument parts and wire roots. The cable count refers to whole chains. Casings are attached terminal bodies on those chains. Cabled roots have an active weld or connect constraint at a wire endpoint at reset, on the root or a descendant. Counting these attachments does not imply the other end is anchored. Room hinges and slides include controls mounted on free objects. Native free joints belong to the underlying instrument environment and may have their own constraints.",
+    "All stand distance checks use the 868 mm physics-only shoulder radius. Gaps for other movable equipment use the same collider poses and the shoulder translations at each stand. The sign reflects the closer arm. A positive gap means the item is outside both arms."
+  ],
+  "contact_fields": [
+    "contype",
+    "conaffinity",
+    "priority",
+    "condim",
+    "sliding",
+    "torsional",
+    "rolling"
+  ],
+  "alternate_stands": [
+    {
+      "name": "sample",
+      "xyz": [
+        -0.96,
+        -0.03,
+        -0.04
+      ],
+      "outside_both": [
+        "bench_timer"
+      ],
+      "newly_in_bound": [
+        "vernier_caliper",
+        "cleaning_swabs",
+        "vial_rack",
+        "sample_vial_2",
+        "sample_vial_3",
+        "sample_vial_4"
+      ],
+      "gaps_m": {
+        "vernier_caliper": -0.4035560260780704,
+        "run_carrier": -0.4039582120058636,
+        "inspection_loupe": -0.4513040715074345,
+        "bench_timer": 0.48856388180936106,
+        "cleaning_swabs": -0.23761078294855953,
+        "vial_rack": -0.17684011584828274,
+        "sample_vial_2": -0.1847439944274062,
+        "sample_vial_3": -0.18951283123164908,
+        "sample_vial_4": -0.14774088353313353
+      },
+      "checks": {
+        "reset": {
+          "min_distance_m": 0.024500000000000022,
+          "limited_to_m": 0.05,
+          "pair": [
+            "anchor_plate",
+            "room/left_drawers/0"
+          ]
+        },
+        "settled": {
+          "min_distance_m": 0.024500000000000022,
+          "limited_to_m": 0.05,
+          "pair": [
+            "anchor_plate",
+            "room/left_drawers/0"
+          ]
+        },
+        "settling_s": 0.6,
+        "warnings": 0,
+        "arm_contacts": 0,
+        "geometry_count": 206,
+        "supports": [
+          "duo_base",
+          "duo_column",
+          "duo_head"
+        ]
+      }
+    }
+  ],
+  "equipment_reach_gaps_mm": {
+    "impedance_matcher": {
+      "default": -259.5525,
+      "sample": -205.858
+    },
+    "equipment_log": {
+      "default": -101.9926,
+      "sample": -496.8963
+    },
+    "log_marker": {
+      "default": 16.5728,
+      "sample": -388.43
+    },
+    "wafer_boat": {
+      "default": -10.2085,
+      "sample": -276.8784
+    },
+    "slot_3": {
+      "default": 15.6238,
+      "sample": -250.6819
+    },
+    "slot_9": {
+      "default": 46.44,
+      "sample": -221.5368
+    },
+    "slot_20": {
+      "default": 103.3091,
+      "sample": -167.2156
+    },
+    "optical_tissue": {
+      "default": 190.1573,
+      "sample": -165.3657
+    },
+    "polyimide": {
+      "default": -210.1926,
+      "sample": -495.0402
+    },
+    "caliper_driver": {
+      "default": 206.5527,
+      "sample": -311.3538
+    },
+    "driver_key": {
+      "default": 155.5985,
+      "sample": -467.9528
+    },
+    "sample_pack": {
+      "default": -119.191,
+      "sample": -374.8076
+    },
+    "electrode_witness": {
+      "default": -86.9766,
+      "sample": 383.3375
+    },
+    "monitor_wafer": {
+      "default": -221.4868,
+      "sample": 320.0478
+    },
+    "monitor_wafer_wafer": {
+      "default": -218.7123,
+      "sample": 344.6535
+    },
+    "wafer_tongs": {
+      "default": -310.6498,
+      "sample": 311.7964
+    },
+    "probe_pack": {
+      "default": 29.8853,
+      "sample": 550.2271
+    },
+    "spanner": {
+      "default": -93.6862,
+      "sample": 550.6891
+    },
+    "plasma_wafer": {
+      "default": -127.0255,
+      "sample": 35.2491
+    },
+    "process_keyboard": {
+      "default": -215.7595,
+      "sample": 513.19
+    },
+    "process_mouse": {
+      "default": 51.1272,
+      "sample": 885.7785
+    },
+    "dryer_cart": {
+      "default": 418.0887,
+      "sample": -546.94
+    },
+    "dry_pump": {
+      "default": 210.2788,
+      "sample": 219.9241
+    },
+    "process_display": {
+      "default": 21.3939,
+      "sample": 551.7321
+    },
+    "process_pc": {
+      "default": 199.561,
+      "sample": 1042.4717
+    }
+  },
+  "scattered_layouts": {
+    "added_free": 9,
+    "moved_added": [
+      4,
+      3,
+      3
+    ],
+    "moved_all": [
+      13,
+      12,
+      12
+    ],
+    "distinct_placements": 3
+  },
+  "command_replays": []
+}

@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f5f2;
+  --ink: #192d29;
+  --muted: #475d58;
+  --line: #cedad4;
+  --accent: #105b4e;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; background: white; color: var(--ink);
+  font: 14px/1.45 "Instrument Sans", system-ui, sans-serif;
+}
+header {
+  height: 58px; display: flex; align-items: center; gap: 20px;
+  padding: 0 24px; background: #fafbf8; border-bottom: 1px solid var(--line);
+}
+a { color: var(--accent); font-weight: 570; text-decoration: none }
+a:hover { text-decoration: underline }
+header span { margin-left: auto; font-size: 13px; color: var(--muted) }
+h1 { font-size: 18px; margin: 0; letter-spacing: -.03em; font-weight: 650 }
+h1::before { content: ""; display: inline-block; height: .85em; border-left: 1px solid var(--line); margin-right: 20px }
+main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(368px, 30vw, 448px); height: calc(100dvh - 58px) }
+.viewport { position: relative; background: #d8dfdd; overflow: hidden }
+#view { width: 100%; height: 100%; touch-action: none; display: block }
+.views, .hint, #notice {
+  position: absolute; z-index: 1; background: rgba(255,255,255,.93);
+  color: var(--ink); border: 1px solid #26323327; border-radius: 9px; box-shadow: 0 2px 6px #2632330c;
+}
+.views { top: 18px; left: 18px; display: flex; padding: 3px }
+.views button { border: none; min-height: 34px; padding: 5px 13px; background: transparent; font-weight: 570; font-size: 13px }
+.views button:hover, .views button[aria-pressed=true] { color: var(--accent); background: #dfebe5 }
+.hint { pointer-events: none; bottom: 18px; left: 18px; padding: 7px 11px; margin: 0 }
+.touch { display: none }
+@media (pointer: coarse) { .pointer { display: none } .touch { display: inline } }
+#notice { inset: 50% auto auto 50%; transform: translate(-50%,-50%); padding: 12px 16px; width: max-content; max-width: 90% }
+aside { display: flex; flex-direction: column; gap: 19px; overflow: auto; padding: 24px; border-left: 1px solid var(--line) }
+h2 { font-size: 24px; margin: 0; letter-spacing: -.04em; font-weight: 660 }
+h2 span { color: #75877d }
+p { color: var(--muted); font-size: 13px; margin: 10px 0 0 }
+.intro p { margin-top: 3px }
+fieldset { min-width: 0; border: none; margin: 0; padding: 0 }
+legend, h3 { padding: 0; margin: 0 0 9px; font-weight: 660; font-size: 14px }
+button {
+  min-width: 0; min-height: 44px; border-radius: 7px;
+  border: 1px solid var(--line); background: white; color: var(--ink);
+  font: inherit; font-weight: 620; cursor: pointer; touch-action: manipulation;
+}
+button:hover { border-color: var(--accent); background: var(--bg) }
+button:disabled { opacity: .6; cursor: default }
+button:focus-visible, a:focus-visible { outline: 3px solid #2779af; outline-offset: 2px }
+.targets, .forces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+.targets button { padding: 9px 2px 8px; font-size: 13px; line-height: 1.35 }
+.targets button[aria-pressed=true] { background: #eef5f1; border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+.targets img { width: 100%; height: 43px; display: block; margin-bottom: 5px; object-fit: contain }
+.targets small { display: block; font-size: 12px; color: var(--muted); font-weight: 450 }
+.slip { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; cursor: pointer }
+.slip input { margin: 0; width: 17px; height: 17px; accent-color: var(--accent) }
+.actions { display: grid; grid-template-columns: 2fr 1fr; gap: 8px }
+#play { color: white; background: var(--accent); border-color: var(--accent) }
+#play:hover { background: #194839 }
+.progress { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 13px }
+#status.good { color: #146039 }
+#status.bad { color: #ad321f }
+#clock, dd, output { font-variant-numeric: tabular-nums }
+#clock { color: var(--muted) }
+progress, meter {
+  display: block; width: 100%; height: 5px; appearance: none; border: 0;
+  background: #e5ebe6; border-radius: 3px; overflow: hidden; accent-color: var(--accent);
+}
+progress { grid-column: 1/-1 }
+progress::-webkit-progress-bar, meter::-webkit-meter-bar { border: 0; height: 100%; background: #e5ebe6 }
+progress::-webkit-progress-value, meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 3px }
+progress::-moz-progress-bar { background: var(--accent) }
+meter::-moz-meter-bar { background: var(--accent) }
+dl { display: grid; grid-template-columns: 1fr auto; row-gap: 7px; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px solid #e1e7e2 }
+dt { color: var(--muted) }
+dd { margin: 0; text-align: right; font-weight: 620 }
+.forces { font-size: 12px; color: var(--muted); gap: 16px }
+output { font-size: 16px; font-weight: 620; color: var(--ink); display: block; margin: 1px 0 4px }
+aside section p { margin-top: 18px }
+@media (max-width: 780px) {
+  header { height: 46px; padding: 0 14px; gap: 12px; font-size: 13px }
+  header span { font-size: 11px }
+  h1 { font-size: 15px }
+  h1::before { margin-right: 12px }
+  main { display: block; height: auto }
+  .viewport { height: 40svh; min-height: 235px }
+  aside { padding: 14px 17px 26px; border: 0; gap: 11px; max-width: 620px; margin: auto }
+  h2 { font-size: 18px }
+  .views { top: 9px; left: 9px }
+  .views button { padding: 3px 10px; font-size: 12px }
+  .hint { font-size: 11px; bottom: 9px; left: 9px; padding: 4px 7px }
+  legend { position: absolute; clip-path: inset(50%) }
+  .targets button { padding: 5px 0 }
+  .targets img { height: 30px; margin-bottom: 1px }
+  .targets small { display: none }
+  .slip { margin-top: 9px }
+  p { margin-top: 6px; font-size: 12px }
+  dl { grid-template-columns: repeat(3, 1fr); gap: 2px 8px; padding-bottom: 11px; margin-bottom: 10px }
+  dt { font-size: 12px; grid-row: 1 }
+  dd { grid-row: 2; text-align: left; font-size: 14px }
+  h3 { margin-bottom: 4px }
+  output { font-size: 14px }
+  .forces { gap: 8px }
+}
+@media (max-width: 370px) {
+  header span { display: none }
+}

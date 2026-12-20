@@ -1,6 +1,22 @@
 # Fabrication & electronics
 
-[Rooms & tasks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html) · [Compare robot results](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html#results) · [Room viewer](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/rooms.html#new) · [Live instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
+[Revised rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches.html) · [All tasks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html) · [Robot results](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html#results) · [Earlier rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/rooms.html#new) · [Live instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
+
+## Revised room models
+
+All 13 rooms have updated lighting, uneven gloss, scratches and wipe marks. Select **Compare** to see the earlier room from the same camera. Choose an item in **Object measurements** to locate it on the bench. Each room has a packed Blender scene and a MuJoCo model. The Python runner includes the task logic, adjustable layouts and YAM-7 Duo / Sharpa controls. [Download the models and runner](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/lab-benches-2)
+
+The rooms add 125 loose objects and eight sliding joints. All 125 moved under an applied force, and all 5,840 tests of individual collision shapes against Sharpa fingertip pads registered contact. **Other movable equipment** lists 370 existing loose items and 52 cable-connected items. Counts refer to instances across rooms. Dimensions, masses, friction and off-camera layouts are estimates. Simple shapes approximate contact surfaces.
+
+At instrument 007, scripted fingertip grasps lifted a pen, a sample box and a hex driver at least 80 mm for 1.2 s and replaced each within 1 mm. Shifting each starting position 5 mm in four directions gave **12/12 successful holds and 10/12 returns within 5 mm** with the same robot commands. The largest errors were 5.27 mm for the pen and 5.13 mm for the driver. The reduced browser model uses the right arm and fixed beakers. Move an object before a trial or remove fingertip friction after the hold. [Full-room recordings](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches.html#grasps) · [Live grasp test](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches/live/)
+
+At the default free-play stands, 81 new objects start beyond both arms. With 19 optional stand positions, every new item has at least one position within an arm's theoretical reach. Of the 422 existing items, 171 lie beyond both arms at every tested position. Obstacles and joint limits can prevent a grasp. At two of the optional stands the robot picked up an inspection loupe and a quartz sample jar and moved each 30 mm. [Plasma cart](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches.html#grasps/inspection_loupe) · [X3 loading bench](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches.html#grasps/quartz_stock)
+
+After each hold, lowering the sliding friction coefficient from 1.0 to 0.3 kept all five items in the hand for another 1.2 s. At 0.1 the loupe fell onto the cart in 0.238 s. Removing tangential grip entirely dropped all five items. The jar’s overhanging cap briefly caught on the fingers. [Friction measurements](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches/friction.json)
+
+The revised models passed **44/44 reference checks** at seed 0. These used 40 instrument fixtures, three scripted item workflows and one replay of the Sink 1 pour.
+
+Replaying the joint commands from each successful trial in the first furnished rooms passed **33/34** at seed 0. The commands ran once without observing the revised scene or adapting. The vacuum wand missed the wafer. At 44.04 s its button was pressed in both models, but the cup was 9.41 mm from its earlier position and exerted 0 N on the wafer, down from 2.39 N. The EOS-alpha and Fable scores below come from the first furnished models. [Wafer transfer measurements](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches.html#wafer)
 
 ## How the collections fit together
 
@@ -33,7 +49,7 @@ Seed 0 furnished trials gave EOS-alpha **31/44** and Fable 5.2 **3 passes in 3 s
 
 The two Newport goals and the MLA emergency stop have room scores only. The earlier 007–012 and Nanolab trials allowed one attempt. Round 10 also provided Relay controls and a longer time limit. The four process trials and all room trials allowed resets within 60 minutes. The comparison cannot isolate the effect of the furnishings. Select the alternative Round 7 baseline in **Robot results** to see scores with basic controls. Fixtures, demonstrations, command replays and API interruptions are excluded from the agent scores.
 
-## Model files
+## Earlier model files
 
 Open **Scene files** in a room for packed Blender 4.2 scenes, MuJoCo 3.3.7 models and the Python runner with task logic and scoring. Load the `room/snapshot` keyframe in a room model. Standalone downloads for 013–015, 021 and 022 appear in the task guide. The rooms include 189 stills, 142 videos, agent prompts and measured results. [Download the Python runner](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/lab-scenes-1/new-scenes-python.zip) · [All downloads](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/lab-scenes-1)
 

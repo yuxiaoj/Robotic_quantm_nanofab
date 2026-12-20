@@ -1,0 +1,5533 @@
+{
+  "scene": "table",
+  "timestep_s": 0.001,
+  "test_s": 0.025,
+  "bodies": [
+    {
+      "name": "alignment_card",
+      "mass_g": 9.0,
+      "contact_shapes": 1,
+      "friction": 0.48,
+      "resting_contact": true,
+      "drift_mm": 3e-05,
+      "applied_N": 0.26487,
+      "rise_mm": 6.37774,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 10,
+      "docks_in_range": [
+        "optics"
+      ]
+    },
+    {
+      "name": "cage_achromat",
+      "mass_g": 69.0,
+      "contact_shapes": 2,
+      "friction": 0.49,
+      "resting_contact": true,
+      "drift_mm": 4e-05,
+      "applied_N": 2.03067,
+      "rise_mm": 6.3765,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 20,
+      "docks_in_range": [
+        "optics"
+      ]
+    },
+    {
+      "name": "nd_paddle_2",
+      "mass_g": 22.0,
+      "contact_shapes": 3,
+      "friction": 0.48,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 0.64746,
+      "rise_mm": 6.3765,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 30,
+      "docks_in_range": [
+        "optics"
+      ]
+    },
+    {
+      "name": "nd_paddle_05",
+      "mass_g": 22.0,
+      "contact_shapes": 3,
+      "friction": 0.48,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 0.64746,
+      "rise_mm": 6.37655,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 30,
+      "docks_in_range": [
+        "optics"
+      ]
+    },
+    {
+      "name": "vernier_caliper",
+      "mass_g": 121.0,
+      "contact_shapes": 5,
+      "friction": 0.42,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 3.56103,
+      "rise_mm": 6.91357,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 140,
+      "docks_in_range": [
+        "optics"
+      ]
+    },
+    {
+      "name": "inspection_loupe",
+      "mass_g": 58.0,
+      "contact_shapes": 15,
+      "friction": 0.49,
+      "resting_contact": true,
+      "drift_mm": 2e-05,
+      "applied_N": 1.70694,
+      "rise_mm": 6.3765,
+      "best_view": "working",
+      "outside_both": true,
+      "pad_contacts_tested": 150,
+      "docks_in_range": [
+        "sample"
+      ]
+    },
+    {
+      "name": "cleaning_swabs",
+      "mass_g": 15.0,
+      "contact_shapes": 1,
+      "friction": 0.58,
+      "resting_contact": true,
+      "drift_mm": 3e-05,
+      "applied_N": 0.44145,
+      "rise_mm": 6.37645,
+      "best_view": "working",
+      "outside_both": true,
+      "pad_contacts_tested": 10,
+      "docks_in_range": [
+        "sample"
+      ]
+    }
+  ],
+  "joints": [
+    "vernier_slide"
+  ],
+  "cables": 26,
+  "warnings": 0,
+  "docks": [
+    "optics",
+    "sample"
+  ],
+  "equipment": [
+    {
+      "name": "rf_dmm",
+      "mass_g": 2091.45,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "rf_scope",
+      "mass_g": 2834.89,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "stored_dmm",
+      "mass_g": 2091.45,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "adapters",
+      "mass_g": 273.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "shelf_tray",
+      "mass_g": 1012.88,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "shelf_box",
+      "mass_g": 645.26,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "coax_roll_0",
+      "mass_g": 240.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "coax_roll_1",
+      "mass_g": 240.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "coax_roll_2",
+      "mass_g": 240.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "stored_0",
+      "mass_g": 7730.05,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "stored_1",
+      "mass_g": 1925.78,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "stored_2",
+      "mass_g": 2729.92,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "stored_3",
+      "mass_g": 1691.36,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "stored_4",
+      "mass_g": 1499.29,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "logging_rack",
+      "mass_g": 68000.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "mounted_parcel",
+      "mass_g": 1574.58,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "stored_counter",
+      "mass_g": 3271.98,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "stock_box",
+      "mass_g": 1146.06,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "small_stock",
+      "mass_g": 329.02,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "ship_slot",
+      "mass_g": 695.67,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "drawers_small",
+      "mass_g": 17200.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "dark_cover",
+      "mass_g": 7249.68,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "returns",
+      "mass_g": 11228.28,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "shelf_stock",
+      "mass_g": 9845.61,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "shelf_spares",
+      "mass_g": 2770.34,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "desk_chair",
+      "mass_g": 9100.0,
+      "cabled": false,
+      "stands": [
+        "optics"
+      ]
+    },
+    {
+      "name": "lens_3",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "optics",
+        "sample"
+      ]
+    },
+    {
+      "name": "iris_9",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "lens_14",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "empty_19",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "lens_26",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "empty_30",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "empty_39",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "iris_42",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "lens_48",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "optics"
+      ]
+    },
+    {
+      "name": "tip_51",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "empty_54",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "tip_60",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "lens_67",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "lens_72",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "empty_78",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "empty_84",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "lens_86",
+      "mass_g": 191.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "sample_baffle",
+      "mass_g": 2346.41,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "switch_baffle",
+      "mass_g": 2224.72,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "vis_baffle",
+      "mass_g": 2966.72,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "delay_stop",
+      "mass_g": 1303.83,
+      "cabled": false,
+      "stands": [
+        "optics",
+        "sample"
+      ]
+    },
+    {
+      "name": "wheel_screen",
+      "mass_g": 1059.45,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "return_screen",
+      "mass_g": 1063.69,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "pump_screen",
+      "mass_g": 976.9,
+      "cabled": false,
+      "stands": [
+        "optics"
+      ]
+    },
+    {
+      "name": "light_box",
+      "mass_g": 2677.67,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "blackout_cloth",
+      "mass_g": 284.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "keyboard",
+      "mass_g": 630.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "mouse",
+      "mass_g": 112.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "beam_stop",
+      "mass_g": 228.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "tray_parts",
+      "mass_g": 273.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "tube_sm1",
+      "mass_g": 36.72,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "tube_short",
+      "mass_g": 18.09,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "clamping_fork",
+      "mass_g": 84.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "post",
+      "mass_g": 67.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "dust_cap_0",
+      "mass_g": 14.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "dust_cap_1",
+      "mass_g": 14.0,
+      "cabled": false,
+      "stands": [
+        "optics"
+      ]
+    },
+    {
+      "name": "dust_cap_2",
+      "mass_g": 14.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "tube_spare",
+      "mass_g": 19.43,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "spare_post",
+      "mass_g": 67.0,
+      "cabled": false,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "bnc_spare",
+      "mass_g": 17.8,
+      "cabled": false,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "adjusting_spanner",
+      "mass_g": 66.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "filter_0",
+      "mass_g": 37.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "filter_1",
+      "mass_g": 37.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "filter_2",
+      "mass_g": 37.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "filter_3",
+      "mass_g": 37.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "masking_tape",
+      "mass_g": 28.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "kapton",
+      "mass_g": 28.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "marker",
+      "mass_g": 14.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "ball_key",
+      "mass_g": 6.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "hex_driver",
+      "mass_g": 32.0,
+      "cabled": false,
+      "stands": [
+        "default"
+      ]
+    },
+    {
+      "name": "driver_2",
+      "mass_g": 32.0,
+      "cabled": false,
+      "stands": [
+        "optics"
+      ]
+    },
+    {
+      "name": "safety_glasses",
+      "mass_g": 49.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "drive_laser",
+      "mass_g": 4516.53,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "driver_meter",
+      "mass_g": 2091.45,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "calibration_panel",
+      "mass_g": 1014.92,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "lockin_0",
+      "mass_g": 3593.61,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "lockin_1",
+      "mass_g": 3593.61,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "jds_controller",
+      "mass_g": 1120.0,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "pump_console",
+      "mass_g": 761.0,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "power_meter",
+      "mass_g": 293.0,
+      "cabled": true,
+      "stands": [
+        "default",
+        "sample"
+      ]
+    },
+    {
+      "name": "fiber_lamp",
+      "mass_g": 2640.0,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "monitor",
+      "mass_g": 5198.78,
+      "cabled": true,
+      "stands": []
+    },
+    {
+      "name": "computer",
+      "mass_g": 7300.0,
+      "cabled": true,
+      "stands": [
+        "sample"
+      ]
+    },
+    {
+      "name": "bnc_a",
+      "mass_g": 17.8,
+      "cabled": true,
+      "stands": [
+        "optics"
+      ]
+    },
+    {
+      "name": "bnc_b",
+      "mass_g": 17.8,
+      "cabled": true,
+      "stands": [
+        "optics"
+      ]
+    }
+  ],
+  "slide_checks": [
+    {
+      "scene": "table",
+      "name": "vernier_slide",
+      "parent": "vernier_caliper",
+      "joint_range_mm": [
+        -12.6,
+        87.4
+      ],
+      "initial_mm": -0.0,
+      "force_N": 2.0,
+      "duration_s": 0.03,
+      "travel_mm": 8.170432,
+      "unloaded_travel_mm": -0.0,
+      "warnings": 0
+    }
+  ],
+  "title": "Newport \u00b7 OptiCool",
+  "tasks": [
+    {
+      "task": "table.balance",
+      "kind": "Fixture",
+      "success": true
+    },
+    {
+      "task": "table.center",
+      "kind": "Fixture",
+      "success": true
+    }
+  ],
+  "replays": [
+    {
+      "task": "table.balance",
+      "model": "claude-fable-5-2",
+      "success": true,
+      "failure": null
+    },
+    {
+      "task": "table.balance",
+      "model": "eos-alpha",
+      "success": true,
+      "failure": null
+    },
+    {
+      "task": "table.center",
+      "model": "claude-fable-5-2",
+      "success": true,
+      "failure": null
+    },
+    {
+      "task": "table.center",
+      "model": "eos-alpha",
+      "success": true,
+      "failure": null
+    }
+  ],
+  "grades": [
+    {
+      "task": "table.balance",
+      "controller": "fixture",
+      "source": "RoomEnv task.baseline_action()",
+      "seed": 0,
+      "success": true,
+      "time_s": 0.5200000000000004,
+      "measurements": {
+        "success": true,
+        "failure": null,
+        "camera_error_m": 4.788399262288547e-08,
+        "sample_error_m": 2.8958764608725635e-11,
+        "reflected_fraction": 0.5026294533376536,
+        "normalized_error": 0.2629453337653631
+      },
+      "max_added_body_displacement_m": 0.00011279509441088316,
+      "warnings": 0
+    },
+    {
+      "task": "table.center",
+      "controller": "fixture",
+      "source": "RoomEnv task.baseline_action()",
+      "seed": 0,
+      "success": true,
+      "time_s": 0.4000000000000003,
+      "measurements": {
+        "success": true,
+        "failure": null,
+        "camera_error_m": 7.239157068173714e-07,
+        "sample_error_m": 5.360743057952906e-08,
+        "reflected_fraction": 0.2500000036931708,
+        "normalized_error": 0.010341652954533879
+      },
+      "max_added_body_displacement_m": 0.00011279509441088316,
+      "warnings": 0
+    }
+  ],
+  "robot_home": {
+    "scene": "table",
+    "profile": "yam7-sharpa",
+    "initial": {},
+    "final": {},
+    "arms": {
+      "left": {
+        "peak_force_N": 0.0,
+        "peak_penetration_m": 0.0,
+        "contact_steps": 0,
+        "bilateral_steps": 0,
+        "pairs": {},
+        "unexpected": {},
+        "steps": 600,
+        "max_drift_rad": 3.91981900665896e-19,
+        "initial_nearest": [
+          0.016321,
+          "left_pad_middle / room/half_wave/8"
+        ],
+        "final_nearest": [
+          0.016321,
+          "left_pad_middle / room/half_wave/8"
+        ],
+        "wrist_xyz_m": [
+          -0.25162236088742324,
+          -0.25748957514723586,
+          0.2628320821666282
+        ]
+      },
+      "right": {
+        "peak_force_N": 0.0,
+        "peak_penetration_m": 0.0,
+        "contact_steps": 0,
+        "bilateral_steps": 0,
+        "pairs": {},
+        "unexpected": {},
+        "steps": 600,
+        "max_drift_rad": 3.2815211297712914e-19,
+        "initial_nearest": [
+          0.05,
+          null
+        ],
+        "final_nearest": [
+          0.05,
+          null
+        ],
+        "wrist_xyz_m": [
+          0.22744104361691853,
+          -0.23123502906656274,
+          0.3033532211580361
+        ]
+      }
+    },
+    "time_s": 0.6000000000000004,
+    "warnings": 0,
+    "failure": null
+  },
+  "contact_checks": {
+    "scene": "table",
+    "profile": "yam7-sharpa",
+    "version": "3.3.7",
+    "warnings": 0,
+    "spheres": {
+      "left": {
+        "origin": [
+          -0.2264999999997817,
+          -0.5492836484777235,
+          0.39899999999969643
+        ],
+        "base": "left_joint1",
+        "axis_shifts_m": [
+          -0.062,
+          -0.0501,
+          -0.0,
+          -0.03545,
+          -0.0,
+          -0.038,
+          -0.02565
+        ],
+        "length_m": 0.8679177686256629,
+        "radius_m": 0.868,
+        "limiting_geom": "left_pad_middle",
+        "num_geoms": 77
+      },
+      "right": {
+        "origin": [
+          0.2264999999997817,
+          -0.5492836484777237,
+          0.39899999999969643
+        ],
+        "base": "right_joint1",
+        "axis_shifts_m": [
+          0.062,
+          0.0501,
+          0.0,
+          0.03545,
+          0.0,
+          0.038,
+          0.02565
+        ],
+        "length_m": 0.867917768625663,
+        "radius_m": 0.868,
+        "limiting_geom": "right_pad_middle",
+        "num_geoms": 77
+      }
+    },
+    "pad_settings": [
+      [
+        1,
+        127,
+        0,
+        3,
+        1.0,
+        0.005,
+        0.0001
+      ]
+    ],
+    "added_order": [
+      "alignment_card",
+      "cage_achromat",
+      "nd_paddle_2",
+      "nd_paddle_05",
+      "vernier_caliper",
+      "inspection_loupe",
+      "cleaning_swabs"
+    ],
+    "free": {
+      "drive_laser": {
+        "added": false,
+        "mass_g": 4516.5328,
+        "position": [
+          0.07,
+          0.679,
+          1.016
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/laser_input/start",
+            "to": "cable/laser_input/0",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/laser_drive/start",
+            "to": "cable/laser_drive/0",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/current_monitor/start",
+            "to": "cable/current_monitor/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.35826813162361526,
+          "right": 0.3570115430622264
+        },
+        "outside_both": true
+      },
+      "driver_meter": {
+        "added": false,
+        "mass_g": 2091.44936,
+        "position": [
+          0.559,
+          0.655,
+          1.016
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/dmm_power/start",
+            "to": "cable/dmm_power/0",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/current_monitor/end",
+            "to": "cable/current_monitor/30",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.5121243418177254,
+          "right": 0.3720859643097988
+        },
+        "outside_both": true
+      },
+      "calibration_panel": {
+        "added": false,
+        "mass_g": 1014.9204000000001,
+        "position": [
+          0.581,
+          0.666,
+          1.107
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/patch_0/start",
+            "to": "cable/patch_0/0",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/patch_1/start",
+            "to": "cable/patch_1/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.6154733337928359,
+          "right": 0.4551967159847391
+        },
+        "outside_both": true
+      },
+      "lockin_0": {
+        "added": false,
+        "mass_g": 3593.6074200000003,
+        "position": [
+          1.133,
+          0.691,
+          1.016
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/patch_0/end",
+            "to": "cable/patch_0/34",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.8124981080129087,
+          "right": 0.5465574894771014
+        },
+        "outside_both": true
+      },
+      "lockin_1": {
+        "added": false,
+        "mass_g": 3593.6074200000003,
+        "position": [
+          1.133,
+          0.691,
+          1.109
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/patch_1/end",
+            "to": "cable/patch_1/41",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.8485845238430311,
+          "right": 0.5888305967490178
+        },
+        "outside_both": true
+      },
+      "rf_dmm": {
+        "added": false,
+        "mass_g": 2091.44936,
+        "position": [
+          1.609,
+          0.6645,
+          1.016
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.2185374039778027,
+          "right": 0.874242330503911
+        },
+        "outside_both": true
+      },
+      "rf_scope": {
+        "added": false,
+        "mass_g": 2834.8905000000004,
+        "position": [
+          1.604,
+          0.6325,
+          1.107
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.2395860017492328,
+          "right": 0.9026355886382017
+        },
+        "outside_both": true
+      },
+      "stored_dmm": {
+        "added": false,
+        "mass_g": 2091.44936,
+        "position": [
+          2.045,
+          0.696,
+          1.016
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.5946495788941468,
+          "right": 1.2197496846531406
+        },
+        "outside_both": true
+      },
+      "adapters": {
+        "added": false,
+        "mass_g": 273.0,
+        "position": [
+          2.051,
+          0.64,
+          1.107
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.6837625360473396,
+          "right": 1.3118032772084383
+        },
+        "outside_both": true
+      },
+      "shelf_tray": {
+        "added": false,
+        "mass_g": 1012.8789,
+        "position": [
+          2.556,
+          0.747,
+          1.016
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.0412108582359223,
+          "right": 1.64569756250348
+        },
+        "outside_both": true
+      },
+      "shelf_box": {
+        "added": false,
+        "mass_g": 645.26475,
+        "position": [
+          2.59,
+          0.766,
+          1.147
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.1925053414656923,
+          "right": 1.7982103266988685
+        },
+        "outside_both": true
+      },
+      "coax_roll_0": {
+        "added": false,
+        "mass_g": 240.0,
+        "position": [
+          -0.231,
+          0.754,
+          0.8075
+        ],
+        "attachments": [],
+        "num_geoms": 8,
+        "root_geoms": 8,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 80
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.45507998729208354,
+          "right": 0.515327352561597
+        },
+        "outside_both": true
+      },
+      "coax_roll_1": {
+        "added": false,
+        "mass_g": 240.0,
+        "position": [
+          0.137,
+          0.754,
+          0.8155
+        ],
+        "attachments": [],
+        "num_geoms": 8,
+        "root_geoms": 8,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 80
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.49969998058245746,
+          "right": 0.4624103966837766
+        },
+        "outside_both": true
+      },
+      "coax_roll_2": {
+        "added": false,
+        "mass_g": 240.0,
+        "position": [
+          2.317,
+          0.754,
+          0.8255
+        ],
+        "attachments": [],
+        "num_geoms": 8,
+        "root_geoms": 8,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 80
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.9261293907600026,
+          "right": 1.5386079972257232
+        },
+        "outside_both": true
+      },
+      "stored_0": {
+        "added": false,
+        "mass_g": 7730.052,
+        "position": [
+          -2.081,
+          -2.896,
+          -0.774
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.8732161126666091,
+          "right": 2.142531323841467
+        },
+        "outside_both": true
+      },
+      "stored_1": {
+        "added": false,
+        "mass_g": 1925.7777,
+        "position": [
+          -1.883,
+          -2.896,
+          -0.203
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.8020662231674902,
+          "right": 2.0767448680411076
+        },
+        "outside_both": true
+      },
+      "stored_2": {
+        "added": false,
+        "mass_g": 2729.9159999999997,
+        "position": [
+          -2.28,
+          -2.896,
+          -0.203
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.0306288445573832,
+          "right": 2.3433888372621055
+        },
+        "outside_both": true
+      },
+      "stored_3": {
+        "added": false,
+        "mass_g": 1691.3609999999999,
+        "position": [
+          -2.294,
+          -2.896,
+          0.26
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.038117298218379,
+          "right": 2.353461526218569
+        },
+        "outside_both": true
+      },
+      "stored_4": {
+        "added": false,
+        "mass_g": 1499.2872,
+        "position": [
+          -1.887,
+          -2.896,
+          0.66
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.7914206358086355,
+          "right": 2.0691714677837516
+        },
+        "outside_both": true
+      },
+      "logging_rack": {
+        "added": false,
+        "mass_g": 68000.0,
+        "position": [
+          -1.38,
+          1.454,
+          -0.914
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.32,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.0658962567663064,
+          "right": 1.2991775278969224
+        },
+        "outside_both": true
+      },
+      "mounted_parcel": {
+        "added": false,
+        "mass_g": 1574.580375,
+        "position": [
+          -1.388832907,
+          1.41124512,
+          0.56803
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.1616752570463826,
+          "right": 1.4174760863374174
+        },
+        "outside_both": true
+      },
+      "stored_counter": {
+        "added": false,
+        "mass_g": 3271.97832,
+        "position": [
+          1.568,
+          2.717,
+          0.594
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.6176483860766373,
+          "right": 2.434900231320992
+        },
+        "outside_both": true
+      },
+      "stock_box": {
+        "added": false,
+        "mass_g": 1146.0558,
+        "position": [
+          1.073,
+          2.735,
+          0.594
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.5057308811848062,
+          "right": 2.384010891370976
+        },
+        "outside_both": true
+      },
+      "small_stock": {
+        "added": false,
+        "mass_g": 329.0166,
+        "position": [
+          1.026294017,
+          2.752074869,
+          0.775
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.558956195076651,
+          "right": 2.433907402828824
+        },
+        "outside_both": true
+      },
+      "ship_slot": {
+        "added": false,
+        "mass_g": 695.6712,
+        "position": [
+          1.564,
+          2.765,
+          0.688
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.7430019241337833,
+          "right": 2.5519231809901695
+        },
+        "outside_both": true
+      },
+      "drawers_small": {
+        "added": false,
+        "mass_g": 17200.0,
+        "position": [
+          0.231,
+          2.452,
+          -0.118
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.972198346790707,
+          "right": 1.9719213710337087
+        },
+        "outside_both": true
+      },
+      "dark_cover": {
+        "added": false,
+        "mass_g": 7249.682,
+        "position": [
+          1.304,
+          2.446,
+          -0.118
+        ],
+        "attachments": [],
+        "num_geoms": 5,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 50
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.1210833383929732,
+          "right": 1.993169968805938
+        },
+        "outside_both": true
+      },
+      "returns": {
+        "added": false,
+        "mass_g": 11228.2845,
+        "position": [
+          0.012,
+          2.38,
+          -0.914
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.9378103099091457,
+          "right": 1.9181897408027275
+        },
+        "outside_both": true
+      },
+      "shelf_stock": {
+        "added": false,
+        "mass_g": 9845.61,
+        "position": [
+          0.776,
+          2.461,
+          -0.914
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.1166301370650578,
+          "right": 2.053395075738037
+        },
+        "outside_both": true
+      },
+      "shelf_spares": {
+        "added": false,
+        "mass_g": 2770.344,
+        "position": [
+          0.635,
+          2.492,
+          -0.534
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.1670860648717323,
+          "right": 2.104386927487175
+        },
+        "outside_both": true
+      },
+      "desk_chair": {
+        "added": false,
+        "mass_g": 9100.0,
+        "position": [
+          2.195,
+          -0.734,
+          -0.914
+        ],
+        "attachments": [],
+        "num_geoms": 21,
+        "root_geoms": 21,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.22,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 210
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.4529222020743209,
+          "right": 1.031540881667183
+        },
+        "outside_both": true
+      },
+      "jds_controller": {
+        "added": false,
+        "mass_g": 1120.0,
+        "position": [
+          1.3208,
+          0.737,
+          0.0
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/laser_drive/end",
+            "to": "cable/laser_drive/41",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/shg_head/start",
+            "to": "cable/shg_head/0",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/sync_out/start",
+            "to": "cable/sync_out/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.0659131580858543,
+          "right": 0.7507633057438753
+        },
+        "outside_both": true
+      },
+      "pump_console": {
+        "added": false,
+        "mass_g": 761.0,
+        "position": [
+          2.521,
+          0.658,
+          0.172
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/pump_data/start",
+            "to": "cable/pump_data/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.9861507693560685,
+          "right": 1.57691954090195
+        },
+        "outside_both": true
+      },
+      "power_meter": {
+        "added": false,
+        "mass_g": 293.0,
+        "position": [
+          0.559,
+          -0.146,
+          0.0254
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/si_detector/end",
+            "to": "cable/si_detector/29",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/meter_usb/start",
+            "to": "cable/meter_usb/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.009614210799252176,
+          "right": -0.32302104245228325
+        },
+        "outside_both": false
+      },
+      "lens_3": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          1.737,
+          -0.092,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.1462142596272784,
+          "right": 0.712628956412673
+        },
+        "outside_both": true
+      },
+      "iris_9": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          1.794,
+          0.211,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.2876374131479316,
+          "right": 0.8750041967771923
+        },
+        "outside_both": true
+      },
+      "lens_14": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          1.705,
+          0.066,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.1583055626493404,
+          "right": 0.73707309850938
+        },
+        "outside_both": true
+      },
+      "empty_19": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          1.511,
+          0.159,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.0244204690502032,
+          "right": 0.6221091717478932
+        },
+        "outside_both": true
+      },
+      "lens_26": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          1.434,
+          0.187,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.9522545925723663,
+          "right": 0.553408404958538
+        },
+        "outside_both": true
+      },
+      "empty_30": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          1.374,
+          0.024,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.8522332116582193,
+          "right": 0.4428404814788317
+        },
+        "outside_both": true
+      },
+      "empty_39": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          0.989,
+          0.186,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.5770130225091487,
+          "right": 0.2255484938764617
+        },
+        "outside_both": true
+      },
+      "iris_42": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          0.833,
+          0.425,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.5733500361824772,
+          "right": 0.2868367292074533
+        },
+        "outside_both": true
+      },
+      "lens_48": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          2.801,
+          0.315,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.273174834813238,
+          "right": 1.8419389924620821
+        },
+        "outside_both": true
+      },
+      "tip_51": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          -0.481,
+          -0.118,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 5,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 50
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.3135931654718196,
+          "right": -0.01108945966735575
+        },
+        "outside_both": false
+      },
+      "empty_54": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          -0.443,
+          0.254,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.009195652578853575,
+          "right": 0.21391786503730026
+        },
+        "outside_both": true
+      },
+      "tip_60": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          -0.256,
+          0.038,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 5,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 50
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.23763212426379998,
+          "right": -0.07673742345427237
+        },
+        "outside_both": false
+      },
+      "lens_67": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          -0.153,
+          0.44,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.13757671205157307,
+          "right": 0.20289724737154746
+        },
+        "outside_both": true
+      },
+      "lens_72": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          0.234,
+          0.572,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.35563429891500464,
+          "right": 0.27154437260678554
+        },
+        "outside_both": true
+      },
+      "empty_78": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          -0.211,
+          0.663,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.3741573385203544,
+          "right": 0.44918567787772756
+        },
+        "outside_both": true
+      },
+      "empty_84": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          0.377,
+          0.097,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.059301917232770895,
+          "right": -0.14549168160292614
+        },
+        "outside_both": false
+      },
+      "lens_86": {
+        "added": false,
+        "mass_g": 191.0,
+        "position": [
+          0.361,
+          0.282,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.16242480914815138,
+          "right": -0.006654266177289259
+        },
+        "outside_both": false
+      },
+      "fiber_lamp": {
+        "added": false,
+        "mass_g": 2640.0,
+        "position": [
+          0.561,
+          0.661,
+          0.0254
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/lamp_input/start",
+            "to": "cable/lamp_input/0",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/lamp_guide/start",
+            "to": "cable/lamp_guide/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.4563885060423186,
+          "right": 0.2960068362932363
+        },
+        "outside_both": true
+      },
+      "sample_baffle": {
+        "added": false,
+        "mass_g": 2346.4071999999996,
+        "position": [
+          -0.021,
+          0.889,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 7,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.5717651493337162,
+          "right": 0.5717651493337165
+        },
+        "outside_both": true
+      },
+      "switch_baffle": {
+        "added": false,
+        "mass_g": 2224.7203,
+        "position": [
+          1.12,
+          0.889,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 7,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.9208442316857938,
+          "right": 0.6935603367261453
+        },
+        "outside_both": true
+      },
+      "vis_baffle": {
+        "added": false,
+        "mass_g": 2966.72,
+        "position": [
+          1.902,
+          0.889,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 7,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.3127796049200535,
+          "right": 0.9959374145170484
+        },
+        "outside_both": true
+      },
+      "delay_stop": {
+        "added": false,
+        "mass_g": 1303.829,
+        "position": [
+          1.854,
+          -0.234,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 7,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.9380766486376303,
+          "right": 0.498593890208601
+        },
+        "outside_both": true
+      },
+      "wheel_screen": {
+        "added": false,
+        "mass_g": 1059.4541,
+        "position": [
+          1.472,
+          0.642,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 7,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.1128426862182441,
+          "right": 0.742084080893166
+        },
+        "outside_both": true
+      },
+      "return_screen": {
+        "added": false,
+        "mass_g": 1063.6928,
+        "position": [
+          0.806,
+          0.697,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 7,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.6461235886481776,
+          "right": 0.3828394148337094
+        },
+        "outside_both": true
+      },
+      "pump_screen": {
+        "added": false,
+        "mass_g": 976.9024,
+        "position": [
+          2.501,
+          0.041,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 7,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.8852379063008242,
+          "right": 1.4454415853212916
+        },
+        "outside_both": true
+      },
+      "light_box": {
+        "added": false,
+        "mass_g": 2677.6749999999997,
+        "position": [
+          1.038,
+          -0.149,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 7,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.19429830229450917,
+          "right": -0.22273905816446382
+        },
+        "outside_both": false
+      },
+      "blackout_cloth": {
+        "added": false,
+        "mass_g": 284.0,
+        "position": [
+          1.022,
+          -0.16,
+          0.276
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.85,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.1886174200486167,
+          "right": -0.2354118421634036
+        },
+        "outside_both": false
+      },
+      "monitor": {
+        "added": false,
+        "mass_g": 5198.778373,
+        "position": [
+          2.104,
+          -1.573,
+          -0.15
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/display_port/start",
+            "to": "cable/display_port/0",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/screen_power/start",
+            "to": "cable/screen_power/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 5,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 50
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.4215639520122925,
+          "right": 1.0275157357120808
+        },
+        "outside_both": true
+      },
+      "computer": {
+        "added": false,
+        "mass_g": 7300.0,
+        "position": [
+          1.38,
+          -1.336,
+          -0.15
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/camera_usb/end",
+            "to": "cable/camera_usb/50",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/meter_usb/end",
+            "to": "cable/meter_usb/47",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/display_port/end",
+            "to": "cable/display_port/24",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/pc_power/start",
+            "to": "cable/pc_power/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.7755033875795553,
+          "right": 0.36805557520145704
+        },
+        "outside_both": true
+      },
+      "keyboard": {
+        "added": false,
+        "mass_g": 630.0,
+        "position": [
+          2.107,
+          -1.228,
+          -0.15
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.3945371336751577,
+          "right": 0.9775046270462685
+        },
+        "outside_both": true
+      },
+      "mouse": {
+        "added": false,
+        "mass_g": 112.0,
+        "position": [
+          1.745,
+          -1.194,
+          -0.15
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.39,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.2222182681332638,
+          "right": 0.8109760615176042
+        },
+        "outside_both": true
+      },
+      "beam_stop": {
+        "added": false,
+        "mass_g": 228.0,
+        "position": [
+          0.189,
+          0.037,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.1253622947672346,
+          "right": -0.24126433088885413
+        },
+        "outside_both": false
+      },
+      "tray_parts": {
+        "added": false,
+        "mass_g": 273.0,
+        "position": [
+          2.616,
+          -1.573,
+          -0.15
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.0875506676426614,
+          "right": 1.6701695538566428
+        },
+        "outside_both": true
+      },
+      "tube_sm1": {
+        "added": false,
+        "mass_g": 36.716,
+        "position": [
+          -0.377,
+          0.014,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 8,
+        "root_geoms": 8,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 80
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.20452616245767097,
+          "right": 0.011029139485070782
+        },
+        "outside_both": false
+      },
+      "tube_short": {
+        "added": false,
+        "mass_g": 18.09,
+        "position": [
+          0.327,
+          0.658,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 8,
+        "root_geoms": 8,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 80
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.49602165356660366,
+          "right": 0.38317607695143174
+        },
+        "outside_both": true
+      },
+      "clamping_fork": {
+        "added": false,
+        "mass_g": 84.0,
+        "position": [
+          -0.256,
+          0.086,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 6,
+        "root_geoms": 6,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 60
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.14596818584933757,
+          "right": -0.016159647247704134
+        },
+        "outside_both": false
+      },
+      "post": {
+        "added": false,
+        "mass_g": 67.0,
+        "position": [
+          -0.713,
+          -0.138,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.14232706588786304,
+          "right": 0.2040557110141762
+        },
+        "outside_both": false
+      },
+      "dust_cap_0": {
+        "added": false,
+        "mass_g": 14.0,
+        "position": [
+          0.35,
+          0.752,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.5872328579250771,
+          "right": 0.4726166340885324
+        },
+        "outside_both": true
+      },
+      "dust_cap_1": {
+        "added": false,
+        "mass_g": 14.0,
+        "position": [
+          2.684,
+          -0.076,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.088273626243557,
+          "right": 1.647178738131946
+        },
+        "outside_both": true
+      },
+      "dust_cap_2": {
+        "added": false,
+        "mass_g": 14.0,
+        "position": [
+          0.594,
+          0.344,
+          0.0254
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.37437592921844154,
+          "right": 0.14171385276120507
+        },
+        "outside_both": true
+      },
+      "tube_spare": {
+        "added": false,
+        "mass_g": 19.43,
+        "position": [
+          0.636,
+          0.294,
+          0.0254
+        ],
+        "attachments": [],
+        "num_geoms": 8,
+        "root_geoms": 8,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 80
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.37077430473176454,
+          "right": 0.11510232081552751
+        },
+        "outside_both": true
+      },
+      "spare_post": {
+        "added": false,
+        "mass_g": 67.0,
+        "position": [
+          0.533,
+          0.218,
+          0.0254
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.24686202703514548,
+          "right": 0.009758609212421443
+        },
+        "outside_both": true
+      },
+      "bnc_spare": {
+        "added": false,
+        "mass_g": 17.8,
+        "position": [
+          0.576,
+          0.133,
+          0.0254
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.24136750559458908,
+          "right": -0.02640565664866812
+        },
+        "outside_both": false
+      },
+      "adjusting_spanner": {
+        "added": false,
+        "mass_g": 66.0,
+        "position": [
+          -0.822,
+          -0.16,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 7,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.07111059870098613,
+          "right": 0.3071882180158564
+        },
+        "outside_both": false
+      },
+      "filter_0": {
+        "added": false,
+        "mass_g": 37.0,
+        "position": [
+          -0.872,
+          -0.049,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.004729514142145397,
+          "right": 0.3619960142860633
+        },
+        "outside_both": false
+      },
+      "filter_1": {
+        "added": false,
+        "mass_g": 37.0,
+        "position": [
+          2.618,
+          -1.316,
+          -0.15
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.0875736471754833,
+          "right": 1.6603137208362964
+        },
+        "outside_both": true
+      },
+      "filter_2": {
+        "added": false,
+        "mass_g": 37.0,
+        "position": [
+          2.601,
+          -1.32,
+          -0.129
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.0766122057841025,
+          "right": 1.6489214601497078
+        },
+        "outside_both": true
+      },
+      "filter_3": {
+        "added": false,
+        "mass_g": 37.0,
+        "position": [
+          2.7,
+          -1.344,
+          -0.15
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.177264590411952,
+          "right": 1.749345268517926
+        },
+        "outside_both": true
+      },
+      "bnc_a": {
+        "added": false,
+        "mass_g": 17.8,
+        "position": [
+          2.777,
+          0.011444,
+          0.0
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/spare_coax/start",
+            "to": "cable/spare_coax/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.168043474668515,
+          "right": 1.7285027755972693
+        },
+        "outside_both": true
+      },
+      "bnc_b": {
+        "added": false,
+        "mass_g": 17.8,
+        "position": [
+          2.909971822,
+          0.06,
+          0.0
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/spare_coax/end",
+            "to": "cable/spare_coax/36",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 2.3448537415225497,
+          "right": 1.9053207490302153
+        },
+        "outside_both": true
+      },
+      "masking_tape": {
+        "added": false,
+        "mass_g": 28.0,
+        "position": [
+          2.47,
+          -1.46,
+          -0.15
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.9911853690413759,
+          "right": 1.5740063420356631
+        },
+        "outside_both": true
+      },
+      "kapton": {
+        "added": false,
+        "mass_g": 28.0,
+        "position": [
+          -0.909,
+          -0.181,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.038942315562777274,
+          "right": 0.3504484577213932
+        },
+        "outside_both": false
+      },
+      "marker": {
+        "added": false,
+        "mass_g": 14.0,
+        "position": [
+          0.394,
+          0.42,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.28950945504231196,
+          "right": 0.12694429606836877
+        },
+        "outside_both": true
+      },
+      "ball_key": {
+        "added": false,
+        "mass_g": 6.0,
+        "position": [
+          -0.592,
+          -0.101,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.17173512915993006,
+          "right": 0.13555643463339362
+        },
+        "outside_both": false
+      },
+      "hex_driver": {
+        "added": false,
+        "mass_g": 32.0,
+        "position": [
+          -0.625,
+          -0.208,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 5,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 50
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.25565429280419616,
+          "right": 0.07213876796881868
+        },
+        "outside_both": false
+      },
+      "driver_2": {
+        "added": false,
+        "mass_g": 32.0,
+        "position": [
+          2.201,
+          -0.151,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 5,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 50
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.5602557097716705,
+          "right": 1.1218143595740986
+        },
+        "outside_both": true
+      },
+      "safety_glasses": {
+        "added": false,
+        "mass_g": 49.0,
+        "position": [
+          2.525,
+          -1.193,
+          -0.15
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 7,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.9359633180187705,
+          "right": 1.5066832719991319
+        },
+        "outside_both": true
+      },
+      "alignment_card": {
+        "added": true,
+        "mass_g": 9.0,
+        "position": [
+          2.348,
+          -0.171,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.48,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": 1.7209340890146652,
+          "right": 1.2794137868177784
+        },
+        "outside_both": true
+      },
+      "cage_achromat": {
+        "added": true,
+        "mass_g": 69.0,
+        "position": [
+          2.432,
+          -0.14,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.49,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 20
+          }
+        ],
+        "reach_gap_m": {
+          "left": 1.820951501852107,
+          "right": 1.3795639033394087
+        },
+        "outside_both": true
+      },
+      "nd_paddle_2": {
+        "added": true,
+        "mass_g": 22.0,
+        "position": [
+          2.272,
+          -0.081,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.48,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 30
+          }
+        ],
+        "reach_gap_m": {
+          "left": 1.6597354055523041,
+          "right": 1.222946350782073
+        },
+        "outside_both": true
+      },
+      "nd_paddle_05": {
+        "added": true,
+        "mass_g": 22.0,
+        "position": [
+          2.182,
+          -0.08,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.48,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 30
+          }
+        ],
+        "reach_gap_m": {
+          "left": 1.5746723499963378,
+          "right": 1.1382506755515083
+        },
+        "outside_both": true
+      },
+      "vernier_caliper": {
+        "added": true,
+        "mass_g": 121.0,
+        "position": [
+          2.608,
+          -0.171,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 14,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.42,
+            0.0005,
+            1e-05
+          ],
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 140
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 140
+          }
+        ],
+        "reach_gap_m": {
+          "left": 1.941881614618754,
+          "right": 1.4990348563436817
+        },
+        "outside_both": true
+      },
+      "inspection_loupe": {
+        "added": true,
+        "mass_g": 58.0,
+        "position": [
+          0.588,
+          0.225,
+          0.02546
+        ],
+        "attachments": [],
+        "num_geoms": 15,
+        "root_geoms": 15,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.49,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 150
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 150
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.2746233784426687,
+          "right": 0.018991305185596885
+        },
+        "outside_both": true
+      },
+      "cleaning_swabs": {
+        "added": true,
+        "mass_g": 15.0,
+        "position": [
+          0.947,
+          0.314,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.58,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.5807833070636003,
+          "right": 0.26783262241762607
+        },
+        "outside_both": true
+      }
+    },
+    "joints": {
+      "cupboard_left": {
+        "type": "hinge",
+        "root": "room/cupboard_left",
+        "added": false
+      },
+      "cupboard_right": {
+        "type": "hinge",
+        "root": "room/cupboard_right",
+        "added": false
+      },
+      "nd_wheel": {
+        "type": "hinge",
+        "root": "room/nd_wheel_stand",
+        "added": false
+      },
+      "vis_wheel": {
+        "type": "hinge",
+        "root": "room/vis_wheel_stand",
+        "added": false
+      },
+      "source_select": {
+        "type": "slide",
+        "root": "room/selector_rail",
+        "added": false
+      },
+      "shutter": {
+        "type": "slide",
+        "root": "room/shutter_mount",
+        "added": false
+      },
+      "M1_yaw": {
+        "type": "hinge",
+        "root": "room/M1",
+        "added": false
+      },
+      "M1_plate": {
+        "type": "hinge",
+        "root": "room/M1",
+        "added": false
+      },
+      "M1_horizontal_slide": {
+        "type": "slide",
+        "root": "room/M1",
+        "added": false
+      },
+      "M1_horizontal": {
+        "type": "hinge",
+        "root": "room/M1",
+        "added": false
+      },
+      "M1_vertical_slide": {
+        "type": "slide",
+        "root": "room/M1",
+        "added": false
+      },
+      "M1_vertical": {
+        "type": "hinge",
+        "root": "room/M1",
+        "added": false
+      },
+      "M2_yaw": {
+        "type": "hinge",
+        "root": "room/M2",
+        "added": false
+      },
+      "M2_plate": {
+        "type": "hinge",
+        "root": "room/M2",
+        "added": false
+      },
+      "M2_horizontal_slide": {
+        "type": "slide",
+        "root": "room/M2",
+        "added": false
+      },
+      "M2_horizontal": {
+        "type": "hinge",
+        "root": "room/M2",
+        "added": false
+      },
+      "M2_vertical_slide": {
+        "type": "slide",
+        "root": "room/M2",
+        "added": false
+      },
+      "M2_vertical": {
+        "type": "hinge",
+        "root": "room/M2",
+        "added": false
+      },
+      "half_wave": {
+        "type": "hinge",
+        "root": "room/rotation_mount",
+        "added": false
+      },
+      "camera_u": {
+        "type": "slide",
+        "root": "room/camera_mount",
+        "added": false
+      },
+      "camera_v": {
+        "type": "slide",
+        "root": "room/camera_mount",
+        "added": false
+      },
+      "delay_cart": {
+        "type": "slide",
+        "root": "room/delay_line",
+        "added": false
+      },
+      "entry": {
+        "type": "hinge",
+        "root": "room/entry",
+        "added": false
+      },
+      "vernier_slide": {
+        "type": "slide",
+        "root": "room/vernier_caliper",
+        "added": true
+      }
+    },
+    "terminals": {
+      "laser_input_start_plug": [
+        "laser_input",
+        "start"
+      ],
+      "laser_input_end_plug": [
+        "laser_input",
+        "end"
+      ],
+      "laser_drive_start_plug": [
+        "laser_drive",
+        "start"
+      ],
+      "laser_drive_end_plug": [
+        "laser_drive",
+        "end"
+      ],
+      "shg_head_start_plug": [
+        "shg_head",
+        "start"
+      ],
+      "shg_head_end_plug": [
+        "shg_head",
+        "end"
+      ],
+      "pump_input_start_plug": [
+        "pump_input",
+        "start"
+      ],
+      "pump_input_end_plug": [
+        "pump_input",
+        "end"
+      ],
+      "pump_data_start_plug": [
+        "pump_data",
+        "start"
+      ],
+      "pump_data_end_plug": [
+        "pump_data",
+        "end"
+      ],
+      "sync_out_start_plug": [
+        "sync_out",
+        "start"
+      ],
+      "sync_out_end_plug": [
+        "sync_out",
+        "end"
+      ],
+      "delay_trigger_start_plug": [
+        "delay_trigger",
+        "start"
+      ],
+      "delay_trigger_end_plug": [
+        "delay_trigger",
+        "end"
+      ],
+      "dmm_power_start_plug": [
+        "dmm_power",
+        "start"
+      ],
+      "dmm_power_end_plug": [
+        "dmm_power",
+        "end"
+      ],
+      "current_monitor_start_plug": [
+        "current_monitor",
+        "start"
+      ],
+      "current_monitor_end_plug": [
+        "current_monitor",
+        "end"
+      ],
+      "patch_0_start_plug": [
+        "patch_0",
+        "start"
+      ],
+      "patch_0_end_plug": [
+        "patch_0",
+        "end"
+      ],
+      "patch_1_start_plug": [
+        "patch_1",
+        "start"
+      ],
+      "patch_1_end_plug": [
+        "patch_1",
+        "end"
+      ],
+      "si_detector_start_plug": [
+        "si_detector",
+        "start"
+      ],
+      "si_detector_end_plug": [
+        "si_detector",
+        "end"
+      ],
+      "camera_usb_start_plug": [
+        "camera_usb",
+        "start"
+      ],
+      "camera_usb_end_plug": [
+        "camera_usb",
+        "end"
+      ],
+      "meter_usb_start_plug": [
+        "meter_usb",
+        "start"
+      ],
+      "meter_usb_end_plug": [
+        "meter_usb",
+        "end"
+      ],
+      "display_port_start_plug": [
+        "display_port",
+        "start"
+      ],
+      "display_port_end_plug": [
+        "display_port",
+        "end"
+      ],
+      "screen_power_start_plug": [
+        "screen_power",
+        "start"
+      ],
+      "screen_power_end_plug": [
+        "screen_power",
+        "end"
+      ],
+      "pc_power_start_plug": [
+        "pc_power",
+        "start"
+      ],
+      "pc_power_end_plug": [
+        "pc_power",
+        "end"
+      ],
+      "lamp_input_start_plug": [
+        "lamp_input",
+        "start"
+      ],
+      "lamp_input_end_plug": [
+        "lamp_input",
+        "end"
+      ],
+      "lamp_guide_start_plug": [
+        "lamp_guide",
+        "start"
+      ],
+      "lamp_guide_end_plug": [
+        "lamp_guide",
+        "end"
+      ]
+    },
+    "cables": {
+      "spare_coax": {
+        "start": true,
+        "end": true
+      },
+      "laser_input": {
+        "start": true,
+        "end": true
+      },
+      "laser_drive": {
+        "start": true,
+        "end": true
+      },
+      "shg_head": {
+        "start": true,
+        "end": true
+      },
+      "pump_input": {
+        "start": true,
+        "end": true
+      },
+      "pump_data": {
+        "start": true,
+        "end": true
+      },
+      "sync_out": {
+        "start": true,
+        "end": true
+      },
+      "delay_trigger": {
+        "start": true,
+        "end": true
+      },
+      "dmm_power": {
+        "start": true,
+        "end": true
+      },
+      "current_monitor": {
+        "start": true,
+        "end": true
+      },
+      "patch_0": {
+        "start": true,
+        "end": true
+      },
+      "patch_1": {
+        "start": true,
+        "end": true
+      },
+      "si_detector": {
+        "start": true,
+        "end": true
+      },
+      "camera_usb": {
+        "start": true,
+        "end": true
+      },
+      "meter_usb": {
+        "start": true,
+        "end": true
+      },
+      "display_port": {
+        "start": true,
+        "end": true
+      },
+      "screen_power": {
+        "start": true,
+        "end": true
+      },
+      "pc_power": {
+        "start": true,
+        "end": true
+      },
+      "lamp_input": {
+        "start": true,
+        "end": true
+      },
+      "lamp_guide": {
+        "start": true,
+        "end": true
+      },
+      "return_0": {
+        "start": true,
+        "end": true
+      },
+      "return_1": {
+        "start": true,
+        "end": true
+      },
+      "coolant_0": {
+        "start": true,
+        "end": true
+      },
+      "coolant_1": {
+        "start": true,
+        "end": true
+      },
+      "light_guide_0": {
+        "start": true,
+        "end": true
+      },
+      "light_guide_1": {
+        "start": true,
+        "end": true
+      }
+    },
+    "native_joints": {}
+  },
+  "contact_method": [
+    "The reset uses the default stand and object placements. Each scene has two seven-axis YAM arms with Sharpa hands. The added items follow the bodies list in the scene's physics.json.",
+    "The mask check pairs each of ten fingertip pads with each room free root's collision geometry, including any articulated parts. It checks explicit pairs, weld groups, root separation, body exclusions and contype/conaffinity in both directions.",
+    "For the added objects only, a copy of the MuJoCo integration state aligns each collider with each pad independently by translating the free joint. mj_fwdPosition at overlap must produce an active contact constraint (efc_address >= 0 and dist <= 0) for that pair. The probe records contact dimension and friction. It restores the translation after every probe. This establishes contact filtering and contact parameters. Grasp stability and trajectories require separate trials.",
+    "For each of the 77 arm and hand colliders, the reach bound sums distances between consecutive points along its joint chain and adds the last pivot-to-collider distance and the MuJoCo bounding radius. Every joint is a hinge. A point anywhere on its axis is fixed relative to the adjacent links. Fixed axis offsets bring neighboring pivots close together. The first pivot is the fixed shoulder centre. Details include the signed offsets and the resulting centre for each arm. The largest sum across all colliders is 0.867918 m, rounded up to 0.868 m. The centre and maximum length were also checked at five other joint poses per arm per room.",
+    "Each reach gap is the shortest distance from the sphere centre to any oriented bounding box of the item's colliders at reset, minus the sphere radius. Strictly positive gaps on both sides exclude direct contact in that position, even before considering joint limits or obstacles. Reachability for the remaining objects is unresolved. Indirect movement, moving the stand or changing an object's position can change this result.",
+    "Free counts include named room/ roots once per scene and exclude native instrument parts and wire roots. The cable count refers to whole chains. Casings are attached terminal bodies on those chains. Cabled roots have an active weld or connect constraint at a wire endpoint at reset, on the root or a descendant. Counting these attachments does not imply the other end is anchored. Room hinges and slides include controls mounted on free objects. Native free joints belong to the underlying instrument environment and may have their own constraints.",
+    "All stand distance checks use the 868 mm physics-only shoulder radius. Gaps for other movable equipment use the same collider poses and the shoulder translations at each stand. The sign reflects the closer arm. A positive gap means the item is outside both arms."
+  ],
+  "contact_fields": [
+    "contype",
+    "conaffinity",
+    "priority",
+    "condim",
+    "sliding",
+    "torsional",
+    "rolling"
+  ],
+  "alternate_stands": [
+    {
+      "name": "optics",
+      "xyz": [
+        2.64,
+        -0.16,
+        0.06
+      ],
+      "outside_both": [
+        "inspection_loupe",
+        "cleaning_swabs"
+      ],
+      "newly_in_bound": [
+        "alignment_card",
+        "cage_achromat",
+        "nd_paddle_2",
+        "nd_paddle_05",
+        "vernier_caliper"
+      ],
+      "gaps_m": {
+        "alignment_card": -0.352787360616158,
+        "cage_achromat": -0.3532339055357241,
+        "nd_paddle_2": -0.29134997010023234,
+        "nd_paddle_05": -0.2710821190437095,
+        "vernier_caliper": -0.3503115150667947,
+        "inspection_loupe": 1.0801043959427075,
+        "cleaning_swabs": 0.7775651010875907
+      },
+      "checks": {
+        "reset": {
+          "min_distance_m": 0.03943920313215835,
+          "limited_to_m": 0.05,
+          "pair": [
+            "anchor_plate",
+            "room/desk_chair/7"
+          ]
+        },
+        "settled": {
+          "min_distance_m": 0.03943911535780209,
+          "limited_to_m": 0.05,
+          "pair": [
+            "anchor_plate",
+            "room/desk_chair/7"
+          ]
+        },
+        "settling_s": 0.6,
+        "warnings": 0,
+        "arm_contacts": 0,
+        "geometry_count": 206,
+        "supports": [
+          "duo_base",
+          "duo_column",
+          "duo_head"
+        ]
+      }
+    },
+    {
+      "name": "sample",
+      "xyz": [
+        1.02,
+        -0.1,
+        0.1
+      ],
+      "outside_both": [
+        "alignment_card",
+        "cage_achromat",
+        "nd_paddle_2",
+        "nd_paddle_05",
+        "vernier_caliper"
+      ],
+      "newly_in_bound": [
+        "inspection_loupe",
+        "cleaning_swabs"
+      ],
+      "gaps_m": {
+        "alignment_card": 0.3162280932559264,
+        "cage_achromat": 0.4065907018327256,
+        "nd_paddle_2": 0.2654609128248563,
+        "nd_paddle_05": 0.1883968070531309,
+        "vernier_caliper": 0.5210963467723088,
+        "inspection_loupe": -0.12488608535009182,
+        "cleaning_swabs": -0.0450721632258686
+      },
+      "checks": {
+        "reset": {
+          "min_distance_m": 0.02220000000118916,
+          "limited_to_m": 0.05,
+          "pair": [
+            "anchor_plate",
+            "room/laser_table_legs/0"
+          ]
+        },
+        "settled": {
+          "min_distance_m": 0.02220000000118916,
+          "limited_to_m": 0.05,
+          "pair": [
+            "anchor_plate",
+            "room/laser_table_legs/0"
+          ]
+        },
+        "settling_s": 0.6,
+        "warnings": 0,
+        "arm_contacts": 0,
+        "geometry_count": 206,
+        "supports": [
+          "duo_base",
+          "duo_column",
+          "duo_head"
+        ]
+      }
+    }
+  ],
+  "equipment_reach_gaps_mm": {
+    "rf_dmm": {
+      "default": 874.2423,
+      "optics": 411.6792,
+      "sample": 182.921
+    },
+    "rf_scope": {
+      "default": 902.6356,
+      "optics": 456.9719,
+      "sample": 232.0441
+    },
+    "stored_dmm": {
+      "default": 1219.7497,
+      "optics": 275.7221,
+      "sample": 373.0216
+    },
+    "adapters": {
+      "default": 1311.8033,
+      "optics": 349.2995,
+      "sample": 466.8535
+    },
+    "shelf_tray": {
+      "default": 1645.6976,
+      "optics": 307.0987,
+      "sample": 710.8873
+    },
+    "shelf_box": {
+      "default": 1798.2103,
+      "optics": 406.7846,
+      "sample": 861.9097
+    },
+    "coax_roll_0": {
+      "default": 455.08,
+      "optics": 1939.555,
+      "sample": 593.8618
+    },
+    "coax_roll_1": {
+      "default": 462.4104,
+      "optics": 1622.1912,
+      "sample": 405.0052
+    },
+    "coax_roll_2": {
+      "default": 1538.608,
+      "optics": 329.4211,
+      "sample": 635.2726
+    },
+    "stored_0": {
+      "default": 1873.2161,
+      "optics": 3921.9025,
+      "sample": 2675.0891
+    },
+    "stored_1": {
+      "default": 1802.0662,
+      "optics": 3873.0226,
+      "sample": 2608.1827
+    },
+    "stored_2": {
+      "default": 2030.6288,
+      "optics": 4219.704,
+      "sample": 2895.4573
+    },
+    "stored_3": {
+      "default": 2038.1173,
+      "optics": 4232.8174,
+      "sample": 2899.5021
+    },
+    "stored_4": {
+      "default": 1791.4206,
+      "optics": 3866.3722,
+      "sample": 2585.3951
+    },
+    "logging_rack": {
+      "default": 1065.8963,
+      "optics": 2964.2583,
+      "sample": 1556.4235
+    },
+    "mounted_parcel": {
+      "default": 1161.6753,
+      "optics": 3119.8247,
+      "sample": 1693.1032
+    },
+    "stored_counter": {
+      "default": 2434.9002,
+      "optics": 2202.3791,
+      "sample": 2049.4857
+    },
+    "stock_box": {
+      "default": 2384.0109,
+      "optics": 2384.5415,
+      "sample": 2102.0173
+    },
+    "small_stock": {
+      "default": 2433.9074,
+      "optics": 2492.228,
+      "sample": 2172.5584
+    },
+    "ship_slot": {
+      "default": 2551.9232,
+      "optics": 2311.1967,
+      "sample": 2135.5245
+    },
+    "drawers_small": {
+      "default": 1971.9214,
+      "optics": 2458.0382,
+      "sample": 1817.7397
+    },
+    "dark_cover": {
+      "default": 1993.17,
+      "optics": 1835.9134,
+      "sample": 1726.0397
+    },
+    "returns": {
+      "default": 1918.1897,
+      "optics": 2563.1191,
+      "sample": 1822.9787
+    },
+    "shelf_stock": {
+      "default": 2053.3951,
+      "optics": 2251.5371,
+      "sample": 1928.1537
+    },
+    "shelf_spares": {
+      "default": 2104.3869,
+      "optics": 2369.8018,
+      "sample": 1912.1088
+    },
+    "desk_chair": {
+      "default": 1031.5409,
+      "optics": -289.8308,
+      "sample": 148.2827
+    },
+    "lens_3": {
+      "default": 712.629,
+      "optics": -68.8334,
+      "sample": -221.0489
+    },
+    "iris_9": {
+      "default": 875.0042,
+      "optics": 56.0812,
+      "sample": -10.4782
+    },
+    "lens_14": {
+      "default": 737.0731,
+      "optics": 32.6229,
+      "sample": -158.0573
+    },
+    "empty_19": {
+      "default": 622.1092,
+      "optics": 262.0135,
+      "sample": -159.0086
+    },
+    "lens_26": {
+      "default": 553.4084,
+      "optics": 318.1016,
+      "sample": -201.8966
+    },
+    "empty_30": {
+      "default": 442.8405,
+      "optics": 314.4293,
+      "sample": -296.5171
+    },
+    "empty_39": {
+      "default": 225.5485,
+      "optics": 717.1118,
+      "sample": -161.4218
+    },
+    "iris_42": {
+      "default": 286.8367,
+      "optics": 949.9341,
+      "sample": -18.6585
+    },
+    "lens_48": {
+      "default": 1841.939,
+      "optics": -66.7154,
+      "sample": 848.7449
+    },
+    "tip_51": {
+      "default": -313.5932,
+      "optics": 2049.9204,
+      "sample": 467.9909
+    },
+    "empty_54": {
+      "default": 9.1957,
+      "optics": 2081.3077,
+      "sample": 566.869
+    },
+    "tip_60": {
+      "default": -237.6321,
+      "optics": 1850.2634,
+      "sample": 301.7168
+    },
+    "lens_67": {
+      "default": 137.5767,
+      "optics": 1849.4963,
+      "sample": 410.7466
+    },
+    "lens_72": {
+      "default": 271.5444,
+      "optics": 1534.2718,
+      "sample": 270.863
+    },
+    "empty_78": {
+      "default": 374.1573,
+      "optics": 1987.5374,
+      "sample": 619.7297
+    },
+    "empty_84": {
+      "default": -145.4917,
+      "optics": 1259.1874,
+      "sample": -130.67
+    },
+    "lens_86": {
+      "default": -6.6543,
+      "optics": 1314.3652,
+      "sample": -20.8355
+    },
+    "sample_baffle": {
+      "default": 571.7651,
+      "optics": 1517.5945,
+      "sample": 455.9166
+    },
+    "switch_baffle": {
+      "default": 693.5603,
+      "optics": 793.8035,
+      "sample": 389.9622
+    },
+    "vis_baffle": {
+      "default": 995.9374,
+      "optics": 452.2446,
+      "sample": 407.056
+    },
+    "delay_stop": {
+      "default": 498.5939,
+      "optics": -450.979,
+      "sample": -416.5175
+    },
+    "wheel_screen": {
+      "default": 742.0841,
+      "optics": 447.0658,
+      "sample": 35.4157
+    },
+    "return_screen": {
+      "default": 382.8394,
+      "optics": 1023.509,
+      "sample": 82.9234
+    },
+    "pump_screen": {
+      "default": 1445.4416,
+      "optics": -458.7881,
+      "sample": 440.1924
+    },
+    "light_box": {
+      "default": -222.7391,
+      "optics": 284.4566,
+      "sample": -614.1044
+    },
+    "blackout_cloth": {
+      "default": -235.4118,
+      "optics": 323.4695,
+      "sample": -651.8569
+    },
+    "keyboard": {
+      "default": 977.5046,
+      "optics": 76.2655,
+      "sample": 320.7762
+    },
+    "mouse": {
+      "default": 810.9761,
+      "optics": 246.5703,
+      "sample": 222.3839
+    },
+    "beam_stop": {
+      "default": -241.2643,
+      "optics": 1397.1854,
+      "sample": -88.5922
+    },
+    "tray_parts": {
+      "default": 1670.1696,
+      "optics": 335.371,
+      "sample": 937.797
+    },
+    "tube_sm1": {
+      "default": -204.5262,
+      "optics": 1969.6564,
+      "sample": 425.7865
+    },
+    "tube_short": {
+      "default": 383.1761,
+      "optics": 1508.5873,
+      "sample": 340.6092
+    },
+    "clamping_fork": {
+      "default": -145.9682,
+      "optics": 1849.5906,
+      "sample": 341.4265
+    },
+    "post": {
+      "default": -142.3271,
+      "optics": 2277.8667,
+      "sample": 707.0361
+    },
+    "dust_cap_0": {
+      "default": 472.6166,
+      "optics": 1533.0571,
+      "sample": 410.8697
+    },
+    "dust_cap_1": {
+      "default": 1647.1787,
+      "optics": -283.6951,
+      "sample": 661.4525
+    },
+    "dust_cap_2": {
+      "default": 141.7139,
+      "optics": 1131.0845,
+      "sample": -12.1244
+    },
+    "tube_spare": {
+      "default": 115.1023,
+      "optics": 1076.9652,
+      "sample": -67.3214
+    },
+    "spare_post": {
+      "default": 9.7586,
+      "optics": 1156.0071,
+      "sample": -96.4108
+    },
+    "bnc_spare": {
+      "default": -26.4057,
+      "optics": 1055.6056,
+      "sample": -175.9945
+    },
+    "adjusting_spanner": {
+      "default": -71.1106,
+      "optics": 2379.537,
+      "sample": 808.041
+    },
+    "filter_0": {
+      "default": -4.7295,
+      "optics": 2437.3551,
+      "sample": 864.8383
+    },
+    "filter_1": {
+      "default": 1660.3137,
+      "optics": 186.4568,
+      "sample": 873.2432
+    },
+    "filter_2": {
+      "default": 1648.9215,
+      "optics": 169.8792,
+      "sample": 858.5123
+    },
+    "filter_3": {
+      "default": 1749.3453,
+      "optics": 205.7965,
+      "sample": 953.4359
+    },
+    "masking_tape": {
+      "default": 1574.0063,
+      "optics": 294.872,
+      "sample": 849.8356
+    },
+    "kapton": {
+      "default": -38.9423,
+      "optics": 2462.161,
+      "sample": 880.5783
+    },
+    "marker": {
+      "default": 126.9443,
+      "optics": 1338.9684,
+      "sample": 88.5989
+    },
+    "ball_key": {
+      "default": -171.7351,
+      "optics": 2164.8091,
+      "sample": 606.8518
+    },
+    "hex_driver": {
+      "default": -255.6543,
+      "optics": 2148.4472,
+      "sample": 581.2419
+    },
+    "driver_2": {
+      "default": 1121.8144,
+      "optics": -321.9505,
+      "sample": 169.445
+    },
+    "safety_glasses": {
+      "default": 1506.6833,
+      "optics": 65.0599,
+      "sample": 715.5676
+    },
+    "drive_laser": {
+      "default": 357.0115,
+      "optics": 1501.0204,
+      "sample": 260.0655
+    },
+    "driver_meter": {
+      "default": 372.086,
+      "optics": 1153.918,
+      "sample": 156.9909
+    },
+    "calibration_panel": {
+      "default": 455.1967,
+      "optics": 1226.8289,
+      "sample": 234.1879
+    },
+    "lockin_0": {
+      "default": 546.5575,
+      "optics": 661.0987,
+      "sample": 165.925
+    },
+    "lockin_1": {
+      "default": 588.8306,
+      "optics": 697.586,
+      "sample": 216.1484
+    },
+    "jds_controller": {
+      "default": 750.7633,
+      "optics": 673.6789,
+      "sample": 256.9033
+    },
+    "pump_console": {
+      "default": 1576.9195,
+      "optics": 151.267,
+      "sample": 633.745
+    },
+    "power_meter": {
+      "default": -323.021,
+      "optics": 976.7832,
+      "sample": -376.3934
+    },
+    "fiber_lamp": {
+      "default": 296.0068,
+      "optics": 1153.0562,
+      "sample": 134.1627
+    },
+    "monitor": {
+      "default": 1027.5157,
+      "optics": 244.3654,
+      "sample": 476.7883
+    },
+    "computer": {
+      "default": 368.0556,
+      "optics": 342.8595,
+      "sample": -44.5835
+    },
+    "bnc_a": {
+      "default": 1728.5028,
+      "optics": -239.0526,
+      "sample": 740.681
+    },
+    "bnc_b": {
+      "default": 1905.3207,
+      "optics": -203.8919,
+      "sample": 912.1553
+    }
+  },
+  "scattered_layouts": {
+    "added_free": 7,
+    "moved_added": [
+      6,
+      7,
+      6
+    ],
+    "moved_all": [
+      25,
+      25,
+      25
+    ],
+    "distinct_placements": 3
+  },
+  "command_replays": [
+    {
+      "task": "table.balance",
+      "model": "claude-fable-5-2",
+      "seed": 0,
+      "source_attempt": 1,
+      "source_ticks": 688,
+      "source_moves": 6,
+      "moves": 6,
+      "seconds": 13.76,
+      "success": true,
+      "failure": null,
+      "grade": {
+        "success": true,
+        "failure": null,
+        "camera_error_m": 1.3007352745030795e-06,
+        "sample_error_m": 4.741719987362945e-10,
+        "reflected_fraction": 0.4975639679308105,
+        "normalized_error": 0.243603206918952,
+        "peak_mean_N": {
+          "left": 0.18825654635299455,
+          "right": 0.0
+        }
+      },
+      "warnings": 0
+    },
+    {
+      "task": "table.balance",
+      "model": "eos-alpha",
+      "seed": 0,
+      "source_attempt": 1,
+      "source_ticks": 774,
+      "source_moves": 10,
+      "moves": 10,
+      "seconds": 15.48,
+      "success": true,
+      "failure": null,
+      "grade": {
+        "success": true,
+        "failure": null,
+        "camera_error_m": 1.468721851096678e-06,
+        "sample_error_m": 5.332983121484963e-10,
+        "reflected_fraction": 0.4991232888729546,
+        "normalized_error": 0.08767111270454042,
+        "peak_mean_N": {
+          "left": 0.1071501991685585,
+          "right": 0.0
+        }
+      },
+      "warnings": 0
+    },
+    {
+      "task": "table.center",
+      "model": "claude-fable-5-2",
+      "seed": 0,
+      "source_attempt": 1,
+      "source_ticks": 2538,
+      "source_moves": 20,
+      "moves": 20,
+      "seconds": 50.76,
+      "success": true,
+      "failure": null,
+      "grade": {
+        "success": true,
+        "failure": null,
+        "camera_error_m": 4.849599756289574e-05,
+        "sample_error_m": 7.995288006691577e-06,
+        "reflected_fraction": 0.25000000387491206,
+        "normalized_error": 0.6927999651842249,
+        "peak_mean_N": {
+          "left": 5.06140296198082,
+          "right": 0.0
+        }
+      },
+      "warnings": 0
+    },
+    {
+      "task": "table.center",
+      "model": "eos-alpha",
+      "seed": 0,
+      "source_attempt": 1,
+      "source_ticks": 706,
+      "source_moves": 13,
+      "moves": 13,
+      "seconds": 14.12,
+      "success": true,
+      "failure": null,
+      "grade": {
+        "success": true,
+        "failure": null,
+        "camera_error_m": 6.424699971123612e-05,
+        "sample_error_m": 8.349545744632974e-06,
+        "reflected_fraction": 0.2500000042096089,
+        "normalized_error": 0.9178142815890876,
+        "peak_mean_N": {
+          "left": 1.1036356628256254,
+          "right": 0.0
+        }
+      },
+      "warnings": 0
+    }
+  ]
+}

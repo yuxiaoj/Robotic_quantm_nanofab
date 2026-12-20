@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live grasp test · YAM-7 Duo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"../../../vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<header>
+  <a id="results" href="../../benches.html#grasps">← Bench results</a>
+  <h1>Live grasp test</h1>
+  <span>MuJoCo 4.0.1</span>
+</header>
+<main>
+  <section class="viewport" aria-label="Interactive 3D scene">
+    <canvas id="view" aria-label="Right robot hand and three movable objects. Drag the background to orbit."></canvas>
+    <div class="views">
+      <button id="focus" type="button" aria-pressed="true" disabled>Grasp view</button>
+      <button id="bench" type="button" aria-pressed="false" disabled>Bench view</button>
+    </div>
+    <div id="notice" role="status">Loading the wet bench…</div>
+    <p class="hint">Drag to orbit · <span class="pointer">Scroll</span><span class="touch">Pinch</span> to zoom</p>
+  </section>
+  <aside>
+    <div class="intro">
+      <h2>YAM-7 Duo <span>·</span> Sharpa</h2>
+      <p>Reduced wet bench · Right arm · Fixed beakers</p>
+    </div>
+    <fieldset id="choices" disabled>
+      <legend>Grasp target</legend>
+      <div class="targets">
+        <button type="button" aria-pressed="true" data-name="lab_pen">
+          <img alt="" src="./lab_pen.webp">Lab pen<small>14 g</small>
+        </button>
+        <button type="button" aria-pressed="false" data-name="sample_box">
+          <img alt="" src="./sample_box.webp">Sample box<small>38 g</small>
+        </button>
+        <button type="button" aria-pressed="false" data-name="hex_driver">
+          <img alt="" src="./hex_driver.webp">Hex driver<small>41 g</small>
+        </button>
+      </div>
+      <p>Changing targets resets the bench. Drag objects before a run. The hand aims for the original spot.</p>
+      <label class="slip"><input type="checkbox" id="slip"> Remove pad friction after the hold</label>
+    </fieldset>
+    <div class="actions">
+      <button id="play" type="button" disabled>Run grasp</button>
+      <button id="reset" type="button" disabled>Reset</button>
+    </div>
+    <div class="progress">
+      <strong id="status" role="status">Loading</strong>
+      <span id="clock">0.00 s</span>
+      <progress value="0" max="1" id="progress" aria-label="Trial progress"></progress>
+    </div>
+    <section aria-label="Measurements">
+      <dl>
+        <dt id="gap-label">Deck clearance</dt><dd id="gap">–</dd>
+        <dt>Three-pad hold</dt><dd id="held">–</dd>
+        <dt id="end-label">Return error</dt><dd id="error">–</dd>
+      </dl>
+      <h3 id="force-label">Normal force per pad</h3>
+      <div class="forces">
+        <div>Thumb<output>0.0 N</output><meter min="0" max="4" value="0" aria-label="Thumb force"></meter></div>
+        <div>Index<output>0.0 N</output><meter min="0" max="4" value="0" aria-label="Index force"></meter></div>
+        <div>Middle<output>0.0 N</output><meter min="0" max="4" value="0" aria-label="Middle force"></meter></div>
+      </div>
+      <p id="criteria">The test checks for 1.2 s of continuous three-pad support at least 50 mm clear of the deck and a return within 5 mm.</p>
+    </section>
+  </aside>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

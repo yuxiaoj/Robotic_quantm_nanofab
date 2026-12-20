@@ -1,0 +1,1242 @@
+{
+  "scene": "beaker",
+  "profile": "yam7-sharpa",
+  "arm": "right",
+  "mujoco": "3.3.7",
+  "seed": 0,
+  "method": "Apply a single XY translation to the target free joint after reset. Verify identical joint targets before and after. Measure placement against the settled, shifted start.",
+  "hold_criteria": "Continuous 1.20 s, clearance at least 50 mm, each of three pad loads over 0.01 N, no other loaded object contacts, final Y displacement at least 20 mm.",
+  "success_criteria": "Full rooms.bench_grasps.demonstrate check, including support, clearance, contact audit, placement within 5 mm, rotation within 0.09 rad and settled release.",
+  "trials": {
+    "lab_pen": {
+      "x_minus": {
+        "offset_xy_mm": [
+          -5,
+          0
+        ],
+        "targets_sha256": "d9c3d65286becc11183f0c141e3dc0e0dba84c89fa46eb699798cbe87f7ed35f",
+        "lift_and_hold": true,
+        "success": true,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.014,
+        "collider_dimensions_m": [
+          0.14200000000000002,
+          0.013000000000000012,
+          0.016399999999999998
+        ],
+        "object_friction": 0.5,
+        "relative_densities_kg_m3": "uniform",
+        "local_com_m": [
+          -0.004934753849,
+          0.0,
+          0.0001119559257
+        ],
+        "principal_inertia_kg_m2": [
+          3.870238544e-07,
+          1.725122151e-05,
+          1.726444485e-05
+        ],
+        "origin_m": [
+          -0.07199999977115813,
+          -0.256,
+          0.18649829665096085
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.13655809523016432
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.07855314984583145,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 2.167435432220911,
+            "right_pad_index": 1.0188837647442863,
+            "right_pad_middle": 1.122378025869044
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.332027078744153,
+            "right_pad_index": 1.1934068063235215,
+            "right_pad_middle": 1.1446103611554606
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 7.869457185188944e-05,
+              "frictionless_pads": 0.0823086849762259
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.0005827672719058846,
+          0.03273811676736446,
+          0.08268687464322338
+        ],
+        "peak_normal_N": 3.6841062848629895,
+        "peak_overlap_m": 8.263499203465686e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_middle / room/lab_pen/0": 1.6230055032698465,
+          "right_pad_index / room/lab_pen/0": 2.0527758154581996,
+          "right_pad_thumb / room/lab_pen/0": 2.809835189435168
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          -0.0005023294592579747,
+          0.00017691398460029095,
+          -1.2257039918028845e-06
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.13734
+        },
+        "placement_error_m": 0.0005325738877712996,
+        "rotation_error_rad": 0.008970693206773513,
+        "final_speed_m_s": 1.2039942292522048e-14,
+        "final_spin_rad_s": 7.585313035746532e-16,
+        "warning_count": 0,
+        "failure": null
+      },
+      "x_plus": {
+        "offset_xy_mm": [
+          5,
+          0
+        ],
+        "targets_sha256": "d9c3d65286becc11183f0c141e3dc0e0dba84c89fa46eb699798cbe87f7ed35f",
+        "lift_and_hold": true,
+        "success": true,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.014,
+        "collider_dimensions_m": [
+          0.14200000000000002,
+          0.013000000000000012,
+          0.016399999999999998
+        ],
+        "object_friction": 0.5,
+        "relative_densities_kg_m3": "uniform",
+        "local_com_m": [
+          -0.004934753849,
+          0.0,
+          0.0001119559257
+        ],
+        "principal_inertia_kg_m2": [
+          3.870238544e-07,
+          1.725122151e-05,
+          1.726444485e-05
+        ],
+        "origin_m": [
+          -0.061999999752078476,
+          -0.256,
+          0.1864981545635411
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.13674762782104155
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.08184849307521996,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 1.8117991462637997,
+            "right_pad_index": 0.934493961767688,
+            "right_pad_middle": 0.8997595831255712
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.3290437928161167,
+            "right_pad_index": 1.1988738229218199,
+            "right_pad_middle": 1.1366129439199342
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 5.3647398596812224e-05,
+              "frictionless_pads": 0.08192805730633268
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.00030928681966842925,
+          0.03256065841507455,
+          0.08297833103962812
+        ],
+        "peak_normal_N": 3.3577907101742923,
+        "peak_overlap_m": 9.029377524178355e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_middle / room/lab_pen/0": 1.4304135908691475,
+          "right_pad_index / room/lab_pen/0": 1.5824318716013315,
+          "right_pad_thumb / room/lab_pen/0": 3.2417234198412452
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          -0.0006272910430663928,
+          -0.00014133433588631172,
+          -1.0245187594681848e-06
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.13734375258156878
+        },
+        "placement_error_m": 0.0006430167158406042,
+        "rotation_error_rad": 0.0009951778129345058,
+        "final_speed_m_s": 3.848637746392439e-06,
+        "final_spin_rad_s": 8.012798086120427e-08,
+        "warning_count": 0,
+        "failure": null
+      },
+      "y_minus": {
+        "offset_xy_mm": [
+          0,
+          -5
+        ],
+        "targets_sha256": "d9c3d65286becc11183f0c141e3dc0e0dba84c89fa46eb699798cbe87f7ed35f",
+        "lift_and_hold": true,
+        "success": false,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.014,
+        "collider_dimensions_m": [
+          0.14200000000000002,
+          0.013000000000000012,
+          0.016399999999999998
+        ],
+        "object_friction": 0.5,
+        "relative_densities_kg_m3": "uniform",
+        "local_com_m": [
+          -0.004934753849,
+          0.0,
+          0.0001119559257
+        ],
+        "principal_inertia_kg_m2": [
+          3.870238544e-07,
+          1.725122151e-05,
+          1.726444485e-05
+        ],
+        "origin_m": [
+          -0.06699999978785968,
+          -0.261,
+          0.18649841968757488
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.13730769662915498
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.07970615246509094,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 2.16563118331562,
+            "right_pad_index": 1.0222170007330786,
+            "right_pad_middle": 1.120261344540077
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.3324976468951704,
+            "right_pad_index": 1.1961524612536918,
+            "right_pad_middle": 1.1426044862003337
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 4.767215057832619e-05,
+              "frictionless_pads": 0.08252027737855516
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.0007562029333804815,
+          0.03762203876816339,
+          0.08273311455144614
+        ],
+        "peak_normal_N": 3.499034558741685,
+        "peak_overlap_m": 8.55352153406767e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_thumb / room/lab_pen/0": 2.902212100998973,
+          "right_pad_middle / room/lab_pen/0": 1.4731125171987909,
+          "right_pad_index / room/lab_pen/0": 1.91957943004479
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          -8.079739217396742e-05,
+          0.005265629089985624,
+          -1.348740606227361e-06
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.13734000000000002
+        },
+        "placement_error_m": 0.005266249115925505,
+        "rotation_error_rad": 0.005094247246732133,
+        "final_speed_m_s": 1.1065244978198388e-14,
+        "final_spin_rad_s": 1.2975961731119306e-15,
+        "warning_count": 0,
+        "failure": null
+      },
+      "y_plus": {
+        "offset_xy_mm": [
+          0,
+          5
+        ],
+        "targets_sha256": "d9c3d65286becc11183f0c141e3dc0e0dba84c89fa46eb699798cbe87f7ed35f",
+        "lift_and_hold": true,
+        "success": true,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.014,
+        "collider_dimensions_m": [
+          0.14200000000000002,
+          0.013000000000000012,
+          0.016399999999999998
+        ],
+        "object_friction": 0.5,
+        "relative_densities_kg_m3": "uniform",
+        "local_com_m": [
+          -0.004934753849,
+          0.0,
+          0.0001119559257
+        ],
+        "principal_inertia_kg_m2": [
+          3.870238544e-07,
+          1.725122151e-05,
+          1.726444485e-05
+        ],
+        "origin_m": [
+          -0.06699999978785968,
+          -0.251,
+          0.18649841968757488
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.13730769662915498
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.07991483856188664,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 2.1661037837175336,
+            "right_pad_index": 1.0225028531407814,
+            "right_pad_middle": 1.1204507814113815
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.332348639439744,
+            "right_pad_index": 1.196051227502961,
+            "right_pad_middle": 1.1424930191747655
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 5.334662293599024e-05,
+              "frictionless_pads": 0.08190003242042523
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.0004725382366577713,
+          0.02759808397550606,
+          0.08196215078871397
+        ],
+        "peak_normal_N": 3.6134736191475474,
+        "peak_overlap_m": 8.863878822371529e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_middle / room/lab_pen/0": 2.4065363916101075,
+          "right_pad_index / room/lab_pen/0": 1.9252072512109593,
+          "right_pad_thumb / room/lab_pen/0": 3.1185264296788464
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          -3.667331343909508e-06,
+          -0.004324425701283829,
+          -1.3487406062551166e-06
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.13734000000000002
+        },
+        "placement_error_m": 0.004324427466653192,
+        "rotation_error_rad": 0.010124598483138342,
+        "final_speed_m_s": 1.243054893865113e-14,
+        "final_spin_rad_s": 1.0285648762646503e-15,
+        "warning_count": 0,
+        "failure": null
+      }
+    },
+    "sample_box": {
+      "x_minus": {
+        "offset_xy_mm": [
+          -5,
+          0
+        ],
+        "targets_sha256": "7a5973fe8281489c04debf6188a197af8fe5664e0b628bae47e0b55d074fb308",
+        "lift_and_hold": true,
+        "success": true,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.038,
+        "collider_dimensions_m": [
+          0.05399999999999999,
+          0.02999999999999997,
+          0.030000000000000027
+        ],
+        "object_friction": 0.57,
+        "relative_densities_kg_m3": "uniform",
+        "local_com_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_inertia_kg_m2": [
+          5.7e-06,
+          1.2084e-05,
+          1.2084e-05
+        ],
+        "origin_m": [
+          0.075,
+          -0.21100000000000146,
+          0.19499707125157711
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.37277999999999994
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.08060285456188615,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 2.1616078923720736,
+            "right_pad_index": 1.0048148755363615,
+            "right_pad_middle": 1.0854732645493526
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.2705232391291643,
+            "right_pad_index": 1.1522127053390478,
+            "right_pad_middle": 1.1220262685972868
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 8.12610962395155e-05,
+              "frictionless_pads": 0.08160932402344856
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.0005555951033681256,
+          0.03204236498572785,
+          0.08160842073616847
+        ],
+        "peak_normal_N": 3.4209265415419656,
+        "peak_overlap_m": 4.6954369183310385e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_middle / room/sample_box/0": 1.4910491586385117,
+          "right_pad_thumb / room/sample_box/0": 3.0670485143318977,
+          "right_pad_index / room/sample_box/0": 2.720039646812093
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          0.0007802837129898127,
+          -0.00010653317838399401,
+          0.0
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.3727799999999999
+        },
+        "placement_error_m": 0.0007875226922786189,
+        "rotation_error_rad": 0.00022815207575456678,
+        "final_speed_m_s": 1.0707656345725163e-14,
+        "final_spin_rad_s": 9.862530920865521e-16,
+        "warning_count": 0,
+        "failure": null
+      },
+      "x_plus": {
+        "offset_xy_mm": [
+          5,
+          0
+        ],
+        "targets_sha256": "7a5973fe8281489c04debf6188a197af8fe5664e0b628bae47e0b55d074fb308",
+        "lift_and_hold": true,
+        "success": true,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.038,
+        "collider_dimensions_m": [
+          0.05399999999999999,
+          0.02999999999999997,
+          0.030000000000000027
+        ],
+        "object_friction": 0.57,
+        "relative_densities_kg_m3": "uniform",
+        "local_com_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_inertia_kg_m2": [
+          5.7e-06,
+          1.2084e-05,
+          1.2084e-05
+        ],
+        "origin_m": [
+          0.085,
+          -0.21100000000000146,
+          0.19499707125157711
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.37277999999999994
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.08017118377574295,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 1.8987954332719483,
+            "right_pad_index": 1.016975538046709,
+            "right_pad_middle": 0.9079190511711849
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.259073415764327,
+            "right_pad_index": 1.1904268436076269,
+            "right_pad_middle": 1.0743994127936776
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 8.548709795552778e-05,
+              "frictionless_pads": 0.08152076436614492
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.00033372177486626353,
+          0.03185878271289977,
+          0.08151939445471318
+        ],
+        "peak_normal_N": 3.558303000575807,
+        "peak_overlap_m": 4.630008637398281e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_middle / room/sample_box/0": 2.6942073614199633,
+          "right_pad_thumb / room/sample_box/0": 3.0272110876899494,
+          "right_pad_index / room/sample_box/0": 1.4777730351577272
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          -0.001143244051497641,
+          -0.00034949754659474586,
+          3.608224830031759e-16
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.3727800000000001
+        },
+        "placement_error_m": 0.0011954729174517035,
+        "rotation_error_rad": 0.010324866226524001,
+        "final_speed_m_s": 1.1554388045229085e-14,
+        "final_spin_rad_s": 1.251874598173086e-15,
+        "warning_count": 0,
+        "failure": null
+      },
+      "y_minus": {
+        "offset_xy_mm": [
+          0,
+          -5
+        ],
+        "targets_sha256": "7a5973fe8281489c04debf6188a197af8fe5664e0b628bae47e0b55d074fb308",
+        "lift_and_hold": true,
+        "success": true,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.038,
+        "collider_dimensions_m": [
+          0.05399999999999999,
+          0.02999999999999997,
+          0.030000000000000027
+        ],
+        "object_friction": 0.57,
+        "relative_densities_kg_m3": "uniform",
+        "local_com_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_inertia_kg_m2": [
+          5.7e-06,
+          1.2084e-05,
+          1.2084e-05
+        ],
+        "origin_m": [
+          0.08,
+          -0.21600000000000147,
+          0.19499707125157711
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.37277999999999994
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.08159699828474215,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 1.8878804821355606,
+            "right_pad_index": 1.0069422583486525,
+            "right_pad_middle": 0.9038857193498329
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.2639731007692045,
+            "right_pad_index": 1.190293517092463,
+            "right_pad_middle": 1.0793683283368911
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 6.471933861990076e-05,
+              "frictionless_pads": 0.08230496210543092
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.000883450972368735,
+          0.03690835456841743,
+          0.08230383902614669
+        ],
+        "peak_normal_N": 3.93536792699329,
+        "peak_overlap_m": 7.008694622178218e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_thumb / room/sample_box/0": 2.8730820135681374,
+          "right_pad_index / room/sample_box/0": 2.1120745655083395,
+          "right_pad_middle / room/sample_box/0": 2.440901413080262
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          0.00020574634994900698,
+          0.004093055366196419,
+          3.608224830031759e-16
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.3727800000000001
+        },
+        "placement_error_m": 0.004098223248099917,
+        "rotation_error_rad": 0.008805412882081497,
+        "final_speed_m_s": 1.1468266917433492e-14,
+        "final_spin_rad_s": 9.708133266142055e-16,
+        "warning_count": 0,
+        "failure": null
+      },
+      "y_plus": {
+        "offset_xy_mm": [
+          0,
+          5
+        ],
+        "targets_sha256": "7a5973fe8281489c04debf6188a197af8fe5664e0b628bae47e0b55d074fb308",
+        "lift_and_hold": true,
+        "success": true,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.038,
+        "collider_dimensions_m": [
+          0.05399999999999999,
+          0.02999999999999997,
+          0.030000000000000027
+        ],
+        "object_friction": 0.57,
+        "relative_densities_kg_m3": "uniform",
+        "local_com_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "principal_inertia_kg_m2": [
+          5.7e-06,
+          1.2084e-05,
+          1.2084e-05
+        ],
+        "origin_m": [
+          0.08,
+          -0.20600000000000146,
+          0.19499707125157711
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.37277999999999994
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.08000108646587878,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 2.270545948356854,
+            "right_pad_index": 1.172405420482582,
+            "right_pad_middle": 1.0977332775255597
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.2712365823429272,
+            "right_pad_index": 1.1734450804707417,
+            "right_pad_middle": 1.0983896008344138
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 6.572967463341906e-05,
+              "frictionless_pads": 0.08040426699959236
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.000449114801480327,
+          0.0269876525100001,
+          0.08040312519112974
+        ],
+        "peak_normal_N": 4.259505567554038,
+        "peak_overlap_m": 5.2997816544901445e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_middle / room/sample_box/0": 2.736367787377379,
+          "right_pad_index / room/sample_box/0": 2.0558153374663384,
+          "right_pad_thumb / room/sample_box/0": 3.8732456331064777
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          0.00016490359492798978,
+          -0.00467040420962217,
+          3.608224830031759e-16
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.37278000000000006
+        },
+        "placement_error_m": 0.004673314527920912,
+        "rotation_error_rad": 0.013271304169273468,
+        "final_speed_m_s": 1.1450171187844643e-14,
+        "final_spin_rad_s": 1.0590097000630454e-15,
+        "warning_count": 0,
+        "failure": null
+      }
+    },
+    "hex_driver": {
+      "x_minus": {
+        "offset_xy_mm": [
+          -5,
+          0
+        ],
+        "targets_sha256": "2e89e7dde02e05b48aa34d0a605361d096178f15a0c405e2dcb36e7a9da86fb0",
+        "lift_and_hold": true,
+        "success": true,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.041,
+        "collider_dimensions_m": [
+          0.149,
+          0.02100000000000002,
+          0.02100000000000002
+        ],
+        "object_friction": 0.64,
+        "relative_densities_kg_m3": {
+          "rubber": 980.0,
+          "steel": 7850.0
+        },
+        "local_com_m": [
+          0.001298843379,
+          0.0,
+          0.0
+        ],
+        "principal_inertia_kg_m2": [
+          2.447759756e-06,
+          5.115198708e-05,
+          5.115198708e-05
+        ],
+        "origin_m": [
+          0.18500005046220486,
+          -0.262,
+          0.1904990142860765
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.11728122479226966,
+          "base__Deck_in_front_of_sink": 0.28492877520773124
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.07841380063541553,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 2.0530517364456404,
+            "right_pad_index": 1.0667342227950727,
+            "right_pad_middle": 0.9853469897178774
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.2647923302539525,
+            "right_pad_index": 1.155888987353655,
+            "right_pad_middle": 1.1166287363787855
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 8.056745257212228e-05,
+              "frictionless_pads": 0.08102706531735673
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.0003795269327038775,
+          0.031518826246680925,
+          0.08096478071229998
+        ],
+        "peak_normal_N": 3.8306916212669524,
+        "peak_overlap_m": 4.4981026897239e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_middle / room/hex_driver/0": 1.3671180255300321,
+          "right_pad_index / room/hex_driver/0": 2.7921157325824346,
+          "right_pad_thumb / room/hex_driver/0": 2.9640215943186003
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Deck_in_front_of_sink",
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          0.0003962304708729214,
+          0.0004268586580186695,
+          -3.076448317762548e-07
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.19366035749938787,
+          "base__Deck_in_front_of_sink": 0.20854964250061514
+        },
+        "placement_error_m": 0.0005824147960165666,
+        "rotation_error_rad": 0.01134552419441837,
+        "final_speed_m_s": 8.903589437615977e-10,
+        "final_spin_rad_s": 4.685618213525879e-11,
+        "warning_count": 0,
+        "failure": null
+      },
+      "x_plus": {
+        "offset_xy_mm": [
+          5,
+          0
+        ],
+        "targets_sha256": "2e89e7dde02e05b48aa34d0a605361d096178f15a0c405e2dcb36e7a9da86fb0",
+        "lift_and_hold": true,
+        "success": true,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.041,
+        "collider_dimensions_m": [
+          0.149,
+          0.02100000000000002,
+          0.02100000000000002
+        ],
+        "object_friction": 0.64,
+        "relative_densities_kg_m3": {
+          "rubber": 980.0,
+          "steel": 7850.0
+        },
+        "local_com_m": [
+          0.001298843379,
+          0.0,
+          0.0
+        ],
+        "principal_inertia_kg_m2": [
+          2.447759756e-06,
+          5.115198708e-05,
+          5.115198708e-05
+        ],
+        "origin_m": [
+          0.19500011588673843,
+          -0.262,
+          0.19049894706578122
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.09497661031450659,
+          "base__Deck_in_front_of_sink": 0.30723338968548874
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.07921300057522968,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 2.0310527917532046,
+            "right_pad_index": 1.083151374315668,
+            "right_pad_middle": 0.9737633267121342
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.2620693402754197,
+            "right_pad_index": 1.196586977164027,
+            "right_pad_middle": 1.074091288367815
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 0.00010170103994311397,
+              "frictionless_pads": 0.08081728358676174
+            }
+          }
+        },
+        "held_displacement_m": [
+          9.726186232589251e-05,
+          0.031400511061295044,
+          0.08088711317150984
+        ],
+        "peak_normal_N": 3.828900196657347,
+        "peak_overlap_m": 4.502965929976946e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_middle / room/hex_driver/0": 3.003660611084246,
+          "right_pad_index / room/hex_driver/0": 1.4024698140356577,
+          "right_pad_thumb / room/hex_driver/0": 3.1102837997986206
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Deck_in_front_of_sink",
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          -0.0018673163019841676,
+          5.7123753052612525e-05,
+          -4.5642781965060664e-07
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.16832218250593767,
+          "base__Deck_in_front_of_sink": 0.23388781749405835
+        },
+        "placement_error_m": 0.001868189900182794,
+        "rotation_error_rad": 0.015151434038824064,
+        "final_speed_m_s": 1.0371513199569127e-09,
+        "final_spin_rad_s": 5.6396381241713534e-11,
+        "warning_count": 0,
+        "failure": null
+      },
+      "y_minus": {
+        "offset_xy_mm": [
+          0,
+          -5
+        ],
+        "targets_sha256": "2e89e7dde02e05b48aa34d0a605361d096178f15a0c405e2dcb36e7a9da86fb0",
+        "lift_and_hold": true,
+        "success": true,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.041,
+        "collider_dimensions_m": [
+          0.149,
+          0.02100000000000002,
+          0.02100000000000002
+        ],
+        "object_friction": 0.64,
+        "relative_densities_kg_m3": {
+          "rubber": 980.0,
+          "steel": 7850.0
+        },
+        "local_com_m": [
+          0.001298843379,
+          0.0,
+          0.0
+        ],
+        "principal_inertia_kg_m2": [
+          2.447759756e-06,
+          5.115198708e-05,
+          5.115198708e-05
+        ],
+        "origin_m": [
+          0.19000026599318684,
+          -0.267,
+          0.1904985850642275
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.17865088224312012,
+          "base__Deck_in_front_of_sink": 0.22355911775688436
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.08136376687748109,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 1.9959819306338982,
+            "right_pad_index": 1.0669632428548135,
+            "right_pad_middle": 0.9543317311602064
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.267630848120118,
+            "right_pad_index": 1.1847979759415694,
+            "right_pad_middle": 1.090668279455871
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 5.4142465875151036e-05,
+              "frictionless_pads": 0.08215564772538547
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.0007456668501572283,
+          0.03646094419665788,
+          0.08217060069298898
+        ],
+        "peak_normal_N": 3.907381539930391,
+        "peak_overlap_m": 5.272097720542468e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_thumb / room/hex_driver/0": 3.830225267435382,
+          "right_pad_index / room/hex_driver/0": 2.0826934702979147,
+          "right_pad_middle / room/hex_driver/0": 2.6864250262213343
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Deck_in_front_of_sink",
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          -0.00029480876889237395,
+          0.003777326468359432,
+          8.39679467623533e-09
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.17962050822739944,
+          "base__Deck_in_front_of_sink": 0.22258949177257864
+        },
+        "placement_error_m": 0.003788813463190697,
+        "rotation_error_rad": 0.012673272993687605,
+        "final_speed_m_s": 9.814779768913321e-10,
+        "final_spin_rad_s": 4.7295776484487626e-11,
+        "warning_count": 0,
+        "failure": null
+      },
+      "y_plus": {
+        "offset_xy_mm": [
+          0,
+          5
+        ],
+        "targets_sha256": "2e89e7dde02e05b48aa34d0a605361d096178f15a0c405e2dcb36e7a9da86fb0",
+        "lift_and_hold": true,
+        "success": false,
+        "time_s": 15.259999999996982,
+        "mass_kg": 0.041,
+        "collider_dimensions_m": [
+          0.149,
+          0.02100000000000002,
+          0.02100000000000002
+        ],
+        "object_friction": 0.64,
+        "relative_densities_kg_m3": {
+          "rubber": 980.0,
+          "steel": 7850.0
+        },
+        "local_com_m": [
+          0.001298843379,
+          0.0,
+          0.0
+        ],
+        "principal_inertia_kg_m2": [
+          2.447759756e-06,
+          5.115198708e-05,
+          5.115198708e-05
+        ],
+        "origin_m": [
+          0.19000008531265886,
+          -0.257,
+          0.1904989876243392
+        ],
+        "initial_support_N": {
+          "base__Work_deck": 0.10544730143590764,
+          "base__Deck_in_front_of_sink": 0.29676269856409293
+        },
+        "hold": {
+          "duration_s": 1.2,
+          "samples": 1200,
+          "min_clearance_m": 0.07945348081475495,
+          "other_load_bearing_geoms": [],
+          "min_normal_N": {
+            "right_pad_thumb": 1.9383855008358526,
+            "right_pad_index": 1.0363498240335396,
+            "right_pad_middle": 0.9252276005919698
+          },
+          "mean_normal_N": {
+            "right_pad_thumb": 2.2724365521766723,
+            "right_pad_index": 1.1848329710007919,
+            "right_pad_middle": 1.0945400257921862
+          },
+          "comparison": {
+            "duration_s": 0.24,
+            "sliding_friction": {
+              "right_pad_thumb": 1.0,
+              "right_pad_index": 1.0,
+              "right_pad_middle": 1.0
+            },
+            "drop_m": {
+              "normal_grip": 5.093146413359673e-05,
+              "frictionless_pads": 0.08003668052532029
+            }
+          }
+        },
+        "held_displacement_m": [
+          0.0002608862748174068,
+          0.02646012099349812,
+          0.08002658990102302
+        ],
+        "peak_normal_N": 4.849030130442759,
+        "peak_overlap_m": 5.2329435658063634e-05,
+        "contact_pair_peaks_N": {
+          "right_pad_middle / room/hex_driver/0": 3.9674590441781388,
+          "right_pad_index / room/hex_driver/0": 2.613324574654193,
+          "right_pad_thumb / room/hex_driver/0": 4.055038449811718
+        },
+        "idle_arm_contact_pair_peaks_N": {},
+        "deck_contact_before_release": [
+          "base__Deck_in_front_of_sink",
+          "base__Work_deck"
+        ],
+        "released": true,
+        "target_offset_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "placed_displacement_m": [
+          -0.00036043796754051116,
+          -0.005117945121894452,
+          -3.9230082640728803e-07
+        ],
+        "final_support_N": {
+          "base__Work_deck": 0.17983680608735747,
+          "base__Deck_in_front_of_sink": 0.22237319391264426
+        },
+        "placement_error_m": 0.005130621595193694,
+        "rotation_error_rad": 0.01423456185397141,
+        "final_speed_m_s": 9.802779743856366e-10,
+        "final_spin_rad_s": 5.3171480936653375e-11,
+        "warning_count": 0,
+        "failure": null
+      }
+    }
+  }
+}

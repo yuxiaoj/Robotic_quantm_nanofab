@@ -1,0 +1,448 @@
+{
+  "mujoco": "3.3.7",
+  "profile": "yam7-sharpa",
+  "seed": 0,
+  "duration_s": 1.2,
+  "method": "Each trial starts with copies of the full room model and simulation state after the original 1.2 s hold. Actuator inputs are held fixed. The control uses the original sliding coefficients. Lower settings cap sliding friction on the three right-hand pads and the held object's contact shapes. Both tangential sliding coefficients are verified on load-bearing pad contacts at every step.",
+  "notes": "Drop is the downward centre-of-mass displacement over 1.2 s. Clearance uses the lowest transformed collision bounding box relative to deck height. This bound can extend below a curved collider. The object's original surface friction is restored on release within 10 mm of the table. First contact requires a normal load above 0.0000001 N. Times are relative to the held frame. Other changed contact pairs, if present, record sliding friction relative to ordinary mixing.",
+  "objects": {
+    "quartz_stock": {
+      "scene": "etcher_2",
+      "dock": "loading",
+      "object": "quartz_stock",
+      "held_s": 7.720000000000913,
+      "dt": 0.001,
+      "mass_kg": 0.076,
+      "conditions": [
+        {
+          "mu": 1.0,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              1.0
+            ],
+            "right_pad_index": [
+              1.0
+            ],
+            "right_pad_middle": [
+              1.0
+            ]
+          },
+          "drop_mm": -0.12362160299228542,
+          "min_clearance_mm": 72.27332708375012,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        },
+        {
+          "mu": 0.3,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              0.3
+            ],
+            "right_pad_index": [
+              0.3
+            ],
+            "right_pad_middle": [
+              0.3
+            ]
+          },
+          "drop_mm": -0.12348011908835943,
+          "min_clearance_mm": 72.27332708375012,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        },
+        {
+          "mu": 0.1,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              0.1
+            ],
+            "right_pad_index": [
+              0.1
+            ],
+            "right_pad_middle": [
+              0.1
+            ]
+          },
+          "drop_mm": -1.0524009988528427,
+          "min_clearance_mm": 72.27332708375012,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        }
+      ]
+    },
+    "inspection_loupe": {
+      "scene": "door",
+      "dock": "cart",
+      "object": "inspection_loupe",
+      "held_s": 9.160000000000363,
+      "dt": 0.001,
+      "mass_kg": 0.058,
+      "conditions": [
+        {
+          "mu": 1.0,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              1.0
+            ],
+            "right_pad_index": [
+              1.0
+            ],
+            "right_pad_middle": [
+              1.0
+            ]
+          },
+          "drop_mm": 0.19421575625444554,
+          "min_clearance_mm": 57.642617773181584,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        },
+        {
+          "mu": 0.3,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              0.3
+            ],
+            "right_pad_index": [
+              0.3
+            ],
+            "right_pad_middle": [
+              0.3
+            ]
+          },
+          "drop_mm": 0.19411258464074876,
+          "min_clearance_mm": 57.642683904365995,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        },
+        {
+          "mu": 0.1,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              0.1
+            ],
+            "right_pad_index": [
+              0.1
+            ],
+            "right_pad_middle": [
+              0.1
+            ]
+          },
+          "drop_mm": 58.17470627782762,
+          "min_clearance_mm": -1.4773768159224154,
+          "supports_at_end": [],
+          "first_external_s": 0.238,
+          "first_deck_s": 0.238,
+          "first_external_by_geom_s": {
+            "room/stock_trolley/5": 0.238
+          },
+          "other_changed_pairs": {},
+          "warnings": 0
+        }
+      ]
+    },
+    "hex_driver": {
+      "scene": "beaker",
+      "dock": null,
+      "object": "hex_driver",
+      "held_s": 10.019999999999886,
+      "dt": 0.001,
+      "mass_kg": 0.041,
+      "conditions": [
+        {
+          "mu": 1.0,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              1.0
+            ],
+            "right_pad_index": [
+              1.0
+            ],
+            "right_pad_middle": [
+              1.0
+            ]
+          },
+          "drop_mm": 0.31795696218445135,
+          "min_clearance_mm": 80.41674570228369,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        },
+        {
+          "mu": 0.3,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              0.3
+            ],
+            "right_pad_index": [
+              0.3
+            ],
+            "right_pad_middle": [
+              0.3
+            ]
+          },
+          "drop_mm": 0.3179569621846734,
+          "min_clearance_mm": 80.41674570228314,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        },
+        {
+          "mu": 0.1,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              0.1
+            ],
+            "right_pad_index": [
+              0.1
+            ],
+            "right_pad_middle": [
+              0.1
+            ]
+          },
+          "drop_mm": 2.6020715110539605,
+          "min_clearance_mm": 70.00572020502021,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        }
+      ]
+    },
+    "lab_pen": {
+      "scene": "beaker",
+      "dock": null,
+      "object": "lab_pen",
+      "held_s": 10.019999999999886,
+      "dt": 0.001,
+      "mass_kg": 0.014,
+      "conditions": [
+        {
+          "mu": 1.0,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              1.0
+            ],
+            "right_pad_index": [
+              1.0
+            ],
+            "right_pad_middle": [
+              1.0
+            ]
+          },
+          "drop_mm": 0.24937175909117704,
+          "min_clearance_mm": 80.04784758964783,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        },
+        {
+          "mu": 0.3,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              0.3
+            ],
+            "right_pad_index": [
+              0.3
+            ],
+            "right_pad_middle": [
+              0.3
+            ]
+          },
+          "drop_mm": 0.24937175909162113,
+          "min_clearance_mm": 80.04784758964718,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        },
+        {
+          "mu": 0.1,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              0.1
+            ],
+            "right_pad_index": [
+              0.1
+            ],
+            "right_pad_middle": [
+              0.1
+            ]
+          },
+          "drop_mm": 0.24937175909117704,
+          "min_clearance_mm": 80.04784758964733,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        }
+      ]
+    },
+    "sample_box": {
+      "scene": "beaker",
+      "dock": null,
+      "object": "sample_box",
+      "held_s": 10.019999999999886,
+      "dt": 0.001,
+      "mass_kg": 0.038,
+      "conditions": [
+        {
+          "mu": 1.0,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              1.0
+            ],
+            "right_pad_index": [
+              1.0
+            ],
+            "right_pad_middle": [
+              1.0
+            ]
+          },
+          "drop_mm": 0.2172481916291602,
+          "min_clearance_mm": 80.9567371303474,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        },
+        {
+          "mu": 0.3,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              0.3
+            ],
+            "right_pad_index": [
+              0.3
+            ],
+            "right_pad_middle": [
+              0.3
+            ]
+          },
+          "drop_mm": 0.21724819162938225,
+          "min_clearance_mm": 80.95673713034735,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        },
+        {
+          "mu": 0.1,
+          "measured_pad_mu": {
+            "right_pad_thumb": [
+              0.1
+            ],
+            "right_pad_index": [
+              0.1
+            ],
+            "right_pad_middle": [
+              0.1
+            ]
+          },
+          "drop_mm": 0.2202617361759529,
+          "min_clearance_mm": 80.95210115380236,
+          "supports_at_end": [
+            "right_pad_index",
+            "right_pad_middle",
+            "right_pad_thumb"
+          ],
+          "first_external_s": null,
+          "first_deck_s": null,
+          "first_external_by_geom_s": {},
+          "other_changed_pairs": {},
+          "warnings": 0
+        }
+      ]
+    }
+  }
+}

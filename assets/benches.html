@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revised rooms · Quantum Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./benches/review.css">
+  <script type="module" src="./benches/review.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Laboratory">
+      <a class="brand" href="../">Quantum Lab</a>
+      <a href="./tasks.html">Task guide</a>
+      <a aria-current="page" href="./benches.html">Revised rooms</a>
+      <a href="./tasks.html#results">Robot results</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="head">
+      <h1 id="name">Revised rooms</h1>
+      <div class="switch" aria-label="Collection" role="group">
+        <a href="#mirror" id="room-link">Room models</a>
+        <a href="#grasps" id="grasp-link">Robot grasps</a>
+      </div>
+    </div>
+    <div class="layout">
+      <section aria-label="Inspect model">
+        <div class="toolbar">
+          <select id="station" aria-label="Select room"></select>
+          <div id="views" class="tabs" role="group" aria-label="Select view"></div>
+        </div>
+        <div class="stage">
+          <img id="current" alt="" decoding="async">
+          <canvas id="overlay" aria-hidden="true" hidden></canvas>
+          <video id="movie" playsinline controls preload="none" hidden></video>
+          <div id="comparison" hidden>
+            <img id="before" alt="Earlier room">
+            <span class="old">Earlier</span><span class="new">Revised</span>
+            <input type="range" min="0" max="100" value="50" id="divide"
+                   aria-label="Percentage of earlier room visible">
+          </div>
+        </div>
+        <div class="caption">
+          <label id="highlight"><input type="checkbox" id="identify"> Highlight new objects</label>
+          <span id="caption"></span>
+          <a id="full" target="_blank" rel="noopener">Full image</a>
+        </div>
+        <div class="inspection" hidden>
+          <select id="item" aria-label="Inspect an object in this view"></select>
+          <span id="item-measurement" aria-live="polite"></span>
+          <span id="item-contact"></span>
+        </div>
+      </section>
+      <section id="panel" aria-labelledby="name">
+        <h2 id="section-title"></h2>
+        <p id="description"></p>
+        <dl id="facts"></dl>
+        <div id="files" class="files"></div>
+        <div id="details"></div>
+        <a id="related"></a>
+      </section>
+    </div>
+    <nav id="rooms" aria-label="Browse rooms"></nav>
+    <p id="notice" role="status"></p>
+    <noscript>The review needs JavaScript. <a href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/lab-benches-2">Open the model downloads</a>.</noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,2351 @@
+{
+  "scene": "multi_hotplate",
+  "timestep_s": 0.0004,
+  "test_s": 0.025,
+  "bodies": [
+    {
+      "name": "bench_timer",
+      "mass_g": 44.0,
+      "contact_shapes": 2,
+      "friction": 0.63,
+      "resting_contact": true,
+      "drift_mm": 0.00019,
+      "applied_N": 1.29492,
+      "rise_mm": 6.13099,
+      "best_view": "worktop",
+      "outside_both": false,
+      "pad_contacts_tested": 20,
+      "docks_in_range": []
+    },
+    {
+      "name": "wrapped_specimen",
+      "mass_g": 56.0,
+      "contact_shapes": 1,
+      "friction": 0.59,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 1.64808,
+      "rise_mm": 6.13086,
+      "best_view": "worktop",
+      "outside_both": false,
+      "pad_contacts_tested": 10,
+      "docks_in_range": []
+    },
+    {
+      "name": "covered_pan",
+      "mass_g": 56.0,
+      "contact_shapes": 1,
+      "friction": 0.59,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 1.64808,
+      "rise_mm": 6.13078,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 10,
+      "docks_in_range": [
+        "shelf",
+        "cooling"
+      ]
+    },
+    {
+      "name": "bake_stock",
+      "mass_g": 76.0,
+      "contact_shapes": 2,
+      "friction": 0.49,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 2.23668,
+      "rise_mm": 6.13071,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 20,
+      "docks_in_range": [
+        "cooling"
+      ]
+    },
+    {
+      "name": "batch_cards",
+      "mass_g": 51.0,
+      "contact_shapes": 1,
+      "friction": 0.57,
+      "resting_contact": true,
+      "drift_mm": 4e-05,
+      "applied_N": 1.50093,
+      "rise_mm": 6.13085,
+      "best_view": "working",
+      "outside_both": true,
+      "pad_contacts_tested": 10,
+      "docks_in_range": [
+        "cards",
+        "shelf"
+      ]
+    },
+    {
+      "name": "carrier_stock",
+      "mass_g": 76.0,
+      "contact_shapes": 2,
+      "friction": 0.49,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 2.23668,
+      "rise_mm": 6.13093,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 20,
+      "docks_in_range": [
+        "cards"
+      ]
+    },
+    {
+      "name": "sample_lifter",
+      "mass_g": 12.8,
+      "contact_shapes": 3,
+      "friction": 0.67,
+      "resting_contact": true,
+      "drift_mm": 0.0122,
+      "applied_N": 0.376704,
+      "rise_mm": 6.1315,
+      "best_view": "worktop",
+      "outside_both": false,
+      "pad_contacts_tested": 30,
+      "docks_in_range": []
+    },
+    {
+      "name": "coupon_carrier",
+      "mass_g": 27.0,
+      "contact_shapes": 1,
+      "friction": 0.43,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 0.79461,
+      "rise_mm": 5.73974,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 10,
+      "docks_in_range": [
+        "shelf",
+        "cooling"
+      ]
+    },
+    {
+      "name": "coated_coupon",
+      "mass_g": 1.2,
+      "contact_shapes": 1,
+      "friction": 0.47,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 0.035316,
+      "rise_mm": 6.13081,
+      "best_view": "worktop",
+      "outside_both": true,
+      "pad_contacts_tested": 10,
+      "docks_in_range": [
+        "shelf",
+        "cooling"
+      ]
+    },
+    {
+      "name": "supply_bin",
+      "mass_g": 260.0,
+      "contact_shapes": 5,
+      "friction": 0.67,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 7.6518,
+      "rise_mm": 3.88689,
+      "best_view": "room",
+      "outside_both": true,
+      "pad_contacts_tested": 50,
+      "docks_in_range": [
+        "shelf"
+      ]
+    },
+    {
+      "name": "polyester_swabs",
+      "mass_g": 85.0,
+      "contact_shapes": 1,
+      "friction": 0.65,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 2.50155,
+      "rise_mm": 6.13086,
+      "best_view": "working",
+      "outside_both": true,
+      "pad_contacts_tested": 10,
+      "docks_in_range": [
+        "shelf"
+      ]
+    },
+    {
+      "name": "wrapped_stock",
+      "mass_g": 56.0,
+      "contact_shapes": 1,
+      "friction": 0.59,
+      "resting_contact": true,
+      "drift_mm": 0.0,
+      "applied_N": 1.64808,
+      "rise_mm": 6.1308,
+      "best_view": "room",
+      "outside_both": true,
+      "pad_contacts_tested": 10,
+      "docks_in_range": [
+        "shelf"
+      ]
+    }
+  ],
+  "joints": [],
+  "cables": 9,
+  "warnings": 0,
+  "docks": [
+    "cards",
+    "shelf",
+    "cooling"
+  ],
+  "equipment": [
+    {
+      "name": "keyboard",
+      "mass_g": 630.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "cards",
+        "shelf"
+      ]
+    },
+    {
+      "name": "mouse",
+      "mass_g": 112.0,
+      "cabled": false,
+      "stands": [
+        "cards"
+      ]
+    },
+    {
+      "name": "laminator",
+      "mass_g": 4200.0,
+      "cabled": false,
+      "stands": [
+        "shelf"
+      ]
+    },
+    {
+      "name": "optical_tissue",
+      "mass_g": 193.0,
+      "cabled": false,
+      "stands": [
+        "shelf"
+      ]
+    },
+    {
+      "name": "dispensing_pan",
+      "mass_g": 36.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "shelf",
+        "cooling"
+      ]
+    },
+    {
+      "name": "masking_tape",
+      "mass_g": 28.0,
+      "cabled": false,
+      "stands": [
+        "cards",
+        "shelf"
+      ]
+    },
+    {
+      "name": "scribe",
+      "mass_g": 14.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "shelf",
+        "cooling"
+      ]
+    },
+    {
+      "name": "sample_vial",
+      "mass_g": 52.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "die_box",
+      "mass_g": 14.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "ptfe_forceps",
+      "mass_g": 23.0,
+      "cabled": false,
+      "stands": [
+        "default",
+        "cards",
+        "shelf"
+      ]
+    },
+    {
+      "name": "oven_shelf_1",
+      "mass_g": 1720.0,
+      "cabled": false,
+      "stands": [
+        "cooling"
+      ]
+    },
+    {
+      "name": "oven_shelf_2",
+      "mass_g": 1720.0,
+      "cabled": false,
+      "stands": [
+        "cooling"
+      ]
+    },
+    {
+      "name": "oven_cassette_box",
+      "mass_g": 240.0,
+      "cabled": false,
+      "stands": []
+    },
+    {
+      "name": "dryer_cart",
+      "mass_g": 109900.0,
+      "cabled": false,
+      "stands": [
+        "cards"
+      ]
+    },
+    {
+      "name": "computer",
+      "mass_g": 7300.0,
+      "cabled": true,
+      "stands": [
+        "cards"
+      ]
+    },
+    {
+      "name": "display",
+      "mass_g": 4386.16,
+      "cabled": true,
+      "stands": [
+        "cards"
+      ]
+    },
+    {
+      "name": "auxiliary_rear",
+      "mass_g": 2868.0,
+      "cabled": true,
+      "stands": [
+        "default",
+        "cards",
+        "shelf",
+        "cooling"
+      ]
+    },
+    {
+      "name": "auxiliary_front",
+      "mass_g": 2868.0,
+      "cabled": true,
+      "stands": [
+        "default",
+        "cards",
+        "shelf",
+        "cooling"
+      ]
+    }
+  ],
+  "slide_checks": [],
+  "title": "020 \u00b7 Hotplates",
+  "tasks": [
+    {
+      "task": "multi_hotplate.adjust",
+      "kind": "Fixture",
+      "success": true
+    },
+    {
+      "task": "multi_hotplate.pair",
+      "kind": "Fixture",
+      "success": true
+    },
+    {
+      "task": "multi_hotplate.pickup",
+      "kind": "Fixture",
+      "success": true
+    }
+  ],
+  "replays": [
+    {
+      "task": "multi_hotplate.adjust",
+      "model": "eos-alpha",
+      "success": true,
+      "failure": null
+    },
+    {
+      "task": "multi_hotplate.pickup",
+      "model": "eos-alpha",
+      "success": true,
+      "failure": null
+    }
+  ],
+  "grades": [
+    {
+      "task": "multi_hotplate.adjust",
+      "controller": "fixture",
+      "seed": 0,
+      "success": true,
+      "time_s": 1.0999999999999441,
+      "measurements": {
+        "success": true,
+        "failure": null,
+        "peak_contact_N": 70.98743891153279,
+        "surface_C": [
+          24.0,
+          24.0,
+          24.0,
+          25.347225583516884
+        ],
+        "phase": "Put tools away and return to rest"
+      },
+      "warnings": 0,
+      "source": "RoomEnv task.baseline_action()",
+      "max_added_body_displacement_m": 0.000186
+    },
+    {
+      "task": "multi_hotplate.pair",
+      "controller": "fixture",
+      "seed": 0,
+      "success": true,
+      "time_s": 0.9399999999999618,
+      "measurements": {
+        "success": true,
+        "failure": null,
+        "peak_contact_N": 70.98743891153279,
+        "surface_C": [
+          24.0,
+          24.0,
+          24.903767721972994,
+          25.134421557973234
+        ],
+        "phase": "Put tools away and return to rest"
+      },
+      "warnings": 0,
+      "source": "RoomEnv task.baseline_action()",
+      "max_added_body_displacement_m": 0.000186
+    },
+    {
+      "task": "multi_hotplate.pickup",
+      "controller": "fixture",
+      "seed": 0,
+      "success": true,
+      "time_s": 16.900000000013968,
+      "measurements": {
+        "success": true,
+        "failure": null,
+        "peak_contact_N": 70.98743891458827,
+        "surface_C": [
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ],
+        "phase": "Put tools away and return to rest"
+      },
+      "warnings": 0,
+      "source": "RoomEnv task.baseline_action()",
+      "max_added_body_displacement_m": 0.000186
+    }
+  ],
+  "robot_home": {
+    "scene": "multi_hotplate",
+    "profile": "yam7-sharpa",
+    "initial": {},
+    "final": {},
+    "arms": {
+      "left": {
+        "peak_force_N": 0.0,
+        "peak_penetration_m": 0.0,
+        "contact_steps": 0,
+        "bilateral_steps": 0,
+        "pairs": {},
+        "unexpected": {},
+        "steps": 1500,
+        "max_drift_rad": 1.6812254852388677e-19,
+        "initial_nearest": [
+          0.05,
+          null
+        ],
+        "final_nearest": [
+          0.05,
+          null
+        ],
+        "wrist_xyz_m": [
+          -0.25162236088742324,
+          -0.5130895751472357,
+          0.3408320821666281
+        ]
+      },
+      "right": {
+        "peak_force_N": 0.0,
+        "peak_penetration_m": 0.0,
+        "contact_steps": 0,
+        "bilateral_steps": 0,
+        "pairs": {},
+        "unexpected": {},
+        "steps": 1500,
+        "max_drift_rad": 3.004891767643208e-19,
+        "initial_nearest": [
+          0.05,
+          null
+        ],
+        "final_nearest": [
+          0.05,
+          null
+        ],
+        "wrist_xyz_m": [
+          0.22744104361691853,
+          -0.48683502906656256,
+          0.38135322115803594
+        ]
+      }
+    },
+    "time_s": 0.5999999999999992,
+    "warnings": 0,
+    "failure": null
+  },
+  "contact_checks": {
+    "scene": "multi_hotplate",
+    "profile": "yam7-sharpa",
+    "version": "3.3.7",
+    "warnings": 0,
+    "spheres": {
+      "left": {
+        "origin": [
+          -0.2264999999997817,
+          -0.8048836484777235,
+          0.4769999999996964
+        ],
+        "base": "left_joint1",
+        "axis_shifts_m": [
+          -0.062,
+          -0.0501,
+          -0.0,
+          -0.03545,
+          -0.0,
+          -0.038,
+          -0.02565
+        ],
+        "length_m": 0.8679177686256629,
+        "radius_m": 0.868,
+        "limiting_geom": "left_pad_middle",
+        "num_geoms": 77
+      },
+      "right": {
+        "origin": [
+          0.2264999999997817,
+          -0.8048836484777238,
+          0.4769999999996964
+        ],
+        "base": "right_joint1",
+        "axis_shifts_m": [
+          0.062,
+          0.0501,
+          0.0,
+          0.03545,
+          0.0,
+          0.038,
+          0.02565
+        ],
+        "length_m": 0.867917768625663,
+        "radius_m": 0.868,
+        "limiting_geom": "right_pad_middle",
+        "num_geoms": 77
+      }
+    },
+    "pad_settings": [
+      [
+        1,
+        127,
+        0,
+        3,
+        1.0,
+        0.005,
+        0.0001
+      ]
+    ],
+    "added_order": [
+      "bench_timer",
+      "wrapped_specimen",
+      "covered_pan",
+      "bake_stock",
+      "batch_cards",
+      "carrier_stock",
+      "sample_lifter",
+      "coupon_carrier",
+      "coated_coupon",
+      "supply_bin",
+      "polyester_swabs",
+      "wrapped_stock"
+    ],
+    "free": {
+      "computer": {
+        "added": false,
+        "mass_g": 7300.0,
+        "position": [
+          1.372,
+          0.053,
+          0.0
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/computer_power/start",
+            "to": "cable/computer_power/0",
+            "type": "weld"
+          },
+          {
+            "constraint": "cable/display_link/end",
+            "to": "cable/display_link/19",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.7902155731662345,
+          "right": 0.39043429987113265
+        },
+        "outside_both": true
+      },
+      "keyboard": {
+        "added": false,
+        "mass_g": 630.0,
+        "position": [
+          0.951,
+          -0.228,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.3061788578973198,
+          "right": -0.023072089437389254
+        },
+        "outside_both": false
+      },
+      "mouse": {
+        "added": false,
+        "mass_g": 112.0,
+        "position": [
+          1.263,
+          -0.218,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.39,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.7400084936526369,
+          "right": 0.34789610209450206
+        },
+        "outside_both": true
+      },
+      "display": {
+        "added": false,
+        "mass_g": 4386.162725,
+        "position": [
+          0.961,
+          0.06,
+          0.0
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/display_link/start",
+            "to": "cable/display_link/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 5,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 50
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.3950251668699899,
+          "right": 0.11101163938815439
+        },
+        "outside_both": true
+      },
+      "auxiliary_rear": {
+        "added": false,
+        "mass_g": 2868.0,
+        "position": [
+          0.251,
+          0.193,
+          0.21
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/hotplate_power_5/start",
+            "to": "cable/hotplate_power_5/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 11,
+        "root_geoms": 8,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 110
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.08086679872732505,
+          "right": -0.008014777752635482
+        },
+        "outside_both": false
+      },
+      "auxiliary_front": {
+        "added": false,
+        "mass_g": 2868.0,
+        "position": [
+          0.263,
+          -0.133,
+          0.056
+        ],
+        "attachments": [
+          {
+            "constraint": "cable/hotplate_power_6/start",
+            "to": "cable/hotplate_power_6/0",
+            "type": "weld"
+          }
+        ],
+        "num_geoms": 11,
+        "root_geoms": 8,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 110
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.09057420890155565,
+          "right": -0.19893655329503745
+        },
+        "outside_both": false
+      },
+      "laminator": {
+        "added": false,
+        "mass_g": 4200.0,
+        "position": [
+          -0.246,
+          -0.176,
+          -0.67141
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.30207797617246335,
+          "right": 0.32014449113955823
+        },
+        "outside_both": true
+      },
+      "optical_tissue": {
+        "added": false,
+        "mass_g": 193.0,
+        "position": [
+          0.336,
+          -0.144,
+          -0.67141
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.4426953996806765,
+          "right": 0.3442189415850875
+        },
+        "outside_both": true
+      },
+      "dispensing_pan": {
+        "added": false,
+        "mass_g": 36.0,
+        "position": [
+          -0.654,
+          -0.095,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 15,
+        "root_geoms": 15,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 150
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.05368999610076719,
+          "right": 0.20166666885058404
+        },
+        "outside_both": false
+      },
+      "masking_tape": {
+        "added": false,
+        "mass_g": 28.0,
+        "position": [
+          0.564,
+          0.137,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.4063311208855368,
+          "right": 0.19933771865228123
+        },
+        "outside_both": true
+      },
+      "scribe": {
+        "added": false,
+        "mass_g": 14.0,
+        "position": [
+          -0.611,
+          -0.32,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 4,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 40
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": -0.1143724436335335,
+          "right": 0.16226488680782436
+        },
+        "outside_both": false
+      },
+      "sample_vial": {
+        "added": false,
+        "mass_g": 52.0,
+        "position": [
+          -0.613,
+          0.26,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.3208016127156662,
+          "right": 0.5297404173861643
+        },
+        "outside_both": true
+      },
+      "die_box": {
+        "added": false,
+        "mass_g": 14.0,
+        "position": [
+          -0.71,
+          0.182,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.29457248465904085,
+          "right": 0.5379899735207775
+        },
+        "outside_both": true
+      },
+      "ptfe_forceps": {
+        "added": false,
+        "mass_g": 23.0,
+        "position": [
+          0.539,
+          -0.199,
+          0.0
+        ],
+        "attachments": [],
+        "num_geoms": 7,
+        "root_geoms": 4,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.58,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 70
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.15749072628765381,
+          "right": -0.10458806025455125
+        },
+        "outside_both": false
+      },
+      "oven_shelf_1": {
+        "added": false,
+        "mass_g": 1720.0,
+        "position": [
+          -1.403,
+          -0.035,
+          0.236
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.21588519018647523,
+          "right": 0.6110926629202768
+        },
+        "outside_both": true
+      },
+      "oven_shelf_2": {
+        "added": false,
+        "mass_g": 1720.0,
+        "position": [
+          -1.403,
+          -0.035,
+          0.481
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.18954484798788374,
+          "right": 0.5919003751985065
+        },
+        "outside_both": true
+      },
+      "oven_cassette_box": {
+        "added": false,
+        "mass_g": 240.0,
+        "position": [
+          -1.221,
+          -0.108,
+          -0.67147
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 0.5596518756343779,
+          "right": 0.8692444141767114
+        },
+        "outside_both": true
+      },
+      "dryer_cart": {
+        "added": false,
+        "mass_g": 109900.0,
+        "position": [
+          1.879,
+          0.018,
+          -0.864
+        ],
+        "attachments": [],
+        "num_geoms": 29,
+        "root_geoms": 23,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.31,
+            0.0005,
+            1e-05
+          ],
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 290
+        },
+        "failures": [],
+        "contacts": [],
+        "reach_gap_m": {
+          "left": 1.0336471968768572,
+          "right": 0.6117767793592602
+        },
+        "outside_both": true
+      },
+      "bench_timer": {
+        "added": true,
+        "mass_g": 44.0,
+        "position": [
+          -0.571,
+          -0.393,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.63,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 20
+          }
+        ],
+        "reach_gap_m": {
+          "left": -0.19140060011252946,
+          "right": 0.10777095218731425
+        },
+        "outside_both": false
+      },
+      "wrapped_specimen": {
+        "added": true,
+        "mass_g": 56.0,
+        "position": [
+          -0.732,
+          -0.352,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.59,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": -0.11460426627675069,
+          "right": 0.22329882781564125
+        },
+        "outside_both": false
+      },
+      "covered_pan": {
+        "added": true,
+        "mass_g": 56.0,
+        "position": [
+          -0.601,
+          0.136,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.59,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.16806930326179315,
+          "right": 0.38170940668657327
+        },
+        "outside_both": true
+      },
+      "bake_stock": {
+        "added": true,
+        "mass_g": 76.0,
+        "position": [
+          -0.772,
+          0.116,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.49,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 20
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.2531825596658953,
+          "right": 0.5207099194694164
+        },
+        "outside_both": true
+      },
+      "batch_cards": {
+        "added": true,
+        "mass_g": 51.0,
+        "position": [
+          0.557,
+          -0.027,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.57,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.26891686481039,
+          "right": 0.035965955510615655
+        },
+        "outside_both": true
+      },
+      "carrier_stock": {
+        "added": true,
+        "mass_g": 76.0,
+        "position": [
+          0.553,
+          0.233,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 2,
+        "root_geoms": 2,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.49,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 20
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 20
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.4749221540205316,
+          "right": 0.27140497445243217
+        },
+        "outside_both": true
+      },
+      "sample_lifter": {
+        "added": true,
+        "mass_g": 12.8,
+        "position": [
+          -0.657,
+          -0.244,
+          6e-05
+        ],
+        "attachments": [],
+        "num_geoms": 3,
+        "root_geoms": 3,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 30
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 30
+          }
+        ],
+        "reach_gap_m": {
+          "left": -0.06508157354100497,
+          "right": 0.21144618016845407
+        },
+        "outside_both": false
+      },
+      "coupon_carrier": {
+        "added": true,
+        "mass_g": 27.0,
+        "position": [
+          -0.648,
+          -0.097,
+          0.00172
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.43,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.04287368810519043,
+          "right": 0.3122149052711506
+        },
+        "outside_both": true
+      },
+      "coated_coupon": {
+        "added": true,
+        "mass_g": 1.2,
+        "position": [
+          -0.6485977569,
+          -0.0957183266,
+          0.00398
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.47,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.07014912470674195,
+          "right": 0.3386325032187171
+        },
+        "outside_both": true
+      },
+      "supply_bin": {
+        "added": true,
+        "mass_g": 260.0,
+        "position": [
+          0.131,
+          -0.144,
+          -0.67144
+        ],
+        "attachments": [],
+        "num_geoms": 5,
+        "root_geoms": 5,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.67,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 50
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 50
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.3573597719178271,
+          "right": 0.3317714074491346
+        },
+        "outside_both": true
+      },
+      "polyester_swabs": {
+        "added": true,
+        "mass_g": 85.0,
+        "position": [
+          0.1278864881,
+          -0.1222214315,
+          -0.66638
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.65,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.35916995821667597,
+          "right": 0.3214013285472318
+        },
+        "outside_both": true
+      },
+      "wrapped_stock": {
+        "added": true,
+        "mass_g": 56.0,
+        "position": [
+          0.387,
+          -0.341,
+          -0.67144
+        ],
+        "attachments": [],
+        "num_geoms": 1,
+        "root_geoms": 1,
+        "settings": [
+          [
+            67108864,
+            1073741823,
+            0,
+            3,
+            0.59,
+            0.0005,
+            1e-05
+          ]
+        ],
+        "filters": {
+          "allowed": 10
+        },
+        "failures": [],
+        "contacts": [
+          {
+            "dim": 3,
+            "friction": [
+              1.0,
+              1.0,
+              0.005,
+              0.0001,
+              0.0001
+            ],
+            "tests": 10
+          }
+        ],
+        "reach_gap_m": {
+          "left": 0.43535709247805576,
+          "right": 0.31702730369942766
+        },
+        "outside_both": true
+      }
+    },
+    "joints": {
+      "auxiliary_rear_dial": {
+        "type": "hinge",
+        "root": "room/auxiliary_rear",
+        "added": false
+      },
+      "auxiliary_front_dial": {
+        "type": "hinge",
+        "root": "room/auxiliary_front",
+        "added": false
+      },
+      "ptfe_jaw": {
+        "type": "hinge",
+        "root": "room/ptfe_forceps",
+        "added": false
+      },
+      "airlock": {
+        "type": "hinge",
+        "root": "room/airlock",
+        "added": false
+      },
+      "oven_door": {
+        "type": "hinge",
+        "root": "room/oven_enclosure",
+        "added": false
+      },
+      "oven_pull": {
+        "type": "hinge",
+        "root": "room/oven_enclosure",
+        "added": false
+      },
+      "dryer_cart_door1": {
+        "type": "hinge",
+        "root": "room/dryer_cart",
+        "added": false
+      },
+      "dryer_cart_door2": {
+        "type": "hinge",
+        "root": "room/dryer_cart",
+        "added": false
+      }
+    },
+    "terminals": {
+      "computer_power_start_plug": [
+        "computer_power",
+        "start"
+      ],
+      "computer_power_end_plug": [
+        "computer_power",
+        "end"
+      ],
+      "display_link_start_plug": [
+        "display_link",
+        "start"
+      ],
+      "display_link_end_plug": [
+        "display_link",
+        "end"
+      ],
+      "hotplate_power_1_start_plug": [
+        "hotplate_power_1",
+        "start"
+      ],
+      "hotplate_power_1_end_plug": [
+        "hotplate_power_1",
+        "end"
+      ],
+      "hotplate_power_2_start_plug": [
+        "hotplate_power_2",
+        "start"
+      ],
+      "hotplate_power_2_end_plug": [
+        "hotplate_power_2",
+        "end"
+      ],
+      "hotplate_power_3_start_plug": [
+        "hotplate_power_3",
+        "start"
+      ],
+      "hotplate_power_3_end_plug": [
+        "hotplate_power_3",
+        "end"
+      ],
+      "hotplate_power_4_start_plug": [
+        "hotplate_power_4",
+        "start"
+      ],
+      "hotplate_power_4_end_plug": [
+        "hotplate_power_4",
+        "end"
+      ],
+      "hotplate_power_5_start_plug": [
+        "hotplate_power_5",
+        "start"
+      ],
+      "hotplate_power_5_end_plug": [
+        "hotplate_power_5",
+        "end"
+      ],
+      "hotplate_power_6_start_plug": [
+        "hotplate_power_6",
+        "start"
+      ],
+      "hotplate_power_6_end_plug": [
+        "hotplate_power_6",
+        "end"
+      ]
+    },
+    "cables": {
+      "computer_power": {
+        "start": true,
+        "end": true
+      },
+      "display_link": {
+        "start": true,
+        "end": true
+      },
+      "hotplate_power_1": {
+        "start": true,
+        "end": true
+      },
+      "hotplate_power_2": {
+        "start": true,
+        "end": true
+      },
+      "hotplate_power_3": {
+        "start": true,
+        "end": true
+      },
+      "hotplate_power_4": {
+        "start": true,
+        "end": true
+      },
+      "hotplate_power_5": {
+        "start": true,
+        "end": true
+      },
+      "hotplate_power_6": {
+        "start": true,
+        "end": true
+      },
+      "oven_exhaust": {
+        "start": true,
+        "end": true
+      }
+    },
+    "native_joints": {
+      "dial1": {
+        "body": "dial1",
+        "type": "hinge",
+        "attachments": []
+      },
+      "dial2": {
+        "body": "dial2",
+        "type": "hinge",
+        "attachments": []
+      },
+      "dial3": {
+        "body": "dial3",
+        "type": "hinge",
+        "attachments": []
+      },
+      "dial4": {
+        "body": "dial4",
+        "type": "hinge",
+        "attachments": []
+      },
+      "chip_pose": {
+        "body": "chip",
+        "type": "free",
+        "attachments": []
+      },
+      "tool_pose": {
+        "body": "tool",
+        "type": "free",
+        "attachments": []
+      },
+      "bend_L": {
+        "body": "leaf_L",
+        "type": "hinge",
+        "attachments": []
+      },
+      "bend_R": {
+        "body": "leaf_R",
+        "type": "hinge",
+        "attachments": []
+      }
+    }
+  },
+  "contact_method": [
+    "The reset uses the default stand and object placements. Each scene has two seven-axis YAM arms with Sharpa hands. The added items follow the bodies list in the scene's physics.json.",
+    "The mask check pairs each of ten fingertip pads with each room free root's collision geometry, including any articulated parts. It checks explicit pairs, weld groups, root separation, body exclusions and contype/conaffinity in both directions.",
+    "For the added objects only, a copy of the MuJoCo integration state aligns each collider with each pad independently by translating the free joint. mj_fwdPosition at overlap must produce an active contact constraint (efc_address >= 0 and dist <= 0) for that pair. The probe records contact dimension and friction. It restores the translation after every probe. This establishes contact filtering and contact parameters. Grasp stability and trajectories require separate trials.",
+    "For each of the 77 arm and hand colliders, the reach bound sums distances between consecutive points along its joint chain and adds the last pivot-to-collider distance and the MuJoCo bounding radius. Every joint is a hinge. A point anywhere on its axis is fixed relative to the adjacent links. Fixed axis offsets bring neighboring pivots close together. The first pivot is the fixed shoulder centre. Details include the signed offsets and the resulting centre for each arm. The largest sum across all colliders is 0.867918 m, rounded up to 0.868 m. The centre and maximum length were also checked at five other joint poses per arm per room.",
+    "Each reach gap is the shortest distance from the sphere centre to any oriented bounding box of the item's colliders at reset, minus the sphere radius. Strictly positive gaps on both sides exclude direct contact in that position, even before considering joint limits or obstacles. Reachability for the remaining objects is unresolved. Indirect movement, moving the stand or changing an object's position can change this result.",
+    "Free counts include named room/ roots once per scene and exclude native instrument parts and wire roots. The cable count refers to whole chains. Casings are attached terminal bodies on those chains. Cabled roots have an active weld or connect constraint at a wire endpoint at reset, on the root or a descendant. Counting these attachments does not imply the other end is anchored. Room hinges and slides include controls mounted on free objects. Native free joints belong to the underlying instrument environment and may have their own constraints.",
+    "All stand distance checks use the 868 mm physics-only shoulder radius. Gaps for other movable equipment use the same collider poses and the shoulder translations at each stand. The sign reflects the closer arm. A positive gap means the item is outside both arms."
+  ],
+  "contact_fields": [
+    "contype",
+    "conaffinity",
+    "priority",
+    "condim",
+    "sliding",
+    "torsional",
+    "rolling"
+  ],
+  "alternate_stands": [
+    {
+      "name": "cards",
+      "xyz": [
+        0.865,
+        -0.29,
+        -0.07
+      ],
+      "outside_both": [
+        "bench_timer",
+        "wrapped_specimen",
+        "covered_pan",
+        "bake_stock",
+        "sample_lifter",
+        "coupon_carrier",
+        "coated_coupon",
+        "supply_bin",
+        "polyester_swabs",
+        "wrapped_stock"
+      ],
+      "newly_in_bound": [
+        "batch_cards",
+        "carrier_stock"
+      ],
+      "gaps_m": {
+        "bench_timer": 0.35790970474732486,
+        "wrapped_specimen": 0.49862024858362763,
+        "covered_pan": 0.5031627815134717,
+        "bake_stock": 0.6845109895997362,
+        "batch_cards": -0.2923603456517918,
+        "carrier_stock": -0.056366649526524926,
+        "sample_lifter": 0.42373593252161135,
+        "coupon_carrier": 0.5008900574358109,
+        "coated_coupon": 0.5231450938592169,
+        "supply_bin": 0.18244423028925716,
+        "polyester_swabs": 0.18606926251136302,
+        "wrapped_stock": 0.12538486134991023
+      },
+      "checks": {
+        "reset": {
+          "min_distance_m": 0.01800000000133329,
+          "limited_to_m": 0.05,
+          "pair": [
+            "anchor_plate",
+            "room/bake_table/14"
+          ]
+        },
+        "settled": {
+          "min_distance_m": 0.01800000000133329,
+          "limited_to_m": 0.05,
+          "pair": [
+            "anchor_plate",
+            "room/bake_table/14"
+          ]
+        },
+        "settling_s": 0.6,
+        "warnings": 0,
+        "arm_contacts": 0,
+        "geometry_count": 206,
+        "supports": [
+          "duo_base",
+          "duo_column",
+          "duo_head"
+        ]
+      }
+    },
+    {
+      "name": "shelf",
+      "xyz": [
+        0.04,
+        -0.39,
+        -0.65
+      ],
+      "outside_both": [
+        "bake_stock",
+        "carrier_stock"
+      ],
+      "newly_in_bound": [
+        "covered_pan",
+        "batch_cards",
+        "coupon_carrier",
+        "coated_coupon",
+        "supply_bin",
+        "polyester_swabs",
+        "wrapped_stock"
+      ],
+      "gaps_m": {
+        "bench_timer": -0.3713504069608987,
+        "wrapped_specimen": -0.24818716249638229,
+        "covered_pan": -0.016018437345454495,
+        "bake_stock": 0.1038646740572331,
+        "batch_cards": -0.19603064784263757,
+        "carrier_stock": 0.0719903848358836,
+        "sample_lifter": -0.25478152668895127,
+        "coupon_carrier": -0.14032651163634924,
+        "coated_coupon": -0.10993456386791689,
+        "supply_bin": -0.3361926736116634,
+        "polyester_swabs": -0.27048652273407026,
+        "wrapped_stock": -0.40359520625318684
+      },
+      "checks": {
+        "reset": {
+          "min_distance_m": 0.05,
+          "limited_to_m": 0.05,
+          "pair": null
+        },
+        "settled": {
+          "min_distance_m": 0.05,
+          "limited_to_m": 0.05,
+          "pair": null
+        },
+        "settling_s": 0.6,
+        "warnings": 0,
+        "arm_contacts": 0,
+        "geometry_count": 206,
+        "supports": [
+          "duo_base",
+          "duo_column",
+          "duo_head"
+        ]
+      }
+    },
+    {
+      "name": "cooling",
+      "xyz": [
+        -0.46,
+        -0.34,
+        0.09
+      ],
+      "outside_both": [
+        "batch_cards",
+        "carrier_stock",
+        "supply_bin",
+        "polyester_swabs",
+        "wrapped_stock"
+      ],
+      "newly_in_bound": [
+        "covered_pan",
+        "bake_stock",
+        "coupon_carrier",
+        "coated_coupon"
+      ],
+      "gaps_m": {
+        "bench_timer": -0.34871684184206053,
+        "wrapped_specimen": -0.3743198720974553,
+        "covered_pan": -0.0418265689003845,
+        "bake_stock": -0.040299648309618075,
+        "batch_cards": 0.16872614919235274,
+        "carrier_stock": 0.3408356565278251,
+        "sample_lifter": -0.26189041550891357,
+        "coupon_carrier": -0.18555618941437702,
+        "coated_coupon": -0.17137444250917921,
+        "supply_bin": 0.2988128450727173,
+        "polyester_swabs": 0.27867053055641733,
+        "wrapped_stock": 0.4026670089394061
+      },
+      "checks": {
+        "reset": {
+          "min_distance_m": 0.05,
+          "limited_to_m": 0.05,
+          "pair": null
+        },
+        "settled": {
+          "min_distance_m": 0.05,
+          "limited_to_m": 0.05,
+          "pair": null
+        },
+        "settling_s": 0.6,
+        "warnings": 0,
+        "arm_contacts": 0,
+        "geometry_count": 206,
+        "supports": [
+          "duo_base",
+          "duo_column",
+          "duo_head"
+        ]
+      }
+    }
+  ],
+  "equipment_reach_gaps_mm": {
+    "keyboard": {
+      "default": -23.0721,
+      "cards": -463.9035,
+      "shelf": -229.388,
+      "cooling": 248.2419
+    },
+    "mouse": {
+      "default": 347.8961,
+      "cards": -431.4718,
+      "shelf": 196.3411,
+      "cooling": 695.3626
+    },
+    "laminator": {
+      "default": 302.078,
+      "cards": 264.8265,
+      "shelf": -389.6846,
+      "cooling": 240.317
+    },
+    "optical_tissue": {
+      "default": 344.2189,
+      "cards": 134.1149,
+      "shelf": -311.0835,
+      "cooling": 379.3776
+    },
+    "dispensing_pan": {
+      "default": -53.69,
+      "cards": 393.6522,
+      "shelf": -254.0191,
+      "cooling": -256.4758
+    },
+    "masking_tape": {
+      "default": 199.3377,
+      "cards": -129.8538,
+      "shelf": -16.6842,
+      "cooling": 284.2978
+    },
+    "scribe": {
+      "default": -114.3724,
+      "cards": 383.228,
+      "shelf": -303.8675,
+      "cooling": -324.3567
+    },
+    "sample_vial": {
+      "default": 320.8016,
+      "cards": 630.3922,
+      "shelf": 155.3294,
+      "cooling": 90.6457
+    },
+    "die_box": {
+      "default": 294.5725,
+      "cards": 673.4351,
+      "shelf": 121.8697,
+      "cooling": 33.0153
+    },
+    "ptfe_forceps": {
+      "default": -104.5881,
+      "cards": -427.869,
+      "shelf": -344.9401,
+      "cooling": 83.3616
+    },
+    "oven_shelf_1": {
+      "default": 215.8852,
+      "cards": 920.3521,
+      "shelf": 263.8754,
+      "cooling": -247.6199
+    },
+    "oven_shelf_2": {
+      "default": 189.5448,
+      "cards": 924.2737,
+      "shelf": 388.2173,
+      "cooling": -297.0346
+    },
+    "oven_cassette_box": {
+      "default": 559.6519,
+      "cards": 1073.6829,
+      "shelf": 161.1466,
+      "cooling": 270.8129
+    },
+    "dryer_cart": {
+      "default": 611.7768,
+      "cards": -262.3467,
+      "shelf": 504.639,
+      "cooling": 987.1291
+    },
+    "computer": {
+      "default": 390.4343,
+      "cards": -398.4791,
+      "shelf": 307.5967,
+      "cooling": 728.6024
+    },
+    "display": {
+      "default": 111.0116,
+      "cards": -275.2991,
+      "shelf": 21.0858,
+      "cooling": 278.1264
+    },
+    "auxiliary_rear": {
+      "default": -8.0148,
+      "cards": -211.5798,
+      "shelf": -31.8318,
+      "cooling": -81.1148
+    },
+    "auxiliary_front": {
+      "default": -198.9366,
+      "cards": -392.0118,
+      "shelf": -336.268,
+      "cooling": -213.6525
+    }
+  },
+  "scattered_layouts": {
+    "added_free": 12,
+    "moved_added": [
+      8,
+      8,
+      8
+    ],
+    "moved_all": [
+      14,
+      14,
+      14
+    ],
+    "distinct_placements": 3
+  },
+  "command_replays": [
+    {
+      "task": "multi_hotplate.adjust",
+      "model": "eos-alpha",
+      "seed": 0,
+      "source_attempt": 1,
+      "source_ticks": 8689,
+      "source_moves": 37,
+      "moves": 37,
+      "seconds": 173.78,
+      "success": true,
+      "failure": null,
+      "grade": {
+        "success": true,
+        "failure": null,
+        "peak_contact_N": 70.98779173324888,
+        "surface_C": [
+          24.0,
+          24.0,
+          24.0,
+          120.01365659784598
+        ],
+        "phase": "At rest",
+        "hands_home": true,
+        "time_s": 173.78000000127477,
+        "peak_mean_N": {
+          "left": 0.0,
+          "right": 2.6800674549548713
+        },
+        "milestones": [
+          "instrument_ready",
+          "work_complete",
+          "hands_returned"
+        ]
+      },
+      "warnings": 0
+    },
+    {
+      "task": "multi_hotplate.pickup",
+      "model": "eos-alpha",
+      "seed": 0,
+      "source_attempt": 1,
+      "source_ticks": 3180,
+      "source_moves": 19,
+      "moves": 19,
+      "seconds": 63.6,
+      "success": true,
+      "failure": null,
+      "grade": {
+        "success": true,
+        "failure": null,
+        "peak_contact_N": 70.98779173324888,
+        "surface_C": [
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ],
+        "phase": "At rest",
+        "hands_home": true,
+        "time_s": 63.59999999990513,
+        "peak_mean_N": {
+          "left": 0.0,
+          "right": 3.1514657145670792
+        },
+        "milestones": [
+          "chip_lifted",
+          "instrument_ready",
+          "work_complete",
+          "hands_returned"
+        ]
+      },
+      "warnings": 0
+    }
+  ]
+}

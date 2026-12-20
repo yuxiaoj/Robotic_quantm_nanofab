@@ -144,7 +144,8 @@ function stationCard(station, tasks, expanded) {
   const info = make('div', '', 'description');
   const actions = make('div', '', 'links');
   if (station.room) {
-    actions.append(link('View room', viewer(station)), link('Scene files', viewer(station,'files')));
+    actions.append(link('Revised room', './benches.html#' + station.id),
+                   link('Earlier room', viewer(station)), link('Earlier files', viewer(station,'files')));
   } else {
     modelLinks(actions, station.id);
   }
