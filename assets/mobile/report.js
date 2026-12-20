@@ -111,7 +111,8 @@ function measures(g) {
     if (g.tweezer_grip) rows.push(['Screw gripped with',jaws[g.tweezer_grip]]);
     rows.push(['Thread', g.thread], ['Hex size',g.tool_flats_mm+' mm'],
               ['Turns at end',g.turns+' / '+g.turns_to_seat],
-              ['Peak torque',g.peak_torque_Nm+' N·m'], ['Load at end',g.clamp_N+' N']);
+              ['Peak / target torque',g.peak_torque_Nm+' / '+g.required_torque_Nm+' N·m'],
+              ['Load at end',g.clamp_N+' N']);
     if (g.post_bearing_N) rows.push(['Fork load',g.post_bearing_N+' N']);
   }
   if (g.ccd_retries != null) rows.push(['Collision checks repeated',g.ccd_retries]);
@@ -127,7 +128,7 @@ function measures(g) {
     }
     if (w.developer_fraction) rows.push(['Developer in bath',(100*w.developer_fraction).toFixed(2)+'%']);
     if (w.di_ml) rows.push(['DI dispensed',w.di_ml+' mL']);
-    rows.push(['Longest immersion',w.immersion_s+' s'],['Nitrogen',w.nitrogen_s+' s'],
+    rows.push(['Longest supported immersion',w.immersion_s+' s'],['Nitrogen',w.nitrogen_s+' s'],
               ['Waste',w.waste_ml+' mL'],['Spill',w.spill_ml+' mL']);
   }
   return rows;
@@ -196,6 +197,22 @@ export function side(key, entry, trial, attempt) {
     panel.append(el('p','EOS-alpha used the narrower Ideal-tek 709.CF for the chip. It lifted and released the wafer with the PELCO 6WF paddle alone.','small'));
   } else if (key==='screw.post-1-checked' && g.success) {
     panel.append(el('p','EOS-alpha started the ¼-20 screw by hand and drove back to the rack for the 3/16-inch driver. Its left hand steadied the tool during regrips. After withdrawal, the clamp held 170.25 N and the fork pressed down on the pedestal with 66.63 N. Replay reproduced all 39 observations with zero collision retries.','small'));
+  } else if (key==='screw.post-0-checked' && g.success) {
+    panel.append(el('p','EOS-alpha carried the ¼-20 screw in its left hand and the matching 3/16-inch driver in its right hand on one trip. After withdrawal, the clamp held 111.49 N and the fork pressed down on the pedestal with 43.89 N. Replay reproduced all 192 observations with three collision retries.','small'));
+  } else if (key==='screw.large-0-checked' && attempt.n===2) {
+    panel.append(el('p','Replay shows both tapered steel jaws holding the M3 screw behind the tips throughout the drive. The tip-only contact check missed this delivery. The screw seated in 10.017 turns, but peak estimated torque reached only 0.0454 N·m of the required 0.0550 N·m.','small'));
+  } else if (key==='screw.large-0-checked' && attempt.n===4) {
+    panel.append(el('p','Replay confirmed delivery with both tapered jaws. The driver cleared the screw before the grader registered tightening with the bit engaged. EOS-alpha reinserted the bit, earned tightening credit and released the handle. At the deadline the screw held 225.52 N, with the bit still 1.54 mm deep in the socket.','small'));
+  } else if (key==='screw.small-1-checked' && attempt.n===1) {
+    panel.append(el('p','The M2 screw seated. Peak estimated torque reached 0.0116 N·m of the 0.0150 N·m target. The bit was still in the socket when time expired.','small'));
+  } else if (key==='fab.bake_etch-0-checked' && g.success) {
+    panel.append(el('p','EOS-alpha carried the wafer between the transfer station, hotplate and XETCH. After the 30 s etch it lifted the wafer with the paddle and released it on its original carrier. No collision retries were needed in this attempt.','small'));
+  } else if (key==='fab.coat_bake-0-checked' && [3,9].includes(attempt.n)) {
+    const why=attempt.n===3?'The dispenser fell onto the coater bowl.':'The vacuum button was pressed twice and the chip lost suction.';
+    panel.append(el('p',why+' The chip received '+g.resist_ul+' µL of resist. The spin and bake remained incomplete.','small'));
+  } else if (key==='fab.develop-0-checked' && attempt.n===2) {
+    panel.append(el('p','The chip spent 62.86 s under undiluted developer in a 250 mL beaker. When the Style 11 handle slipped, the basket dropped 14 mm. It lost contact with the chip for 68 ms. The timer allows a 30 ms gap and recorded 45.92 s as the longest supported interval.','small'));
+    panel.append(el('p','The chip then spent 12.02 s under DI water in a 100 mL beaker. The attempt ended when EOS-alpha applied nitrogen with the chip still in the loose basket. Style 2 was required for drying.','small'));
   }
   if (trial.recovery) panel.append(el('p',recoveryDetails(trial),'small'));
 }
@@ -215,6 +232,9 @@ function physicalSelections(catalog,results) {
   node.append(el('h3','Screw and driver selection'),
     el('p','EOS-alpha identified both parts in '+count+' of '+vision.length+
     ' image-only tests. Each fresh session received seven unlabelled views with field widths and submitted one choice per part. The physical tests start from a single robot pose and grade installation.'));
+  if (vision.every(v=>results[v.task+'-'+v.seed]?.complete)) {
+    node.append(el('p','In all six robot trials, the first lifts matched the target and EOS-alpha inserted the correct driver. Both optical posts passed. On the sample holders, M2 layout B seated below the torque threshold. M3 layout A tightened but ended with the bit in the socket. The other two screws stopped short of seating.'));
+  }
   const rows = vision.map(row => {
     const id = row.task+'-'+row.seed;
     const result = results[id];
@@ -344,6 +364,7 @@ export function hardware({wet,tools,screws,friction,access}) {
   }
   const gas = sheet(node,'Nitrogen jet & dipper retention');
   gas.append(el('p',wet.checks.nitrogen.method));
+  gas.append(el('p','A timed bath requires continuous immersion and support by a suitable dipper. The timer tolerates up to 30 ms of lost contact while the sample still fits. Rinse credit requires completing the timed bath. A jet hitting a wet chip outside the slots or a wet wafer outside the wafer dipper ends the attempt.'));
   sheetTable(gas,['Sample','Dipper','Peak motion','Peak rise','Peak force','Retained'],
     wet.checks.nitrogen.rows.map(x=>[x.sample,x.dipper,x.max_motion_mm+' mm',x.max_rise_mm+' mm',
                                    x.peak_force_N+' N',x.retained?'Yes':'No']));
