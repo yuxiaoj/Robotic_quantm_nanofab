@@ -56,6 +56,16 @@ p {margin:10px 0; max-width:83ch}
 .toolbar button:hover {background:var(--tint)}
 .toolbar button[aria-pressed=true], #play {background:var(--accent); color:white}
 #expand {font-size:20px; line-height:1; padding:6px 9px}
+#expand::before {
+  content:""; display:block; width:13px; height:13px; border:2px solid currentColor;
+  mask:linear-gradient(90deg,black 32%,transparent 32% 68%,black 68%),
+       linear-gradient(black 32%,transparent 32% 68%,black 68%);
+  mask-composite:intersect;
+}
+#pickup-film::before {
+  display:inline-block; content:""; margin-right:6px; border:5px solid transparent;
+  border-left:8px solid currentColor; border-right:0;
+}
 #stage {aspect-ratio:1.5; min-height:0; position:relative; background:#1a282a; isolation:isolate}
 @media(min-width:921px) {
   #stage {width:100%; max-height:max(430px,calc(100dvh - 353px))}
@@ -119,6 +129,8 @@ th {background:#edf2ef; font-weight:630; color:var(--muted); white-space:nowrap}
 tr:last-child td {border:0}
 #scoresTable td:first-child {min-width:182px}
 #scoresTable td:last-child {min-width:205px}
+#solver {display:flex; gap:8px 14px; align-items:center; flex-wrap:wrap; margin-top:17px; font-weight:600}
+#solver select {font-size:14px; font-weight:460}
 #selection h3 {margin-top:28px}
 .photos {display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:10px 0 22px}
 .photos img {display:block; width:100%; border-radius:6px; margin-bottom:6px}

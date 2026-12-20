@@ -1,4 +1,4 @@
-import {names, title, side, el, scores, hardware} from './report.js';
+import {names, title, side, el, scores, hardware, revised} from './report.js';
 import {loadMotion} from './motion.js';
 
 const $ = id => document.getElementById(id);
@@ -12,7 +12,7 @@ const tabs = {
 const imagePath = (entry,id,thumb=false) => './mobile/img/'+entry+'/'+id+(thumb?'.webp':'.jpg');
 const pressed = (button,active) => button.setAttribute('aria-pressed',String(active));
 
-let catalog,results,key,task,group,trial,attempt;
+let catalog,results,key,recording,task,group,trial,attempt;
 let mode,three,views,step,limit,cursor,previousTime=0,playing=false;
 let version=0, inspector, document3d, roomLoaded, tracks, items;
 let shared, initializing, busy=false;
@@ -41,24 +41,33 @@ function status(message='') {
 function syncURL() {
   const url = new URL(location.href);
   url.searchParams.set('trial',key);
+  if (revised(task) && key===recording) url.searchParams.set('run','original');
+  else url.searchParams.delete('run');
   if (mode==='views') url.searchParams.delete('view');
   else url.searchParams.set('view',mode);
   history.replaceState(null,'',url);
 }
 
-function open(id,which='views') {
+function open(id,which='views',series='checked') {
   key=id;
   task=catalog.cases[id];
-  trial=results[id];
-  attempt=trial?.attempts[trial.top-1];
   group=task.room.split('-')[0];
+  $('solver').hidden=!revised(task);
+  $('series').value=series;
+  recording=key;
+  if (revised(task) && series==='checked') {
+    recording+='-checked';
+    task={...task, stills:task.checked?.stills, film:task.checked?.film};
+  }
+  trial=results[recording];
+  attempt=trial?.attempts[trial.top-1];
   tracks=items=null;
   for (const button of $('rooms').children) pressed(button,button.dataset.room===group);
   const possible = Object.values(catalog.cases).filter(t=>t.room===task.room);
   options($('task'),possible.map(t=>[t.task,names[t.task]]),task.task);
   $('shuffle').hidden=!catalog.cases[task.task+'-1'];
   $('seed').value=task.seed;
-  side(key,task,trial,attempt);
+  side(recording,task,trial,attempt);
   const available=Boolean(task.stills?.length);
   document.querySelector('[data-mode="highlights"]').hidden=!available;
   setMode(which==='highlights' && !available?'views':which);
@@ -82,7 +91,7 @@ function tabsNav() {
 
 function folder() {
   if (mode==='items') return key;
-  if (mode==='highlights') return key+'-robot';
+  if (mode==='highlights') return recording+'-robot';
   return task.room;
 }
 
@@ -98,7 +107,7 @@ function setMode(name, still=null) {
     views=task.steps.map(({view},i)=>[String(i).padStart(4,'0'),view]);
   } else if (mode==='highlights') {
     views=task.stills.map((row,i)=>[String(i).padStart(4,'0'),row.view]);
-    if (task.film) views.unshift([task.film.poster,{title:'▶ Watch the robot highlights'}]);
+    if (task.film) views.unshift([task.film.poster,{title:'Video highlights'}]);
   } else {
     const main = {wafer:'robot',chip:'robot',screw:task.task.split('.')[1],tweezer:'rack'}[group];
     const order = [main, 'plan', 'room','overview','robot', ...Object.keys(shots)];
@@ -201,7 +210,7 @@ async function show(enabled, position=null, view=null) {
       if (version!==id) return;
       inspector.pose(document3d.start);
       if ((robot || mode==='highlights') && !tracks) {
-        const motion=await loadMotion(DATA+key+'.motion.gz');
+        const motion=await loadMotion(DATA+recording+'.motion.gz');
         if (version!==id) return;
         tracks=motion;
       }
@@ -211,16 +220,16 @@ async function show(enabled, position=null, view=null) {
         items=series;
       }
     }
-    if (robot && !three && $('cameras').dataset.key!==key) {
+    if (robot && !three && $('cameras').dataset.key!==recording) {
       // A Blob supports frame seeking even if a static server ignores Range requests.
       status('Loading camera observations…');
-      const response=await fetch(DATA+key+'.mp4');
+      const response=await fetch(DATA+recording+'.mp4');
       if (!response.ok) throw new Error('Camera observations unavailable');
       const clip=await response.blob();
       if (version!==id) return;
       if (cameraURL) URL.revokeObjectURL(cameraURL);
       cameraURL=URL.createObjectURL(clip);
-      $('cameras').dataset.key=key;
+      $('cameras').dataset.key=recording;
       $('cameras').src=cameraURL;
     }
     busy=false;
@@ -282,27 +291,48 @@ function highlight(i) {
   $('from-pose').hidden=film || !trial;
   if (film) {
     screen.poster=imagePath(folder(),task.film.poster);
-    if (screen.dataset.key!==key) {
-      screen.dataset.key=key;
-      screen.src=DATA+key+'.film.mp4';
+    if (screen.dataset.key!==recording) {
+      screen.dataset.key=recording;
+      screen.src=DATA+recording+'.film.mp4';
+    }
+    if (trial) {
+      attempt=trial.attempts[task.film.attempt-1];
+      side(recording,task,trial,attempt);
     }
     $('full').href=screen.src;
-    $('hint').replaceChildren('Attempt '+task.film.attempt+' · Edited highlights from recorded poses. ');
-    const cuts=el('a','Camera cuts & timestamps');
-    cuts.href=DATA+key+'.cuts.json';
-    $('hint').append(cuts);
+    filmCaption(screen,task.film);
     return true;
   }
   screen.pause();
   const info=task.stills[Number(views[i][0])];
   if (trial) {
     attempt=trial.attempts[info.attempt-1];
-    side(key,task,trial,attempt);
+    side(recording,task,trial,attempt);
     $('from-pose').onclick=()=>setMode('robot',info);
     if (three) inspector.pose(tracks.at(attempt.n,info.time,info.source_move));
   }
   $('hint').textContent='Recorded robot pose · Attempt '+info.attempt+' · '+info.time+' s';
   return false;
+}
+
+async function filmCaption(video, film) {
+  const cuts=el('a','Cut list');
+  const caption=el('span');
+  const outcome=trial?title(attempt.why):'Trial in progress';
+  cuts.href=DATA+recording+'.cuts.json';
+  $('hint').replaceChildren('Attempt '+film.attempt+' · '+outcome+' · Time-compressed recording · ',caption,' ',cuts);
+  try {
+    const {cuts:timing}=await json(cuts.href);
+    if (!caption.isConnected) return;
+    video.ontimeupdate=()=>{
+      const cut=timing.findLast(v=>v.clip_start<=video.currentTime) || timing[0];
+      const [from,to]=cut.scene_time_s;
+      caption.textContent=cut.title+' ('+from+'–'+to+' s).';
+    };
+    video.ontimeupdate();
+  } catch {
+    caption.textContent='Camera times unavailable.';
+  }
 }
 
 function stage(i) {
@@ -448,7 +478,9 @@ function tick(now) {
 }
 
 function bind() {
-  $('task').onchange=$('seed').onchange=()=>open($('task').value+'-'+$('seed').value,mode);
+  $('task').onchange=$('seed').onchange=$('series').onchange=()=>{
+    open($('task').value+'-'+$('seed').value,mode,$('series').value);
+  };
   $('angle').onchange=()=>jump(Number($('angle').value));
   for (const b of $('modes').children) b.onclick=()=>setMode(b.dataset.mode);
   $('as3d').onclick=()=>{
@@ -461,7 +493,7 @@ function bind() {
     stop();
     attempt=trial.attempts[Number($('attempt').value)-1];
     if (!busy) setAttempt(null);
-    side(key,task,trial,attempt);
+    side(recording,task,trial,attempt);
   };
   $('cameras').onloadedmetadata=()=>{
     if (mode==='robot' && !three && trial) cameraSeek(attempt.first+Math.floor(cursor));
@@ -500,7 +532,7 @@ async function main() {
   [catalog,results]=await Promise.all([json('./mobile/catalog.json'),json('./mobile/results.json')]);
   tabsNav();
   $('pickup-film').hidden=!catalog.cases['tweezer.transfer-0'].film;
-  scores(catalog,results,id=>open(id,'robot'));
+  scores(catalog,results,(id,series)=>open(id,'robot',series));
   hardware(catalog.hardware);
   bind();
   const query=new URLSearchParams(location.search);
@@ -509,7 +541,8 @@ async function main() {
   $('startup').hidden=true;
   document.querySelector('.layout').hidden=false;
   const entry=Object.hasOwn(catalog.cases,id)?id:'fab.etch_rinse-0';
-  open(entry,['robot','items','highlights'].includes(tab)?tab:'views');
+  open(entry,['robot','items','highlights'].includes(tab)?tab:'views',
+       query.get('run')==='original'?'original':'checked');
   if (['#scores','#equipment'].includes(location.hash)) $(location.hash.slice(1)).scrollIntoView();
 }
 main().catch(e=>{ $('startup').textContent='The room catalog could not load. '+e.message });

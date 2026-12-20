@@ -15,6 +15,9 @@ const labels = {
   box_opened: 'Box opened', matched: 'Both tools matched',
   water_immersion: 'DI soak complete', chamber_open: 'Chamber opened',
   returned: 'Sample returned', immersed: 'Timed immersion started',
+  cabinet_opened: 'Chemical hood opened', rinsed: 'Rinsed in DI water',
+  nitrogen_dried: 'Dried with nitrogen', dipper_loaded: 'Sample seated in dipper',
+  unloaded: 'Wafer unloaded',
   screw_lifted: 'Matching screw lifted', driver_lifted: 'Matching driver lifted',
   opposed_tip_contact: 'Screw gripped', delivered_with_tweezers: 'Screw at mounting hole',
   matching_driver_inserted: 'Driver in socket', preload_held_after_withdrawal: 'Preload retained',
@@ -22,6 +25,8 @@ const labels = {
   wall_limit: '4 h elapsed', reset: 'Reset', success: 'Goal complete',
   turn_ended: 'Agent ended turn', agent_reset: 'Agent requested reset',
   simulator_reset:'Numerical reset',
+  invalid_screw_contact:'Unresolved screw contact',
+  invalid_coater_contact:'Unresolved lid contact',
   infrastructure: 'Interrupted', running: 'In progress'
 };
 export function title(key) {
@@ -37,6 +42,9 @@ export function el(tag, text, classes) {
 
 const get = id => document.getElementById(id);
 const release = 'https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/mobile-lab-v1/';
+export function revised(entry) {
+  return entry.task.startsWith('screw.') || entry.task==='fab.coat_bake';
+}
 const letter = seed => seed ? 'B' : 'A';
 function time(seconds) {
   const s=Math.round(seconds);
@@ -104,12 +112,19 @@ function measures(g) {
               ['Peak torque',g.peak_torque_Nm+' N·m'], ['Load at end',g.clamp_N+' N']);
     if (g.post_bearing_N) rows.push(['Fork load',g.post_bearing_N+' N']);
   }
+  if (g.ccd_retries != null) rows.push(['Collision checks repeated',g.ccd_retries]);
   if (g.wet?.selected) {
     const w = g.wet;
     const picked = w.selected;
-    if (picked.stock.length) rows.push(['Stock lifted',picked.stock.join(', ')]);
+    if (picked.stock.length) rows.push(['Bottles moved',picked.stock.join(', ')]);
     if (picked.beakers_ml.length) rows.push(['Beakers moved',picked.beakers_ml.join(', ')+' mL']);
     if (picked.dippers.length) rows.push(['Dippers moved',picked.dippers.join(', ')]);
+    for (const [stage,selection] of Object.entries(w.tools)) {
+      const cup = selection.beaker_ml ? selection.beaker_ml+' mL · ' : '';
+      rows.push([title(stage)+' tools',cup+selection.dipper]);
+    }
+    if (w.developer_fraction) rows.push(['Developer in bath',(100*w.developer_fraction).toFixed(2)+'%']);
+    if (w.di_ml) rows.push(['DI dispensed',w.di_ml+' mL']);
     rows.push(['Longest immersion',w.immersion_s+' s'],['Nitrogen',w.nitrogen_s+' s'],
               ['Waste',w.waste_ml+' mL'],['Spill',w.spill_ml+' mL']);
   }
@@ -126,7 +141,9 @@ export function side(key, entry, trial, attempt) {
   get('prompt').href = './mobile/data/'+entry.task+'.txt';
   get('schema').href = './mobile/data/control.json';
   const links = get('files');
-  links.replaceChildren(source('Python lab',release+'mobile-lab-python.zip'),
+  const original = revised(entry) && !key.endsWith('-checked');
+  const python=original?'mobile-lab-python.zip':'mobile-lab-python-v3.zip';
+  links.replaceChildren(source(original?'Original Python lab':'Python lab v3',release+python),
                         source('MuJoCo',release+entry.room+'.zip'),
                         source('Blender',release+entry.room+'.blend'));
   const process = entry.task.startsWith('fab.');
@@ -136,6 +153,7 @@ export function side(key, entry, trial, attempt) {
   list(get('readings'),[['Item check',decision(entry.grade.success)],...measures(entry.grade)]);
   const panel = get('outcome');
   panel.replaceChildren(el('h3','EOS-alpha trial'));
+  if (original) panel.append(el('p','Comparison only. A collision error affected this set of runs.','small'));
   if (!trial) {
     panel.append(el('p','Robot evaluation in progress. Each trial has four hours.'));
     return;
@@ -152,10 +170,17 @@ export function side(key, entry, trial, attempt) {
                  ['Largest link load, 50 ms',Math.max(...Object.values(g.peak_mean_N)).toFixed(2)+' N'],
                  ...measures(g)];
   if (attempt.max_turns) state.push(['Most turns observed',attempt.max_turns]);
+  if (g.failure==='force_limit') {
+    const link=Object.keys(g.peak_mean_N).find(k=>g.peak_mean_N[k]>35);
+    if (link) state.push(['Overloaded link',g.peak_link[link]]);
+  }
   list(readings,state);
   summary.append(readings);
   const message = g.milestones.length ? g.milestones.map(title).join(' · ') : 'No graded milestone reached.';
   panel.append(el('p',message,'small'));
+  if (g.wet?.spill_ml>=0.25 && entry.task!=='fab.etch_rinse') {
+    panel.append(el('p','This attempt exceeded the 0.25 mL spill threshold. The simulator has no wiping action, so the cleanup condition could only be restored by a reset.','small'));
+  }
   if (key==='tweezer.transfer-0' && g.success) {
     panel.append(el('p','EOS-alpha picked up the chip with the Ideal-tek 710.CF. It lifted the wafer with the 710.CF in its right hand and a PELCO 6WF paddle at the opposite edge in its left hand. The grader records only the stronger opposing grip.','small'));
   } else if (key==='tweezer.transfer-1' && g.success) {
@@ -208,7 +233,12 @@ function physicalSelections(catalog,results) {
 }
 
 export function scores(catalog,results,open) {
-  const done = Object.values(results).filter(t=>t.complete);
+  const cases=Object.entries(catalog.cases);
+  const primary = {};
+  for (const [key,t] of cases) {
+    primary[key]=results[revised(t)?key+'-checked':key];
+  }
+  const done = Object.values(primary).filter(t=>t?.complete);
   for (const [label,n] of [
     ['Passed on first attempt',done.filter(t=>t.first).length],
     ['Passed within 4 hours',done.filter(t=>t.success).length]
@@ -220,13 +250,15 @@ export function scores(catalog,results,open) {
   get('protocol').textContent =
     'Nine goals have 13 trials. The four tool goals use two layouts each. EOS-alpha controls both arms, hands and wheels in an isolated session. Requests are unlimited. The four-hour wall clock includes planning and retries. Scene time advances only during requested motion and holds. An ordinary reset restores the same scene and preserves the session and planner memory.';
   if (done.length<13) get('protocol').prepend('Interim results. '+done.length+' of 13 trials have finished. ');
-  const rows = Object.entries(catalog.cases).map(([key,t])=>{
-    const trial = results[key];
-    const link = source(names[t.task], '?trial='+key+'&view=robot#review');
+  const headers=['Task','Layout','First attempt','Within 4 h','Resets','Requests','Wall time','Featured attempt'];
+  function row(key,t,series='checked') {
+    const trial = series==='checked'?primary[key]:results[key];
+    const param = series==='original'?'&run=original':'';
+    const link = source(names[t.task], '?trial='+key+param+'&view=robot#review');
     link.onclick = e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      open(key);
+      open(key,series);
       get('review').scrollIntoView();
     };
     const layout = t.task.startsWith('fab.') ? '—' : letter(t.seed);
@@ -237,13 +269,22 @@ export function scores(catalog,results,open) {
     const result = el('strong',decision(trial.success),trial.success ? 'pass' : 'fail');
     return [link,layout,first.why==='success'?'Pass':title(first.why),result,trial.attempts.length-1,
             trial.calls,time(trial.elapsed_s),'#'+best.n+' · '+progress];
-  });
-  get('scoresTable').replaceChildren(table(['Task','Layout','First attempt','Within 4 h','Resets','Requests','Wall time','Featured attempt'],rows));
-  get('scoresTable').after(el('p','Pass requires the complete goal in one attempt. The featured replay shows the furthest graded stage. Select any attempt to see its camera observations, measured motion and reset reason. A reset with no rule violation may be requested by the agent or triggered when it ends an unfinished turn.','small'));
-  for (const t of done.filter(t=>t.recovery)) {
-    get('selection').before(el('p',recoveryDetails(t),'small'));
   }
-  physicalSelections(catalog,results);
+  get('scoresTable').replaceChildren(table(headers,cases.map(([key,t])=>row(key,t))));
+  get('scoresTable').after(el('p','Pass requires the complete goal in one attempt. The featured replay shows the furthest graded stage. Select any attempt to see its camera observations, measured motion and reset reason. A reset with no rule violation may be requested by the agent or triggered when it ends an unfinished turn.','small'));
+  const section = get('selection');
+  section.append(el('p','Assembly and spin-coating scores use fresh trials with corrected contacts. Each rerun started with a new EOS-alpha session and four-hour clock.'));
+  const old=sheet(section,'Earlier trials and collision corrections');
+  old.append(el('p','MuJoCo occasionally reported impossible screw penetration at the mounting hole. The resulting impulse could throw the screw. In spin-coater attempts 1, 6, 7 and 8, a spurious 54 mm lid overlap triggered the load limit. The seven original trials are excluded from the totals.'));
+  old.append(el('p','Before solving contact forces, the simulator checks the coater rim and screws near their target holes for overlap beyond a geometric bound. It repeats suspect checks at up to three tighter tolerances. An unresolved contact or numerical instability resets the attempt. The clock keeps running. Two preliminary sets of assembly runs stopped during validation and are excluded from scoring.'));
+  if (results['screw.small-1']?.success) {
+    old.append(el('p','The original M2 trial on layout B passed on attempt 3. At 55.468 s the screw had cleared the holder by 0.34 µm, yet the collision check reported 1.318 mm of overlap. Replaying the same commands with a tighter contact tolerance left the screw unfastened with zero clamp load.'));
+  }
+  sheetTable(old,headers,cases.filter(([,t])=>revised(t)).map(([key,t])=>row(key,t,'original')));
+  for (const t of Object.values(results).filter(t=>t.recovery)) {
+    old.append(el('p',recoveryDetails(t),'small'));
+  }
+  physicalSelections(catalog,primary);
 }
 
 export function hardware({wet,tools,screws,friction,access}) {
@@ -265,7 +306,7 @@ export function hardware({wet,tools,screws,friction,access}) {
     wash.append(el('p',x.assumptions,'small'));
     if (x.links) {
       const links = el('p',null,'links small');
-      x.links.forEach((url,i)=>links.append(source('Specification '+(i+1)+' ↗',url)));
+      x.links.forEach((url,i)=>links.append(source('Specification '+(i+1),url)));
       wash.append(links);
     }
   }
@@ -308,7 +349,7 @@ export function hardware({wet,tools,screws,friction,access}) {
   mount.append(links,el('h3','Optical assembly'));
   sheetTable(mount,['Drawing','Part and dimensions'],['TR2','PH2E','CF125'].map(k=>{
     const obj = screws.optical_mount[k];
-    return [source(k+' ↗',obj.drawing),obj.part];
+    return [source(k,obj.drawing),obj.part];
   }));
   mount.append(el('p',screws.optical_mount.model_choices),el('p',screws.table.construction+' '+screws.table.model_choices));
   const ref = el('p');

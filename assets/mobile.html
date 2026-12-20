@@ -23,7 +23,7 @@
   <section id="review">
     <div class="heading">
       <h1>Mobile robot lab</h1>
-      <a id="pickup-film" href="?trial=tweezer.transfer-0&amp;view=highlights" hidden>Watch wafer pickup ▶</a>
+      <a id="pickup-film" href="?trial=tweezer.transfer-0&amp;view=highlights" hidden>Watch wafer pickup</a>
       <a href="#scores">EOS-alpha results ↓</a>
       <a href="#equipment">Hardware ↓</a>
     </div>
@@ -42,7 +42,7 @@
             <button data-mode="highlights" hidden><span>Robot </span>highlights</button>
             <button data-mode="robot"><span>Robot </span>replay</button>
           </nav>
-          <button id="expand" aria-label="Open full screen" title="Full screen">⤢</button>
+          <button id="expand" aria-label="Toggle full screen" title="Full screen"></button>
         </div>
         <div id="stage">
           <div id="canvas" hidden></div>
@@ -58,7 +58,7 @@
           <select id="attempt" aria-label="Select attempt" hidden></select>
           <select id="target" aria-label="Track in 3D" hidden></select>
           <label id="toggle" hidden><input type="checkbox" id="visible"> Robot</label>
-          <a id="full" target="_blank" rel="noopener">Full size ↗</a>
+          <a id="full" target="_blank" rel="noopener">Full size</a>
         </div>
         <div id="timeline" hidden>
           <button id="play">Play</button>
@@ -75,7 +75,13 @@
       </section>
       <aside>
         <p id="goal"></p>
-        <div class="links small"><a id="prompt">Full agent prompt ↗</a><a id="schema">Control interface ↗</a></div>
+        <div class="links small"><a id="prompt">Full agent prompt</a><a id="schema">Control interface</a></div>
+        <label id="solver" hidden>Trial
+          <select id="series">
+            <option value="checked">Corrected contacts</option>
+            <option value="original">Original contacts</option>
+          </select>
+        </label>
         <section id="outcome" aria-live="polite"></section>
         <details>
           <summary>Item reference measurements</summary>
@@ -99,7 +105,7 @@
   </section>
   <section class="report" id="equipment"><h2>Hardware &amp; physical checks</h2></section>
   <footer>
-    <a href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/mobile-lab-v1">Models and trial data on GitHub ↗</a>
+    <a href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/mobile-lab-v1">Models and trial data on GitHub</a>
     <a href="#review">Back to viewer ↑</a>
   </footer>
 </main>
