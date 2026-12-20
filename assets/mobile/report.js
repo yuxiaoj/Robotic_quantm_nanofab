@@ -381,7 +381,7 @@ export function hardware({wet,tools,screws,friction,access}) {
   changes.append(
     el('p','Each replay links to the simulator used for its EOS-alpha trial. Version 6 includes two later grading corrections. We tested them by replaying the recorded commands.'),
     el('p','For screw delivery, both jaws of the same tweezers must press in opposing directions. Version 6 accepts contact along either gripping taper as well as the tips. The M3 screw on layout A earned delivery credit on attempts 2 and 4. All 1,422 observations in six replays matched the recorded positions and velocities.'),
-    el('p','In version 6, full immersion must last 55–65 s in a single bath with at least 55 s of continuous dipper support. When the sample slips and settles again under liquid, the timer retains the longest supported interval. The standalone development trial earned rinse credit on attempt 4. Both corrections affect intermediate milestones. All replayed pass decisions agreed with the recorded trials.')
+    el('p','In version 6, full immersion must last 55–65 s in a single bath with at least 55 s of continuous dipper support. When the sample slips and settles again under liquid, the timer retains the longest supported interval. The standalone development trial earned rinse credit on attempt 4. Two chip and two wafer replays matched all 511 recorded positions and velocities. Across the ten replays, every full-goal decision agreed with the scored trial.')
   );
   const rules = sheet(node,'Wheeled robot & grading');
   rules.append(
