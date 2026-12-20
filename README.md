@@ -6,6 +6,8 @@
 
 A wheeled YAM-7 Duo with Sharpa hands works across two cleanrooms, a sample-handling bench and an optical table. Nine goals cover chip processing, wafer transfer and wet work, tool selection and threaded installation. Each EOS-alpha trial has four hours including retries, with unlimited robot requests.
 
+EOS-alpha passed **1/13 on the first attempt and 5/13 within four hours**. It completed the wafer bake and etch, both wafer-and-chip pickups and both optical-post installations. In all six mounting trials its first screw and driver lifts matched the target. All four sample-holder installations were incomplete. The site includes the 13 scored trials, 11 earlier recordings and item-only demonstrations.
+
 [Explore the rooms and tools](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/mobile.html) · [EOS-alpha scores and replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/mobile.html#scores) · [Python source, MuJoCo models, Blender scenes and trial data](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/mobile-lab-v1)
 
 ## Revised room models

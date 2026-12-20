@@ -159,7 +159,7 @@ export function side(key, entry, trial, attempt) {
   if (original || !revised(entry)) runner='v1';
   const python=runner==='v1'?'mobile-lab-python.zip':'mobile-lab-python-'+runner+'.zip';
   const model=wetV4?'chip-0-v4':entry.room;
-  links.replaceChildren(source('Python lab '+runner,release+python),
+  links.replaceChildren(source('Trial simulator '+runner,release+python),
                         source('MuJoCo',release+model+'.zip'),
                         source('Blender',release+entry.room+'.blend'));
   const process = entry.task.startsWith('fab.');
@@ -216,7 +216,9 @@ export function side(key, entry, trial, attempt) {
   } else if (key==='fab.bake_etch-0-checked' && g.success) {
     panel.append(el('p','The wafer spent '+g.bake_s+' s at 90 ± 2 °C. After the 30 s XETCH cycle, EOS-alpha unloaded the wafer with a paddle and released it on its original carrier. The base travelled '+g.distance_m.toFixed(2)+' m.','small'));
   } else if (key==='fab.etch_rinse-0-checked' && attempt.n===2) {
-    panel.append(el('p','After unloading XETCH, EOS-alpha chose the 3 L beaker and 4-inch dipper, dispensed 2.55 L of DI water at MSINK18 and immersed the wafer for 60.21 s. The dipper slipped out of its left hand during a base move. Its left wrist camera then hit the splash guard at 35.27 N averaged over 50 ms. The attempt ended before drying and return.','small'));
+    panel.append(el('p','After unloading XETCH, EOS-alpha chose a 3 L beaker and the 4-inch dipper, dispensed 2.55 L of DI water at MSINK18 and immersed the wafer for 60.21 s. As the base moved, the left wrist camera struck a splash guard. The dipper slipped 3 ms later. Contact with a second guard exceeded the load limit at 35.27 N averaged over 50 ms.','small'));
+  } else if (key==='fab.etch_rinse-0-checked' && attempt.n===4) {
+    panel.append(el('p','After etching, EOS-alpha immersed the wafer in DI water for 57.89 s at MSINK18 and set the loaded dipper on the deck. Its left fingers moved the nitrogen gun 27.7 mm along the deck. When time expired, the valve was still closed and the wafer was wet in the dipper.','small'));
   } else if (key==='fab.write_develop-0-checked' && attempt.n===1) {
     panel.append(el('p','EOS-alpha completed the 10 s exposure and carried the chip from the MLA150 to the wet rack. The chip slipped out of the tweezers at 417.3 s. The right arm hit the wet-bench sidewall at 36.20 N averaged over 50 ms. Development was incomplete.','small'));
   } else if (key==='fab.coat_bake-0-checked' && [3,9].includes(attempt.n)) {
@@ -226,8 +228,8 @@ export function side(key, entry, trial, attempt) {
     panel.append(el('p','The chip spent 62.86 s under undiluted developer in a 250 mL beaker. When the Style 11 handle slipped, the basket dropped 14 mm. It lost contact with the chip for 68 ms. The timer allows a 30 ms gap and recorded 45.92 s as the longest supported interval.','small'));
     panel.append(el('p','The chip then spent 12.02 s under DI water in a 100 mL beaker. The attempt ended when EOS-alpha applied nitrogen with the chip still in the loose basket. Style 2 was required for drying.','small'));
   } else if (key==='fab.develop-0-checked' && attempt.n===4) {
-    panel.append(el('p','EOS-alpha selected developer, a 250 mL beaker, a 100 mL DI beaker and the Style 11 basket. The chip was fully submerged in developer for 62.74 s and in DI water for 14.89 s. The right thumb hit the basket at 35.22 N averaged over 50 ms. Drying, cleanup and return were incomplete.','small'));
-    panel.append(el('p','The recorded timer credited 55.23 s of continuous support and marked the chip developed. When the basket slipped and the chip settled again, the timer treated the same bath as a new one and erased rinse eligibility.','small'));
+    panel.append(el('p','EOS-alpha selected developer, a 250 mL beaker, a 100 mL DI beaker and the Style 11 basket. The chip was fully submerged in developer for 62.74 s and in DI water for 14.89 s. The right thumb pressed the underside of the basket at 35.22 N averaged over 50 ms. Drying, cleanup and return were incomplete.','small'));
+    panel.append(el('p','The recorded timer credited 55.23 s of continuous support and marked the chip developed. When the basket slipped and the chip settled again, the timer treated the same bath as a new one and erased rinse eligibility. Replaying these commands in version 6 earned both development and rinse credit.','small'));
   }
   if (trial.recovery) panel.append(el('p',recoveryDetails(trial),'small'));
 }
@@ -247,6 +249,7 @@ function cleanroomResults(node, results) {
   node.append(el('h3','Cleanroom workflows'));
   const progress = [
     ['Bake & etch','The robot completed the bake, etch and return on attempt 3. It drove 20.77 m.'],
+    ['XETCH & DI rinse','The robot etched the wafer and completed DI soaks on attempts 2 and 4. On the last attempt it drove 31.46 m and set the loaded dipper down. Drying and return remained incomplete.'],
     ['Expose & develop','Five of seven attempts completed the MLA150 exposure. On attempt 1 the chip reached the wet rack and slipped from the tweezers.'],
     ['Develop a chip','All four attempts that moved stock chose developer. Each selected 250 mL and 100 mL beakers and a Style 11 basket. None selected the retaining Style 2 dipper for drying.'],
     ['Spin coat & bake','Four of ten attempts deposited the target dose. Three lost the vacuum seal. In the fourth, the dispenser fell into the bowl. None completed the spin or bake.']
@@ -371,6 +374,15 @@ export function scores(catalog,results,open) {
 
 export function hardware({wet,tools,screws,friction,access}) {
   const node = get('equipment');
+  const current=el('p');
+  current.append(source('Download Python simulator v6 · All nine goals',release+'mobile-lab-python-v6.zip'));
+  node.append(current);
+  const changes=sheet(node,'Grading updates after the robot trials');
+  changes.append(
+    el('p','Each replay links to the simulator used for its EOS-alpha trial. Version 6 includes two later grading corrections. We tested them by replaying the recorded commands.'),
+    el('p','For screw delivery, both jaws of the same tweezers must press in opposing directions. Version 6 accepts contact along either gripping taper as well as the tips. The M3 screw on layout A earned delivery credit on attempts 2 and 4. All 1,422 observations in six replays matched the recorded positions and velocities.'),
+    el('p','In version 6, full immersion must last 55–65 s in a single bath with at least 55 s of continuous dipper support. When the sample slips and settles again under liquid, the timer retains the longest supported interval. The standalone development trial earned rinse credit on attempt 4. Both corrections affect intermediate milestones. All replayed pass decisions agreed with the recorded trials.')
+  );
   const rules = sheet(node,'Wheeled robot & grading');
   rules.append(
     el('p','The YAM-7 Duo has two 7-axis arms, two 22-joint Sharpa hands and four driven, steerable wheels. It receives calibrated mast and wrist RGB and depth views, proprioception, simulated touch and instrument readouts. The agent can script perception and joint-space motion with robot kinematics and generic inverse kinematics. Task-specific motion commands and scene coordinates are excluded.'),
