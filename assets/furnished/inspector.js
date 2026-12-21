@@ -8,6 +8,8 @@ import {ruler} from './ruler.js';
 import {liquidMesh, vertical} from './liquid.js';
 import {vessel} from './glass.js';
 import {polishedFace} from './benchReflection.js';
+import {resistMesh} from './resist.js';
+import {jacketGeometry} from './jacket.js';
 
 const up = new THREE.Vector3(0, 0, 1);
 const panelDirection = new THREE.Vector3(-0.20, -0.18, 1).normalize();
@@ -87,8 +89,8 @@ function finish(key, spec, textures) {
       if (key.includes('amber')) material.opacity = key.includes('amberglass') ? .77 : .49;
       // Scatter light across the two faces of the etched viewport insert.
       if (key.includes('x3_diffuser')) material.opacity = .61;
-      if (key.includes('amber_pc')) {
-        // The polycarbonate shield filters the transmitted blue light.
+      if (key.includes('amber_pc') || key.startsWith('scene/sash/') || key==='resistDrop') {
+        // Filter the background separately at each tinted interface.
         material.blending = THREE.CustomBlending;
         material.blendSrc = THREE.SrcAlphaFactor;
         material.blendDst = THREE.ConstantColorFactor;
@@ -124,6 +126,39 @@ function finish(key, spec, textures) {
     if (map) material.color.setRGB(.004, .004, .004);
   }
   return material;
+}
+
+function liquidGeometry(surface) {
+  const mesh = new THREE.BufferGeometry();
+  mesh.setAttribute('position', new THREE.Float32BufferAttribute(surface.vertices,3));
+  mesh.setAttribute('normal', new THREE.Float32BufferAttribute(surface.normals,3));
+  mesh.setIndex(surface.triangles);
+  return mesh;
+}
+
+// Fill the dispenser-to-chip gap from the recorded parcel locations.
+// All parcels share a single sphere. The wet footprint moves with the chip.
+function dispenseView(chip, root, material, retain) {
+  const cap = new THREE.Mesh(retain(liquidGeometry(resistMesh())), material);
+  const sphere = retain(new THREE.SphereGeometry(1,24,12));
+  const drops = [];
+  chip.add(cap);
+  function place(mesh,values) {
+    mesh.visible=Boolean(values);
+    if (!values) return;
+    mesh.position.fromArray(values);
+    mesh.scale.setScalar(values[3]);
+  }
+  return dose => {
+    place(cap,dose?.cap);
+    const air=dose?.drops || [];
+    while (drops.length<air.length) {
+      const parcel = new THREE.Mesh(sphere,material);
+      drops.push(parcel);
+      root.add(parcel);
+    }
+    drops.forEach((parcel,i)=>place(parcel,air[i]));
+  };
 }
 
 function setRotation(object, quaternion, first = 0) {
@@ -184,9 +219,8 @@ class Lead {
     points.push(end);
     if (this.points?.every((p, i) => p.distanceToSquared(points[i]) < 4e-12)) return;
     this.points = points.map(p => p.clone());
-    const path = new THREE.CatmullRomCurve3(this.points, false, 'centripetal');
     this.tube.geometry.dispose();
-    this.tube.geometry = new THREE.TubeGeometry(path, 5*this.parts.length, this.radius, 12);
+    this.tube.geometry = jacketGeometry(this.points, this.radius);
   }
 
   bodyAt(point) {
@@ -220,7 +254,11 @@ function createModel(doc) {
   const cups = [];
   const lamps = [];
   const leads = [];
-  let worktop;
+  const apertures = new THREE.Vector4(0,0,0,0);
+  // Storage faces the aisle. The right-hand door is at the smaller world X.
+  const leaves = ['lower_right','lower_left','upper_right','upper_left']
+    .map(side => bodies[doc.bodies.indexOf('scene/aisle/storage_2_'+side)]);
+  let worktop, doseView;
   const resources = new Set();
   const floor = doc.solids.find(g => g.name === 'epoxy_floor');
   const materials = new Map();
@@ -269,16 +307,27 @@ function createModel(doc) {
     const grain = retain(grainTexture(renderer));
     const atlas = doc.light ? retain(await loader.loadAsync(doc.light)) : null;
     const probes = doc.bounce && renderer.capabilities.isWebGL2 ? retain(lightVolume(doc.bounce)) : null;
+    const bay = probes && doc.bay && {
+      ...doc.bay, apertures, atlas:retain(lightVolume(doc.bay.data))
+    };
     const surfaces = new Set(doc.solids.filter(g => g.shell || g===floor).map(g=>g.material));
     const panels = ceilingPanels(doc,renderer.capabilities.isWebGL2);
     if (panels?.probes) retain(panels.probes.atlas);
+    if (doc.bodies.includes('resist')) {
+      const spec = {color:[.92,.66,.35,1],rough:.043,metal:0,transmit:.93};
+      const material = retain(finish('resistDrop',spec,textures));
+      // Focus on the transparent bead instead of the wall behind it.
+      material.depthWrite = true;
+      if (panels) reflectPanels(material,panels,true);
+      doseView=dispenseView(bodies[doc.bodies.indexOf('sample')],root,material,retain);
+    }
     for (const [name, spec] of Object.entries(doc.materials)) {
       const material = retain(finish(name, spec, textures));
       coat(material, name, spec, grain);
       const field = surfaces.has(name) ? atlas : probes;
       if (field && !material.transparent && !spec.glow && spec.metal < .82 &&
           !name.startsWith('luminaire') && spec.base!=='newport') {
-        lightSurface(material,field,floor);
+        lightSurface(material,field,floor,bay);
       }
       const polished = spec.metal >= .48 || (spec.rough <= .69 && !spec.decal &&
                          !spec.glow && !surfaces.has(name) && !name.startsWith('luminaire'));
@@ -375,6 +424,7 @@ function createModel(doc) {
       setRotation(body, values, 3);
     }
     for (const lead of leads) lead.update();
+    doseView?.(frame.resist);
     const digits = frame.digits || doc.start.digits;
     for (const [lamp, digit, mask] of lamps) lamp.visible = Boolean(digits?.[digit] & mask);
     for (const [name, sample] of fluids) {
@@ -402,13 +452,9 @@ function createModel(doc) {
     const up = vertical(q.w,q.x,q.y,q.z);
     if (last && fill[4] === last.height && up.every((x,i)=>Math.abs(x-last.up[i])<.00025)) return;
     const surface = liquidMesh(g.name,fill,up);
-    const mesh = new THREE.BufferGeometry();
-    mesh.setAttribute('position', new THREE.Float32BufferAttribute(surface.vertices,3));
-    mesh.setAttribute('normal', new THREE.Float32BufferAttribute(surface.normals,3));
-    mesh.setIndex(surface.triangles);
     resources.delete(object.geometry);
     object.geometry.dispose();
-    object.geometry = retain(mesh);
+    object.geometry = retain(liquidGeometry(surface));
     object.position.set(0,0,0);
     sample.last = {up,height:fill[4]};
     sample.level = surface.height;
@@ -416,6 +462,13 @@ function createModel(doc) {
 
   function cutaway(position, target, width) {
     worktop?.update(target,width);
+    leaves.forEach((door,i)=>{
+      if (!door) return;
+      // The closed leaves face +Y with a world yaw of 180 degrees.
+      const {z,w} = door.quaternion;
+      const opening = 2*Math.atan2(Math.abs(w),Math.abs(z));
+      apertures.setComponent(i, Math.min(1, opening/(Math.PI/2)));
+    });
     if (!floor) return;
     const x = position.x - floor.position[0];
     const y = position.y - floor.position[1];
@@ -492,7 +545,7 @@ export async function createInspector(container, response) {
   container.append(canvas);
   const scale = scaleBar(container);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xdfe7ea);
+  scene.background = new THREE.Color(0x000000);
   const ambient = contactShading(renderer, response);
   let env;
 
@@ -590,13 +643,16 @@ export async function createInspector(container, response) {
     return ray;
   }
 
-  function firstHit(event) {
-    const ray = rayAt(event);
+  function surfaceHit(ray) {
     const visible = [];
     model.root.traverseVisible(object => {
       if (object.isMesh) visible.push(object);
     });
     return ray.intersectObjects(visible, false).find(model.surface);
+  }
+
+  function firstHit(event) {
+    return surfaceHit(rayAt(event));
   }
 
   function pointAt(event) {
@@ -611,7 +667,16 @@ export async function createInspector(container, response) {
     invalidate();
   }
   function grab(event) {
-    if (!gripMode || !model || dragging || event.button !== 0 || event.shiftKey) return;
+    if (dragging) {
+      if (event.pointerType==='touch' && dragging.depthId==null) {
+        event.stopImmediatePropagation();
+        canvas.setPointerCapture(event.pointerId);
+        dragging.depthId=event.pointerId;
+        dragging.depthY=event.clientY;
+      }
+      return;
+    }
+    if (!gripMode || !model || !event.isPrimary || event.button !== 0 || event.shiftKey) return;
     const hit = firstHit(event);
     if (!hit) return;
     const data = hit.object.userData;
@@ -621,6 +686,7 @@ export async function createInspector(container, response) {
     const normal = camera.getWorldDirection(new THREE.Vector3());
     dragging = {
       id: event.pointerId,
+      pointer: event,
       plane: new THREE.Plane().setFromNormalAndCoplanarPoint(normal, hit.point)
     };
     event.stopImmediatePropagation();
@@ -630,23 +696,59 @@ export async function createInspector(container, response) {
     gripMode.send({op:'grab', body, local, target:hit.point.toArray()});
   }
 
-  function move(event) {
-    if (dragging?.id !== event.pointerId) return;
-    const point = rayAt(event).ray.intersectPlane(dragging.plane, new THREE.Vector3());
+  function pull() {
+    const point = rayAt(dragging.pointer).ray.intersectPlane(dragging.plane, new THREE.Vector3());
     if (point) gripMode.send({op:'move', target:point.toArray()});
   }
 
+  // Move the grip plane along the view axis. The target stays on the
+  // pointer ray and the solver applies the same force limit in all axes.
+  function depth(pixels) {
+    const plane = dragging.plane;
+    const distance = -plane.distanceToPoint(camera.position);
+    const scale = 2*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5)) / canvas.clientHeight;
+    const next = THREE.MathUtils.clamp(distance*Math.exp(pixels*scale),2*camera.near,camera.far);
+    plane.constant += distance-next;
+    pull();
+  }
+
+  function wheel(event) {
+    if (!dragging) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const unit = [1,16,canvas.clientHeight][event.deltaMode];
+    depth(event.deltaY*unit);
+  }
+
+  function move(event) {
+    if (dragging?.id === event.pointerId) {
+      dragging.pointer = event;
+      pull();
+    } else if (dragging?.depthId === event.pointerId) {
+      depth(event.clientY - dragging.depthY);
+      dragging.depthY = event.clientY;
+    }
+  }
+
   function release(event) {
-    if (!dragging || (event && dragging.id !== event.pointerId)) return;
+    if (!dragging) return;
+    if (event && event.pointerId !== dragging.id) {
+      if (event.pointerId === dragging.depthId) dragging.depthId=null;
+      return;
+    }
     gripMode.send({op:'release'});
-    if (canvas.hasPointerCapture(dragging.id)) canvas.releasePointerCapture(dragging.id);
-    canvas.style.cursor = 'grab';
+    const {id,depthId} = dragging;
     dragging = null;
+    for (const pointer of [id,depthId]) {
+      if (pointer!=null && canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer);
+    }
+    canvas.style.cursor = 'grab';
     controls.enabled = true;
   }
   canvas.addEventListener('dblclick', pointAt);
   canvas.addEventListener('pointerdown', grab, true);
   canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('wheel', wheel, {capture:true,passive:false});
   canvas.addEventListener('lostpointercapture', release);
 
   function view(shot) {
@@ -657,6 +759,12 @@ export async function createInspector(container, response) {
     if (model) model.robot.visible = !shot.hide_robot;
     camera.position.fromArray(shot.eye);
     controls.target.fromArray(shot.target);
+    if (shot.autoFocus) {
+      model.root.updateMatrixWorld(true);
+      const direction = controls.target.clone().sub(camera.position).normalize();
+      const hit = surfaceHit(new THREE.Raycaster(camera.position,direction));
+      if (hit) controls.target.copy(hit.point);
+    }
     controls.update();
     invalidate();
   }
@@ -702,6 +810,9 @@ export async function createInspector(container, response) {
       invalidate();
     },
     view, focus, measure,
+    viewpoint() {
+      return {eye:camera.position.toArray(), target:controls.target.toArray(), lens};
+    },
     grips(mode) {
       release();
       gripMode = mode;
@@ -722,6 +833,7 @@ export async function createInspector(container, response) {
       canvas.removeEventListener('dblclick', pointAt);
       canvas.removeEventListener('pointerdown', grab, true);
       canvas.removeEventListener('pointermove', move);
+      canvas.removeEventListener('wheel', wheel, true);
       canvas.removeEventListener('lostpointercapture', release);
       canvas.remove();
       scale.element.remove();

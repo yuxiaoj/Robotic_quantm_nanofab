@@ -43,7 +43,18 @@ export function contactReadings(data) {
     ['Shear at that contact', data.count?format.format(data.shear)+' N':'—'],
     ['Sliding friction µ', data.friction==null?'—':format.format(data.friction)],
   ];
-  if (!metrics.childElementCount) {
+  if (data.lead) {
+    const {length,slack,sockets}=data.lead;
+    values.push(['Wire length',(length*1000).toFixed(1)+' mm'],
+                ['Slack',(slack*1000).toFixed(1)+' mm']);
+    sockets.forEach(({name,load},i)=>{
+      const part=(name||'socket').replaceAll('_',' ').replace(/\b(pc|ups|jds|dc)\b/g,s=>s.toUpperCase());
+      const port=sockets[0].name===sockets[1].name ? part+' '+(i+1) : part;
+      values.push(['Load at '+port,asleep||load==null?'—':format.format(load)+' N']);
+    });
+  }
+  if (metrics.childElementCount!==2*values.length) {
+    metrics.replaceChildren();
     for (const [label,value] of values) metrics.append(el('dt',label),el('dd',value));
   } else {
     values.flat().forEach((text,index)=>{
@@ -197,7 +208,9 @@ export function checks(catalog) {
   audit.append(link('Download measurements',catalog.release+'physical-checks.zip'));
   const detail=el('p','Move objects uses MuJoCo 4.0.1 in the browser for a robot-free mechanical inspection. The Python simulator adds fluid transfer, instrument control and grading. Bake plates track temperature. Wet baths have no temperature model. Workstation screens show stored data. Robot replays use the recorded instrument readings and liquid volumes. ');
   detail.append(link('Tool dimensions and sources','mobile.html#equipment'));
-  const friction=el('p','In Move objects, drag an item and open Contact measurements. Mass includes attached moving parts. The readings show the largest compressive force from an outside surface, the shear force and the sliding friction coefficient at that contact. Cable measurements include the links and plugs. The solver pauses contact updates for sleeping objects.');
+  const friction=el('p','In Move objects, drag an item and open Contact measurements. Mass includes the moving parts attached to that item. The readings show the largest compressive force from an outside surface, the shear force and the sliding friction coefficient at that contact. For a cable, slack is the length of the wire minus the straight-line distance between its ends. Each socket reading is the magnitude of the force keeping that plug attached. The solver pauses force updates for sleeping objects. ');
+  friction.append(link('Pull a monitor cable','?trial=screw.post-0&mode=physics&angle=leads#lab'),
+    ' · ',link('Open a cabinet','?trial=screw.post-0&mode=physics&angle=supplies#lab'));
   const liquid=el('p','In 3D and in the rendered pours, the liquid surface stays level inside a tilted vessel. Its shape is a hydrostatic approximation based on the recorded volume and the inside of the glass. The robot camera recordings show the cylindrical fill used during evaluation. ');
   liquid.append(link('Inspect a pour','?trial=fab.develop-0&mode=items&inspect=1&angle=4#lab'));
   const rest=el('p','Move objects starts with the added equipment settled under gravity. Across six layouts, its largest unforced movement in 15 s was 0.024 mm in the browser. A pull raised the USB loop by 89.4 mm. Within 1.5 s of release it came back to within 0.44 mm of its original height. Robot trials use the Python kit’s starting poses. ');
@@ -244,6 +257,15 @@ export function checks(catalog) {
       link('Jet checks and data',catalog.release+'nitrogen-checks.zip'));
     panel.append(jets);
   }
+  panel.append(el('h3','Where the photoresist went'));
+  panel.append(el('p','On attempt 4 the left little finger pressed the plunger with the dispenser still in its rack, 191 mm from the chip. That used 16.66 µL of the 25 µL stroke. Only 8.31 µL landed on the chip. The chuck reached 3,000 rpm, but the dose was below the 23 µL minimum.'));
+  panel.append(el('p','The close-ups use the simulated plunger position, drop paths and spindle angle at 10 ms intervals. The bead on the chip illustrates the received volume at an assumed contact angle of 32°.'));
+  const coater=el('p',null,'links');
+  const replay='?trial=fab.coat_bake-0&mode=trial&source=motion&attempt=4&cue=';
+  coater.append(link('Plunger in the rack',replay+'rack#lab'),
+                link('Resist in flight',replay+'drop#lab'),
+                link('Inside the coater',replay+'spin#lab'));
+  panel.append(coater);
   $('mechanics').hidden=false;
 }
 
@@ -251,8 +273,8 @@ function processResult(run) {
   const grades = run.attempts.map(a=>a.grade);
   if (run.task==='fab.coat_bake') {
     const most = Math.max(...grades.map(g=>g.resist_ul));
-    if (most<23) return 'Across '+grades.length+' attempts, the largest resist dose was '+
-      format.format(most)+' µL. The chip needed 23–27 µL for a qualifying spin.';
+    if (most<23) return 'On attempts 2–7 the robot pressed the plunger with the dispenser still in its rack. The largest dose to reach the chip was '+
+      format.format(most)+' µL. A qualifying spin required 23–27 µL.';
   }
   if (grades.every(g=>g.wet?.full_bath_s===0)) {
     const bath = run.task==='fab.etch_rinse' ? 'DI water' : 'developer';

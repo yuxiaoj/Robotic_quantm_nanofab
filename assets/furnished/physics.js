@@ -104,8 +104,46 @@ class Room {
     for (let id=anchor+1; id<m.nbody; ++id) {
       if (ids.has(m.body_parentid[id])) ids.add(id);
     }
-    this.picked = {body, local, origin: this.gripPoint(this.grip), lead,
+    this.picked = {body, local, origin: this.gripPoint(this.grip),
+                   lead: lead ? this.cable(root, ids) : null,
                    ids, mass: m.body_subtreemass[anchor]};
+  }
+
+  cable(root, ids) {
+    const {m, mj, spec} = this;
+    const prefix = spec.bodies[root].split('/wire/')[0];
+    const find = (type, name) => mj.mj_name2id(m, type.value, name);
+    let length = 0;
+    for (const body of ids) {
+      if (!spec.bodies[body].startsWith(prefix + '/wire/')) continue;
+      const geom = find(mj.mjtObj.mjOBJ_GEOM, spec.bodies[body]);
+      // The capsule caps overlap at the joints. Count the centreline only.
+      length += 2*m.geom_size[3*geom+1];
+    }
+    const ends = ['start', 'end'].map(side => {
+      const name = prefix + '/' + side;
+      const site = find(mj.mjtObj.mjOBJ_SITE, name);
+      const eq = find(mj.mjtObj.mjOBJ_EQUALITY, name);
+      const first = m.eq_obj1id[eq];
+      const socket = ids.has(first) ? m.eq_obj2id[eq] : first;
+      return {site, eq, name:spec.bodies[socket]?.split('/').at(-1)};
+    });
+    return {length, ends};
+  }
+
+  cableForces({length, ends}) {
+    const {d} = this;
+    const [a,b] = ends.map(e => 3*e.site);
+    const p = d.site_xpos;
+    const span = Math.hypot(p[a]-p[b], p[a+1]-p[b+1], p[a+2]-p[b+2]);
+    // The first ne rows are equality constraints. Both connect and weld
+    // put the three translational reactions before any rotational terms.
+    const ids = d.efc_id.subarray(0, d.ne);
+    const sockets = ends.map(({eq, name}) => {
+      const i = ids.indexOf(eq);
+      return {name, load:i < 0 ? null : Math.hypot(...d.efc_force.subarray(i,i+3))};
+    });
+    return {length, slack:Math.max(0,length-span), sockets};
   }
 
   release() {
@@ -171,7 +209,8 @@ class Room {
     const {ids, body, mass, lead} = this.picked;
     const {mj, m, d, wrench} = this;
     const sleeping = d.tree_asleep[m.body_treeid[body]] >= 0;
-    const reading = {mass, lead, sleeping, count:0, normal:0, shear:0, friction:null};
+    const reading = {mass, lead:lead && this.cableForces(lead), sleeping,
+                     count:0, normal:0, shear:0, friction:null};
     if (sleeping) return reading;
     const contacts = d.contact;
     const owners = m.geom_bodyid;

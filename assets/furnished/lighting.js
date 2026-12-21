@@ -120,23 +120,53 @@ const mobileDiffuse = `
   varying vec3 roomPoint;
   uniform highp sampler3D roomAtlas;
   uniform vec4 roomSize;
-  vec3 faceLight(vec3 uvw, float direction) {
+  #ifdef LOCAL_BAY
+    uniform highp sampler3D bayAtlas;
+    uniform vec3 bayLow, bayHigh;
+    uniform vec4 apertures;
+  #endif
+  vec3 faceLight(highp sampler3D field, vec3 uvw, float direction) {
     uvw.z = (uvw.z + direction) / 6.;
-    vec3 level = texture(roomAtlas,uvw).rgb;
+    vec3 level = texture(field,uvw).rgb;
     return 8.*level*level;
+  }
+  vec3 incidentLight(highp sampler3D field, vec3 coord, vec3 n) {
+    vec3 dims = vec3(textureSize(field,0));
+    dims.z /= 6.;
+    vec3 uvw = (.5+clamp(coord,0.,1.)*(dims-1.))/dims;
+    vec3 weights = n*n;
+    return weights.x * faceLight(field,uvw,n.x < 0. ? 3. : 0.)
+         + weights.y * faceLight(field,uvw,n.y < 0. ? 4. : 1.)
+         + weights.z * faceLight(field,uvw,n.z < 0. ? 5. : 2.);
   }
   vec4 enclosureLight(vec3 n) {
     vec3 pos = roomPoint + .052*n;
     vec3 coord = vec3((pos.xy - roomSize.xy) / (2.*roomSize.zw-.06) + .5,
                       (pos.z-.035) / 2.845);
-    vec3 dims = vec3(textureSize(roomAtlas,0));
-    dims.z /= 6.;
-    vec3 uvw = (.5+clamp(coord,0.,1.)*(dims-1.))/dims;
-    vec3 weights = n*n;
-    vec3 diffuse = weights.x * faceLight(uvw,n.x < 0. ? 3. : 0.)
-                 + weights.y * faceLight(uvw,n.y < 0. ? 4. : 1.)
-                 + weights.z * faceLight(uvw,n.z < 0. ? 5. : 2.);
-    return vec4(diffuse,.78);
+    vec4 light = vec4(incidentLight(roomAtlas,coord,n),.78);
+    #ifdef LOCAL_BAY
+      // Sample on the illuminated side of each surface. Finer probes
+      // inside the enclosure keep room light from bleeding through it.
+      pos = roomPoint + .012*n;
+      vec3 border = min(pos-bayLow,bayHigh-pos);
+      float inside = min(min(border.x,border.y),border.z);
+      if (inside>-.012) {
+        vec3 size = bayHigh-bayLow;
+        coord = (pos-bayLow)/size;
+        vec3 transmission = vec3(1.);
+        if (size.z > size.y) {
+          // Cycles probes inside both glazed cabinets, relative to
+          // unobstructed shelves, with doors shut and swung out by 90°.
+          vec2 leaves = coord.z < .507 ? apertures.xy : apertures.zw;
+          float opening = mix(leaves.x,leaves.y,smoothstep(.07,.93,coord.x));
+          transmission = mix(vec3(.30,.29,.26),vec3(.68,.68,.67),opening);
+          coord = coord.xzy;
+        }
+        vec4 local = vec4(transmission * incidentLight(bayAtlas,coord,n),.986);
+        light = mix(light,local,smoothstep(-.012,.007,inside));
+      }
+    #endif
+    return light;
   }
 `;
 
@@ -183,7 +213,7 @@ const reflection = `
 // A narrow metal tip reflects the underside of a microscope, for example,
 // while the aisle sees the ceiling. The local captures include both the
 // fixed surroundings and the area lights, with GGX filtering by roughness.
-const maxProbes = 12;
+const maxProbes = 16;
 const workLight = `
   uniform highp sampler3D specularAtlas;
   uniform vec4 probeBounds[${maxProbes}];
@@ -287,8 +317,9 @@ export function reflectPanels(material,panels,glass=false) {
   };
 }
 
-export function lightSurface(material, atlas, floor) {
+export function lightSurface(material, atlas, floor, bay) {
   const volume = atlas.isData3DTexture;
+  if (volume && bay) material.defines.LOCAL_BAY = '';
   const bounds = new THREE.Vector4(...floor.position.slice(0,2), ...floor.size.slice(0,2));
   const finish = material.onBeforeCompile;
   const cacheKey = material.customProgramCacheKey();
@@ -297,6 +328,12 @@ export function lightSurface(material, atlas, floor) {
     finish.call(material,shader,renderer);
     shader.uniforms.roomAtlas = {value:atlas};
     shader.uniforms.roomSize = {value:bounds};
+    if (volume && bay) {
+      shader.uniforms.bayAtlas = {value:bay.atlas};
+      shader.uniforms.bayLow = {value:new THREE.Vector3(...bay.low)};
+      shader.uniforms.bayHigh = {value:new THREE.Vector3(...bay.high)};
+      shader.uniforms.apertures = {value:bay.apertures};
+    }
     shader.vertexShader = 'varying vec3 roomPoint;\n' + shader.vertexShader.replace(
       '#include <begin_vertex>', '#include <begin_vertex>\nroomPoint=(modelMatrix*vec4(position,1.)).xyz;'
     );

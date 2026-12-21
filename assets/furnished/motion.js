@@ -131,6 +131,25 @@ function liquidFrame(start, end, fraction, film, pose, a, b) {
   return frame;
 }
 
+// The chuck makes five turns between 100 ms frames at 3,000 rpm.
+// Move both bounding chip poses into the measured spindle phase before
+// interpolating. This preserves small seal movements and off-centre orbit.
+function spinSample(record, time, a, b) {
+  const {angles, center, sample, spindle} = record.encoder;
+  const tick = (time-record.spin)*100;
+  if (tick<0 || tick>=angles.length-1) return;
+  const i = Math.floor(tick);
+  const angle = angles[i] + (tick-i)*(angles[i+1]-angles[i]);
+  for (const coordinates of [a,b]) {
+    const turn = axisAngle([0,0,1],angle-coordinates[spindle]);
+    const offset = center.map((x,k)=>coordinates[sample+k]-x);
+    const position = rotate(turn,offset).map((v,k)=>v+center[k]);
+    const orientation = multiply(turn,quaternion(coordinates,sample+3));
+    coordinates[spindle] = angle;
+    coordinates.splice(sample,7,...position,...orientation);
+  }
+}
+
 function playback(model, coordinates) {
   const {clock, attempts, masts, liquids} = model;
   function range(attempt) {
@@ -141,7 +160,7 @@ function playback(model, coordinates) {
   function duration(attempt) {
     return clock[range(attempt)[1]-1][0];
   }
-  function at(attempt, seconds, move) {
+  function at(attempt, seconds, move, coater) {
     const [begin, end] = range(attempt);
     const time = Math.min(duration(attempt), Math.max(clock[begin][0], seconds));
     let low = begin, high = end;
@@ -166,7 +185,18 @@ function playback(model, coordinates) {
     // Mast angles change instantly when the command for this interval starts.
     const mast = masts[clock[right][2]];
     const a = coordinates(left), b = fraction ? coordinates(right) : a;
-    const pose = worldFrames(model, a, b, fraction, mast);
+    if (fraction && coater?.encoder) spinSample(coater,time,a,b);
+    // A press and release can fit entirely between two poses. During
+    // dispenser contact, use the finer steps from control re-execution.
+    const press = fraction && coater?.presses?.find(({ticks}) =>
+      ticks[0] <= time && time < ticks.at(-1));
+    let pose;
+    if (press) {
+      const {ticks,qpos}=press;
+      const j=ticks.findIndex(t=>t>time);
+      const blend=(time-ticks[j-1])/(ticks[j]-ticks[j-1]);
+      pose=worldFrames(model,qpos[j-1],qpos[j],blend,mast);
+    } else pose=worldFrames(model,a,b,fraction,mast);
     return {
       time, move: clock[right][1], mast, pose, digits: model.digits?.[clock[left][4]],
       liquid: liquidFrame(liquids[clock[left][3]], liquids[clock[right][3]],

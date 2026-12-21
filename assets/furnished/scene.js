@@ -1,5 +1,6 @@
 import {fetchAsset,loadMotion} from './motion.js';
 import {checks,contactReadings,el,link,outcome,scoreTable,title} from './report.js';
+import {coaterEvents,resistPose} from './resist.js';
 
 const $ = id => document.getElementById(id);
 const modes = ['photos','tour','physics','items','trial'];
@@ -8,7 +9,7 @@ const state = {};
 let catalog,results,task,model,run,attempt,media;
 let revision=0, sceneDoc,sceneID,inspector,tour,worker,motion,motionID,refs,refID;
 let raf,playClock,tracking,pose,loadingScene,videoTask,gripFrame;
-let videoTicket;
+let videoTicket, doses;
 
 async function asset(url) {
   const response = await fetchAsset(url);
@@ -47,6 +48,10 @@ async function readScene(room) {
   if (catalog.models[room].light) doc.light=files+'light/'+group+'.webp';
   if (catalog.models[room].bounce) {
     doc.bounce=await (await asset(files+'light/'+group+'.gz')).arrayBuffer();
+  }
+  if (catalog.models[room].bay) {
+    const data=await (await asset(files+'light/'+group+'-bay.gz')).arrayBuffer();
+    doc.bay={...catalog.models[room].bay, data};
   }
   const bank=catalog.models[room].reflections;
   if (bank) {
@@ -118,6 +123,7 @@ function address() {
   const p=new URLSearchParams({trial:state.key,mode:state.mode});
   if (state.angle) p.set('angle',state.angle);
   if (state.mode==='trial' && attempt) p.set('attempt',attempt.n);
+  if (state.cue && state.mode==='trial' && state.source==='motion') p.set('cue',state.cue);
   if (state.source && ['trial','physics'].includes(state.mode)) p.set('source',state.source);
   if (state.three) p.set('inspect','1');
   history.replaceState(null,'','?'+p.toString()+location.hash);
@@ -131,7 +137,7 @@ function selectTrial(key,opts={}) {
   attempt=run?.attempts.find(a=>a.n===Number(opts.attempt)) ||
           run?.attempts.find(a=>a.n===run.top);
   Object.assign(state,{key,mode:modes.includes(opts.mode)?opts.mode:'photos',
-                       angle:opts.angle,source:opts.source,three:opts.inspect==='1'});
+                       angle:opts.angle,source:opts.source,three:opts.inspect==='1',cue:opts.cue});
   const tourButton=$('tabs').querySelector('[data-mode="tour"]');
   tourButton.hidden=!model.orientations;
   if (state.mode==='tour' && tourButton.hidden) state.mode='photos';
@@ -162,8 +168,19 @@ function selectTrial(key,opts={}) {
 }
 
 function mode(next) {
-  if (next!==state.mode) Object.assign(state,{mode:next,source:null,angle:null,three:false});
-  render();
+  if (next===state.mode) return render();
+  let angle, liveView;
+  if (next==='physics' && $('load').hidden) {
+    if (state.mode==='tour' && model.tourEye) {
+      liveView = {...tour.viewpoint(model.tourEye),title:'From 360°',hide_robot:true};
+    }
+    if (state.mode==='photos') {
+      if (state.angle!=='room') angle=state.angle;
+      if (state.three) liveView={...inspector.viewpoint(),title:'From 3D view'};
+    }
+  }
+  Object.assign(state,{mode:next,source:null,angle,three:false,cue:null});
+  render(liveView);
 }
 
 function stopPlay() {
@@ -202,7 +219,7 @@ function resetUI() {
   surface(null);
 }
 
-async function render() {
+async function render(liveView) {
   const id=++revision;
   resetUI();
   selected('tabs',button=>button.dataset.mode===state.mode);
@@ -210,7 +227,7 @@ async function render() {
   try {
     if (state.mode==='photos' || state.mode==='items') await album(id);
     if (state.mode==='tour') await around(id);
-    if (state.mode==='physics') await physics(id);
+    if (state.mode==='physics') await physics(id,liveView);
     if (state.mode==='trial') await replay(id);
     if (id===revision) address();
   } catch(error) {
@@ -264,6 +281,7 @@ function angles(preferred,changed) {
   const selected=options('angle',values,preferred);
   $('angle').onchange=()=>{
     state.angle=$('angle').value;
+    state.cue=null;
     changed(state.angle);
     address();
   };
@@ -327,8 +345,12 @@ async function album(id) {
     } else {
       const photo=$('photo');
       photo.alt=shots.find(v=>v[0]===key)[1];
-      photo.src=files+'img/'+path(key)+'.webp';
-      $('original').href=media+path(key)+'.webp';
+      const preview=files+'img/'+path(key)+'.webp';
+      const full=media+path(key)+'.webp';
+      photo.sizes=Math.ceil($('stage').clientWidth)+'px';
+      photo.srcset=preview+' 1536w, '+full+' 3840w';
+      photo.src=preview;
+      $('original').href=full;
     }
     address();
   }
@@ -365,7 +387,7 @@ async function around(id) {
   await tour.load(media+'tour/'+task.room+'/',directions[state.angle],model.tourColumns);
   if(id!==revision) return;
   notice('');
-  hint('Drag to look around the room. Scroll or pinch to zoom.');
+  hint('Drag to look around. Scroll or pinch to zoom. Select Move objects to reach into this view.');
   $('reset').hidden=false;
   $('reset').textContent='Recenter';
   $('reset').onclick=()=>tour.turn(directions[state.angle]);
@@ -439,7 +461,7 @@ async function contactFilm(id, source) {
   });
 }
 
-async function physics(id) {
+async function physics(id,liveView) {
   const sources=[['live','Interactive room']];
   if (model.pull) sources.push(['pull',task.layout ? 'Cable pull test · A' : 'Cable pull test']);
   if (model.lead) sources.push(['lead','Sharpa contact · USB lead']);
@@ -478,6 +500,10 @@ async function physics(id) {
   }
   if (!await loadRoom(id)) return;
   angles(state.angle||'keys',key=>camera(key,false));
+  if (liveView) {
+    if (liveView.autoFocus) state.angle=null;
+    recordedView(liveView,liveView.title,false);
+  }
   notice('Starting MuJoCo…');
   const sim=new Worker(new URL('./physics.js',import.meta.url),{type:'module'});
   worker=sim;
@@ -506,7 +532,7 @@ async function physics(id) {
         send({op:'reset'});
       };
       $('push').hidden=false;
-      hint('Drag a loose item or cable to pull it. Release to let go. Drag empty space or Shift-drag to orbit. Scroll to zoom and double-click to focus. Instrument cycles and liquid transfer run in the Python simulator.');
+      hint('Drag a loose item or cable. While holding it, scroll or slide a second finger up to pull closer, down to push away. Drag empty space or Shift-drag to orbit. Double-click to focus. Instrument cycles and pouring run in the Python simulator.');
     }
     if (data.op==='pose') {
       inspector.physics(data.poses);
@@ -526,7 +552,7 @@ function eventList(events,seek) {
   $('events').replaceChildren();
   for (const event of events) {
     const button=el('button',title(event.name));
-    if (event.time!=null) button.append(el('span',event.time.toFixed(1)+' s'));
+    if (event.time!=null) button.append(el('span',event.time.toFixed(event.shot?2:1)+' s'));
     button.onclick=()=>seek(event);
     $('events').append(button);
   }
@@ -552,12 +578,31 @@ function follow(frame,which) {
 
 function showAt(seconds, move) {
   const time=Math.min(+$('seek').max,Math.max(+$('seek').min,+seconds));
-  const frame=gripFrame ? gripFrame(time) : motion.at(attempt.n,time,move);
+  const coater=!gripFrame && task.task==='fab.coat_bake' ? doses?.[attempt.n] : null;
+  const frame=gripFrame ? gripFrame(time) : motion.at(attempt.n,time,move,coater);
+  if (coater) {
+    const dose=frame.resist=resistPose(coater,time);
+    $('push').hidden=!dose;
+    if (dose) {
+      $('push').title='Cumulative dose and spindle speed averaged over a 10 ms interval';
+      const amount=dose.received ? 'Received '+dose.received.toFixed(2) : 'Off chip '+dose.missed.toFixed(2);
+      $('push').textContent=amount+' µL'+(dose.rpm==null ? '' : ' · '+Math.round(dose.rpm)+' rpm');
+    }
+  }
   inspector.pose(frame);
   if (!$('follow').hidden) follow(frame,$('follow').value);
   pose=frame;
   $('seek').value=time;
   $('time').textContent=time.toFixed(2)+' / '+(+$('seek').max).toFixed(2)+' s';
+}
+
+function recordedView(shot,description,robot=true) {
+  $('follow').value='';
+  $('angle').querySelector('[value="recorded"]')?.remove();
+  const label=new Option(description,'recorded',false,true);
+  label.disabled=true;
+  $('angle').prepend(label);
+  camera(shot,robot);
 }
 
 function inspectRecording(id, frameIndex) {
@@ -585,13 +630,7 @@ function inspectRecording(id, frameIndex) {
     state.source='motion';
     await render();
     if (revision!==id+1 || $('controls').hidden) return;
-    if (shot) {
-      $('follow').value='';
-      const description=new Option(shot.title+' · recorded view','recorded',false,true);
-      description.disabled=true;
-      $('angle').prepend(description);
-      camera(shot,true);
-    }
+    if (shot) recordedView(shot,shot.title+' · recorded view');
     showAt(time,move);
   };
 }
@@ -821,6 +860,14 @@ async function replay(id) {
     motion=value;
     motionID=state.key;
   }
+  if (task.task==='fab.coat_bake' && !doses) {
+    const log=await json(files+'contact/coat.gz');
+    for (const window of log.presses) {
+      for (const n of window.attempts) (log[n].presses??=[]).push(window);
+    }
+    doses=log;
+    if (id!==revision) return;
+  }
   notice('');
   hint(orbitHint+' Simulated time pauses while the agent works.');
   targets();
@@ -835,7 +882,26 @@ async function replay(id) {
   $('seek').max=motion.duration(attempt.n);
   $('play').disabled=+$('seek').max===0;
   showAt(0);
-  eventList(attempt.events,cue=>{ stopPlay(); showAt(cue.time); });
+  const cues=[...attempt.events];
+  if (task.task==='fab.coat_bake') {
+    cues.push(...coaterEvents(doses[attempt.n]));
+    cues.sort((a,b)=>a.time-b.time);
+  }
+  function jump(cue) {
+    stopPlay();
+    showAt(cue.time);
+    state.cue=cue.id;
+    if (cue.shot) {
+      $('speed').value='.02';
+      recordedView(cue.shot,cue.name);
+      state.angle=null;
+    }
+    address();
+  }
+  eventList(cues,jump);
+  const requested=state.cue && cues.find(cue=>cue.id===state.cue);
+  if (requested) jump(requested);
+  else state.cue=null;
 }
 
 function togglePlay() {
@@ -854,6 +920,16 @@ function togglePlay() {
 }
 
 function events() {
+  const photo=$('photo');
+  // Use the full render on high-density displays and in full screen.
+  // Fall back to the local image if the separate media host is unreachable.
+  photo.onerror=()=>{if (photo.srcset) photo.removeAttribute('srcset');};
+  new ResizeObserver(([entry])=>{
+    const {width,height}=entry.contentRect;
+    if (!photo.hidden && width && height) {
+      photo.sizes=Math.ceil(Math.min(width,1.5*height))+'px';
+    }
+  }).observe($('stage'));
   for (const [group,label] of Object.entries(catalog.groups)) {
     const button=el('button',label);
     button.dataset.group=group;
@@ -873,7 +949,7 @@ function events() {
     attempt=run.attempts.find(a=>a.n===+$('attempt').value);
     render();
   };
-  $('source').onchange=()=>{state.source=$('source').value;state.angle=null;render();};
+  $('source').onchange=()=>{state.source=$('source').value;state.angle=null;state.cue=null;render();};
   $('seek').oninput=()=>{stopPlay();showAt($('seek').value);};
   $('play').onclick=togglePlay;
   $('full-screen').hidden=!document.fullscreenEnabled;

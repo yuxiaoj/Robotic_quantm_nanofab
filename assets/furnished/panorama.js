@@ -413,6 +413,14 @@ export function panorama(panel) {
     turn(angles) {
       view = angles;
       center();
+    },
+    viewpoint(eye) {
+      // Match the edge rays of this panorama to the live perspective
+      // camera, including its fit to a resized or full-screen viewport.
+      const aspect = canvas.clientWidth / canvas.clientHeight;
+      const lens = Math.max(12,18/aspect)*Math.hypot(1,aspect)/zoom;
+      const look = [Math.sin(yaw)*Math.cos(pitch),Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)];
+      return {eye, lens, target:eye.map((x,i)=>x+2*look[i]), autoFocus:true};
     }
   };
 }
