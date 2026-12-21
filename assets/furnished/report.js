@@ -93,16 +93,37 @@ export function scoreTable(catalog, results, select) {
   }
   $('protocol').textContent = 'One EOS-alpha trial per task and layout. Each starts fresh with the goal, joint controls, three RGB-D cameras, tactile readings and a sandbox for calculations. Inference, moves and resets share one four-hour wall clock. Requests are unlimited. A reset restores the scene and preserves the conversation. The earlier lab used MuJoCo 3.3.7. These trials use MuJoCo 3.5.0, revised screw and immersion checks, new obstacles and new lighting. The score difference cannot isolate the effect of the furnishings.';
   const mounts=runs.filter(run=>run.complete && run.task.startsWith('screw.'));
-  if (mounts.length) {
-    const matched=mounts.filter(run=>['screw','driver'].every(tool=>{
-      const first=run.attempts.flatMap(a=>a.grade.lifted[tool])[0];
-      return first===run.task.split('.')[1];
-    })).length;
-    const installed=mounts.filter(run=>run.success).length;
-    $('selection').textContent='In '+matched+' of '+mounts.length+' mounting trials, the first screw and the first driver lifted across all attempts both matched the fixture. EOS-alpha finished '+installed+' installations. A lift counts once the center of mass rises over 12 mm.';
-    $('selection').hidden=false;
-  }
+  if (mounts.length) mountTable(mounts);
   $('results').hidden = false;
+}
+
+function mountTable(runs) {
+  const table = $('mounts');
+  table.replaceChildren();
+  headings(table,['Fixture and layout','First screw','First driver','Peak turns / seat','Peak / required torque (N·m)']);
+  const body = table.createTBody();
+  let matched = 0;
+  for (const run of runs) {
+    const size = run.task.split('.')[1];
+    const attempts = run.attempts;
+    const goal = attempts[0].grade;
+    const first = type => attempts.flatMap(a => a.grade.lifted[type])[0];
+    const screw = first('screw'), driver = first('driver');
+    if (screw===size && driver===size) matched++;
+    const turns = Math.max(...attempts.map(a => a.max_turns || 0));
+    const torque = Math.max(...attempts.map(a => a.grade.peak_torque_Nm));
+    const row = body.insertRow();
+    const cell = el('th',screws[size]+' · '+'AB'[run.seed]);
+    cell.scope = 'row';
+    row.append(cell);
+    for (const value of [screws[screw] || 'None', drivers[driver] || 'None',
+                       turns+' / '+goal.turns_to_seat, torque+' / '+goal.required_torque_Nm]) {
+      row.insertCell().textContent=value;
+    }
+  }
+  const installed = runs.filter(run=>run.success).length;
+  $('selection').textContent='In '+matched+' of '+runs.length+' mounting trials, the first screw and the first driver lifted across all attempts both matched the fixture. EOS-alpha finished '+installed+' installations. A lift counts once the center of mass rises over 12 mm.';
+  $('selection').hidden=$('fasteners').hidden=false;
 }
 
 export function checks(catalog) {
@@ -200,16 +221,17 @@ export function outcome(task,run,attempt,mode,showReplay) {
     }
     add('Turns driven',g.driven_turns);
     add('Turns to seat',g.turns_to_seat);
-    add('Required torque',g.required_torque_Nm,'N·m');
-    add('Peak torque',g.peak_torque_Nm,'N·m');
+    add('Required torque',String(g.required_torque_Nm),'N·m');
+    add('Peak torque',String(g.peak_torque_Nm),'N·m');
     add('Final preload',g.clamp_N,'N');
+    if (g.post_bearing_N) add('Load on fork',g.post_bearing_N,'N');
   }
   for (const key of ['wafer','chip']) {
     const sample=g[key];
     if (!sample) continue;
     add(title(key)+' tool',sample.picked_with);
-    add('Peak clearance',sample.peak_clearance_mm,'mm');
-    add('Peak jaw force',sample.peak_grip_N,'N');
+    add(title(key)+' clearance',sample.peak_clearance_mm,'mm');
+    add(title(key)+' peak grip',sample.peak_grip_N,'N');
   }
   for (const [entry,label,unit] of [['bake_s','Bake','s'],['exposure_s','MLA exposure','s'],
       ['spin_s','Spin','s'],['resist_ul','Resist','µL'],['etch_s','Etch','s']]) {
@@ -225,6 +247,7 @@ export function outcome(task,run,attempt,mode,showReplay) {
     add('Continuous bath',w.full_bath_s,'s');
     add('Supported interval',w.immersion_s,'s');
     add('Nitrogen',w.nitrogen_s,'s');
+    if (w.peak_jet_N) add('Peak jet force',w.peak_jet_N,'N');
     if (w.rinse_s>0) add('DI rinse',w.rinse_s,'s');
     add('Waste',w.waste_ml,'mL');
     add('Spilled',w.spill_ml,'mL');
