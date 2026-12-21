@@ -1,0 +1,50 @@
+{
+  "orientations": {
+    "MLA150 and spin station": [
+      3.000359,
+      -0.185528,
+      1.26
+    ],
+    "Heidelberg MLA150": [
+      3.141593,
+      -0.142838,
+      0.77
+    ],
+    "Robot and spin coater": [
+      2.342682,
+      -0.28136,
+      0.9
+    ],
+    "Operator workstation": [
+      2.670159,
+      -0.163171,
+      0.28
+    ],
+    "Baking station": [
+      -2.394093,
+      -0.175019,
+      0.45
+    ],
+    "MSINK1 wet hood": [
+      0.0,
+      -0.166803,
+      1.26
+    ],
+    "Glassware and PTFE carriers": [
+      -0.859033,
+      -0.197056,
+      0.37
+    ],
+    "Chemical fume hood": [
+      0.871702,
+      -0.096893,
+      0.57
+    ],
+    "Ultrasonic cleaner and cart": [
+      1.570796,
+      -0.275884,
+      0.5
+    ]
+  },
+  "tourColumns": 16
+}
