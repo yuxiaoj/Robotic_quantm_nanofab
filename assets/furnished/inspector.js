@@ -461,6 +461,7 @@ function createModel(doc) {
       }
     }
     pour(jet);
+    if (jet?.impact) return fluids.get(jet.impact.name).volume;
   }
 
   function updateSurface(sample, impact=null) {
@@ -476,6 +477,7 @@ function createModel(doc) {
     object.position.set(0,0,0);
     sample.last = {up,height:fill[4],impact};
     sample.level = surface.height;
+    sample.volume = surface.volume;
   }
 
   function cutaway(position, target, width) {
@@ -819,8 +821,9 @@ export async function createInspector(container, response) {
       view(doc.shots.robot || Object.values(doc.shots)[0]);
     },
     pose(frame) {
-      model?.pose(frame);
+      const receivingVolume = model?.pose(frame);
       invalidate();
+      return receivingVolume;
     },
     showRobot(visible) {
       measure.clear();

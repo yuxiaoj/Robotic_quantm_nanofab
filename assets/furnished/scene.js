@@ -123,7 +123,7 @@ function address() {
   const p=new URLSearchParams({trial:state.key,mode:state.mode});
   if (state.angle) p.set('angle',state.angle);
   if (state.mode==='trial' && attempt) p.set('attempt',attempt.n);
-  if (state.cue && ((state.mode==='trial' && state.source==='motion') ||
+  if (state.cue && ((state.mode==='trial' && ['motion','basket'].includes(state.source)) ||
                     state.mode==='physics')) p.set('cue',state.cue);
   if (state.source && ['trial','physics'].includes(state.mode)) p.set('source',state.source);
   if (state.three) p.set('inspect','1');
@@ -446,6 +446,15 @@ function contactCaption(source,row,phase) {
     reading.textContent=phase+' · '+row.force_N.toFixed(2)+' N';
     hint('Force test at '+row.time.toFixed(2)+' s · Keyboard travel '+row.keyboard_travel_mm.toFixed(1)+
          ' mm · lead lift '+row.lift_mm.toFixed(1)+' mm. The recording plays at 0.4× speed.');
+  } else if (source==='basket') {
+    reading.title='Basket angle from vertical and peak normal forces on the chip';
+    const force = value => value >= 1 ? value.toFixed(2)+' N' : (value*1000).toFixed(1)+' mN';
+    reading.textContent='Tilt '+row.tilt.toFixed(1)+'° · Basket '+force(row.basket_N);
+    if (row.pick_N>0) reading.textContent+=' · Tweezers '+force(row.pick_N);
+    if (row.glass_N>0) reading.textContent+=' · Beaker '+force(row.glass_N);
+    if (row.tray_N>0) reading.textContent+=' · Tray '+force(row.tray_N);
+    hint('Attempt '+attempt.n+' · '+row.time.toFixed(2)+' s · '+phase+
+         '. Playback is at 0.2× speed. Each force is the peak normal load from that object on the chip over the preceding 10 ms.');
   } else {
     reading.title='Motion relative to the dipper and highest jet force so far';
     reading.textContent='Motion '+row.travel_mm.toFixed(2)+' mm · Peak jet '+row.peak_mN.toFixed(1)+' mN';
@@ -456,7 +465,8 @@ function contactCaption(source,row,phase) {
 // Poses and measurements share a film frame index, including the pauses
 // on each end of the two slow-motion nitrogen comparisons.
 async function contactFilm(id,source) {
-  const path={lead:'contact/lead',jet:'contact/jet-'+model.group,pull:'pull/'+model.group+'-0'}[source];
+  const path={lead:'contact/lead',jet:'contact/jet-'+model.group,
+              pull:'pull/'+model.group+'-0',basket:'contact/'+state.key+'-slip'}[source];
   const fps=source==='lead' ? 50/3 : 20;
   const data=await json(files+path+'.json');
   if (id!==revision) return;
@@ -493,7 +503,7 @@ async function contactFilm(id,source) {
   const reset=$('reset');
   reset.hidden=false;
   reset.textContent='Recorded view';
-  reset.onclick=()=>camera(frames[current].view,source==='lead');
+  reset.onclick=()=>camera(frames[current].view,source==='lead'||source==='basket');
   $('orbit-toggle').hidden=false;
   $('orbit-toggle').textContent='Back to video';
   $('controls').hidden=false;
@@ -641,7 +651,14 @@ function showAt(seconds, move) {
       $('push').textContent=amount+' µL'+(dose.rpm==null ? '' : ' · '+Math.round(dose.rpm)+' rpm');
     }
   }
-  inspector.pose(frame);
+  const receivingVolume = inspector.pose(frame);
+  if (!gripFrame && !coater) {
+    $('push').hidden=receivingVolume==null;
+    if (receivingVolume!=null) {
+      $('push').title='Total liquid in the receiving beaker at this point in the replay';
+      $('push').textContent='In beaker '+(receivingVolume*1e6).toFixed(1)+' mL';
+    }
+  }
   if (!$('follow').hidden) follow(frame,$('follow').value);
   pose=frame;
   $('seek').value=time;
@@ -841,8 +858,10 @@ async function replay(id) {
   options('attempt',run.attempts.map(a=>[a.n,'Attempt '+a.n+' · '+title(a.why)]),attempt.n);
   const clips=run.film?.attempt===attempt.n ? run.film.cuts : null;
   const streams=[['motion','3D replay'],['cameras','Robot cameras']];
+  if (task.basketAttempt===attempt.n) streams.push(['basket','Chip leaving the basket']);
   if (clips) streams.unshift(['film','Highlights']);
   state.source=options('source',streams,state.source);
+  if (state.source==='basket') return contactFilm(id,'basket');
   const prefix=media+'trials/'+state.key;
   if (state.source==='film') {
     video(prefix+'.film.mp4',id,screen=>{

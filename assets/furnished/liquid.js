@@ -285,5 +285,5 @@ export function liquidMesh(name, fill, up, impact) {
       rippleSurface(points,up,height,impact,{vertices,normals,triangles});
     } else surface(points,()=>up);
   }
-  return {vertices,normals,triangles,height};
+  return {vertices,normals,triangles,height,volume};
 }

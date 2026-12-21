@@ -213,7 +213,7 @@ export function checks(catalog) {
     ' · ',link('Open a cabinet','?trial=screw.post-0&mode=physics&angle=supplies#lab'));
   const liquid=el('p','The 3D and Blender views use the recorded volume to keep the liquid level inside a tilted vessel. They join consecutive parcels of liquid into a stream during a steady pour. Stream width and ripple highlights are estimates. Robot cameras show the original fill and individual parcels. ');
   liquid.append(link('Inspect the robot’s developer pour','?trial=fab.develop-0&mode=trial&attempt=4&source=motion&cue=film-125#lab'),
-    ' · ',link('Inspect the DI nozzle','?trial=fab.etch_rinse-0&mode=items&inspect=1&angle=4#lab'));
+    ' · ',link('Inspect the robot’s DI fill','?trial=fab.develop-0&mode=trial&attempt=4&source=motion&cue=film-163#lab'));
   const rest=el('p','Move objects starts with the added equipment settled under gravity. Across six layouts, its largest unforced movement in 15 s was 0.024 mm in the browser. A pull raised the USB loop by 89.4 mm. Within 1.5 s of release it came back to within 0.44 mm of its original height. Robot trials use the Python kit’s starting poses. ');
   rest.append(link('Resting poses for MuJoCo and test data',catalog.release+'rest-poses.zip'));
   panel.append(audit,rest,detail,friction,liquid);
@@ -224,7 +224,7 @@ export function checks(catalog) {
   if (catalog.models['wafer-0'].lead) {
     panel.append(el('h3','Fingertip contact with a connected cable'));
     panel.append(el('p','In the wafer room, the left Sharpa fingertips pushed the USB lead and withdrew. A bend joint in the loop moved 18.69 mm and the keyboard moved less than 0.001 mm. A second sweep shifted the keyboard 122.71 mm after settling. Both plugs stayed attached. The largest 50 ms mean load on a hand link was 3.25 N.'));
-    const contact=el('p','This scripted run used joint targets and the wheeled base. Displacements are relative to a second run where the hand stopped above the desk. ');
+    const contact=el('p','This scripted run used joint targets and the wheeled base. Displacements are relative to a second run where the hand stopped above the desk. At the 20 recorded instants of fingertip contact, the rendered jacket and the simulated cable surface differed by at most 0.213 mm. ');
     contact.append(link('Watch the hand and lead','?trial=fab.bake_etch-0&mode=physics&source=lead#lab'),
       ' · ',link('Inspect fingertip contact in 3D','?trial=fab.bake_etch-0&mode=physics&source=lead&inspect=1&cue=278#lab'),
       ' · ',link('Replay code and measurements',catalog.release+'robot-usb.zip'));
@@ -249,6 +249,14 @@ export function checks(catalog) {
   slips.append(link('Compare M3 releases in 3D','?trial=screw.large-0&mode=physics&source=taper#lab'),
     ' · ',link('Replay code and measurements',catalog.release+'taper-checks.zip'));
   panel.append(slips);
+  if (catalog.tasks['fab.develop-0'].basketAttempt) {
+    panel.append(el('h3','Chip support in the open basket'));
+    panel.append(el('p','In a level Style 11 basket on the MSINK1 tray, the chip stayed supported for 60 s at each of four starting positions. We allowed 1 s to settle, then measured the force on the chip every millisecond. The chip, basket and tray remained free to move.'));
+    const falls=el('p','Both robot replays show the basket tipping and the chip falling into the tray before immersion. Pause either clip to inspect a frame in 3D. ');
+    falls.append(link('Chip development, attempt 4','?trial=fab.develop-0&mode=trial&source=basket&attempt=4#lab'),
+      ' · ',link('After MLA exposure, attempt 3','?trial=fab.write_develop-0&mode=trial&source=basket&attempt=3#lab'));
+    panel.append(falls);
+  }
   if (catalog.models['chip-0'].jet && catalog.models['wafer-0'].jet) {
     panel.append(el('h3','Retention under nitrogen'));
     panel.append(el('p','A simulated jet aimed 24° below horizontal from 110 mm ejected the chip from the open Style 11 basket. It travelled up to 96.94 mm relative to the basket. The Style 2 slots limited that motion to 0.23 mm.'));
@@ -305,11 +313,11 @@ function processAttempt(task, a) {
     case 'fab.develop/3/319.28':
       return 'The robot dropped the Style 11 basket with the chip inside on the way to the wet bench.';
     case 'fab.develop/4/432.18':
-      return 'The chip slipped out of the Style 11 basket onto the bench between two 250 mL beakers. '+
-        'One held about 112 mL of developer and the other held '+g.wet.di_ml+' mL of DI water.';
+      return 'The Style 11 basket slipped off the right fingers. Its handle caught the rim of the DI beaker and the basket tipped sideways. The chip hit the tray between two 250 mL beakers at 338.863 s. '+
+        'One held about 112 mL of developer and the other held '+Math.round(g.wet.di_ml)+' mL of DI water.';
     case 'fab.write_develop/3/277.639':
       return 'The exposed chip sat in the Style 11 basket at '+g.events_s.dipper_loaded+
-        ' s and slipped out by 260 s.';
+        ' s. The right fingers and a tweezer tip lost contact with the handle. At 259.87 s the basket had tilted 43° from upright and the chip was unseated. It hit the tray at 259.917 s.';
     case 'fab.write_develop/10/371.64':
       return 'At timeout the chip was on the MLA150 stage after a '+g.exposure_s+
         ' s exposure. The 250 mL beaker held about 129 mL of developer. '+
