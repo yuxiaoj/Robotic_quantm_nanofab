@@ -1,0 +1,609 @@
+import {fetchAsset,loadMotion} from './motion.js';
+import {checks,el,link,outcome,scoreTable,title} from './report.js';
+
+const $ = id => document.getElementById(id);
+const modes = ['photos','tour','physics','items','trial'];
+const files = './furnished/';
+const state = {};
+let catalog,results,task,model,run,attempt,media;
+let revision=0, sceneDoc,sceneID,inspector,tour,worker,motion,motionID,refs,refID;
+let raf,playClock,tracking,pose,loadingScene,videoTask;
+
+async function asset(url) {
+  const response = await fetchAsset(url);
+  if (!response.ok) throw Error('Download failed ('+response.status+').');
+  if (!url.endsWith('.gz')) return response;
+  const blob = await response.blob();
+  const magic = new Uint8Array(await blob.slice(0,2).arrayBuffer());
+  const stream = magic[0]===31 && magic[1]===139 ?
+    blob.stream().pipeThrough(new DecompressionStream('gzip')) : blob.stream();
+  return new Response(stream);
+}
+
+async function json(url) {
+  return (await asset(url)).json();
+}
+
+async function readScene(room) {
+  const base = media+'scene/';
+  const doc = await json(base+room+'.gz');
+  // A shared buffer holds each distinct mesh field once, in its native
+  // precision. Cache it across layouts using the browser's HTTP cache.
+  const libraries = new Map();
+  await Promise.all(doc.libraries.map(async name => {
+    const buffer = await asset(base+name+'.bin.gz');
+    libraries.set(name, await buffer.arrayBuffer());
+  }));
+  for (const mesh of Object.values(doc.meshes)) {
+    for (const [key, [bank, offset, count]] of Object.entries(mesh)) {
+      const Type = key === 'faces' ? Uint32Array : Float32Array;
+      mesh[key] = new Type(libraries.get(bank), offset, count);
+    }
+  }
+  Object.assign(doc.shots, catalog.models[room].extraViews);
+  doc.environment=media+'env/'+catalog.models[room].group+'.hdr';
+  return doc;
+}
+
+function options(id, entries, preferred) {
+  const list=$(id);
+  list.replaceChildren(...entries.map(([k,v])=>new Option(v,k)));
+  const value=String(preferred);
+  if (entries.some(([key])=>String(key)===value)) list.value=value;
+  list.hidden=entries.length===0;
+  return list.value;
+}
+
+function selected(id,query) {
+  const list=$(id);
+  for (const button of list.querySelectorAll('button')) {
+    if (query(button)) button.setAttribute('aria-current','true');
+    else button.removeAttribute('aria-current');
+  }
+}
+
+function notice(text) {
+  $('load').textContent=text;
+  $('load').hidden=!text;
+}
+
+function showError(error) {
+  const box=el('div');
+  box.setAttribute('role','alert');
+  box.append(el('p',error.message || String(error)));
+  const retry=el('button','Try again');
+  retry.onclick=()=>render();
+  box.append(retry);
+  $('load').hidden=false;
+  $('load').replaceChildren(box);
+}
+
+function hint(text) {
+  $('hint').textContent=text;
+  $('hint').hidden=!text;
+}
+
+function surface(id) {
+  for (const node of ['video','photo','pano','orbit']) $(node).hidden=node!==id;
+}
+
+function address() {
+  const p=new URLSearchParams({trial:state.key,mode:state.mode});
+  if (state.angle) p.set('angle',state.angle);
+  if (state.mode==='trial' && attempt) p.set('attempt',attempt.n);
+  if (state.source && ['trial','physics'].includes(state.mode)) p.set('source',state.source);
+  if (state.three) p.set('inspect','1');
+  history.replaceState(null,'','?'+p.toString()+location.hash);
+}
+
+function selectTrial(key,opts={}) {
+  if (!Object.hasOwn(catalog.tasks,key)) key=Object.keys(catalog.tasks)[0];
+  task=catalog.tasks[key];
+  model=catalog.models[task.room];
+  run=results[key];
+  attempt=run?.attempts.find(a=>a.n===Number(opts.attempt)) ||
+          run?.attempts.find(a=>a.n===run.top);
+  Object.assign(state,{key,mode:modes.includes(opts.mode)?opts.mode:'photos',
+                       angle:opts.angle,source:opts.source,three:opts.inspect==='1'});
+  const tourButton=$('tabs').querySelector('[data-mode="tour"]');
+  tourButton.hidden=!model.orientations;
+  if (state.mode==='tour' && tourButton.hidden) state.mode='photos';
+  const replayButton=$('tabs').querySelector('[data-mode="trial"]');
+  replayButton.disabled=!run?.complete;
+  if (state.mode==='trial' && replayButton.disabled) state.mode='photos';
+  selected('rooms',button=>button.dataset.group===model.group);
+  const entries=Object.values(catalog.tasks).filter(t=>t.room===task.room);
+  options('task',entries.map(t=>[t.task,t.name]),task.task);
+  $('seed').value=String(task.seed);
+  $('layout').hidden=!task.layout;
+  $('goal').textContent=task.goal;
+  $('prompt').href=files+'prompts/'+task.task+'.txt';
+  const releases=[
+    ['Python simulator and grading','furnished-lab.zip'],
+    ['MuJoCo · '+catalog.groups[model.group]+(task.layout?' '+task.layout:''),task.room+'.zip']
+  ];
+  if (model.blend) releases.push(['Blender · editable room',task.room+'.blend']);
+  if (run?.complete) releases.push(['Robot trial · observations and motion','trial-'+key+'.zip']);
+  const downloads=$('downloads');
+  downloads.replaceChildren();
+  for (const [name,file] of releases) {
+    const li=el('li');
+    li.append(link(name,catalog.release+file));
+    downloads.append(li);
+  }
+  render();
+}
+
+function mode(next) {
+  if (next!==state.mode) Object.assign(state,{mode:next,source:null,angle:null,three:false});
+  render();
+}
+
+function stopPlay() {
+  cancelAnimationFrame(raf);
+  raf=null;
+  $('play').textContent='Play';
+  $('video').pause();
+}
+
+function resetUI() {
+  stopPlay();
+  tracking=null;
+  inspector?.grips(null);
+  worker?.terminate();
+  worker=null;
+  tour?.clear();
+  const video=$('video');
+  video.onerror=video.ontimeupdate=video.onloadedmetadata=video.onended=video.onseeked=video.onplay=null;
+  for(const key of ['source','attempt','angle','show','orbit-toggle','reset','original','controls',
+                     'push','follow','prev','next']) $(key).hidden=true;
+  $('events').replaceChildren();
+  $('strip').replaceChildren();
+  $('angle').onchange=null;
+  $('orbit-toggle').setAttribute('aria-pressed',String(state.three));
+  hint('');
+  notice('');
+  surface(null);
+}
+
+async function render() {
+  const id=++revision;
+  resetUI();
+  selected('tabs',button=>button.dataset.mode===state.mode);
+  outcome(task,run,attempt,state.mode,()=>mode('trial'));
+  try {
+    if (state.mode==='photos' || state.mode==='items') await album(id);
+    if (state.mode==='tour') await around(id);
+    if (state.mode==='physics') await physics(id);
+    if (state.mode==='trial') await replay(id);
+    if (id===revision) address();
+  } catch(error) {
+    if (id===revision) showError(error);
+  }
+}
+
+async function loadRoom(id) {
+  surface('orbit');
+  const room=task.room;
+  if (sceneID!==room) {
+    notice('Loading the 3D room…');
+    // Reuse an in-flight model load when the controls change rapidly.
+    if (loadingScene?.room!==room) {
+      const pending = loadingScene = {room};
+      const isActive = () => loadingScene===pending && task.room===room;
+      pending.ready=(async ()=>{
+        const module=await import('./inspector.js');
+        const doc=await readScene(room);
+        if (!isActive()) return;
+        if (!inspector) inspector=await module.createInspector($('orbit'));
+        await inspector.load(doc,isActive);
+        if (!isActive()) return;
+        sceneID=room;
+        // The geometry holds typed views. Let the staging metadata go.
+        delete doc.meshes;
+        delete doc.textures;
+        sceneDoc=doc;
+      })().finally(()=>{if(loadingScene===pending) loadingScene=null;});
+    }
+    await loadingScene.ready;
+  }
+  if (id!==revision || sceneID!==room) return false;
+  inspector.pose(sceneDoc.start);
+  inspector.showRobot(false);
+  notice('');
+  return true;
+}
+
+function camera(key,robot) {
+  inspector.view(key);
+  inspector.showRobot(robot);
+  $('robot').checked=robot;
+  tracking=null;
+}
+
+function angles(preferred,changed) {
+  const values=Object.entries(model.shots);
+  const selected=options('angle',values,preferred);
+  $('angle').onchange=()=>{
+    state.angle=$('angle').value;
+    changed(state.angle);
+    address();
+  };
+  state.angle=selected;
+  changed(selected);
+}
+
+const orbitHint='Drag to orbit. Scroll or pinch to zoom. Double-click a feature to center the view.';
+
+async function album(id) {
+  const items=state.mode==='items';
+  const collection=items?'item/'+state.key:'photo/'+task.room;
+  const available=key=>items?task.hasItemPhotos:model.photos.includes(key);
+  const views=Object.entries(items?task.items:model.shots);
+  const pictures=views.filter(([key])=>available(key));
+  if (!pictures.length) state.three=true;
+  const shots=state.three?views:pictures;
+  state.angle=options('angle',shots,state.angle);
+  const orbit=$('orbit-toggle');
+  orbit.hidden=!pictures.length;
+  orbit.textContent=state.three?'Show render':'Inspect in 3D';
+  orbit.setAttribute('aria-pressed',String(state.three));
+  $('prev').hidden=$('next').hidden=shots.length<2;
+  if (state.three) {
+    if (!await loadRoom(id)) return;
+    if (items && refID!==state.key) {
+      const key=state.key;
+      const rows=await json(files+'items/'+key+'.gz');
+      if(id!==revision) return;
+      refs=rows;
+      refID=key;
+    }
+    $('show').hidden=items;
+    hint(orbitHint);
+  } else {
+    surface('photo');
+    $('original').hidden=false;
+  }
+  const path=angle=>collection+'/'+angle;
+  const strip=$('strip');
+  function choose(key) {
+    state.angle=$('angle').value=key;
+    selected('strip',button=>button.dataset.key===key);
+    const thumb=strip.querySelector('[aria-current]');
+    if (thumb) strip.scrollLeft=thumb.offsetLeft-strip.offsetLeft-(strip.clientWidth-thumb.clientWidth)/2;
+    if (state.three) {
+      if (items) {
+        const frame=refs[+key];
+        inspector.pose(frame);
+        camera(frame.view,false);
+      } else camera(key,!sceneDoc.shots[key].hide_robot);
+    } else {
+      const photo=$('photo');
+      photo.alt=shots.find(v=>v[0]===key)[1];
+      photo.src=files+'img/'+path(key)+'.webp';
+      $('original').href=media+path(key)+'.webp';
+    }
+    address();
+  }
+  for (const [key,label] of pictures) {
+    const button=el('button');
+    button.dataset.key=key;
+    button.title=label;
+    const image=el('img');
+    image.src=files+'thumb/'+path(key)+'.webp';
+    image.alt=label;
+    image.loading='lazy';
+    button.append(image);
+    button.onclick=()=>choose(key);
+    strip.append(button);
+  }
+  $('angle').onchange=()=>choose($('angle').value);
+  function relative(delta) {
+    const index=($('angle').selectedIndex+shots.length+delta)%shots.length;
+    choose(shots[index][0]);
+  }
+  $('prev').onclick=()=>relative(-1);
+  $('next').onclick=()=>relative(1);
+  choose(state.angle);
+}
+
+async function around(id) {
+  surface('pano');
+  notice('Opening panorama…');
+  const module=await import('./panorama.js');
+  if(id!==revision) return;
+  tour ||= module.panorama($('pano'));
+  const directions=model.orientations;
+  state.angle=options('angle',Object.keys(directions).map(k=>[k,k]),state.angle);
+  await tour.load(media+'tour/'+task.room+'/',directions[state.angle],model.tourColumns);
+  if(id!==revision) return;
+  notice('');
+  hint('Drag to look around the room. Scroll or pinch to zoom.');
+  $('reset').hidden=false;
+  $('reset').textContent='Recenter';
+  $('reset').onclick=()=>tour.turn(directions[state.angle]);
+  $('angle').onchange=()=>{
+    state.angle=$('angle').value;
+    tour.turn(directions[state.angle]);
+    address();
+  };
+}
+
+function video(url,id,onReady) {
+  surface('video');
+  const screen=$('video');
+  screen.controls=true;
+  screen.playbackRate=1;
+  screen.onerror=()=>{ if (revision===id) showError(Error('The recording could not load.')); };
+  if (videoTask===url && screen.readyState>=1) onReady(screen);
+  else {
+    videoTask=url;
+    screen.onloadedmetadata=()=>{if (revision===id) onReady(screen);};
+    screen.src=url;
+    screen.load();
+  }
+}
+
+async function physics(id) {
+  const sources=[['live','Interactive room']];
+  if (model.pull) sources.push(['pull','Cable pull test']);
+  state.source=options('source',sources,state.source);
+  $('source').hidden=sources.length===1;
+  if (state.source==='pull') {
+    const key=model.group+'-0';
+    const data=await json(files+'pull/'+key+'.json');
+    if (id!==revision) return;
+    function update(screen) {
+      const row=data[Math.min(data.length-1,Math.floor(screen.currentTime*20))];
+      $('push').textContent=row.phase+' · '+row.force_N.toFixed(2)+' N';
+      hint('Applied force test at 0.4× speed. Keyboard travel '+row.keyboard_travel_mm.toFixed(1)+
+           ' mm · lead lift '+row.lift_mm.toFixed(1)+' mm.');
+    }
+    $('push').hidden=false;
+    video(media+'pull/'+key+'.mp4',id,screen=>{
+      screen.currentTime=0;
+      screen.ontimeupdate=()=>update(screen);
+      update(screen);
+    });
+    return;
+  }
+  if (!await loadRoom(id)) return;
+  angles(state.angle||'keys',key=>camera(key,false));
+  notice('Starting MuJoCo…');
+  const sim=new Worker(new URL('./physics.js',import.meta.url),{type:'module'});
+  worker=sim;
+  const send=request=>sim.postMessage(request);
+  sim.onerror=()=>{if (id===revision) showError(Error('Could not start the physics worker.'));};
+  sim.onmessage=({data})=>{
+    if (id!==revision) return;
+    if (data.op==='error') {
+      inspector.grips(null);
+      showError(Error(data.message));
+    }
+    if (data.op==='ready') {
+      notice('');
+      const grip={movable:new Set(data.movable),send};
+      inspector.grips(grip);
+      $('reset').hidden=false;
+      $('reset').textContent='Reset objects';
+      $('reset').onclick=()=>{
+        notice('');
+        inspector.grips(grip);
+        send({op:'reset'});
+      };
+      $('push').hidden=false;
+      hint('Drag a loose item or cable to pull it. Release to let go. Drag empty space or Shift-drag to orbit. Scroll to zoom and double-click to focus. Instrument cycles and liquid transfer run in the Python simulator.');
+    }
+    if (data.op==='pose') {
+      inspector.physics(data.poses);
+      $('push').hidden=data.travel==null;
+      if (data.travel!=null) {
+        $('push').textContent=data.force.toFixed(2)+' N · '+data.travel.toFixed(1)+' mm';
+        $('push').title='Applied force and displacement of the selected point';
+      }
+    }
+  };
+  send({op:'load',url:new URL(files+'models/'+task.room+'.gz',location.href).href});
+}
+
+function eventList(events,seek) {
+  $('events').replaceChildren();
+  for (const event of events) {
+    const button=el('button',title(event.name));
+    button.append(el('span',event.time.toFixed(1)+' s'));
+    button.onclick=()=>seek(event);
+    $('events').append(button);
+  }
+}
+
+function yaw([,,,w,x,y,z]) {
+  return Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z));
+}
+
+function follow(frame,which) {
+  if (!which) return;
+  const index=sceneDoc.bodies.indexOf(which);
+  const point=frame.pose[index];
+  if (!point) return;
+  const focus=point.slice(0,3);
+  const base=which==='chassis';
+  if (base) focus[2]+=.92;
+  const turn=base && tracking?.which===which ? yaw(point)-tracking.yaw:0;
+  inspector.focus(focus,turn);
+  tracking={which,yaw:yaw(point)};
+}
+
+function showAt(seconds) {
+  const time=Math.min(motion.duration(attempt.n),Math.max(0,+seconds));
+  const frame=motion.at(attempt.n,time);
+  inspector.pose(frame);
+  follow(frame,$('follow').value);
+  pose=frame;
+  $('seek').value=time;
+  $('time').textContent=time.toFixed(2)+' / '+(+$('seek').max).toFixed(1)+' s';
+}
+
+function targets() {
+  const names=[['','Free camera'],['chassis','Track mobile base']];
+  const bodies=sceneDoc.bodies;
+  for(const [id,label] of [['left_link7','Left wrist'],['right_link7','Right wrist'],
+                            ['sample','Silicon sample'],['chip','Chip'],['wafer','Wafer'],
+                            ['resist','Resist dispenser'],['pick','Pickup tool']]) {
+    if (bodies.includes(id)) names.push([id,label]);
+  }
+  if (model.group==='screw') {
+    const size=task.task.split('.')[1];
+    names.push(['screw/'+size,'Screw'],['driver/'+size,'Driver']);
+  }
+  options('follow',names,'chassis');
+  $('follow').onchange=()=>{
+    const key=$('follow').value;
+    tracking=null;
+    if (key==='chassis') camera('robot',true);
+    else if (key && pose) {
+      const target=pose.pose[bodies.indexOf(key)].slice(0,3);
+      const delta=model.group==='wafer'||model.group==='chip'?[.33,.38,.38]:[.25,-.27,.30];
+      camera({target,eye:target.map((v,i)=>v+delta[i]),lens:52},true);
+    }
+    showAt($('seek').value);
+  };
+}
+
+async function replay(id) {
+  if (!run?.complete) { notice('Robot run in progress.'); return; }
+  options('attempt',run.attempts.map(a=>[a.n,'Attempt '+a.n+' · '+title(a.why)]),attempt.n);
+  const clips=run.film?.attempt===attempt.n ? run.film.cuts : null;
+  const streams=[['motion','3D replay'],['cameras','Robot cameras']];
+  if (clips) streams.unshift(['film','Highlights']);
+  state.source=options('source',streams,state.source);
+  const prefix=media+'trials/'+state.key;
+  if (state.source==='film') {
+    video(prefix+'.film.mp4',id,screen=>{
+      screen.currentTime=0;
+      function update() {
+        const cut=clips.findLast(c=>c.at<=screen.currentTime+.001)||clips[0];
+        const fraction=Math.min(1,Math.max(0,(screen.currentTime-cut.at)/cut.length));
+        const time=cut.time+fraction*(cut.to-cut.time);
+        hint('Attempt '+attempt.n+' · '+title(cut.name)+' · '+time.toFixed(2)+' s in simulation. Edited from recorded robot motion.');
+      }
+      screen.ontimeupdate=update;
+      eventList(clips,event=>{screen.currentTime=event.at+.01;});
+      update();
+    });
+    return;
+  }
+  if (state.source==='cameras') {
+    video(prefix+'.mp4',id,screen=>{
+      const start=(attempt.first+.02)/3;
+      const last=(attempt.first+attempt.samples.length-.15)/3;
+      screen.currentTime=start;
+      function update() {
+        if (screen.currentTime < start-.006) screen.currentTime=start;
+        if (screen.currentTime > last+.003) {
+          screen.pause();
+          screen.currentTime=last;
+        }
+        const frame=Math.max(0,Math.min(attempt.samples.length-1,Math.floor(3*screen.currentTime)-attempt.first));
+        hint('Mast above, left and right wrists below. Observation '+(frame+1)+' / '+
+          attempt.samples.length+' · '+attempt.samples[frame].toFixed(2)+' s in simulation. Playback shows three observations per second.');
+      }
+      screen.ontimeupdate=update;
+      screen.onplay=()=>{if (screen.currentTime>=last-.02) screen.currentTime=start;};
+      eventList(attempt.events,cue=>{ screen.currentTime=(cue.i+.04)/3; });
+      update();
+    });
+    return;
+  }
+  if (!await loadRoom(id)) return;
+  if (motionID!==state.key) {
+    notice('Loading the robot recording…');
+    const value=await loadMotion(prefix+'.motion.gz');
+    if (id!==revision) return;
+    motion=value;
+    motionID=state.key;
+  }
+  notice('');
+  hint(orbitHint+' Simulated time pauses while the agent works.');
+  targets();
+  angles(state.angle || 'robot', key=>{
+    camera(key,true);
+    $('follow').value=key==='robot'?'chassis':'';
+    if (pose) follow(pose,$('follow').value);
+  });
+  $('show').hidden=false;
+  $('controls').hidden=false;
+  $('seek').max=motion.duration(attempt.n);
+  $('play').disabled=+$('seek').max===0;
+  showAt(0);
+  eventList(attempt.events,cue=>{ stopPlay(); showAt(cue.time); });
+}
+
+function togglePlay() {
+  if (raf) {stopPlay();return;}
+  if (+$('seek').value >= +$('seek').max) showAt(0);
+  $('play').textContent='Pause';
+  playClock=performance.now();
+  function tick(now) {
+    const delta=Math.min(.15,(now-playClock)/1000)*Number($('speed').value);
+    playClock=now;
+    showAt(+$('seek').value+delta);
+    if (+$('seek').value>=+$('seek').max) stopPlay();
+    else raf=requestAnimationFrame(tick);
+  }
+  raf=requestAnimationFrame(tick);
+}
+
+function events() {
+  for (const [group,label] of Object.entries(catalog.groups)) {
+    const button=el('button',label);
+    button.dataset.group=group;
+    button.onclick=()=>{
+      const first=Object.keys(catalog.tasks).find(k=>catalog.models[catalog.tasks[k].room].group===group);
+      selectTrial(first,{mode:state.mode,source:state.mode==='physics'?state.source:null});
+    };
+    $('rooms').append(button);
+  }
+  for (const button of $('tabs').children) button.onclick=()=>mode(button.dataset.mode);
+  $('task').onchange=()=>selectTrial($('task').value+'-'+task.seed,{mode:state.mode});
+  $('seed').onchange=()=>selectTrial(task.task+'-'+$('seed').value,
+                                      {mode:state.mode,angle:state.angle});
+  $('orbit-toggle').onclick=()=>{state.three=!state.three;render();};
+  $('robot').onchange=()=>inspector.showRobot($('robot').checked);
+  $('attempt').onchange=()=>{
+    attempt=run.attempts.find(a=>a.n===+$('attempt').value);
+    render();
+  };
+  $('source').onchange=()=>{state.source=$('source').value;state.angle=null;render();};
+  $('seek').oninput=()=>{stopPlay();showAt($('seek').value);};
+  $('play').onclick=togglePlay;
+  $('full-screen').hidden=!document.fullscreenEnabled;
+  $('full-screen').onclick=()=>document.fullscreenElement ? document.exitFullscreen() : $('viewer').requestFullscreen();
+  window.addEventListener('keydown',event=>{
+    if (event.target.matches('input,select,video,canvas') || $('next').hidden) return;
+    if (event.key==='ArrowRight') $('next').click();
+    if (event.key==='ArrowLeft') $('prev').click();
+  });
+  document.addEventListener('visibilitychange',()=>{if (document.hidden) stopPlay();});
+  window.addEventListener('popstate',route);
+}
+
+function route() {
+  const params=Object.fromEntries(new URLSearchParams(location.search));
+  selectTrial(params.trial,params);
+}
+
+async function init() {
+  [catalog,results]=await Promise.all([json(files+'catalog.json'),json(files+'results.json')]);
+  media=catalog.media;
+  events();
+  checks(catalog);
+  scoreTable(catalog,results,key=>selectTrial(key,{mode:'trial'}));
+  $('init').hidden=true;
+  $('display').hidden=false;
+  route();
+}
+
+init().catch(error=>{
+  $('init').hidden=false;
+  $('init').textContent='The catalog could not load. '+error.message+' Reload this page to try again.';
+});

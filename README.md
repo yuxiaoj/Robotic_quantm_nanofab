@@ -2,7 +2,15 @@
 
 [Revised rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches.html) · [All tasks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html) · [Robot results](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html#results) · [Earlier rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/rooms.html#new) · [Live instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
 
-## Mobile robot lab
+## Furnished mobile lab
+
+Explore the XETCH and MSINK18 wafer room, the MLA150 and MSINK1 lithography room, a microscope bench and a Newport optical table. Select **Inspect in 3D** to orbit a scene or **Move objects** to pull on an item or flexible cable. The two tool-selection rooms each have two layouts. [Open the furnished lab](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/furnished.html)
+
+Across the six layouts, all 512 free props and 238 hinges or slides responded to a force or torque pulse. All 80 cable instances flexed relative to their sockets. The measurements use estimated material and contact properties. The Python simulator includes the wheeled YAM-7 Duo with Sharpa hands, instrument control and grading. [Physics checks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/furnished.html#mechanics) · [Browse the simulator source](https://github.com/yuxiaoj/Robotic_quantm_nanofab/tree/furnished-lab-v1) · [Download the models](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/furnished-lab-v1)
+
+The 13 scripted item-only checks passed. EOS-alpha trials are in progress.
+
+## Earlier mobile robot lab
 
 A wheeled YAM-7 Duo with Sharpa hands works across two cleanrooms, a sample-handling bench and an optical table. Nine goals cover chip processing, wafer transfer and wet work, tool selection and threaded installation. Each EOS-alpha trial has four hours including retries, with unlimited robot requests.
 

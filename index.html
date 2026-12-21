@@ -9,13 +9,19 @@
 #task-guide {margin-left:auto;color:var(--accent)}
 #robot {margin-left:0}
 #mobile-link {color:var(--accent)}
-@media(max-width:440px){
+#furnished-link {color:var(--accent)}
+@media(max-width:540px){
   #task-guide,header .revised-link {font-size:0}
   #task-guide:before{content:"Tasks";font-size:12px}
   header .revised-link:before{content:"Rooms";font-size:12px}
 }
+@media(max-width:440px) {
+  #mobile-link,#furnished-link {font-size:0}
+  #mobile-link:before {content:"Mobile";font-size:12px}
+  #furnished-link:before {content:"Furnished";font-size:12px}
+}
 @media(max-width:370px){#robot{font-size:0}#robot:before{content:"Arms";font-size:12px}}
-@media(max-width:820px){header .gallery-link,header span{display:none}}
+@media(max-width:1010px){header .gallery-link,header span{display:none}}
 @media(max-width:360px){header{gap:6px;padding:0 6px}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
@@ -26,6 +32,7 @@
   <a id="task-guide" href="./assets/tasks.html">Rooms &amp; tasks</a>
   <a class="revised-link" href="./assets/benches.html">Revised rooms</a>
   <a id="mobile-link" href="./assets/mobile.html">Mobile lab</a>
+  <a id="furnished-link" href="./assets/furnished.html">Furnished lab</a>
   <a id="robot" href="./robot/">Dual arms ↗</a>
 </header>
 <div id="gallery">

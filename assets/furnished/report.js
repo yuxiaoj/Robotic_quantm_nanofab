@@ -1,0 +1,223 @@
+// The earlier, scored trials use the hardware and grading revisions recorded
+// in the original mobile lab. Each furnished trial has its own full history.
+import {title as eventTitle} from '../mobile/report.js';
+
+const $ = id => document.getElementById(id);
+const format = new Intl.NumberFormat('en', {maximumFractionDigits: 3});
+const screws = {small:'M2', large:'M3', post:'¼-20'};
+const drivers = {small:'1.5 mm', large:'2.5 mm', post:'3/16″'};
+export function el(name, text, style) {
+  const node = document.createElement(name);
+  if (text != null) node.textContent = text;
+  if (style) node.className = style;
+  return node;
+}
+
+export function link(label, path) {
+  const node = el('a', label);
+  node.href = path;
+  return node;
+}
+
+export function wall(seconds) {
+  const total = Math.round(seconds);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor(total % 3600 / 60);
+  return [h && h + ' h', m && m + ' min', (total % 60 || !total) && total % 60 + ' s']
+    .filter(Boolean).join(' ');
+}
+
+export function title(label) {
+  return label ? eventTitle(label) : '';
+}
+
+function mark(ok) { return el('strong', ok ? 'Pass' : 'Fail', ok ? 'pass' : 'fail'); }
+
+function headings(table, labels) {
+  const row = table.createTHead().insertRow();
+  for (const label of labels) {
+    const cell = el('th', label);
+    cell.scope = 'col';
+    row.append(cell);
+  }
+}
+
+function nameOf(task) {
+  return task.name + (task.layout ? ' · ' + task.layout : '');
+}
+
+export function scoreTable(catalog, results, select) {
+  const trials = Object.entries(catalog.tasks);
+  const runs = Object.values(results);
+  const completed = runs.filter(t => t.complete).length;
+  const first = runs.filter(t => t.first).length;
+  const within = runs.filter(t => t.success).length;
+  const earlier = trials.map(([,t]) => t.earlier);
+  const text = $('score-text');
+  const score = completed === trials.length ?
+    first+' / '+completed+' first attempt · '+within+' / '+completed+' within four hours. ' :
+    completed+' of '+trials.length+' trials published. ';
+  text.replaceChildren(el('strong', score), 'The earlier mobile lab passed '+
+    earlier.filter(t=>t.first).length+' / '+trials.length+' and '+
+    earlier.filter(t=>t.success).length+' / '+trials.length+' on the first attempt and within four hours, respectively.');
+  const table = $('scores');
+  table.replaceChildren();
+  headings(table,['Task and layout','First attempt','Within 4 h','Attempts','Wall time','Requests','Earlier within 4 h']);
+  const body = table.createTBody();
+  for (const [key, task] of trials) {
+    const run = results[key], row = body.insertRow();
+    const cell = el('th');
+    cell.scope = 'row';
+    const here = link(nameOf(task), '?trial='+key+'&mode=trial#lab');
+    here.onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      select(key);
+      $('lab').scrollIntoView();
+    };
+    cell.append(here);
+    row.append(cell);
+    if (run?.complete) {
+      row.insertCell().append(mark(run.first));
+      row.insertCell().append(mark(run.success));
+      for (const value of [run.attempts.length, wall(run.elapsed_s), format.format(run.calls)]) {
+        row.insertCell().textContent = value;
+      }
+    } else {
+      const status = row.insertCell();
+      status.colSpan = 5;
+      status.textContent = 'Pending';
+    }
+    const before = link((task.earlier.success ? 'Pass':'Fail')+' ↗','mobile.html?trial='+key+'&view=robot');
+    row.insertCell().append(before);
+  }
+  $('protocol').textContent = 'One EOS-alpha trial per task and layout. Each starts fresh with the goal, joint controls, three RGB-D cameras, tactile readings and a sandbox for calculations. Inference, moves and resets share one four-hour wall clock. Requests are unlimited. A reset restores the scene and preserves the conversation. The earlier lab used MuJoCo 3.3.7. These trials use MuJoCo 3.5.0, revised screw and immersion checks, new obstacles and new lighting. The score difference cannot isolate the effect of the furnishings.';
+  const mounts=runs.filter(run=>run.complete && run.task.startsWith('screw.'));
+  if (mounts.length) {
+    const matched=mounts.filter(run=>['screw','driver'].every(tool=>{
+      const first=run.attempts.flatMap(a=>a.grade.lifted[tool])[0];
+      return first===run.task.split('.')[1];
+    })).length;
+    const installed=mounts.filter(run=>run.success).length;
+    $('selection').textContent='In '+matched+' of '+mounts.length+' mounting trials, the first screw and the first driver lifted across all attempts both matched the fixture. EOS-alpha finished '+installed+' installations. A lift counts once the center of mass rises over 12 mm.';
+    $('selection').hidden=false;
+  }
+  $('results').hidden = false;
+}
+
+export function checks(catalog) {
+  const panel=$('evidence');
+  panel.append(el('p','The photographs guided the layout, finishes and equipment. Room dimensions, masses, friction and cable stiffness are estimates. Loose props, closures, drawers and cable links respond to contact. Walls, brackets and bolted parts are fixed.'));
+  const table=el('table'), scroll=el('div',null,'scroller');
+  headings(table,['Room','Free props','Hinges & slides','Flexible leads','Lead deflection','Tested layouts']);
+  const body=table.createTBody();
+  for (const [group, name] of Object.entries(catalog.groups)) {
+    const models=Object.values(catalog.models).filter(m=>m.group===group);
+    const a=models[0].counts;
+    const row=body.insertRow();
+    const values=[name,a.free,a.jointed,a.cables,
+      Math.min(...models.map(m=>m.flex[0])).toFixed(1)+'–'+Math.max(...models.map(m=>m.flex[1])).toFixed(1)+' mm',models.length];
+    for (const value of values) row.insertCell().textContent=value;
+  }
+  scroll.append(table);
+  panel.append(scroll);
+  const models=Object.values(catalog.models);
+  const leads=models.reduce((n,r)=>n+r.counts.cables,0);
+  const worst=Math.max(...models.map(m=>m.socketGap)).toFixed(3);
+  const tested=models.reduce((n,r)=>n+r.counts.tested,0);
+  const moved=models.reduce((n,r)=>n+r.counts.moved,0);
+  panel.append(el('p', 'The table counts the added equipment in one layout per room. Across all six layouts, '+
+    moved+' of '+tested+' props, hinges and slides moved by at least 0.5 mm or 0.3° under a 120 ms force or torque pulse. '+
+    'We compared each with an unforced copy. The two spin rinse dryers moved under 1.4 kN. These tests measure mechanical response independently of the robot’s reach and force limits.'));
+  const audit=el('p','Pulling each of the '+
+    leads+' installed leads for 0.4 s and releasing it moved the midpoint relative to its sockets. The largest socket gap was '+
+    worst+' mm. In the wafer room, a released keyboard struck a resting mouse at 0.627 m/s. The mouse moved 20.78 mm and settled. ');
+  audit.append(link('Download measurements',catalog.release+'physical-checks.zip'));
+  const detail=el('p','Move objects uses MuJoCo 4.0.1 in the browser for a robot-free mechanical inspection. The Python simulator adds robot control, fluid tracking and grading. The four bake plates track temperature. Wet baths have no temperature model. Workstation screens and oscilloscope traces show stored data. Instrument readings in the robot replay follow the recorded state. ');
+  detail.append(link('Tool dimensions and sources','mobile.html#equipment'));
+  panel.append(audit,detail);
+  $('mechanics').hidden=false;
+}
+
+export function outcome(task,run,attempt,mode,showReplay) {
+  const box=$('verdict');
+  box.replaceChildren();
+  const heading=el('h3',mode==='items'?'Item reference':'EOS-alpha');
+  box.append(heading);
+  if (mode==='items') {
+    heading.append(mark(task.grade.success));
+    const message=task.room.startsWith('screw')?
+      'Virtual fixtures grip the tools. The screw must engage and hold preload after withdrawal.':
+      task.room.startsWith('tweezer')?
+      'The demonstration positions the tools and closes the jaws. Contact forces determine whether the samples stay in the grip.':
+      'Sample and tool transfers are staged. Instrument cycles and task checks run in simulation.';
+    box.append(el('p',message));
+  } else if (run?.complete) {
+    heading.append(mark(run.success));
+    const status = run.first ? 'Passed on the first attempt' :
+      run.success ? 'Passed on attempt '+run.attempts.length : 'Reached the four-hour limit';
+    box.append(el('p',status+' · '+format.format(run.calls)+' requests · '+wall(run.elapsed_s)+'.'));
+    if (mode==='trial') {
+      const a = attempt;
+      const last = a.grade.milestones.at(-1);
+      box.append(el('p','Attempt '+a.n+' of '+run.attempts.length+' · '+title(a.why)+(a.elapsed_s != null?' · '+wall(a.elapsed_s):'')+'.'));
+      if (!a.grade.success) box.append(el('p',last?'Last credited event was “'+title(last)+'”.':'No milestones credited.'));
+    } else {
+      const button=el('button','View robot replay');
+      button.onclick=showReplay;
+      box.append(button);
+    }
+  } else box.append(el('p','Robot result pending. The item demo is available.'));
+  const show=mode==='items'||(mode==='trial'&&attempt);
+  $('numbers').hidden=!show;
+  if (!show) return;
+  const metrics=$('metrics');
+  metrics.replaceChildren();
+  function add(label,value,unit='') {
+    if (value == null) return;
+    const text=typeof value==='number'?format.format(value):String(value);
+    metrics.append(el('dt',label),el('dd',text+' '+unit));
+  }
+  const g = mode==='items' ? task.grade : attempt.grade;
+  add('Simulated time',g.time_s,'s');
+  add('Base travel',g.distance_m,'m');
+  if (g.peak_mean_N) add('Peak link load',Math.max(...Object.values(g.peak_mean_N)),'N');
+  if (g.thread) {
+    add('Required thread',g.thread);
+    add('Required driver',drivers[task.task.split('.')[1]]);
+    for (const [type,values] of Object.entries(g.lifted || {})) {
+      const sizes = {screw:screws, driver:drivers}[type];
+      add('Lifted '+(type==='tweezer'?'tweezers':type),values.map(k=>sizes?.[k]||k).join(', ') || 'None');
+    }
+    add('Turns driven',g.driven_turns);
+    add('Turns to seat',g.turns_to_seat);
+    add('Required torque',g.required_torque_Nm,'N·m');
+    add('Peak torque',g.peak_torque_Nm,'N·m');
+    add('Final preload',g.clamp_N,'N');
+  }
+  for (const key of ['wafer','chip']) {
+    const sample=g[key];
+    if (!sample) continue;
+    add(title(key)+' tool',sample.picked_with);
+    add('Peak clearance',sample.peak_clearance_mm,'mm');
+    add('Peak jaw force',sample.peak_grip_N,'N');
+  }
+  for (const [entry,label,unit] of [['bake_s','Bake','s'],['exposure_s','MLA exposure','s'],
+      ['spin_s','Spin','s'],['resist_ul','Resist','µL'],['etch_s','Etch','s']]) {
+    if (g[entry]>0) add(label,g[entry],unit);
+  }
+  const w=g.wet;
+  if (w) {
+    if (w.selected) {
+      add('Stock moved',w.selected.stock.join(', ')||'None');
+      add('Beakers moved',w.selected.beakers_ml.map(x=>x+' mL').join(', ')||'None');
+      add('Holders moved',w.selected.dippers.join(', ')||'None');
+    }
+    add('Continuous bath',w.full_bath_s,'s');
+    add('Supported interval',w.immersion_s,'s');
+    add('Nitrogen',w.nitrogen_s,'s');
+    if (w.rinse_s>0) add('DI rinse',w.rinse_s,'s');
+    add('Waste',w.waste_ml,'mL');
+    add('Spilled',w.spill_ml,'mL');
+  }
+}
