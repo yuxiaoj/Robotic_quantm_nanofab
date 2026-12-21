@@ -211,8 +211,9 @@ export function checks(catalog) {
   const friction=el('p','In Move objects, drag an item and open Contact measurements. Mass includes the moving parts attached to that item. The readings show the largest compressive force from an outside surface, the shear force and the sliding friction coefficient at that contact. For a cable, slack is the length of the wire minus the straight-line distance between its ends. Each socket reading is the magnitude of the force keeping that plug attached. The solver pauses force updates for sleeping objects. ');
   friction.append(link('Pull a monitor cable','?trial=screw.post-0&mode=physics&angle=leads#lab'),
     ' · ',link('Open a cabinet','?trial=screw.post-0&mode=physics&angle=supplies#lab'));
-  const liquid=el('p','In 3D and in the rendered pours, the liquid surface stays level inside a tilted vessel. Its shape is a hydrostatic approximation based on the recorded volume and the inside of the glass. The robot camera recordings show the cylindrical fill used during evaluation. ');
-  liquid.append(link('Inspect a pour','?trial=fab.develop-0&mode=items&inspect=1&angle=4#lab'));
+  const liquid=el('p','The 3D and Blender views use the recorded volume to keep the liquid level inside a tilted vessel. They join consecutive parcels of liquid into a stream during a steady pour. Stream width and ripple highlights are estimates. Robot cameras show the original fill and individual parcels. ');
+  liquid.append(link('Inspect the robot’s developer pour','?trial=fab.develop-0&mode=trial&attempt=4&source=motion&cue=film-125#lab'),
+    ' · ',link('Inspect the DI nozzle','?trial=fab.etch_rinse-0&mode=items&inspect=1&angle=4#lab'));
   const rest=el('p','Move objects starts with the added equipment settled under gravity. Across six layouts, its largest unforced movement in 15 s was 0.024 mm in the browser. A pull raised the USB loop by 89.4 mm. Within 1.5 s of release it came back to within 0.44 mm of its original height. Robot trials use the Python kit’s starting poses. ');
   rest.append(link('Resting poses for MuJoCo and test data',catalog.release+'rest-poses.zip'));
   panel.append(audit,rest,detail,friction,liquid);
@@ -225,6 +226,7 @@ export function checks(catalog) {
     panel.append(el('p','In the wafer room, the left Sharpa fingertips pushed the USB lead and withdrew. A bend joint in the loop moved 18.69 mm and the keyboard moved less than 0.001 mm. A second sweep shifted the keyboard 122.71 mm after settling. Both plugs stayed attached. The largest 50 ms mean load on a hand link was 3.25 N.'));
     const contact=el('p','This scripted run used joint targets and the wheeled base. Displacements are relative to a second run where the hand stopped above the desk. ');
     contact.append(link('Watch the hand and lead','?trial=fab.bake_etch-0&mode=physics&source=lead#lab'),
+      ' · ',link('Inspect fingertip contact in 3D','?trial=fab.bake_etch-0&mode=physics&source=lead&inspect=1&cue=278#lab'),
       ' · ',link('Replay code and measurements',catalog.release+'robot-usb.zip'));
     panel.append(contact);
   }
@@ -253,6 +255,7 @@ export function checks(catalog) {
     panel.append(el('p','In the four-inch wafer dipper, the oblique jet shifted the wafer 3.05 mm. Contact was absent at four successive 10 ms checks, exceeding the 30 ms tolerance. The grader flagged unsecured drying at 50 ms. A vertical jet maintained support. The item-only test continued after each fault to show the motion and landing. A robot attempt ends when the fault occurs.'));
     const jets=el('p',null,'links');
     jets.append(link('Chip and two dippers','?trial=fab.develop-0&mode=physics&source=jet#lab'),
+      link('Inspect the airborne chip in 3D','?trial=fab.develop-0&mode=physics&source=jet&inspect=1&cue=58#lab'),
       link('Wafer and two jet angles','?trial=fab.etch_rinse-0&mode=physics&source=jet#lab'),
       link('Jet checks and data',catalog.release+'nitrogen-checks.zip'));
     panel.append(jets);

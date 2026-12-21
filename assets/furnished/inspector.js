@@ -5,8 +5,8 @@ import {roomLight, lightSurface, lightVolume, contactShading, ceilingPanels, ref
 import {tappedSurface} from './worktop.js';
 import {box, cylinder, grainTexture, coat} from './surface.js';
 import {ruler} from './ruler.js';
-import {liquidMesh, vertical} from './liquid.js';
-import {vessel} from './glass.js';
+import {liquidMesh, liquidStream, vertical} from './liquid.js';
+import {vessel, streamMaterial} from './glass.js';
 import {polishedFace} from './benchReflection.js';
 import {resistMesh} from './resist.js';
 import {jacketGeometry} from './jacket.js';
@@ -251,6 +251,7 @@ function createModel(doc) {
   });
   const walls = new Map();
   const fluids = new Map();
+  let stream, streamFinish;
   const cups = [];
   const lamps = [];
   const leads = [];
@@ -417,6 +418,20 @@ function createModel(doc) {
     }
   }
 
+  function pour(shape) {
+    if (stream) {
+      root.remove(stream);
+      resources.delete(stream.geometry);
+      stream.geometry.dispose();
+      stream = null;
+    }
+    if (!shape) return;
+    streamFinish ??= retain(streamMaterial(fluids.get(shape.names[0]).object.material));
+    for (const name of shape.names) fluids.get(name).object.visible = false;
+    stream = new THREE.Mesh(retain(liquidGeometry(shape)), streamFinish);
+    root.add(stream);
+  }
+
   function pose(frame) {
     for (const [i, values] of Object.entries(frame.pose)) {
       const body = bodies[i];
@@ -427,6 +442,7 @@ function createModel(doc) {
     doseView?.(frame.resist);
     const digits = frame.digits || doc.start.digits;
     for (const [lamp, digit, mask] of lamps) lamp.visible = Boolean(digits?.[digit] & mask);
+    const jet = liquidStream(frame, doc.bodies);
     for (const [name, sample] of fluids) {
       const {object, g} = sample;
       const values = frame.liquid ? frame.liquid[name] : name.includes('bottle') && sample.initial;
@@ -434,7 +450,7 @@ function createModel(doc) {
       if (!object.visible) continue;
       if (g.shape === 'cylinder') {
         sample.fill = values;
-        updateSurface(sample);
+        updateSurface(sample, jet?.impact?.name === name ? jet.impact : null);
       } else {
         object.position.fromArray(values);
         object.scale.setScalar(values[3] / g.size[0]);
@@ -444,19 +460,21 @@ function createModel(doc) {
         object.material.opacity = Math.min(values[9], .19);
       }
     }
+    pour(jet);
   }
 
-  function updateSurface(sample) {
+  function updateSurface(sample, impact=null) {
     const {object, g, fill, last} = sample;
     const q = bodies[g.body].quaternion;
     const up = vertical(q.w,q.x,q.y,q.z);
-    if (last && fill[4] === last.height && up.every((x,i)=>Math.abs(x-last.up[i])<.00025)) return;
-    const surface = liquidMesh(g.name,fill,up);
+    if (last && impact===last.impact && fill[4] === last.height &&
+        up.every((x,i)=>Math.abs(x-last.up[i])<.00025)) return;
+    const surface = liquidMesh(g.name,fill,up,impact);
     resources.delete(object.geometry);
     object.geometry.dispose();
     object.geometry = retain(liquidGeometry(surface));
     object.position.set(0,0,0);
-    sample.last = {up,height:fill[4]};
+    sample.last = {up,height:fill[4],impact};
     sample.level = surface.height;
   }
 

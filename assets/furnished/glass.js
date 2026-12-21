@@ -24,6 +24,42 @@ export function vessel(object, index) {
   return {object,index};
 }
 
+// A thin falling stream acts as a cylindrical lens. At the centre the
+// transmitted ray sees the current scene. Near the sides it can leave
+// the screen entirely, so sample the captured light inside the hood.
+export function streamMaterial(water) {
+  const material = water.clone();
+  material.side = THREE.FrontSide;
+  // Focus on the stream and let the beaker refract up to its surface.
+  // The background alone would give a transparent jet the wall's blur.
+  material.depthWrite = true;
+  material.polygonOffset = false;
+  material.opacity = .06;
+  material.customProgramCacheKey = () => water.customProgramCacheKey()+'stream';
+  material.onBeforeCompile = (shader,renderer) => {
+    water.onBeforeCompile(shader,renderer);
+    if (!shader.uniforms.specularAtlas) return;
+    shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+      vec3 incident = normalize(metalPoint-cameraPosition);
+      vec3 inside = refract(incident,panelNormal,1./1.333);
+      if (abs(panelNormal.z)<.4 && length(inside.xy)>.01) {
+        vec2 chord = normalize(inside.xy);
+        vec3 rear = vec3(panelNormal.xy-2.*dot(chord,panelNormal.xy)*chord,panelNormal.z);
+        vec3 ray = refract(inside,-rear,1.333);
+        if (dot(ray,ray)>.1) {
+          vec3 transmitted = localRadiance(ray,.06,vec3(0.));
+          float bend = smoothstep(.02,.23,length(ray-incident));
+          float portion = .84*localWeight*bend*(1.-diffuseColor.a);
+          outgoingLight = mix(outgoingLight,transmitted,portion/(diffuseColor.a+portion));
+          diffuseColor.a += portion;
+        }
+      }
+      #include <opaque_fragment>
+    `);
+  };
+  return material;
+}
+
 export function glassLayer() {
   const count = radii.length;
   const bases = Array.from({length:count},()=>new THREE.Vector4());

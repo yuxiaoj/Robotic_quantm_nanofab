@@ -32,10 +32,11 @@ class Jacket extends THREE.Curve {
       const cosHalf = .5*left.clone().add(right).length();
       const sinHalf = .5*left.distanceTo(right);
       // A circular fillet misses the pivot by setback*tan(turn/4).
-      // Open the sharpest bends a little wider to fit the inner jacket.
       const gap = .7*radius + pivot.distanceTo(nodes[i]);
       const reach = gap * (1 + cosHalf) / Math.max(sinHalf, 1e-8);
-      const setback = Math.min(run, Math.max(1.45*radius, reach));
+      // Give the inside of a sharp bend room to turn under a strong pull.
+      const inside = 1.04*radius*sinHalf / Math.max(.3, cosHalf);
+      const setback = Math.min(run, Math.max(1.45*radius, reach, inside));
       const arm = (4/3) * setback * cosHalf / (1 + cosHalf);
       const start = pivot.clone().addScaledVector(left, -setback);
       const end = pivot.clone().addScaledVector(right, setback);
