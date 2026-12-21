@@ -67,6 +67,15 @@ export function tappedSurface(parent, top, material, profile) {
   }
   return {
     update,
+    cut(hit) {
+      if (hit.object.material !== material || !holes.visible) return false;
+      // Raycasts see the original solid face. Follow the fragment cutout
+      // so the measurement tool also sees the threaded inner shoulder.
+      const p = parent.worldToLocal(hit.point.clone());
+      const x = Math.round(p.x/pitch), y = Math.round(p.y/pitch);
+      return p.z > -.00001 && Math.abs(x-field.value.x) <= radius &&
+        Math.abs(y-field.value.y) <= radius && Math.hypot(p.x-x*pitch,p.y-y*pitch) < .003372;
+    },
     dispose() {
       holes.dispose();
       steel.dispose();

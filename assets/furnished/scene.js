@@ -7,7 +7,7 @@ const files = './furnished/';
 const state = {};
 let catalog,results,task,model,run,attempt,media;
 let revision=0, sceneDoc,sceneID,inspector,tour,worker,motion,motionID,refs,refID;
-let raf,playClock,tracking,pose,loadingScene,videoTask;
+let raf,playClock,tracking,pose,loadingScene,videoTask,gripFrame;
 
 async function asset(url) {
   const response = await fetchAsset(url);
@@ -166,15 +166,19 @@ function stopPlay() {
 
 function resetUI() {
   stopPlay();
+  gripFrame=null;
+  $('seek').min=0;
   tracking=null;
   inspector?.grips(null);
+  inspector?.measure.toggle(false);
+  $('measure').setAttribute('aria-pressed','false');
   worker?.terminate();
   worker=null;
   tour?.clear();
   const video=$('video');
   video.onerror=video.ontimeupdate=video.onloadedmetadata=video.onended=video.onseeked=video.onplay=null;
   for(const key of ['source','attempt','angle','show','orbit-toggle','reset','original','controls',
-                     'push','follow','prev','next']) $(key).hidden=true;
+                     'push','follow','prev','next','measure','squeeze']) $(key).hidden=true;
   $('events').replaceChildren();
   $('strip').replaceChildren();
   $('angle').onchange=null;
@@ -277,6 +281,13 @@ async function album(id) {
       refID=key;
     }
     $('show').hidden=items;
+    $('measure').hidden=false;
+    $('measure').onclick=()=>{
+      const active=!inspector.measure.active;
+      inspector.measure.toggle(active);
+      $('measure').setAttribute('aria-pressed',String(active));
+      hint(active ? 'Select two surface points for their straight-line distance. Drag to orbit. Select another point to start over.' : orbitHint);
+    };
     hint(orbitHint);
   } else {
     surface('photo');
@@ -364,9 +375,11 @@ function video(url,id,onReady) {
 
 async function physics(id) {
   const sources=[['live','Interactive room']];
-  if (model.pull) sources.push(['pull','Cable pull test']);
+  if (model.pull) sources.push(['pull',task.layout ? 'Cable pull test · A' : 'Cable pull test']);
+  if (task.room==='tweezer-0') sources.push(['chip','Sharpa grip · chip'],['wafer','Sharpa grip · wafer']);
   state.source=options('source',sources,state.source);
   $('source').hidden=sources.length===1;
+  if (['chip','wafer'].includes(state.source)) return carry(id,state.source);
   if (state.source==='pull') {
     const key=model.group+'-0';
     const data=await json(files+'pull/'+key+'.json');
@@ -378,6 +391,7 @@ async function physics(id) {
            ' mm · lead lift '+row.lift_mm.toFixed(1)+' mm.');
     }
     $('push').hidden=false;
+    $('push').title='Force applied during the current phase';
     video(media+'pull/'+key+'.mp4',id,screen=>{
       screen.currentTime=0;
       screen.ontimeupdate=()=>update(screen);
@@ -446,19 +460,72 @@ function follow(frame,which) {
   const focus=point.slice(0,3);
   const base=which==='chassis';
   if (base) focus[2]+=.92;
+  if (gripFrame && which.startsWith('tool')) focus[2] += state.source==='chip' ? .075 : .02;
   const turn=base && tracking?.which===which ? yaw(point)-tracking.yaw:0;
   inspector.focus(focus,turn);
   tracking={which,yaw:yaw(point)};
 }
 
 function showAt(seconds) {
-  const time=Math.min(motion.duration(attempt.n),Math.max(0,+seconds));
-  const frame=motion.at(attempt.n,time);
+  const time=Math.min(+$('seek').max,Math.max(+$('seek').min,+seconds));
+  const frame=gripFrame ? gripFrame(time) : motion.at(attempt.n,time);
   inspector.pose(frame);
   follow(frame,$('follow').value);
   pose=frame;
   $('seek').value=time;
-  $('time').textContent=time.toFixed(2)+' / '+(+$('seek').max).toFixed(1)+' s';
+  $('time').textContent=time.toFixed(2)+' / '+(+$('seek').max).toFixed(2)+' s';
+}
+
+async function carry(id, sample) {
+  if (!await loadRoom(id)) return;
+  notice('Loading grip measurements…');
+  const base=media+'contact/';
+  const [data,record]=await Promise.all([json(base+'grip.gz'),loadMotion(base+sample+'.motion.gz')]);
+  if (id!==revision) return;
+  const closure=$('closure');
+  const trials=data[sample];
+  const tool=trials[100].tool;
+  const chip=sample==='chip';
+  options('follow',[[sample,'Sample close-up'],[tool,'Tweezers and hand'],['chassis','Mobile base']],sample);
+  $('follow').onchange=()=>{
+    const key=$('follow').value;
+    if (key==='chassis') camera('robot',true);
+    else {
+      const target=pose.pose[sceneDoc.bodies.indexOf(key)].slice(0,3);
+      const distance=key===sample ? (chip ? .088 : .40) : .84;
+      const direction=chip ? [-.29,.77,.57] : [.93,-.18,.31];
+      camera({target,eye:target.map((x,i)=>x+direction[i]*distance),lens:60},true);
+    }
+    showAt($('seek').value);
+  };
+  gripFrame=time=>{
+    const p=closure.value;
+    const rows=trials[p].rows;
+    const row=rows.findLast(r=>r.s<=time+.0001)||rows[0];
+    $('push').textContent='Jaw '+row.grip_N.toFixed(3)+' N · Slip '+row.slip_mm.toFixed(2)+
+      ' mm · Base '+row.base_mm.toFixed(1)+' mm';
+    return record.at(p,time);
+  };
+  closure.oninput=()=>{
+    const selected=trials[closure.value];
+    $('squeeze').querySelector('output').textContent=closure.value+'%';
+    $('seek').max=selected.duration_s;
+    let outcome=selected.held ? 'Held throughout the carry.' : 'The grip slipped.';
+    if (selected.stop) outcome=title(selected.stop)+' at '+selected.duration_s.toFixed(2)+' s.';
+    hint('Scripted grip test. At 1 s the hand retains '+closure.value+'% of its extra finger closure. '+
+         'Jaw load is the smaller of the two contact forces. '+outcome);
+    showAt($('seek').value);
+  };
+  $('controls').hidden=$('squeeze').hidden=$('push').hidden=false;
+  $('push').title='Weaker jaw load, sample slip relative to the tool and base travel';
+  $('play').disabled=false;
+  $('speed').value='.25';
+  $('seek').min=.02;
+  $('seek').value=.02;
+  closure.value=100;
+  closure.oninput();
+  $('follow').onchange();
+  notice('');
 }
 
 function targets() {
@@ -551,6 +618,7 @@ async function replay(id) {
   });
   $('show').hidden=false;
   $('controls').hidden=false;
+  $('speed').value='1';
   $('seek').max=motion.duration(attempt.n);
   $('play').disabled=+$('seek').max===0;
   showAt(0);

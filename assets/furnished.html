@@ -55,7 +55,12 @@
           <select id="angle" aria-label="Viewpoint"></select>
           <label hidden id="show"><input type="checkbox" id="robot"> Robot</label>
           <button hidden id="orbit-toggle" aria-pressed="false">Inspect in 3D</button>
+          <button hidden id="measure" aria-pressed="false">Measure</button>
           <button hidden id="reset">Reset objects</button>
+          <label hidden id="squeeze">Finger closure at 1 s
+            <input type="range" min="0" max="100" step="5" value="100" id="closure">
+            <output for="closure"></output>
+          </label>
           <output id="push" hidden></output>
           <select hidden id="follow" aria-label="Follow object"></select>
           <a id="original" target="_blank" rel="noopener">Full image ↗</a>

@@ -4,6 +4,7 @@ import { mergeGeometries, toCreasedNormals } from '../../vendor/three/BufferGeom
 import {roomLight, contactShading} from './lighting.js';
 import {tappedSurface} from './worktop.js';
 import {box, cylinder, grainTexture, coat} from './surface.js';
+import {ruler} from './ruler.js';
 
 const up = new THREE.Vector3(0, 0, 1);
 const panelDirection = new THREE.Vector3(-0.20, -0.18, 1).normalize();
@@ -341,6 +342,7 @@ function createModel(doc) {
   }
 
   return {root, robot, prepare, pose, physics, cutaway, bodies, shots: doc.shots,
+    surface(hit) { return !worktop?.cut(hit); },
     dispose() {
       root.removeFromParent();
       worktop?.dispose();
@@ -421,6 +423,7 @@ export async function createInspector(container) {
   let dragging;
   let width = 0;
   let height = 0;
+  const measure = ruler(container, canvas, firstHit, invalidate);
 
   function render() {
     request = 0;
@@ -455,6 +458,7 @@ export async function createInspector(container) {
     shadow.updateProjectionMatrix();
     key.shadow.normalBias = span*.0011;
     ambient.render(scene, camera);
+    measure.draw(camera, width, height);
   }
 
   function invalidate() {
@@ -489,11 +493,11 @@ export async function createInspector(container) {
     model.root.traverseVisible(object => {
       if (object.isMesh) visible.push(object);
     });
-    return ray.intersectObjects(visible, false)[0];
+    return ray.intersectObjects(visible, false).find(model.surface);
   }
 
   function pointAt(event) {
-    if (!model) return;
+    if (!model || measure.active) return;
     const hit = firstHit(event);
     if (!hit) return;
     const offset = camera.position.clone().sub(controls.target);
@@ -545,6 +549,7 @@ export async function createInspector(container) {
   function view(shot) {
     if (typeof shot === 'string') shot = model?.shots[shot];
     if (!shot) return;
+    measure.clear();
     lens = shot.lens || 35;
     if (model) model.robot.visible = !shot.hide_robot;
     camera.position.fromArray(shot.eye);
@@ -589,10 +594,11 @@ export async function createInspector(container) {
       invalidate();
     },
     showRobot(visible) {
+      measure.clear();
       if (model) model.robot.visible = Boolean(visible);
       invalidate();
     },
-    view, focus,
+    view, focus, measure,
     grips(mode) {
       release();
       gripMode = mode;
@@ -608,6 +614,7 @@ export async function createInspector(container) {
       cancelAnimationFrame(request);
       observer.disconnect();
       controls.dispose();
+      measure.dispose();
       release();
       canvas.removeEventListener('dblclick', pointAt);
       canvas.removeEventListener('pointerdown', grab, true);

@@ -136,6 +136,15 @@ export function checks(catalog) {
   const detail=el('p','Move objects uses MuJoCo 4.0.1 in the browser for a robot-free mechanical inspection. The Python simulator adds robot control, fluid tracking and grading. The four bake plates track temperature. Wet baths have no temperature model. Workstation screens and oscilloscope traces show stored data. Instrument readings in the robot replay follow the recorded state. ');
   detail.append(link('Tool dimensions and sources','mobile.html#equipment'));
   panel.append(audit,detail);
+  panel.append(el('h3','Grip during travel'));
+  panel.append(el('p','The Sharpa hand started with a posed grasp and the base moved sideways. At 1 s we varied the extra finger closure from 0% to 100% in steps of 5%. At full closure both samples travelled 246.7 mm. Removing the extra closure let the chip slip more than 3 mm after 60 ms and the wafer after 160 ms.'));
+  panel.append(el('p','The smallest tested settings that held were 50% with the P-640-J tips on the chip and 60% with the 6WF paddle on the wafer. A hold required contact on both jaws, less than 1 mm of slip and less than 15° of tilt across at least 200 mm of travel. The slider replays each measured run. These settings apply to the two starting grasps in layout A.'));
+  const grips=el('p',null,'links');
+  for (const item of ['chip','wafer']) {
+    grips.append(link('Replay '+item+' grip','?trial=tweezer.transfer-0&mode=physics&source='+item+'#lab'));
+  }
+  grips.append(link('Grip checks and data', catalog.release+'grip-checks.zip'));
+  panel.append(grips);
   $('mechanics').hidden=false;
 }
 
