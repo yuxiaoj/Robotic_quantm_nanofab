@@ -51,11 +51,24 @@ magnification (1 to 8). obs['base']['mast'] reports the settings. Mast only defa
 to zero seconds. Top-level base and mast fields can accompany an arm move, a trajectory
 or be returned by a plan. seconds accepts 0 to 65. Use only as much time as you need.
 """
+        feedback = json.loads(Path(__file__).with_name("experience.json").read_text())
+        previous = feedback.get(f"{task}-{seed}")
+        if previous:
+            self.prompt += "\nYour earlier trial in this layout\n" + previous + "\n"
         props = self.spec["inputSchema"]["properties"]
         for key, desc in (("base","Relative right mm, forward mm, and left turn degrees."),
                           ("mast","Absolute pan left, tilt down (degrees) and magnification.")):
             props[key] = dict(type="array",items=dict(type="number"),minItems=3,maxItems=3,description=desc)
         props["seconds"].update(maximum=65,description="0–65 s. Default 2 for motion, otherwise 0.")
+        if task=="probe.measure":
+            self.prompt += """
+The square microscope image is available as rgb['scope'] in plans. The right
+edge is +X, the top edge +Y. obs['display'] reports optical settings, indicator
+lights and the source meter. XYZ on each needle moves 0.254 mm per revolution.
+UP pivots the carrier. The chuck's front controls are XY brake, X, Y, Z and
+vacuum. Counterclockwise turns increase settings. Press and release VAC once to
+toggle the pump. A green light means the chip has sealed the central port.
+"""
         (folder/"prompt.txt").write_text(self.prompt)
         joint_eval.save(folder/"tool.json",self.spec)
         self.result.update(seed=seed,wall_s=BUDGET,model="eos-alpha",max_calls=None,

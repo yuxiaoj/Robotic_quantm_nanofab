@@ -11,7 +11,10 @@ from .hardware import palette
 
 def shots(task, seed):
     optical = task.startswith("screw.")
-    views = optics.shots() if optical else probe.shots()
+    if task == "probe.measure":
+        views = {}
+    else:
+        views = optics.shots() if optical else probe.shots()
     views.update(storage.shots())
     views.update(workstations.shots(task, seed))
     for view in views.values():
@@ -55,6 +58,8 @@ def decorate(root, task, seed):
             if mesh.get("name", "").startswith("beamline/"):
                 assets.remove(mesh)
         optics.build(r)
+    elif task == "probe.measure":
+        probe.stock(r,handling=False)
     else:
         probe.build(r, seed)
     for body in r.bodies.values():

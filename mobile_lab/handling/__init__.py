@@ -82,6 +82,30 @@ def mount_tools(root, slots):
                      span=SMALL, opening=.001*spec.opening)
 
 
+def carrier(body, key):
+    """Open transfer cases on the original posts, with tool-access notches."""
+    liner = ".24 .29 .34 1"
+    if key == "chip":
+        box(body, (0,0,.108), (.048,.040,.004), liner, name="chip/case_floor")
+        for side in (-1,1):
+            box(body, (side*.023,0,.115), (.002,.040,.010), BLACK,
+                name=f"chip/case_side{side}")
+            for half in (-1,1):
+                box(body, (half*.016,side*.019,.115), (.012,.002,.010),
+                    BLACK, name=f"chip/case_lip{side}_{half}")
+        return
+
+    # An opposed pair of tabs on either side of each 45 mm paddle window.
+    # The 1.5 mm radial gap allows the wafer to slide before it meets a wall.
+    cylinder(body, (0,0,.108), .084, .004, liner, name="wafer/case_floor")
+    for quadrant in range(4):
+        for j in range(7):
+            angle = math.radians(quadrant*90 + 21 + j*8)
+            pos = (.079*math.cos(angle),.079*math.sin(angle),.115)
+            box(body, pos, (.005,.0115,.010), BLACK,
+                name=f"wafer/case_lip{quadrant}_{j}", euler=numbers((0,0,angle)))
+
+
 def station(root, key, pos):
     world = root.find("worldbody")
     x, y, z = pos
@@ -91,7 +115,8 @@ def station(root, key, pos):
     cylinder(body,(0,0,.010), radius*1.4,.012,SILVER)
     cylinder(body,(0,0,.055), radius*.68,.078,BLACK)
     cylinder(body,(0,0,.099), radius,.01,SILVER)
-    cylinder(body,(0,0,.107), radius,.006,BLACK)
+    cylinder(body,(0,0,.105), radius,.002,BLACK)
+    carrier(body, key)
     for i in range(3):
         theta = math.pi/2 + i*2*math.pi/3
         dx, dy = math.cos(theta), math.sin(theta)

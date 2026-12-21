@@ -203,6 +203,7 @@ def light(name,position,aim,energy,width,height,color):
     bpy.context.scene.collection.objects.link(obj)
     obj.location=position
     obj.rotation_euler=(Vector(aim)-Vector(position)).to_track_quat("-Z","Y").to_euler()
+    return obj
 
 
 class Jacket:
@@ -248,6 +249,7 @@ class Studio:
         self.anchors={}
         self.fluids={}
         self.indicators=[]
+        self.illuminator=[]
         self.shell={}
         self.robot=add_collection("Mobile YAM-7 Duo")
         environment=add_collection("Laboratory")
@@ -318,8 +320,18 @@ class Studio:
                 light("Rail light",(x,.721,1.748),(x,.72,.90),
                       2.9,.941,.041,(.88,.94,1.))
         else:
-            light("Objective LED",(.018,.630,1.128),(.018,.630,1.058),
-                  .18,.095,.095,(.80,.91,1.))
+            if doc["task"]=="probe.measure":
+                focus=self.anchors[str(doc["bodies"].index("scope/focus"))]
+                for i in range(4):
+                    a=i*math.pi/2
+                    center=(.040*math.cos(a),.040*math.sin(a),.229)
+                    led=light("Stereo ring",center,(*center[:2],.121),0.,.014,.056,(.89,.95,1.))
+                    led.parent=focus
+                    led.rotation_euler.z=a
+                    self.illuminator.append(led.data)
+            else:
+                light("Objective LED",(.018,.630,1.128),(.018,.630,1.058),
+                      .18,.095,.095,(.80,.91,1.))
             light("Shelf lamp",(.51,1.005,1.199),(.51,1.005,.88),
                   .9,.622,.029,(.83,.94,1.))
         self.move(doc["start"])
@@ -349,7 +361,7 @@ class Studio:
         obj.data.dof.use_dof=True
         obj.data.dof.focus_distance=direction.length
         # A macro inspection needs enough depth of field to resolve both jaws.
-        obj.data.dof.aperture_fstop=max(9.,min(90.,view["lens"]*.08/direction.length))
+        obj.data.dof.aperture_fstop=view.get("fstop",max(9.,min(90.,view["lens"]*.08/direction.length)))
         self.scene.camera=obj
         self.robot.hide_render=view.get("hide_robot",False)
         cut=view.get("cut",[])
@@ -359,6 +371,10 @@ class Studio:
         self.scene.render.image_settings.color_mode = "RGBA" if cut else "RGB"
 
     def move(self,frame):
+        if self.illuminator and frame.get("probe"):
+            intensity=frame["probe"]["optics"]["light"]
+            for light in self.illuminator:
+                light.energy=.12*intensity
         for i,pose in frame["pose"].items():
             ob=self.anchors[i]
             ob.location=pose[:3]
@@ -425,6 +441,15 @@ def main():
         model.panorama(opt.output/"panorama.png")
     elif opt.frames:
         frames=load(opt.frames)
+        if model.doc["task"]=="probe.measure":
+            # Resolve the 100 nm film in Cycles' single-precision ray tests.
+            # Move the entire scene, including every camera, as a unit.
+            origin=bpy.data.objects.new("Measurement origin",None)
+            model.scene.collection.objects.link(origin)
+            for obj in list(model.scene.objects):
+                if obj.parent is None and obj != origin:
+                    obj.parent=origin
+            origin.location.z=-1.
         for i in range(opt.begin,min(len(frames),opt.limit or len(frames))):
             row=frames[i]
             model.move(row)

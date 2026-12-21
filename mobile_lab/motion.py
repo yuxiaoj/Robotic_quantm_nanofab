@@ -17,8 +17,13 @@ SCALE = 100_000_000
 
 def hierarchy(m):
     """Preserve joint order and local pivots, including the two-axis thread followers."""
-    if m.nmocap:
-        raise ValueError("This recording format requires joint-driven bodies")
+    # BNC guides are invisible and disabled during every robot attempt.
+    # Item demonstrations move them independently of the robot recordings.
+    for index in np.flatnonzero(m.body_mocapid>=0):
+        name = m.body(int(index)).name
+        if (not name.startswith("probe/") or not name.endswith("/fixture")
+                or m.body_geomnum[index] or m.eq_active0[m.equality(name).id]):
+            raise ValueError("This recording format requires joint-driven bodies")
     bodies = []
     for i in range(m.nbody):
         joints = []
@@ -102,6 +107,9 @@ def encode(task, seed, motion_file, output):
     tracks, payload = deltas(poses)
     metadata.update(version=1, scale=SCALE, tracks=tracks, bodies=hierarchy(m),
                     gimbal=m.body("gimbal").id)
+    if task == "probe.measure":
+        metadata["probe"] = metadata.pop("liquids")
+        metadata["liquids"] = []
     if task.startswith("fab."):
         if cell.monitor.wash:
             metadata["film"] = dict(names=[m.geom(i).name for i in cell.monitor.wash.fluid.beads],

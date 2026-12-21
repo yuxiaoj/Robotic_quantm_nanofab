@@ -28,6 +28,8 @@ def reference(task, seed, model):
         views = steps.replay()
     elif task.startswith("screw."):
         views = handler.trajectory(*params)
+    elif task == "probe.measure":
+        views = handler.replay(*params,monitor=monitor)
     else:
         views = handler.replay(*params)
 

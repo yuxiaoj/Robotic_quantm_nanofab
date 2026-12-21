@@ -323,7 +323,7 @@ def instruments(r, scope):
     spare_cords(r,b,top,[(-.528,1.110,.099,5,"rubber"),(.916,1.041,.084,5,"ivory")])
 
 
-def stock(r):
+def stock(r, *, handling=True):
     from rooms import microscopy_details, microscopy_props
 
     microscopy_details.materials(r)
@@ -331,14 +331,16 @@ def stock(r):
     microscopy_props.glove_box(r,(1.071,.725,top),1.486)
     microscopy_props.wash_bottle(r,(-1.045,.786,top),yaw=1.56)
     microscopy_props.blower(r,(-.992,.568,top))
-    microscopy_props.zip_packet(r,"shim_packet",(.559,.318,top),.127,"SHIMS")
+    if handling:
+        microscopy_props.zip_packet(r,"shim_packet",(.559,.318,top),.127,"SHIMS")
     fabrication_stock.objective(r)
     r.bodies["spare_objective"].pos = (-.528,.814,top)
     props.vial(r,"adhesive",(-1.110,.729,top),-.33)
     props.marker(r,"felt_tip",(-1.148,.541,top),1.453)
-    props.die_case(r,"gel_1",(-.560,.250,top),-.32)
-    props.die_case(r,"gel_2",(-.587,.351,top),.082,True)
-    props.die_case(r,"gel_3",(.560,.182,top),.128)
+    if handling:
+        props.die_case(r,"gel_1",(-.560,.250,top),-.32)
+        props.die_case(r,"gel_2",(-.587,.351,top),.082,True)
+        props.die_case(r,"gel_3",(.560,.182,top),.128)
     props.hardware_box(r,"needle_set",(.979,.534,top),-.227,.157)
     props.petri(r,"die_dish",(-.482,.435,top),-.131,"TEST",.039)
     props.tape_roll(r,"polyimide",(.522,.786,top),amber=True)
@@ -350,6 +352,8 @@ def stock(r):
              (.589,.392,.195,.508,.259,"WAFER",.041),
              (.602,.404,.454,.344,.171,"CASSETTE",-.180))):
         props.shipping_box(r,"stock_"+str(i),(x,y,z+.00009), (w,.348,h),legend,a)
+    if not handling:
+        return
     rim = r.body("mat_grounds")
     for sign in (-1,1):
         x = sign*.445

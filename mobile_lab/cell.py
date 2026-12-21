@@ -12,7 +12,7 @@ from .native import document
 from robotics.lab_stands.cell import LinkLoad, SmoothSide
 from robotics.workcells.tactile import ForceMonitor
 
-MODULES = dict(fab="process", screw="assembly", tweezer="handling")
+MODULES = dict(fab="process", screw="assembly", tweezer="handling", probe="probe")
 
 
 def author(task):
@@ -23,8 +23,8 @@ def build(task, seed=0, *, robot=True, visual=True):
     root = document()
     with furnished_lab.visible(visual):
         architecture.shell(root,task)
-    pose = author(task).build(root,task,seed)
     with furnished_lab.visible(visual):
+        pose = author(task).build(root,task,seed)
         furnished_lab.decorate(root,task,seed)
     spec,meta = base.install(root,pose) if robot else (None,None)
     if robot and visual:
@@ -99,6 +99,8 @@ class Cell:
         self.panels()
 
     def panels(self):
+        if self.task == "probe.measure":
+            return self.monitor.panels()
         if self.task.startswith("fab."):
             from furnished_lab.cleanrooms import readouts
             return readouts(self.m,self.monitor)

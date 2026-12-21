@@ -59,7 +59,7 @@ def _camera_bytes(rgb_jpeg, depth_m):
     import numpy as np
     from PIL import Image
 
-    if set(rgb_jpeg) != set(VIEWS) or set(depth_m) != set(VIEWS):
+    if set(rgb_jpeg)-{"scope"} != set(VIEWS) or set(depth_m) != set(VIEWS):
         raise RuntimeError("Expected three public sensor frames")
     for view in VIEWS:
         z = depth_m[view]
@@ -72,6 +72,11 @@ def _camera_bytes(rgb_jpeg, depth_m):
             yield image.tobytes()
         # Match run.read_pixels: convert to double before multiplying.
         yield np.rint(z.astype(float) * 1000).astype("<u2").tobytes()
+    if "scope" in rgb_jpeg:
+        with Image.open(io.BytesIO(rgb_jpeg["scope"])) as image:
+            if image.format != "JPEG" or image.size != (512, 512) or image.mode != "RGB":
+                raise RuntimeError("Expected square microscope RGB JPEG")
+            yield image.tobytes()
 
 
 def _invoke(code, data, frames, timeout_s):
@@ -128,7 +133,8 @@ def evaluate(code, obs, model, args, rgb_jpeg, depth_m, *, timeout_s, memory):
         _json(args)
     except (ValueError, TypeError, OverflowError, RecursionError):
         raise ScriptError("Expected finite JSON arguments.") from None
-    return _invoke(code, dict(obs=obs, model=model, args=args, memory=memory),
+    return _invoke(code, dict(obs=obs, model=model, args=args, memory=memory,
+                              has_scope="scope" in rgb_jpeg),
                    _camera_bytes(rgb_jpeg, depth_m), timeout_s)
 
 
@@ -212,6 +218,9 @@ def _guest():
         for view in VIEWS:
             scope["rgb"][view] = np.frombuffer(src.read(3*n), np.uint8).reshape(*SIZE, 3).copy()
             scope["depth_mm"][view] = np.frombuffer(src.read(2*n), "<u2").reshape(SIZE).astype(float)
+        if scope.pop("has_scope", False):
+            data = np.frombuffer(src.read(3*512**2), np.uint8)
+            scope["rgb"]["scope"] = data.reshape(512, 512, 3).copy()
     exec(compile(prelude, "<fk>", "exec"), scope)
     try:
         tree = ast.parse(code, "<plan>")

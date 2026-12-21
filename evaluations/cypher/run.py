@@ -142,6 +142,11 @@ def public_frame(bot, folder, i, action, ticks, rgb_only, *, frozen=None, jpeg=N
     if not rgb_only:
         entry['depth_m'] = f'depth/{i:04d}.npz'
         np.savez_compressed(folder/entry['depth_m'],**depth_m)
+    if getattr(getattr(bot, 'cell', None), 'task', None) == 'probe.measure':
+        from mobile_lab.probe.microscope import capture
+        key = 'scope'
+        entry['images'][key] = add_image('Probe microscope', f'rgb/{i:04d}-scope.jpg',
+                                         capture(bot.cell.d),'jpeg',quality=95,subsampling=0)
     return items, entry, depth_m
 
 

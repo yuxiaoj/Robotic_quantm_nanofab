@@ -1,4 +1,4 @@
-# Furnished mobile laboratory
+# Two-terminal probe station and mobile laboratory
 
 The YAM-7 Duo has two Sharpa hands, wrist cameras and a steerable camera
 mast. The two cleanrooms, optical bench and probe station include loose
@@ -8,7 +8,7 @@ Extract the ZIP and run these commands in the extracted directory with
 Python 3.11 or newer.
 
     python -m pip install -r requirements.txt
-    python -m mobile_lab.viewer tweezer.transfer --seed 0
+    python -m mobile_lab.viewer probe.measure --seed 0
 
 Use mjpython in place of python for the viewer on macOS. The viewer needs a
 graphical display. The goal prints in the terminal. The simulation starts paused.
@@ -18,6 +18,7 @@ The first load generates meshes and textures in the system temporary directory.
 
 | Portable model | Task | Seed |
 | --- | --- | --- |
+| `probe-0` | `probe.measure` | 0 |
 | `wafer-0` | `fab.bake_etch` | 0 |
 | `chip-0` | `fab.write_develop` | 0 |
 | `tweezer-0` | `tweezer.transfer` | 0 |
@@ -25,7 +26,7 @@ The first load generates meshes and textures in the system temporary directory.
 | `screw-0` | `screw.small` | 0 |
 | `screw-1` | `screw.small` | 1 |
 
-Supply a task and `--seed` from this table to open any of the six layouts.
+Supply a task and `--seed` from this table to open any of the seven layouts.
 The tasks at the end of this guide use the same facilities.
 
 ## Controls
@@ -36,7 +37,7 @@ The tasks at the end of this guide use the same facilities.
   f and a denote flexion and abduction.
 - Arrow keys set a new target 180 mm away in the current chassis frame.
   Minus and equals turn 15° left and right. Period brakes.
-- Home cycles the orbit, mast and wrist cameras. Drag to orbit and scroll to zoom.
+- Home cycles the orbit, mast, wrist and station cameras. Drag to orbit and scroll to zoom.
 - Enter prints the grade, force readings and instrument state in the terminal.
   Backspace restores the same layout.
 - To move a loose object in the running viewer, double-click to select it.
@@ -74,6 +75,38 @@ through `cell.display()`.
 
 ## Checks
 
+    python -m mobile_lab.probe.check --room
+    python -m mobile_lab.snapshots output probe.measure 0 --room
+    python -m mobile_lab.probe.check_meter
+
+The first command measures dial travel, needle contact, die and stage
+slip, and through-lens image shifts. The second operates a robot-free
+fixture, saves the room and measured views and checks the final grade.
+The third tests each pair of leads on HI and LO under a 30 N pull.
+To see the microscope image at each fixture stop, run
+
+    from PIL import Image
+    from mobile_lab.cell import Cell, author
+    from mobile_lab.probe.microscope import capture
+
+    cell = Cell("probe.measure", 0, robot=False)
+    fixture = author(cell.task).replay(cell.m, cell.d, cell.task, 0, monitor=cell.monitor)
+    for i, view in enumerate(fixture):
+        Image.fromarray(capture(cell.d)).save(f"scope-{i}.png")
+    print(cell.score())
+
+The tweezer layouts include raised open cases around the wafer and chip.
+
+    python -m mobile_lab.handling.squeeze
+    python -m mobile_lab.handling.slip
+
+These two checks measure jaw opening versus finger force and the load
+needed to keep the empty tool from slipping vertically. Both report forces
+per side in newtons. The spring rates and friction coefficients are
+estimates. The transfer die measures 5 × 5 × 0.525 mm. Its edge height
+affects contact geometry and its mass. The probe station uses a
+10 × 10 × 0.525 mm die with a 100 nm NiCr strip and widened tweezers.
+
     python -m mobile_lab.handling.carry
 
 This headless check compares firm and weak grips on a chip and a wafer
@@ -91,12 +124,11 @@ grasps. For a separate item-only pickup and release reference, run
 ## Export and render
 
 Write a portable model with a settled keyframe or export camera views and
-the item-only reference motion for Blender. These commands use the first
-probe-station layout.
+the item-only reference motion for Blender.
 
-    python -m mobile_lab.package output --only tweezer-0
-    python -m mobile_lab.snapshots output tweezer.transfer 0 --room
-    blender -b -P mobile_lab/studio.py -- output/tweezer-0.gz output --save --names room robot
+    python -m mobile_lab.package output --only probe-0
+    python -m mobile_lab.snapshots output probe.measure 0 --room
+    blender -b -P mobile_lab/studio.py -- output/probe-0.gz output --save --names room robot
 
 The last command uses Blender 4.2 and Cycles. It saves a packed, editable
 scene and renders two views. Add `--width 800 --samples 8` for a quick
@@ -117,6 +149,37 @@ isolated agent's initial images, prompt and tool schema into a new folder.
 The broker for a timed model run additionally uses Slurm, Bubblewrap and a
 separately authenticated Codex CLI with access to the specified model.
 
+Six previously passed layouts include fixed feedback in the initial
+prompt. Read `mobile_lab/experience.json` for the text given to each
+fresh session. The probe task starts without prior feedback.
+
+## Recorded controls
+
+Download a trial ZIP from the measurement-lab-v1 GitHub release. Run
+the following command to check the first attempt with MuJoCo 3.5.0.
+Supply the desired attempt number after the path.
+
+    python replay_trial.py probe.measure-0-1.zip 1
+
+The check compares simulation state hashes and grades at each observation.
+Use `check_start.py` with an earlier furnished-lab-v1 trial ZIP to test
+its successful attempt against the new sample supports.
+
+    python replay_trial.py tweezer.transfer-1-4.zip 1 --loads loads.json.gz --chip chip.npz
+    python -m mobile_lab.handling.drops chip.npz
+    python check_start.py tweezer.transfer-0-4.zip --variant tip
+    python check_start.py tweezer.transfer-0-4.zip --thickness-um 300
+
+The first command extracts solved contacts during an exact replay.
+Hand loads use the weaker inward component for pinch and sum contact
+normals on each tip and taper separately. The replay samples those
+loads every 20 ms and reports sustained events over 100 ms. The chip
+history records positions and all contact normals every millisecond.
+The second command identifies bilateral lifts and free descents in this
+history. The last two commands replay a passing sequence open-loop with
+half the tip friction or a thinner chip. The robot executes the recorded
+targets without adapting. These checks have their own measured outcomes.
+
 ## Tasks
 
 - `fab.write_develop` Complete the loaded exposure job on the MLA150 for this resist-coated chip. After exposure, develop the chip in undiluted aqueous developer for 60 ± 5 s at MSINK1. Use a suitable beaker and dipper from the rack. Finish rinsed in a DI bath, nitrogen-dried in a retaining dipper and back in its closed box. Collect used liquid in waste. Leave stock capped, cabinet closed and bench clean. Spilling 0.25 mL or more ends the attempt.
@@ -128,3 +191,4 @@ separately authenticated Codex CLI with access to the specified model.
 - `screw.large` Secure the loose retaining tab on the larger sample holder. Select the fitting screw, carry it with tweezers to the empty hole, and tighten it with the matching driver. Withdraw both tools. Keep your fingers off the sample.
 - `screw.post` Secure the upright optical post to the optical table. Select the screw that fits through the washer in the loose clamping fork and into the tapped table. Tighten it with the matching driver and withdraw the tool. You may hold the screw with your fingers or with tweezers.
 - `tweezer.transfer` Use the loose tweezers on the bench to pick up both the silicon chip and the wafer. Choose any tools and work in either order. Lift each sample at least 10 mm clear of its support, hold it face up and level within 15° for 0.2 s, then set it back down on its support and let go. Keep your hands off both samples.
+- `probe.measure` Measure the corrected resistivity of the NiCr strip between pads A and B on the boxed chip using two terminals. A valid reading lasts 0.2 s with the chip face up, vacuum-held within 0.35 mm of the chuck centre, the XY stage locked and both pads in focus in the lit microscope. Keep your hands off the chip.

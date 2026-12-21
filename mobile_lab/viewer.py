@@ -11,6 +11,7 @@ import mujoco as mj
 import mujoco.viewer
 
 from .cell import Cell, MODULES, author, build
+from .handling.forces import HandLoads
 
 
 BASE = {
@@ -106,11 +107,12 @@ def camera(viewer, cell, name):
 def show(task, seed):
     while True:
         cell = viewer_cell(task, seed)
+        tool_loads = HandLoads(cell)
         model, data = controls(cell)
         print(author(task).GOALS[task], flush=True)
         cameras = [None, "overhead"] + [
             model.camera(i).name for i in range(model.ncam)
-            if model.camera(i).name.startswith(("left", "right"))
+            if model.camera(i).name.startswith(("left", "right", "scope/"))
         ]
         keys = deque()
         reset = running = False
@@ -128,7 +130,7 @@ def show(task, seed):
                             f"{task}    Seed {seed}\n"
                             "Space play/pause    Control panel for joints\n"
                             "Arrows move    - / = turn    Period brakes\n"
-                            "Home camera    Enter grade    Backspace reset", ""))
+                            "Home camera    Enter grade and forces    Backspace reset", ""))
             print("Paused. Press Space to start.", flush=True)
             while view.is_running() and not reset:
                 start = time.monotonic()
@@ -140,7 +142,9 @@ def show(task, seed):
                         current = (current+1) % len(cameras)
                         camera(view, cell, cameras[current])
                     elif key == glfw.KEY_ENTER:
-                        print(json.dumps(dict(grade=cell.score(), instruments=cell.display()), indent=2))
+                        tool_loads.sample()
+                        print(json.dumps(dict(grade=cell.score(), instruments=cell.display(),
+                                              tweezers=tool_loads.read()), indent=2))
                     elif key == glfw.KEY_SPACE and not cell.done:
                         running = not running
                         print("Running" if running else "Paused", f"at {cell.d.time:.2f} s", flush=True)

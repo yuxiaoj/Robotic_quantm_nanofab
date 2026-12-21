@@ -29,7 +29,7 @@ def expire(*_):
 
 
 def worker(folder, task, seed, handle, log):
-    cmd = ["srun","--jobid="+handle,"--exact","-N1","-n1","-c10","--gres=none",
+    cmd = ["srun","--jobid="+handle,"--exact","-N1","-n1","-c16","--gres=none",
            "--cpu-bind=threads","--resv-ports=0",sys.executable,"-B","-u",
            "-m","mobile_lab.evaluation",str(folder),task,str(seed)]
     env=dict(os.environ,OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",LP_NUM_THREADS="4",MUJOCO_GL="egl")

@@ -64,6 +64,10 @@ def body_frame(c,*,moving_only=False, instruments=None,monitor=None):
     if c.task.startswith("fab."):
         from furnished_lab.cleanrooms import readouts
         data["digits"] = readouts(m, monitor or c.monitor)
+    elif c.task == "probe.measure":
+        data["digits"] = (monitor or c.monitor).panels()
+        data["probe"] = instruments
+        return data
     if instruments:
         data["liquid"]=instruments
     return data
