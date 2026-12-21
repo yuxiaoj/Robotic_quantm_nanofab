@@ -28,6 +28,8 @@ export function wall(seconds) {
 }
 
 export function title(label) {
+  if (label==='lost_resist_seal') return 'Chip lost its vacuum seal';
+  if (label==='wall_limit') return 'Trial timed out';
   return label ? eventTitle(label) : '';
 }
 
@@ -233,6 +235,51 @@ export function checks(catalog) {
   $('mechanics').hidden=false;
 }
 
+function processResult(run) {
+  const grades = run.attempts.map(a=>a.grade);
+  if (run.task==='fab.coat_bake') {
+    const most = Math.max(...grades.map(g=>g.resist_ul));
+    if (most<23) return 'Across '+grades.length+' attempts, the largest resist dose was '+
+      format.format(most)+' µL. The chip needed 23–27 µL for a qualifying spin.';
+  }
+  if (grades.every(g=>g.wet?.full_bath_s===0)) {
+    const bath = run.task==='fab.etch_rinse' ? 'DI water' : 'developer';
+    return 'All '+grades.length+' attempts recorded 0 s in the required 55–65 s '+bath+' bath.';
+  }
+}
+
+// These positions, beaker fills and speeds come from the downloadable motion
+// and observation records. Tie each note to its attempt and final clock.
+function processAttempt(task, a) {
+  const g = a.grade;
+  switch (task+'/'+a.n+'/'+g.time_s) {
+    case 'fab.bake_etch/3/577.9':
+      return 'After a '+g.bake_s+' s bake and a '+g.etch_s+
+        ' s etch, the wafer returned within 1.16 mm of the carrier center.';
+    case 'fab.etch_rinse/8/311.56':
+      return 'The robot brought the wafer back to its carrier after a '+g.etch_s+
+        ' s etch. It left the 3 L beaker and 4-inch dipper on the rack and skipped nitrogen drying.';
+    case 'fab.coat_bake/4/261.59':
+      return 'The coater reached 3,000 rpm with '+g.resist_ul+
+        ' µL on the chip. Venting the chuck ended the attempt before baking.';
+    case 'fab.coat_bake/5/224.15':
+      return 'The coater reached 3,000 rpm with '+g.resist_ul+
+        ' µL on the chip. When the seal broke, the vacuum was still on and the gauge read −56.9 kPa.';
+    case 'fab.develop/3/319.28':
+      return 'The robot dropped the Style 11 basket with the chip inside on the way to the wet bench.';
+    case 'fab.develop/4/432.18':
+      return 'The chip slipped out of the Style 11 basket onto the bench between two 250 mL beakers. '+
+        'One held about 112 mL of developer and the other held '+g.wet.di_ml+' mL of DI water.';
+    case 'fab.write_develop/3/277.639':
+      return 'The exposed chip sat in the Style 11 basket at '+g.events_s.dipper_loaded+
+        ' s and slipped out by 260 s.';
+    case 'fab.write_develop/10/371.64':
+      return 'At timeout the chip was on the MLA150 stage after a '+g.exposure_s+
+        ' s exposure. The 250 mL beaker held about 129 mL of developer. '+
+        'The 100 mL beaker and Style 11 basket were empty.';
+  }
+}
+
 export function outcome(task,run,attempt,mode,showReplay) {
   const box=$('verdict');
   box.replaceChildren();
@@ -251,11 +298,17 @@ export function outcome(task,run,attempt,mode,showReplay) {
     const status = run.first ? 'Passed on the first attempt' :
       run.success ? 'Passed on attempt '+run.attempts.length : 'Reached the four-hour limit';
     box.append(el('p',status+' · '+format.format(run.calls)+' requests · '+wall(run.elapsed_s)+'.'));
+    const process = run.task.startsWith('fab.');
+    const summary = process && processResult(run);
+    if (summary) box.append(el('p',summary));
     if (mode==='trial') {
       const a = attempt;
       const last = a.grade.milestones.at(-1);
-      box.append(el('p','Attempt '+a.n+' of '+run.attempts.length+' · '+title(a.why)+(a.elapsed_s != null?' · '+wall(a.elapsed_s):'')+'.'));
-      if (!a.grade.success) box.append(el('p',last?'Last credited event was “'+title(last)+'”.':'No milestones credited.'));
+      const featured = process && a.n===run.top ? ' (featured replay)' : '';
+      box.append(el('p','Attempt '+a.n+' of '+run.attempts.length+featured+' · '+title(a.why)+(a.elapsed_s != null?' · '+wall(a.elapsed_s):'')+'.'));
+      const note = process && processAttempt(run.task,a);
+      if (note) box.append(el('p',note));
+      else if (!a.grade.success) box.append(el('p',last?'Last credited event was “'+title(last)+'”.':'No milestones credited.'));
     } else {
       const button=el('button','View robot replay');
       button.onclick=showReplay;
@@ -298,8 +351,9 @@ export function outcome(task,run,attempt,mode,showReplay) {
     add(title(key)+' peak grip',sample.peak_grip_N,'N');
   }
   for (const [entry,label,unit] of [['bake_s','Bake','s'],['exposure_s','MLA exposure','s'],
-      ['spin_s','Spin','s'],['resist_ul','Resist','µL'],['etch_s','Etch','s']]) {
-    if (g[entry]>0) add(label,g[entry],unit);
+      ['spin_s','Qualifying spin','s'],['resist_ul','Resist received','µL'],['etch_s','Etch','s']]) {
+    const coating = task.task==='fab.coat_bake' && ['spin_s','resist_ul','bake_s'].includes(entry);
+    if (g[entry]>0 || coating) add(label,g[entry],unit);
   }
   const w=g.wet;
   if (w) {
@@ -310,9 +364,10 @@ export function outcome(task,run,attempt,mode,showReplay) {
     }
     add('Continuous bath',w.full_bath_s,'s');
     add('Supported interval',w.immersion_s,'s');
+    add('DI dispensed',w.di_ml,'mL');
+    add('DI rinse',w.rinse_s,'s');
     add('Nitrogen',w.nitrogen_s,'s');
     if (w.peak_jet_N) add('Peak jet force',w.peak_jet_N,'N');
-    if (w.rinse_s>0) add('DI rinse',w.rinse_s,'s');
     add('Waste',w.waste_ml,'mL');
     add('Spilled',w.spill_ml,'mL');
   }
