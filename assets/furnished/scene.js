@@ -435,10 +435,12 @@ async function physics(id) {
   if (model.pull) sources.push(['pull',task.layout ? 'Cable pull test · A' : 'Cable pull test']);
   if (model.lead) sources.push(['lead','Sharpa contact · USB lead']);
   if (model.jet) sources.push(['jet','Nitrogen jet test']);
-  if (task.room==='tweezer-0') sources.push(['chip','Sharpa grip · chip'],['wafer','Sharpa grip · wafer']);
+  if (task.room==='tweezer-0') {
+    sources.push(['chip','Sharpa grip · chip'],['wafer','Sharpa grip · wafer'],['hold','Long wafer hold']);
+  }
   state.source=options('source',sources,state.source);
   $('source').hidden=sources.length===1;
-  if (['chip','wafer'].includes(state.source)) return carry(id,state.source);
+  if (['chip','wafer','hold'].includes(state.source)) return carry(id,state.source);
   if (['lead','jet'].includes(state.source)) return contactFilm(id,state.source);
   if (state.source==='pull') {
     const key=model.group+'-0';
@@ -571,15 +573,7 @@ function inspectRecording(id, frameIndex) {
   };
 }
 
-async function carry(id, sample) {
-  if (!await loadRoom(id)) return;
-  notice('Loading grip measurements…');
-  const base=media+'contact/';
-  const [data,record]=await Promise.all([json(base+'grip.gz'),loadMotion(base+sample+'.motion.gz')]);
-  if (id!==revision) return;
-  const closure=$('closure');
-  const trials=data[sample];
-  const tool=trials[100].tool;
+function carryCameras(sample,tool) {
   const chip=sample==='chip';
   options('follow',[[sample,'Sample close-up'],[tool,'Tweezers and hand'],['chassis','Mobile base']],sample);
   $('follow').onchange=()=>{
@@ -593,6 +587,37 @@ async function carry(id, sample) {
     }
     showAt($('seek').value);
   };
+}
+
+function longHold(trials,record) {
+  options('angle',[[0,'Original grip'],[35,'35 mm closer to tip']],state.angle);
+  gripFrame=time=>{
+    const rows=trials[state.angle].rows;
+    const row=rows.findLast(r=>r.s<=time+.0001)||rows[0];
+    $('push').textContent='Jaw '+row.grip_N.toFixed(2)+' N · Tilt '+row.tilt_deg.toFixed(1)+
+      '° · Slip '+row.sample_slip_mm.toFixed(2)+' mm';
+    return record.at(state.angle,time);
+  };
+  $('angle').onchange=()=>{
+    state.angle=$('angle').value;
+    const test=trials[state.angle];
+    const cues=[{name:'After travel',time:3}];
+    if (test.tilt_deg_time) cues.push({name:'Tilt over 15°',time:test.tilt_deg_time});
+    if (test.sample_slip_mm_time) cues.push({name:'Slip over 3 mm',time:test.sample_slip_mm_time});
+    cues.push({name:test.stop?title(test.stop):'Three minutes',time:test.time_s});
+    eventList(cues,cue=>{ stopPlay(); showAt(cue.time); });
+    $('seek').max=test.time_s;
+    hint('Scripted carry followed by a stationary hold. Switching grips keeps the same finger targets and cart request. The first pose sets the pinch position on the 6WF paddle.');
+    showAt($('seek').value);
+    address();
+  };
+  $('speed').value='12';
+  $('push').title='Weaker jaw load, tilt from horizontal and wafer slip in the paddle';
+  $('angle').onchange();
+}
+
+function closeFingers(trials,record) {
+  const closure=$('closure');
   gripFrame=time=>{
     const p=closure.value;
     const rows=trials[p].rows;
@@ -611,14 +636,31 @@ async function carry(id, sample) {
          'Jaw load is the smaller of the two contact forces. '+outcome);
     showAt($('seek').value);
   };
-  $('controls').hidden=$('squeeze').hidden=$('push').hidden=false;
+  $('squeeze').hidden=false;
   $('push').title='Weaker jaw load, sample slip relative to the tool and base travel';
-  $('play').disabled=false;
   $('speed').value='.25';
-  $('seek').min=.02;
-  $('seek').value=.02;
   closure.value=100;
   closure.oninput();
+}
+
+async function carry(id,source) {
+  if (!await loadRoom(id)) return;
+  notice('Loading grip measurements…');
+  const hold=source==='hold';
+  const base=media+'contact/';
+  const [data,record]=await Promise.all([
+    json(base+(hold?'hold.gz':'grip.gz')),
+    loadMotion(base+source+'.motion.gz')
+  ]);
+  if (id!==revision) return;
+  const trials=hold ? data : data[source];
+  carryCameras(hold?'wafer':source,trials[0].tool);
+  $('controls').hidden=$('push').hidden=false;
+  $('play').disabled=false;
+  $('seek').min=.02;
+  $('seek').value=.02;
+  if (hold) longHold(trials,record);
+  else closeFingers(trials,record);
   $('follow').onchange();
   notice('');
 }

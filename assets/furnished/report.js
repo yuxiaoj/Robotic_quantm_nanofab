@@ -176,6 +176,10 @@ export function checks(catalog) {
   }
   grips.append(link('Grip checks and data', catalog.release+'grip-checks.zip'));
   panel.append(grips);
+  const hold=el('p','In a longer test, the original wafer grip tilted past 15° at 97.44 s and the wafer fell at 127.72 s. With the same finger targets and a pinch 35 mm nearer the working end of the paddle, the wafer stayed in the jaws for 180 s with at most 0.12 mm of slip. ');
+  hold.append(link('Compare the two grips','?trial=tweezer.transfer-0&mode=physics&source=hold#lab'),
+    ' · ',link('Long hold measurements',catalog.release+'prolonged-grips.zip'));
+  panel.append(hold);
   if (catalog.models['chip-0'].jet && catalog.models['wafer-0'].jet) {
     panel.append(el('h3','Retention under nitrogen'));
     panel.append(el('p','A simulated jet aimed 24° below horizontal from 110 mm ejected the chip from the open Style 11 basket. It travelled up to 96.94 mm relative to the basket. The Style 2 slots limited that motion to 0.23 mm.'));
