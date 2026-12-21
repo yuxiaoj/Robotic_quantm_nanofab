@@ -31,6 +31,26 @@ export function title(label) {
   return label ? eventTitle(label) : '';
 }
 
+export function contactReadings(data) {
+  const metrics=$('metrics');
+  const asleep=data.sleeping;
+  const values=[
+    [data.lead?'Cable and plug mass':'Moving mass', format.format(data.mass*1000)+' g'],
+    ['Loaded contacts', asleep?'At rest':String(data.count)],
+    ['Largest normal force', asleep?'—':format.format(data.normal)+' N'],
+    ['Shear at that contact', data.count?format.format(data.shear)+' N':'—'],
+    ['Sliding friction µ', data.friction==null?'—':format.format(data.friction)],
+  ];
+  if (!metrics.childElementCount) {
+    for (const [label,value] of values) metrics.append(el('dt',label),el('dd',value));
+  } else {
+    values.flat().forEach((text,index)=>{
+      const node=metrics.children[index];
+      if (node.textContent!==text) node.textContent=text;
+    });
+  }
+}
+
 function mark(ok) { return el('strong', ok ? 'Pass' : 'Fail', ok ? 'pass' : 'fail'); }
 
 function headings(table, labels) {
@@ -156,11 +176,12 @@ export function checks(catalog) {
   audit.append(link('Download measurements',catalog.release+'physical-checks.zip'));
   const detail=el('p','Move objects uses MuJoCo 4.0.1 in the browser for a robot-free mechanical inspection. The Python simulator adds fluid transfer, instrument control and grading. Bake plates track temperature. Wet baths have no temperature model. Workstation screens show stored data. Robot replays use the recorded instrument readings and liquid volumes. ');
   detail.append(link('Tool dimensions and sources','mobile.html#equipment'));
+  const friction=el('p','In Move objects, drag an item and open Contact measurements. Mass includes attached moving parts. The readings show the largest compressive force from an outside surface, the shear force and the sliding friction coefficient at that contact. Cable measurements include the links and plugs. The solver pauses contact updates for sleeping objects.');
   const liquid=el('p','In 3D and in the rendered pours, the liquid surface stays level inside a tilted vessel. Its shape is a hydrostatic approximation based on the recorded volume and the inside of the glass. The robot camera recordings show the cylindrical fill used during evaluation. ');
   liquid.append(link('Inspect a pour','?trial=fab.develop-0&mode=items&inspect=1&angle=4#lab'));
   const rest=el('p','Move objects starts with the added equipment settled under gravity. Across six layouts, its largest unforced movement in 15 s was 0.024 mm in the browser. A pull raised the USB loop by 89.4 mm. Within 1.5 s of release it came back to within 0.44 mm of its original height. Robot trials use the Python kit’s starting poses. ');
   rest.append(link('Resting poses for MuJoCo and test data',catalog.release+'rest-poses.zip'));
-  panel.append(audit,rest,detail,liquid);
+  panel.append(audit,rest,detail,friction,liquid);
   if (catalog.models['wafer-0'].lead) {
     panel.append(el('h3','Fingertip contact with a connected cable'));
     panel.append(el('p','In the wafer room, the left Sharpa fingertips pushed the USB lead and withdrew. A bend joint in the loop moved 18.69 mm and the keyboard moved less than 0.001 mm. A second sweep shifted the keyboard 122.71 mm after settling. Both plugs stayed attached. The largest 50 ms mean load on a hand link was 3.25 N.'));

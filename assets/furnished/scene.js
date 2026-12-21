@@ -1,5 +1,5 @@
 import {fetchAsset,loadMotion} from './motion.js';
-import {checks,el,link,outcome,scoreTable,title} from './report.js';
+import {checks,contactReadings,el,link,outcome,scoreTable,title} from './report.js';
 
 const $ = id => document.getElementById(id);
 const modes = ['photos','tour','physics','items','trial'];
@@ -189,6 +189,8 @@ function resetUI() {
   $('events').replaceChildren();
   $('strip').replaceChildren();
   $('angle').onchange=null;
+  $('numbers').ontoggle=null;
+  $('numbers').querySelector('summary').textContent='Measurements';
   $('orbit-toggle').setAttribute('aria-pressed',String(state.three));
   hint('');
   notice('');
@@ -479,6 +481,11 @@ async function physics(id) {
       notice('');
       const grip={movable:new Set(data.movable),send};
       inspector.grips(grip);
+      const details=$('numbers');
+      details.querySelector('summary').textContent='Contact measurements';
+      details.ontoggle=()=>send({op:'inspect',open:details.open});
+      if (details.open) details.ontoggle();
+      $('metrics').replaceChildren();
       $('reset').hidden=false;
       $('reset').textContent='Reset objects';
       $('reset').onclick=()=>{
@@ -492,6 +499,8 @@ async function physics(id) {
     if (data.op==='pose') {
       inspector.physics(data.poses);
       $('push').hidden=data.travel==null;
+      $('numbers').hidden=data.travel==null;
+      if (data.contact) contactReadings(data.contact);
       if (data.travel!=null) {
         $('push').textContent=data.force.toFixed(2)+' N · '+data.travel.toFixed(1)+' mm';
         $('push').title='Applied force and displacement of the selected point';

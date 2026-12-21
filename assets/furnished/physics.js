@@ -55,6 +55,7 @@ class Room {
       this.opt = m.opt;
       this.dt = this.opt.timestep;
       this.d = new mj.MjData(m);
+      this.wrench = new mj.DoubleBuffer(6);
       this.reset();
     } catch (error) {
       this.dispose();
@@ -63,6 +64,7 @@ class Room {
   }
 
   dispose() {
+    this.wrench?.delete();
     this.d?.delete();
     this.m.delete();
   }
@@ -93,7 +95,17 @@ class Room {
     const damping = 2*Math.sqrt(stiffness * Math.min(pointMass, 35));
     const maximum = Math.min(150, 32*mass + (wire ? .42 : 0));
     this.grip = {body, local, target, stiffness, damping, maximum};
-    this.picked = {body, local, origin: this.gripPoint(this.grip)};
+    // A pull on a strain relief or an intermediate hinge belongs to
+    // the whole cable. A lid or drawer has its own moving subtree.
+    const root = m.body_rootid[body];
+    const lead = this.spec.bodies[root].includes('/wire/');
+    const anchor = lead ? root : m.body_weldid[body];
+    const ids = new Set([anchor]);
+    for (let id=anchor+1; id<m.nbody; ++id) {
+      if (ids.has(m.body_parentid[id])) ids.add(id);
+    }
+    this.picked = {body, local, origin: this.gripPoint(this.grip), lead,
+                   ids, mass: m.body_subtreemass[anchor]};
   }
 
   release() {
@@ -154,6 +166,34 @@ class Room {
     return d.qvel.every((v, i) => Math.abs(v*scale[i]) < .003);
   }
 
+  contacts() {
+    if (!this.picked) return null;
+    const {ids, body, mass, lead} = this.picked;
+    const {mj, m, d, wrench} = this;
+    const sleeping = d.tree_asleep[m.body_treeid[body]] >= 0;
+    const reading = {mass, lead, sleeping, count:0, normal:0, shear:0, friction:null};
+    if (sleeping) return reading;
+    const contacts = d.contact;
+    const owners = m.geom_bodyid;
+    for (let i=0; i<d.ncon; i++) {
+      const c = contacts.get(i);
+      const [a,b] = c.geom;
+      if (c.efc_address >= 0 && ids.has(owners[a]) !== ids.has(owners[b])) {
+        mj.mj_contactForce(m, d, i, wrench);
+        const load = wrench.GetView();
+        if (load[0]>0) reading.count++;
+        if (load[0]>reading.normal) {
+          reading.normal = load[0];
+          reading.shear = Math.hypot(load[1],load[2]);
+          reading.friction = c.dim>1 ? c.friction[0] : 0;
+        }
+      }
+      c.delete();
+    }
+    contacts.delete();
+    return reading;
+  }
+
   post() {
     const {mj, m, d} = this;
     const warnings = d.warning;
@@ -175,7 +215,8 @@ class Room {
       const point = this.gripPoint(this.picked);
       travel = 1000*Math.hypot(...point.map((v,i)=>v-this.picked.origin[i]));
     }
-    postMessage({op: 'pose', poses, force: this.force, time: d.time, travel}, [poses.buffer]);
+    const contact = this.inspect ? this.contacts() : null;
+    postMessage({op:'pose', poses, force:this.force, time:d.time, travel, contact}, [poses.buffer]);
   }
 }
 
@@ -249,6 +290,9 @@ self.onmessage = ({data}) => {
       room.reset();
       room.post();
       resume();
+    } else if (data.op === 'inspect') {
+      room.inspect = data.open;
+      room.post();
     } else if (data.op === 'grab' && point(data.local) && point(data.target)) {
       room.grab(data.body, data.local, data.target);
       resume();
