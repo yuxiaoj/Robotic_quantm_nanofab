@@ -6,6 +6,8 @@ import {tappedSurface} from './worktop.js';
 import {box, cylinder, grainTexture, coat} from './surface.js';
 import {ruler} from './ruler.js';
 import {liquidMesh, vertical} from './liquid.js';
+import {vessel} from './glass.js';
+import {polishedFace} from './benchReflection.js';
 
 const up = new THREE.Vector3(0, 0, 1);
 const panelDirection = new THREE.Vector3(-0.20, -0.18, 1).normalize();
@@ -78,12 +80,21 @@ function finish(key, spec, textures) {
     material.depthWrite = false;
     material.side = THREE.DoubleSide;
     if (glass) {
-      // Composite the room's reflected light and attenuate the background
-      // at a grazing angle. This keeps both walls of a beaker, the liquid
-      // and the dipper visible without a second pass through the scene.
+      // Attenuation per air/glass interface. Close beakers are composited
+      // over the refracted image of the shelf, liquid and equipment.
       material.roughness = Math.max(.032, spec.rough);
-      material.opacity = Math.max(.08, 1-spec.transmit);
+      material.opacity = Math.max(.042, 1-spec.transmit);
       if (key.includes('amber')) material.opacity = key.includes('amberglass') ? .77 : .49;
+      // Scatter light across the two faces of the etched viewport insert.
+      if (key.includes('x3_diffuser')) material.opacity = .61;
+      if (key.includes('amber_pc')) {
+        // The polycarbonate shield filters the transmitted blue light.
+        material.blending = THREE.CustomBlending;
+        material.blendSrc = THREE.SrcAlphaFactor;
+        material.blendDst = THREE.ConstantColorFactor;
+        material.blendColor.copy(color).multiplyScalar(.94);
+        material.opacity = .12;
+      }
       // Dense amber glass occludes the shelf it sits on. Include the
       // bottle wall in the depth and shadow maps after drawing the fill.
       if (key.includes('amberglass')) material.depthWrite = true;
@@ -96,7 +107,7 @@ function finish(key, spec, textures) {
         shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
           float edge = 1. - abs(dot(normalize(vViewPosition), normal));
           float fresnel = mix(.036, 1., pow(edge, 5.));
-          float loss = mix(opacity, .99, pow(edge, 3.3));
+          float loss = mix(opacity, .99, pow(edge, 4.5));
           outgoingLight = (reflectedLight.indirectSpecular +
                            .16 * reflectedLight.directSpecular) / loss;
           outgoingLight += max(0., opacity - .13) * totalDiffuse;
@@ -206,6 +217,7 @@ function createModel(doc) {
   });
   const walls = new Map();
   const fluids = new Map();
+  const cups = [];
   const lamps = [];
   const leads = [];
   let worktop;
@@ -242,7 +254,7 @@ function createModel(doc) {
     return object;
   }
 
-  async function prepare(renderer) {
+  async function prepare(renderer, ambient) {
     const loader = new THREE.TextureLoader();
     for (const [name, info] of Object.entries(doc.textures)) {
       const texture = retain(await loader.loadAsync('data:image/png;base64,' + info.file));
@@ -283,6 +295,7 @@ function createModel(doc) {
       let material = materials.get(g.material);
       if (g.name==='newport_surface' && doc.tap) {
         worktop = tappedSurface(bodies[g.body],g,material,exportedMesh(doc.tap,false),panels);
+        ambient.bind?.(material);
       }
       if (g.wire) {
         if (!cables.has(g.wire)) cables.set(g.wire, []);
@@ -307,7 +320,12 @@ function createModel(doc) {
           }
           material = recessMaterials.get(g.material);
         }
-        attach(g, part, material, true);
+        if (g.name==='scene/station/surface/aluminum') ambient.bind?.(material);
+        const object = attach(g, part, material, true);
+        if (g.name.startsWith('wet/cup') && g.name.endsWith('/glass')) {
+          const index = Number(doc.bodies[g.body].slice(-1));
+          cups.push(vessel(object,index));
+        }
         continue;
       }
       const geometry = primitive(g, material);
@@ -339,6 +357,7 @@ function createModel(doc) {
       if (!batches.has(key)) batches.set(key, {g, material, pieces: []});
       batches.get(key).pieces.push(geometry);
     }
+    for (const cup of cups) cup.fluid = fluids.get('wet/fluid/cup'+cup.index);
     for (const parts of cables.values()) {
       leads.push(new Lead(parts, root, bodies, materials.get(parts[0].material)));
     }
@@ -392,6 +411,7 @@ function createModel(doc) {
     object.geometry = retain(mesh);
     object.position.set(0,0,0);
     sample.last = {up,height:fill[4]};
+    sample.level = surface.height;
   }
 
   function cutaway(position, target, width) {
@@ -420,7 +440,8 @@ function createModel(doc) {
     }
   }
 
-  return {root, robot, prepare, pose, physics, cutaway, bodies, shots: doc.shots,
+  return {root, robot, prepare, pose, physics, cutaway, bodies, cups, shots: doc.shots,
+    face:polishedFace(doc,bodies),
     surface(hit) { return !worktop?.cut(hit); },
     dispose() {
       root.removeFromParent();
@@ -539,7 +560,7 @@ export async function createInspector(container, response) {
     shadow.far = span*3.2;
     shadow.updateProjectionMatrix();
     key.shadow.normalBias = span*.0011;
-    ambient.render(scene, camera, distance, measure.active ? 0 : lens);
+    ambient.render(scene, camera, distance, measure.active ? 0 : lens, model);
     measure.draw(camera, width, height);
   }
 
@@ -647,7 +668,7 @@ export async function createInspector(container, response) {
       let illumination;
       try {
         illumination = await roomLight(renderer, doc.environment);
-        await next.prepare(renderer);
+        await next.prepare(renderer,ambient);
         next.pose(doc.start);
       } catch (error) {
         illumination?.dispose();

@@ -1,6 +1,6 @@
 # Fabrication & electronics
 
-[Revised rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches.html) · [All tasks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html) · [Robot results](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html#results) · [Earlier rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/rooms.html#new) · [Live instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
+[Furnished lab](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/furnished.html) · [Revised rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches.html) · [All tasks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html) · [Robot results](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html#results) · [Earlier rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/rooms.html#new) · [Live instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
 
 ## Furnished mobile lab
 
@@ -13,6 +13,8 @@ EOS-alpha passed **0/13 on the first attempt and 6/13 within four hours**. Each 
 - **Processing, 1/5.** The robot traveled 21.07 m, baked the wafer for 66.96 s at the target temperature, completed a 30 s XETCH cycle and returned the wafer. The four other workflows reached the time limit.
 - **Wafer and chip handling, 2/2.** EOS-alpha used a 6WF paddle for both wafers, P-640-P tips for the chip in layout A and 709.CF tips in B.
 - **Threaded installation, 3/6.** The first screw and driver lifted matched the fixture in all six trials. The M2 holder in B, M3 holder in A and optical post in B held their preload after tool withdrawal.
+
+The M3 installation depended on friction at the tapered steel behind the tweezer tips. Replaying the same commands with this sliding coefficient reduced from 0.82 to 0.28 let the screw fall 47.51 mm off the hole axis. The M2 installation in B held at both settings. [Compare the M3 screw releases in 3D](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/furnished.html?trial=screw.large-0&mode=physics&source=taper#lab)
 
 The gallery has 199 room views, 87 item views and six 360° tours. In **Move objects**, open **Contact measurements** to inspect mass, contact forces and sliding friction. The 3D viewer and Blender renders reconstruct a level liquid surface from the recorded fill. **Robot cameras** shows the images EOS-alpha received. [Watch a Sharpa hand move a cable and keyboard](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/furnished.html?trial=fab.bake_etch-0&mode=physics&source=lead#lab)
 

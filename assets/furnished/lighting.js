@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { RGBELoader } from '../../vendor/three/RGBELoader.js';
+import {glassLayer,refraction} from './glass.js';
+import {benchReflection} from './benchReflection.js';
 
 // The live shadow camera spans twice the focus radius and has depth
 // 3.2 times that radius. Project the panel's angular size onto the
@@ -95,11 +97,11 @@ const roomDiffuse = `
       tile = vec2(1.,0.);
       local = vec2(p.x,-p.y);
       weight = .87;
-    } else if (abs(abs(p.y)-roomSize.w)<.015 && n.y*sign(p.y)<-.95) {
+    } else if (abs(abs(p.y)-roomSize.w)<.058 && n.y*sign(p.y)<-.95) {
       tile = vec2(p.y>0. ? 0. : 1.,1.);
       local = vec2(sign(p.y)*p.x,p.z-1.5);
       weight = .88;
-    } else if (abs(abs(p.x)-roomSize.z)<.015 && n.x*sign(p.x)<-.95) {
+    } else if (abs(abs(p.x)-roomSize.z)<.058 && n.x*sign(p.x)<-.95) {
       tile = vec2(p.x<0. ? 0. : 1.,2.);
       local = vec2(-sign(p.x)*p.y,p.z-1.5);
       weight = .88;
@@ -181,9 +183,10 @@ const reflection = `
 // A narrow metal tip reflects the underside of a microscope, for example,
 // while the aisle sees the ceiling. The local captures include both the
 // fixed surroundings and the area lights, with GGX filtering by roughness.
+const maxProbes = 12;
 const workLight = `
   uniform highp sampler3D specularAtlas;
-  uniform vec4 probeBounds[6];
+  uniform vec4 probeBounds[${maxProbes}];
   uniform vec2 probeDims;
 
   vec3 localRadiance(vec3 ray, float roughness, vec3 aisle) {
@@ -191,13 +194,16 @@ const workLight = `
     float level = clamp(1. + .25*log2(max(.0625,roughness)),0.,1.)*(probeDims.y-1.);
     float total = 0.;
     vec3 result = vec3(0.);
-    for (int i=0; i<6; ++i) {
+    for (int i=0; i<${maxProbes}; ++i) {
       if (float(i)>=probeDims.x) break;
       vec4 probe = probeBounds[i];
       vec3 d = (metalPoint-probe.xyz)/probe.w;
       float dist = dot(d,d);
       if (dist>=1.) continue;
       float weight = (1.-dist)*(1.-dist)/(.2+dist);
+      // Give measurements inside the writer, transfer and wet enclosures
+      // precedence over samples from outside the opening.
+      if (i>=6) weight *= 1./probe.w;
       float z = (float(i) + (.5+level)/probeDims.y)/probeDims.x;
       vec3 field = 3.*texture(specularAtlas,vec3(uv,z)).rgb;
       field *= field;
@@ -212,10 +218,10 @@ const workLight = `
 function workProbes(buffer) {
   const [count, width, height, levels] = new Int32Array(buffer,0,4);
   const start = 16*(1+count);
-  if (count<1 || count>6 || levels<2 || start+4*width*height*levels*count!==buffer.byteLength) {
+  if (count<1 || count>maxProbes || levels<2 || start+4*width*height*levels*count!==buffer.byteLength) {
     throw Error('Incomplete workstation reflections.');
   }
-  const bounds = new Float32Array(24);
+  const bounds = new Float32Array(4*maxProbes);
   bounds.set(new Float32Array(buffer,16,4*count));
   const atlas = new THREE.Data3DTexture(new Uint8Array(buffer,start),width,height,levels*count);
   atlas.magFilter = atlas.minFilter = THREE.LinearFilter;
@@ -335,6 +341,7 @@ float invDepth(vec2 uv) {
   float depth = texture2D(depthMap, uv).r;
   return mix(range.x, range.y, depth);
 }
+${refraction}
 
 float slope(vec2 delta, float center) {
   float a = center - invDepth(screen - delta);
@@ -427,6 +434,7 @@ void main() {
     vec3 distant = textureLod(colorMap, screen, log2(coc)).rgb;
     linear = mix(linear,distant,smoothstep(1.,3.,coc));
   }
+  linear = throughGlass(linear,center);
   float radius = length((2.*screen-1.)*vec2(.79,.55));
   float gain = mix(.82,1.,smoothstep(0.,.67,1.-radius));
   linear *= gain * max(.13,1.-1.3*obscurance(center,grad)/(1.+.025*coc*coc));
@@ -451,7 +459,10 @@ export function contactShading(renderer, buffer) {
     minFilter: THREE.LinearMipmapLinearFilter,
     depthTexture: new THREE.DepthTexture(1,1,THREE.UnsignedIntType),
   });
+  const glass=glassLayer();
+  const bench=benchReflection();
   const uniforms = {
+    ...glass.uniforms,
     colorMap: {value:target.texture},
     depthMap: {value:target.depthTexture},
     response: {value:response},
@@ -469,7 +480,8 @@ export function contactShading(renderer, buffer) {
   const size = new THREE.Vector2();
 
   return {
-    render(scene, camera, focus, focalLength) {
+    bind:bench.bind,
+    render(scene, camera, focus, focalLength, model) {
       renderer.getDrawingBufferSize(size);
       target.setSize(size.x,size.y);
       uniforms.pixel.value.set(1/size.x,1/size.y);
@@ -479,12 +491,21 @@ export function contactShading(renderer, buffer) {
       // selects a pinhole for measurements across the depth of the room.
       const aperture = Math.min(focalLength/9000,focus/80);
       uniforms.lens.value.set(.995/focus,.46*aperture);
-      renderer.setRenderTarget(target);
-      renderer.render(scene,camera);
+      const reflected = bench.draw(renderer,scene,camera,target,model.face,focus);
+      const update = renderer.shadowMap.autoUpdate;
+      try {
+        // Both views use the same shadow camera and object poses.
+        if (reflected) renderer.shadowMap.autoUpdate = false;
+        glass.draw(renderer,scene,camera,target,focalLength ? model.cups : []);
+      } finally {
+        renderer.shadowMap.autoUpdate = update;
+      }
       renderer.setRenderTarget(null);
       renderer.render(quad,eye);
     },
     dispose() {
+      glass.dispose();
+      bench.dispose();
       response.dispose();
       target.dispose();
       quad.geometry.dispose();

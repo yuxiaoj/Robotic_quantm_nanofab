@@ -3,7 +3,7 @@
 // from the recorded parcel simulation.
 const circle = Array.from({length:72}, (_, i) =>
   [Math.cos(i*Math.PI/36), Math.sin(i*Math.PI/36)]);
-const cupHeights = [.0508, .06985, .09525, .09525, .14478, .21082];
+export const cupHeights = [.0508, .06985, .09525, .09525, .14478, .21082];
 const dot = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
 const diff = (a,b) => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
@@ -124,5 +124,5 @@ export function liquidMesh(name, fill, up) {
     points.sort((a,b)=>azimuth(a)-azimuth(b));
     surface(points,()=>up);
   }
-  return {vertices,normals,triangles};
+  return {vertices,normals,triangles,height};
 }

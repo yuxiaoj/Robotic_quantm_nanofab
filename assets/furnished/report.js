@@ -162,6 +162,8 @@ function mountTable(runs) {
   }
   const installed = runs.filter(run=>run.success).length;
   $('selection').textContent='In '+matched+' of '+runs.length+' mounting trials, the first screw and the first driver lifted across all attempts both matched the fixture. EOS-alpha finished '+installed+' installations. A lift counts once the center of mass rises over 12 mm.';
+  $('selection').append(' The M3 installation was sensitive to friction. ',
+    link('Compare the two screw releases','?trial=screw.large-0&mode=physics&source=taper#lab'));
   $('selection').hidden=$('fasteners').hidden=false;
 }
 
@@ -226,6 +228,12 @@ export function checks(catalog) {
   hold.append(link('Compare the two grips','?trial=tweezer.transfer-0&mode=physics&source=hold#lab'),
     ' · ',link('Long hold measurements',catalog.release+'prolonged-grips.zip'));
   panel.append(hold);
+  panel.append(el('h3','Tweezer friction during screw mounting'));
+  panel.append(el('p','The P-891 tips use a sliding friction coefficient of 0.28. The tapered steel just behind the tips inherits 0.82 from the handle. We replayed one recorded attempt per sample holder and layout with the taper-to-screw coefficient lowered to 0.28. Both coefficients are estimates. The robot repeated the same commands without adapting.'));
+  const slips=el('p','M2 A and M3 B lost their grip during pickup. In M3 A, the screw reached the hole, then fell 47.51 mm off axis. In M2 B only the tips touched the screw, and it held the same 127 N clamp load after withdrawal. ');
+  slips.append(link('Compare M3 releases in 3D','?trial=screw.large-0&mode=physics&source=taper#lab'),
+    ' · ',link('Replay code and measurements',catalog.release+'taper-checks.zip'));
+  panel.append(slips);
   if (catalog.models['chip-0'].jet && catalog.models['wafer-0'].jet) {
     panel.append(el('h3','Retention under nitrogen'));
     panel.append(el('p','A simulated jet aimed 24° below horizontal from 110 mm ejected the chip from the open Style 11 basket. It travelled up to 96.94 mm relative to the basket. The Style 2 slots limited that motion to 0.23 mm.'));
@@ -287,7 +295,7 @@ function processAttempt(task, a) {
 export function outcome(task,run,attempt,mode,showReplay) {
   const box=$('verdict');
   box.replaceChildren();
-  const heading=el('h3',mode==='items'?'Item reference':'EOS-alpha');
+  const heading=el('h3',mode==='items'?'Item reference':mode==='physics'?'Scored EOS-alpha trial':'EOS-alpha');
   box.append(heading);
   if (mode==='items') {
     heading.append(mark(task.grade.success));

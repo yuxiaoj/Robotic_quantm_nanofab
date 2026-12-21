@@ -188,11 +188,12 @@ function resetUI() {
   if (videoTicket!=null) video.cancelVideoFrameCallback(videoTicket);
   videoTicket=null;
   video.onerror=video.ontimeupdate=video.onloadedmetadata=video.onended=video.onseeked=video.onplay=null;
-  for(const key of ['source','attempt','angle','show','orbit-toggle','reset','original','controls',
+  for(const key of ['source','attempt','angle','friction','show','orbit-toggle','reset','original','controls',
                      'push','follow','prev','next','measure','squeeze','inspect-frame']) $(key).hidden=true;
   $('events').replaceChildren();
   $('strip').replaceChildren();
   $('angle').onchange=null;
+  $('friction').onchange=null;
   $('numbers').ontoggle=null;
   $('numbers').querySelector('summary').textContent='Measurements';
   $('orbit-toggle').setAttribute('aria-pressed',String(state.three));
@@ -443,11 +444,18 @@ async function physics(id) {
   if (model.pull) sources.push(['pull',task.layout ? 'Cable pull test · A' : 'Cable pull test']);
   if (model.lead) sources.push(['lead','Sharpa contact · USB lead']);
   if (model.jet) sources.push(['jet','Nitrogen jet test']);
+  if (model.group==='screw') sources.push(['taper','Tweezer friction · M3 A']);
   if (task.room==='tweezer-0') {
     sources.push(['chip','Sharpa grip · chip'],['wafer','Sharpa grip · wafer'],['hold','Long wafer hold']);
   }
   state.source=options('source',sources,state.source);
   $('source').hidden=sources.length===1;
+  if (state.source==='taper') {
+    if (state.key!=='screw.large-0') {
+      return selectTrial('screw.large-0',{mode:'physics',source:'taper'});
+    }
+    return screwRelease(id);
+  }
   if (['chip','wafer','hold'].includes(state.source)) return carry(id,state.source);
   if (['lead','jet'].includes(state.source)) return contactFilm(id,state.source);
   if (state.source==='pull') {
@@ -546,7 +554,7 @@ function showAt(seconds, move) {
   const time=Math.min(+$('seek').max,Math.max(+$('seek').min,+seconds));
   const frame=gripFrame ? gripFrame(time) : motion.at(attempt.n,time,move);
   inspector.pose(frame);
-  follow(frame,$('follow').value);
+  if (!$('follow').hidden) follow(frame,$('follow').value);
   pose=frame;
   $('seek').value=time;
   $('time').textContent=time.toFixed(2)+' / '+(+$('seek').max).toFixed(2)+' s';
@@ -602,6 +610,56 @@ function carryCameras(sample,tool) {
     }
     showAt($('seek').value);
   };
+}
+
+async function screwRelease(id) {
+  if (!await loadRoom(id)) return;
+  notice('Loading the two screw releases…');
+  const prefix=media+'contact/taper';
+  const [test,record]=await Promise.all([json(prefix+'.gz'),loadMotion(prefix+'.motion.gz')]);
+  if (id!==revision) return;
+
+  const shots=[
+    {title:'Screw and fixture',target:[.5378,.16775,.924],eye:[.5688,.06975,1.012],lens:68},
+    {title:'Mounting hole',target:[.5578,.16475,.928],eye:[.5688,.10775,.965],lens:90}
+  ];
+  options('angle',shots.map((shot,i)=>[i,shot.title]),state.angle);
+  $('angle').onchange=()=>{
+    state.angle=$('angle').value;
+    camera(shots[state.angle],true);
+    address();
+  };
+  options('friction',[[82,'Trial setting · µ 0.82'],[28,'Lower friction · µ 0.28']],28);
+  $('friction').onchange=()=>{
+    stopPlay();
+    showAt($('seek').value);
+    const result=$('friction').value==='82' ? 'The tweezers righted the screw.' :
+      'The screw fell away from the hole.';
+    hint('Recorded M3 A controls from attempt 2, replayed at two friction settings. '+
+      'Switch settings to compare the same instant. '+result);
+  };
+  gripFrame=time=>{
+    const key=$('friction').value;
+    const rows=test.rows[key];
+    const row=rows.findLast(r=>r.s<=time+.00001)||rows[0];
+    $('push').textContent='Off axis '+row.radial_mm.toFixed(2)+' mm · Tilt '+row.tilt_deg.toFixed(1)+'°';
+    return record.at(key,time);
+  };
+  $('controls').hidden=$('push').hidden=false;
+  $('push').title='Screw head distance from the hole axis and shaft angle from vertical';
+  $('play').disabled=false;
+  $('speed').value='.25';
+  $('seek').min=test.min_s;
+  $('seek').max=test.max_s;
+  $('seek').value=125.04;
+  eventList([
+    {name:'In the jaws',time:125.04}, {name:'Release',time:125.68},
+    {name:'Screw tilts',time:126.62}, {name:'After release',time:130.62},
+    {name:'Tweezers return',time:150.26}, {name:'After withdrawal',time:test.max_s},
+  ],cue=>{ stopPlay(); showAt(cue.time); });
+  $('angle').onchange();
+  $('friction').onchange();
+  notice('');
 }
 
 function longHold(trials,record) {
