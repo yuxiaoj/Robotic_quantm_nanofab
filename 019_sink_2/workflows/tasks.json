@@ -1,0 +1,5 @@
+{
+  "sink_2.etch": "Etch the chip in 10% (w/w) phosphoric acid for 60 seconds. Return it clean and dry to its box. Leave the bench clean and safe.",
+  "sink_2.develop": "Develop the exposed chip in 1× aqueous developer for 60 seconds. Return it clean and dry to its box. Leave the bench clean and safe.",
+  "spin.coat": "Spin-coat the chip with 25 µL of positive photoresist at 3,000 rpm for 30 seconds. Return it to its box and leave the coater idle."
+}

@@ -1,0 +1,237 @@
+<mujoco model="spin_coater">
+  <compiler angle="radian" meshdir="assets/meshes" autolimits="true" inertiafromgeom="false" fusestatic="false" />
+  <option timestep=".001" integrator="implicitfast" iterations="80" tolerance="1e-10" cone="elliptic" impratio="10">
+    <flag multiccd="enable" />
+  </option>
+  <statistic center="0 0 .1" extent=".7" />
+  <visual>
+    <global offwidth="1280" offheight="1120" />
+  </visual>
+  <default>
+    <default class="visual">
+      <geom type="mesh" group="2" contype="0" conaffinity="0" density="0" />
+    </default>
+    <default class="contact">
+      <geom group="3" contype="2" conaffinity="1" rgba=".8 .3 .1 .3" condim="4" friction=".8 .002 .0001" solref=".003 1" solimp=".95 .995 .0001" />
+    </default>
+  </default>
+  <asset>
+    <material name="ivory" rgba="0.8470588235 0.8352941176 0.7882352941 1" specular="0.29" shininess="0.5" />
+    <material name="white" rgba="0.9019607843 0.9019607843 0.8745098039 1" specular="0.29" shininess="0.5" />
+    <material name="warm" rgba="0.8588235294 0.8274509804 0.7294117647 1" specular="0.29" shininess="0.5" />
+    <material name="alloy" rgba="0.7254901961 0.7607843137 0.7803921569 1" specular="0.675" shininess="0.5" />
+    <material name="steel" rgba="0.8196078431 0.8392156863 0.8470588235 1" specular="0.71" shininess="0.5" />
+    <material name="brushed" rgba="0.6705882353 0.7098039216 0.7215686275 1" specular="0.6699999999999999" shininess="0.5" />
+    <material name="darkmetal" rgba="0.2666666667 0.2862745098 0.3254901961 1" specular="0.625" shininess="0.5" />
+    <material name="black" rgba="0.09019607843 0.1058823529 0.1254901961 1" specular="0.38" shininess="0.5" />
+    <material name="rubber" rgba="0.0862745098 0.1019607843 0.1176470588 1" specular="0.255" shininess="0.5" />
+    <material name="graphite" rgba="0.2039215686 0.2196078431 0.231372549 1" specular="0.42000000000000004" shininess="0.5" />
+    <material name="purple" rgba="0.1607843137 0.2 0.4039215686 1" specular="0.275" shininess="0.5" />
+    <material name="blue" rgba="0.1607843137 0.337254902 0.5450980392 1" specular="0.5" shininess="0.5" />
+    <material name="cyan" rgba="0.1725490196 0.5725490196 0.768627451 1" specular="0.49" shininess="0.5" />
+    <material name="bluepaint" rgba="0.1137254902 0.3294117647 0.5607843137 1" specular="0.38" shininess="0.5" />
+    <material name="bronze" rgba="0.6901960784 0.5921568627 0.3882352941 1" specular="0.65" shininess="0.5" />
+    <material name="orange" rgba="0.7098039216 0.2941176471 0.1647058824 1" specular="0.36" shininess="0.5" />
+    <material name="copper" rgba="0.7333333333 0.5098039216 0.4039215686 1" specular="0.625" shininess="0.5" />
+    <material name="gold" rgba="0.7882352941 0.6509803922 0.3254901961 1" specular="0.655" shininess="0.5" />
+    <material name="ink" rgba="0.08235294118 0.1137254902 0.1450980392 1" specular="0.265" shininess="0.5" />
+    <material name="paper" rgba="0.9333333333 0.9176470588 0.8705882353 1" specular="0.255" shininess="0.5" />
+    <material name="red" rgba="0.7411764706 0.2470588235 0.1803921569 1" specular="0.35" shininess="0.5" />
+    <material name="green" rgba="0.1568627451 0.4666666667 0.2862745098 1" specular="0.37" shininess="0.5" />
+    <material name="yellow" rgba="0.8470588235 0.7215686275 0.1725490196 1" specular="0.355" shininess="0.5" />
+    <material name="violet" rgba="0.4 0.3764705882 0.631372549 1" specular="0.375" shininess="0.5" />
+    <material name="optic" rgba="0.1607843137 0.231372549 0.3333333333 1" specular="0.45" shininess="0.5" />
+    <material name="glass" rgba="0.631372549 0.7568627451 0.7725490196 1" specular="0.275" shininess="0.5" />
+    <material name="window" rgba="0.2 0.3058823529 0.2509803922 1" specular="0.295" shininess="0.5" />
+    <material name="led" rgba="0.4862745098 0.8862745098 0.5843137255 1" specular="0.3" shininess="0.5" />
+    <material name="screen" rgba="0.2823529412 0.4 0.231372549 1" specular="0.275" shininess="0.5" />
+    <material name="screenink" rgba="0.09411764706 0.1764705882 0.1294117647 1" specular="0.25" shininess="0.5" />
+    <material name="ceramic" rgba="0.9019607843 0.8745098039 0.7921568627 1" specular="0.26" shininess="0.5" />
+    <material name="wafer" rgba="0.2431372549 0.2509803922 0.3607843137 1" specular="0.6" shininess="0.5" />
+    <material name="wire" rgba="0.1607843137 0.1803921569 0.1960784314 1" specular="0.3" shininess="0.5" />
+    <material name="foil" rgba="0.7019607843 0.7215686275 0.737254902 1" specular="0.7" shininess="0.5" />
+    <material name="etched" rgba="0.6156862745 0.6705882353 0.6941176471 1" specular="0.325" shininess="0.5" />
+    <material name="tape" rgba="0.8352941176 0.8235294118 0.7490196078 1" specular="0.255" shininess="0.5" />
+    <material name="vermiculite" rgba="0.4509803922 0.3843137255 0.2549019608 1" specular="0.26" shininess="0.5" />
+    <material name="benchtop" rgba="0.1725490196 0.1843137255 0.1960784314 1" specular="0.27" shininess="0.5" />
+    <material name="coaterblue" rgba="0.1450980392 0.2901960784 0.6784313725 1" specular="0.335" shininess="0.5" />
+    <material name="stainless" rgba="0.7098039216 0.7176470588 0.7215686275 1" specular="0.74" shininess="0.5" />
+    <material name="machined" rgba="0.7921568627 0.7960784314 0.7921568627 1" specular="0.735" shininess="0.5" />
+    <material name="knobwhite" rgba="0.8588235294 0.8470588235 0.7960784314 1" specular="0.25" shininess="0.5" />
+    <material name="lcd_blue" rgba="0.03137254902 0.2509803922 0.4274509804 1" specular="0.29" shininess="0.5" />
+    <material name="lcd_white" rgba="0.8549019608 0.9176470588 0.9529411765 1" specular="0.25" shininess="0.5" />
+    <material name="powerlens" rgba="0.5490196078 0.1254901961 0.07843137255 1" specular="0.25" shininess="0.5" />
+    <material name="bezel" rgba="0.07843137255 0.0862745098 0.09803921569 1" specular="0.265" shininess="0.5" />
+    <material name="pneumatic" rgba="0.1411764706 0.4274509804 0.631372549 1" specular="0.25" shininess="0.5" />
+    <material name="silicone" rgba="0.2274509804 0.2509803922 0.2745098039 1" specular="0.25" shininess="0.5" />
+    <mesh name="base__benchtop" file="base__benchtop.obj" />
+    <mesh name="base__bezel" file="base__bezel.obj" />
+    <mesh name="base__brushed" file="base__brushed.obj" />
+    <mesh name="base__coaterblue" file="base__coaterblue.obj" />
+    <mesh name="base__darkmetal" file="base__darkmetal.obj" />
+    <mesh name="base__graphite" file="base__graphite.obj" />
+    <mesh name="base__ink" file="base__ink.obj" />
+    <mesh name="base__knobwhite" file="base__knobwhite.obj" />
+    <mesh name="base__lcd_blue" file="base__lcd_blue.obj" />
+    <mesh name="base__lcd_white" file="base__lcd_white.obj" />
+    <mesh name="base__machined" file="base__machined.obj" />
+    <mesh name="base__orange" file="base__orange.obj" />
+    <mesh name="base__paper" file="base__paper.obj" />
+    <mesh name="base__pneumatic" file="base__pneumatic.obj" />
+    <mesh name="base__powerlens" file="base__powerlens.obj" />
+    <mesh name="base__rubber" file="base__rubber.obj" />
+    <mesh name="base__silicone" file="base__silicone.obj" />
+    <mesh name="base__stainless" file="base__stainless.obj" />
+    <mesh name="base__steel" file="base__steel.obj" />
+    <mesh name="chuck__darkmetal" file="chuck__darkmetal.obj" />
+    <mesh name="chuck__ink" file="chuck__ink.obj" />
+    <mesh name="chuck__machined" file="chuck__machined.obj" />
+    <mesh name="chuck__red" file="chuck__red.obj" />
+    <mesh name="lid__stainless" file="lid__stainless.obj" />
+    <mesh name="lid__steel" file="lid__steel.obj" />
+    <mesh name="seal_ring__machined" file="seal_ring__machined.obj" />
+    <mesh name="seal_ring__rubber" file="seal_ring__rubber.obj" />
+    <mesh name="spindle__darkmetal" file="spindle__darkmetal.obj" />
+    <mesh name="spindle__machined" file="spindle__machined.obj" />
+  </asset>
+  <worldbody>
+    <light pos=".4 -.5 1.1" dir="-.3 .4 -1" diffuse=".75 .74 .71" />
+    <body name="base" pos="0 0 0" euler="0 0 0">
+      <geom name="visual_base__benchtop" mesh="base__benchtop" material="benchtop" class="visual" />
+      <geom name="visual_base__bezel" mesh="base__bezel" material="bezel" class="visual" />
+      <geom name="visual_base__brushed" mesh="base__brushed" material="brushed" class="visual" />
+      <geom name="visual_base__coaterblue" mesh="base__coaterblue" material="coaterblue" class="visual" />
+      <geom name="visual_base__darkmetal" mesh="base__darkmetal" material="darkmetal" class="visual" />
+      <geom name="visual_base__graphite" mesh="base__graphite" material="graphite" class="visual" />
+      <geom name="visual_base__ink" mesh="base__ink" material="ink" class="visual" />
+      <geom name="visual_base__knobwhite" mesh="base__knobwhite" material="knobwhite" class="visual" />
+      <geom name="visual_base__lcd_blue" mesh="base__lcd_blue" material="lcd_blue" class="visual" />
+      <geom name="visual_base__lcd_white" mesh="base__lcd_white" material="lcd_white" class="visual" />
+      <geom name="visual_base__machined" mesh="base__machined" material="machined" class="visual" />
+      <geom name="visual_base__orange" mesh="base__orange" material="orange" class="visual" />
+      <geom name="visual_base__paper" mesh="base__paper" material="paper" class="visual" />
+      <geom name="visual_base__pneumatic" mesh="base__pneumatic" material="pneumatic" class="visual" />
+      <geom name="visual_base__powerlens" mesh="base__powerlens" material="powerlens" class="visual" />
+      <geom name="visual_base__rubber" mesh="base__rubber" material="rubber" class="visual" />
+      <geom name="visual_base__silicone" mesh="base__silicone" material="silicone" class="visual" />
+      <geom name="visual_base__stainless" mesh="base__stainless" material="stainless" class="visual" />
+      <geom name="visual_base__steel" mesh="base__steel" material="steel" class="visual" />
+      <geom name="base__Bench_top" type="box" pos="0 0 0.015" size="0.36 0.26 0.015" class="contact" />
+      <geom name="base__Cabinet" type="box" pos="0.07 0.03 0.09" size="0.1075 0.13 0.048" class="contact" />
+      <geom name="base__Foot_1" type="cylinder" pos="-0.0155 -0.076 0.036" size="0.013 0.006" zaxis="0 0 1" class="contact" />
+      <geom name="base__Foot_2" type="cylinder" pos="0.1555 -0.076 0.036" size="0.013 0.006" zaxis="0 0 1" class="contact" />
+      <geom name="base__Foot_3" type="cylinder" pos="-0.0155 0.136 0.036" size="0.013 0.006" zaxis="0 0 1" class="contact" />
+      <geom name="base__Foot_4" type="cylinder" pos="0.1555 0.136 0.036" size="0.013 0.006" zaxis="0 0 1" class="contact" />
+      <geom name="base__Console" type="box" pos="0.022 -0.112 0.085" size="0.052 0.013 0.039" class="contact" />
+      <geom name="base__Regulator_knob" type="cylinder" pos="0.104 -0.116 0.104" size="0.014 0.011" zaxis="0 1 0" class="contact" />
+      <geom name="base__Bowl_wall_1" type="box" euler="0 0 0.000000" pos="0.1695 0.03 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_2" type="box" euler="0 0 0.314159" pos="0.1646301234 0.06074719094 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_3" type="box" euler="0 0 0.628319" pos="0.1504971909 0.0884846326 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_4" type="box" euler="0 0 0.942478" pos="0.1284846326 0.1104971909 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_5" type="box" euler="0 0 1.256637" pos="0.1007471909 0.1246301234 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_6" type="box" euler="0 0 1.570796" pos="0.07 0.1295 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_7" type="box" euler="0 0 1.884956" pos="0.03925280906 0.1246301234 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_8" type="box" euler="0 0 2.199115" pos="0.0115153674 0.1104971909 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_9" type="box" euler="0 0 2.513274" pos="-0.01049719094 0.0884846326 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_10" type="box" euler="0 0 2.827433" pos="-0.02463012337 0.06074719094 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_11" type="box" euler="0 0 3.141593" pos="-0.0295 0.03 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_12" type="box" euler="0 0 3.455752" pos="-0.02463012337 -0.0007471909403 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_13" type="box" euler="0 0 3.769911" pos="-0.01049719094 -0.0284846326 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_14" type="box" euler="0 0 4.084070" pos="0.0115153674 -0.05049719094 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_15" type="box" euler="0 0 4.398230" pos="0.03925280906 -0.06463012337 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_16" type="box" euler="0 0 4.712389" pos="0.07 -0.0695 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_17" type="box" euler="0 0 5.026548" pos="0.1007471909 -0.06463012337 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_18" type="box" euler="0 0 5.340708" pos="0.1284846326 -0.05049719094 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_19" type="box" euler="0 0 5.654867" pos="0.1504971909 -0.0284846326 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_wall_20" type="box" euler="0 0 5.969026" pos="0.1646301234 -0.0007471909403 0.164" size="0.0015 0.01615925181 0.026" class="contact" />
+      <geom name="base__Bowl_floor" type="cylinder" pos="0.07 0.03 0.139" size="0.098 0.001" zaxis="0 0 1" class="contact" />
+      <geom name="base__Chuck_seat" type="cylinder" friction=".5 .003 .0001" solref=".002 1" pos="0.07 0.03 0.143" size="0.015 0.003" zaxis="0 0 1" class="contact" />
+      <geom name="base__Chuck_mat" type="box" pos="-0.175 -0.15 0.031" size="0.11 0.055 0.001" class="contact" />
+      <geom name="base__Spare_chuck" type="cylinder" pos="-0.139 -0.142 0.0445" size="0.022 0.0125" zaxis="0 0 1" class="contact" />
+      <geom name="base__Lid_pad" type="cylinder" pos="-0.19 0.105 0.031" size="0.112 0.001" zaxis="0 0 1" class="contact" />
+      <site name="bench_surface" pos="0 0 0.03" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="seat" pos="0.07 0.03 0.146" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="lid_rest" pos="-0.19 0.105 0.032" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <body name="spindle" pos="0.07 0.03 0.146" euler="0 0 0">
+        <joint name="spindle_angle" type="hinge" axis="0 0 1" damping="0.0005" frictionloss="0.15" solimpfriction=".999 .999 .001" solreffriction=".002 1" />
+        <inertial mass="0.06" pos="0 0 0.004" diaginertia="4e-06 4e-06 1.5e-06" />
+        <geom name="visual_spindle__darkmetal" mesh="spindle__darkmetal" material="darkmetal" class="visual" />
+        <geom name="visual_spindle__machined" mesh="spindle__machined" material="machined" class="visual" />
+        <geom name="spindle__Shaft" type="cylinder" friction=".25 .002 .0001" solref=".002 1" pos="0 0 0.0074" size="0.005 0.0074" zaxis="0 0 1" class="contact" />
+        <geom name="spindle__Shaft_tip" type="cylinder" friction=".25 .002 .0001" solref=".002 1" pos="0 0 0.0154" size="0.0045 0.0006" zaxis="0 0 1" class="contact" />
+        <geom name="spindle__Key" type="box" friction=".25 .002 .0001" solref=".002 1" pos="0.0055 0 0.004" size="0.0015 0.0015 0.004" class="contact" />
+        <site name="shaft_top" pos="0 0 0.016" size=".0006" group="4" rgba=".1 .8 .4 1" />
+        <site name="shaft_base" pos="0 0 0" size=".0006" group="4" rgba=".1 .8 .4 1" />
+        <site name="key_tip" pos="0.007 0 0.008" size=".0006" group="4" rgba=".1 .8 .4 1" />
+        <body name="seal_ring" pos="0 0 0" euler="0 0 0" gravcomp="1">
+          <joint name="seal_ring_travel" type="slide" axis="0 0 1" damping="150.0" frictionloss="6.0" range="-0.0052 0" solimpfriction=".9999 .9999 .001" solreffriction=".002 1" solreflimit=".002 1" solimplimit=".99 .999 .0001" />
+          <inertial mass="0.004" pos="0 0 0" diaginertia="2e-07 2e-07 4e-07" />
+          <geom name="visual_seal_ring__machined" mesh="seal_ring__machined" material="machined" class="visual" />
+          <geom name="visual_seal_ring__rubber" mesh="seal_ring__rubber" material="rubber" class="visual" />
+          <geom name="seal_ring__Ring" type="cylinder" friction=".5 .003 .0001" solref=".002 1" pos="0 0 0.0035" size="0.011 0.0015" zaxis="0 0 1" class="contact" />
+        </body>
+      </body>
+    </body>
+    <body name="chuck" pos="-0.2050000131 -0.150000006 0.0320200026" quat="1 0 0 0">
+      <freejoint name="chuck_free" />
+      <inertial mass="0.066" pos="0 0 0.0185" diaginertia="1.9e-05 1.9e-05 3e-05" />
+      <geom name="visual_chuck__darkmetal" mesh="chuck__darkmetal" material="darkmetal" class="visual" />
+      <geom name="visual_chuck__ink" mesh="chuck__ink" material="ink" class="visual" />
+      <geom name="visual_chuck__machined" mesh="chuck__machined" material="machined" class="visual" />
+      <geom name="visual_chuck__red" mesh="chuck__red" material="red" class="visual" />
+      <geom name="chuck__Hub_wall_1" type="box" euler="0 0 0.392699" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="0.007039122143 0.003323109959 0.009" size="0.002725 0.0006281096024 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_2" type="box" euler="0 0 0.785398" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="0.005497755224 0.005497755224 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_3" type="box" euler="0 0 1.178097" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="0.002975363687 0.007183163365 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_4" type="box" euler="0 0 1.570796" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="4.760814432e-19 0.007775 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_5" type="box" euler="0 0 1.963495" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="-0.002975363687 0.007183163365 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_6" type="box" euler="0 0 2.356194" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="-0.005497755224 0.005497755224 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_7" type="box" euler="0 0 2.748894" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="-0.007183163365 0.002975363687 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_8" type="box" euler="0 0 3.141593" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="-0.007775 9.521628863e-19 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_9" type="box" euler="0 0 3.534292" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="-0.007183163365 -0.002975363687 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_10" type="box" euler="0 0 3.926991" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="-0.005497755224 -0.005497755224 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_11" type="box" euler="0 0 4.319690" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="-0.002975363687 -0.007183163365 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_12" type="box" euler="0 0 4.712389" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="-1.42824433e-18 -0.007775 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_13" type="box" euler="0 0 5.105088" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="0.002975363687 -0.007183163365 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_14" type="box" euler="0 0 5.497787" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="0.005497755224 -0.005497755224 0.009" size="0.002725 0.001004507455 0.009" class="contact" />
+      <geom name="chuck__Hub_wall_15" type="box" euler="0 0 5.890486" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="0.007039122143 -0.003323109959 0.009" size="0.002725 0.0006281096024 0.009" class="contact" />
+      <geom name="chuck__Keyway_cheek_a" type="box" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="0.00765228537 -0.00295 0.009" size="0.00284771463 0.0013 0.009" class="contact" />
+      <geom name="chuck__Keyway_cheek_b" type="box" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="0.00765228537 0.00295 0.009" size="0.00284771463 0.0013 0.009" class="contact" />
+      <geom name="chuck__Keyway_end" type="box" contype="1" conaffinity="3" friction=".25 .002 .0001" solref=".002 1" pos="0.007785 0 0.01375" size="0.002715 0.00175 0.00425" class="contact" />
+      <geom name="chuck__Flange" type="cylinder" contype="1" conaffinity="3" friction=".5 .003 .0001" pos="0 0 0.0205" size="0.032 0.0025" zaxis="0 0 1" class="contact" />
+      <geom name="chuck__Plate" type="cylinder" contype="1" conaffinity="3" friction=".5 .003 .0001" pos="0 0 0.024" size="0.0235 0.001" zaxis="0 0 1" class="contact" />
+      <site name="chuck_grip" pos="0 0 0.025" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="chuck_bore" pos="0 0 0" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="chuck_keyway" pos="0.0105 0 0" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="chuck_index" pos="0.032 0 0.023" size=".0006" group="4" rgba=".1 .8 .4 1" />
+    </body>
+    <body name="lid" pos="0.0700000003 0.03000000119 0.1900200099" quat="1 0 0 0">
+      <freejoint name="lid_free" />
+      <inertial mass="0.38" pos="0 0 0.004" diaginertia="0.00105 0.00105 0.00205" />
+      <geom name="visual_lid__stainless" mesh="lid__stainless" material="stainless" class="visual" />
+      <geom name="visual_lid__steel" mesh="lid__steel" material="steel" class="visual" />
+      <geom name="lid__Lid_disc" type="cylinder" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="0 0 0.001" size="0.104 0.001" zaxis="0 0 1" class="contact" />
+      <geom name="lid__Lid_lip_1" type="box" euler="0 0 0.000000" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="0.09425 0 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_2" type="box" euler="0 0 0.523599" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="0.08162289431 0.047125 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_3" type="box" euler="0 0 1.047198" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="0.047125 0.08162289431 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_4" type="box" euler="0 0 1.570796" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="5.771148041e-18 0.09425 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_5" type="box" euler="0 0 2.094395" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="-0.047125 0.08162289431 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_6" type="box" euler="0 0 2.617994" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="-0.08162289431 0.047125 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_7" type="box" euler="0 0 3.141593" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="-0.09425 1.154229608e-17 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_8" type="box" euler="0 0 3.665191" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="-0.08162289431 -0.047125 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_9" type="box" euler="0 0 4.188790" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="-0.047125 -0.08162289431 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_10" type="box" euler="0 0 4.712389" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="-1.731344412e-17 -0.09425 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_11" type="box" euler="0 0 5.235988" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="0.047125 -0.08162289431 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_lip_12" type="box" euler="0 0 5.759587" contype="1" conaffinity="3" friction=".4 .003 .0001" pos="0.08162289431 -0.047125 -0.003" size="0.00075 0.02525421139 0.003" class="contact" />
+      <geom name="lid__Lid_knob_stem" type="cylinder" contype="1" conaffinity="3" pos="0 0 0.015" size="0.009 0.008" zaxis="0 0 1" class="contact" />
+      <geom name="lid__Lid_knob_cap" type="cylinder" contype="1" conaffinity="3" pos="0 0 0.03" size="0.0215 0.007" zaxis="0 0 1" class="contact" />
+      <site name="lid_grip" pos="0 0 0.037" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="lid_centre" pos="0 0 0" size=".0006" group="4" rgba=".1 .8 .4 1" />
+    </body>
+  </worldbody>
+  <actuator />
+  <sensor>
+    <jointpos name="spindle_angle_position" joint="spindle_angle" />
+    <jointpos name="seal_ring_travel_position" joint="seal_ring_travel" />
+  </sensor>
+  <equality />
+</mujoco>

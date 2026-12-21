@@ -1,0 +1,15 @@
+Optional tools in your own plan scripts (world mm). They use only your images, encoders and robot geometry. You choose the strategy, target positions, orientations and when to make contact.
+
+xyz([[u,v],...],view='overhead') returns world XYZ as a NumPy array; missing depth = [0,0,0]. P,colors=cloud((left,top,right,bottom),view='overhead') returns all valid XYZ and RGB in that image rectangle. For an occluded target try another view or move the wrist for a better angle.
+
+rh = right arm, lh = left. rh.q is measured, rh.target commanded. Example preview:
+p = rh.info()['index'] + [0,0,10]
+q = rh.ik(p, hand='point')
+memory['goal']=q
+rh.check(q)
+To send, use code "rh.send(memory['goal'],v=40)" with execute:true.
+
+rh.ik(p,R=None,part='index',hand=None,q=None) returns 29 angles, seeded from q (default rh.target). R=None keeps orientation; R=False frees it; orient(x,z) builds a hand_R from palm-facing x, straight-finger z. part may be any point in points_mm, 'camera' (lens), or 'grip' below. IK is best effort: rh.info(q) returns predicted positions, R and camera_R, so check accuracy. With straight index the tip extends ~9 mm beyond pad center along +Z.
+hand=None keeps fingers; 'flat', 'point' (other fingers folded), {joint_index: angle}, or number (pinch gap, -2 to 24 mm) sets them. rh.shape(hand,q=None) changes fingers without IK. For opposed pads use rh.ik(center,gripR(approach,axis),part='grip',hand=15) where axis points thumb→index and approach points into the object. 'grip' is the calibrated contact midpoint; fingertips extend ~8 mm beyond it along approach. Narrow gap slowly, check tactile loads.
+
+Q=rh.path([p1,p2,...],R,part,hand) solves a joint-space approach to p1 then tracks straight segments. Or form Q=[q1,q2,...] yourself. rh.check(Q) reports 'end' and 'sweep_mm': [estimated minimum gap, nearby depth XYZ] by body region along the path. Negative suggests contact; check whether intended. Advisory only: rough spheres against stationary depth can miss occlusions and self collisions, or flag the robot's own surfaces. It never blocks a move. rh.send(Q,v=100,w=0.7) schedules joint targets at approximate tip speed v mm/s and joint speed w rad/s; reduce v to ~10 near contact. It requests up to 5 s; longer queues need more time. Check tracking and avoid holding a target past a blocked surface.

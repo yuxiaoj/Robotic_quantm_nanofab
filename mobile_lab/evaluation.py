@@ -1,0 +1,206 @@
+"""Isolated EOS-alpha interface for a wheeled Duo. Goals contain no scripted skills."""
+import argparse
+import contextlib
+import gzip
+import io
+import json
+from pathlib import Path
+import sys
+import time
+
+import mujoco
+
+from .native import ROOT
+from .cell import Cell, author
+sys.path[:0] = [str(ROOT/"019_sink_2/workflows"), str(ROOT/"018_sink_1/partial_pour")]
+import joint_eval
+from joint_policy import unpack_live
+from live_script import ScriptError, evaluate, preflight
+from joint_fk import geometry
+from live_clock import prepare
+from robot import InvalidMove, number
+from retry import note
+from run import dumps
+
+BUDGET = 4*3600
+
+
+class Trial(joint_eval.Trial):
+    def __init__(self, folder, task, seed):
+        self.seed = seed
+        self.tasks = {task: task}
+        self.goals = author(task).GOALS
+        super().__init__(folder,task,BUDGET)
+        self.prompt = self.prompt.replace("All contacts are allowed.",
+            "Direct contact between the robot and a silicon sample ends the attempt. "
+            "Handle silicon using the tools.").replace("Joint angles only.", "Arms take joint angles only.")
+        self.prompt = self.prompt.replace("0–5 s", "0–65 s")
+        self.prompt += """
+There is no request count limit. The four-hour clock includes computation and resets.
+Both arms, wrist cameras and the overhead camera travel on a four-wheel steerable base.
+World coordinates stay fixed. obs['base']['xy_mm_yaw_deg'] and target are measured and
+commanded base centre X, Y in mm and yaw in degrees. At yaw 0 the robot faces +Y;
+positive yaw turns left. Supply base:[right_mm,forward_mm,turn_deg] to set a
+new displacement from the measured pose in chassis axes. Each translation is within
+±4000 mm and the turn within ±180°. Motors ramp up to 300 mm/s and 37°/s.
+The base may slide or collide. Base targets persist; [0,0,0] brakes at the current pose.
+Arm FK and camera calibration use the current world pose. Omitted arms hold joint
+angles as the base moves. To look around, mast:[pan_left_deg,down_deg,zoom] sets
+absolute optical angles relative to the chassis (±180, −15 to 85) and simulated
+magnification (1 to 8). obs['base']['mast'] reports the settings. Mast only defaults
+to zero seconds. Top-level base and mast fields can accompany an arm move, a trajectory
+or be returned by a plan. seconds accepts 0 to 65. Use only as much time as you need.
+"""
+        props = self.spec["inputSchema"]["properties"]
+        for key, desc in (("base","Relative right mm, forward mm, and left turn degrees."),
+                          ("mast","Absolute pan left, tilt down (degrees) and magnification.")):
+            props[key] = dict(type="array",items=dict(type="number"),minItems=3,maxItems=3,description=desc)
+        props["seconds"].update(maximum=65,description="0–65 s. Default 2 for motion, otherwise 0.")
+        (folder/"prompt.txt").write_text(self.prompt)
+        joint_eval.save(folder/"tool.json",self.spec)
+        self.result.update(seed=seed,wall_s=BUDGET,model="eos-alpha",max_calls=None,
+                           profile="mobile-yam7-sharpa",controller="SmoothSide + swerve",
+                           furnished=True,mujoco=mujoco.__version__)
+
+    def new_cell(self):
+        return Cell(self.mode,self.seed)
+
+    def reset(self):
+        if self.result["attempts"]:
+            elapsed = time.monotonic()+BUDGET-self.end
+            self.log(ended=self.result["attempts"],elapsed_s=round(min(BUDGET,elapsed),2))
+        super().reset()
+
+    def capture(self,action=None,ticks=0):
+        self.cell.refresh()
+        items=super().capture(action,ticks)
+        self.obs["base"] = self.cell.base.read()
+        items[0]["text"] = dumps(self.obs)
+        self.log(frame=self.result["frames"]-1,base=self.obs["base"])
+        self.record.flush()
+        return items
+
+    def advance(self, action):
+        # MuJoCo can reset the entire state after a nonfinite acceleration.
+        # Commit motion frames only after the request has completed normally.
+        recording = self.record
+        self.record = io.StringIO()
+        try:
+            ticks = self._advance(action)
+            recording.write(self.record.getvalue())
+            return ticks
+        finally:
+            self.record = recording
+
+    def _advance(self, action):
+        move = dict(action)
+        settings={}
+        for name, limits in (("base",((-4000,4000),(-4000,4000),(-180,180))),
+                             ("mast",((-180,180),(-15,85),(1,8)))):
+            if name in move:
+                values=move.pop(name)
+                if not isinstance(values,list) or len(values)!=3:
+                    raise InvalidMove(name+" expects three numbers.")
+                settings[name] = [number(x,*bound) for x,bound in zip(values,limits)]
+        seconds = number(move.pop("seconds",2. if move or "base" in settings else 0.),0.,65.)
+        _, queue = prepare(move,29)
+        if queue:
+            self.queue = {self.tick+t:row for t,row in queue.items()}
+        if "base" in settings:
+            self.cell.base.command(*settings["base"])
+        if "mast" in settings:
+            self.cell.base.aim(settings["mast"])
+        self.result["moves"] += 1
+        count=round(seconds/.02)
+        for i in range(count+1):
+            row=self.queue.pop(self.tick,{})
+            for side, arm in self.cell.arms.items():
+                if "speed" in row:
+                    arm.maxstep[:] = self.rates[side]*row["speed"]
+                if side in row:
+                    arm.target[:] = self.bot._targets(side,row[side])
+            if i==count or time.monotonic()>=self.end:
+                return i
+            self.cell.step({})
+            self.tick+=1
+            if self.tick%5==0:
+                self.frame()
+            if self.cell.done:
+                return i+1
+
+    def dispatch(self, req):
+        if "plan" in req:
+            req=dict(req)
+            req.pop("intent",None)
+            plan=req["plan"]
+            if isinstance(plan,dict) and isinstance(plan.get("code"),str):
+                req["plan"] = dict(plan,code=self.prefix+plan["code"])
+            code,args,execute,timeout=unpack_live(req,self.code,self.end-time.monotonic())
+            try:
+                result, memory=evaluate(code,self.obs,geometry("sharpa"),args,self.jpeg,self.depth,
+                                        timeout_s=timeout,memory=self.memory)
+            except ScriptError as exc:
+                raise InvalidMove("Script: "+str(exc)) from exc
+            self.code, self.memory = code,memory
+            if not execute:
+                return [note(dumps(result))]
+            allowed={"seconds","base","mast","trajectory","speed","left","right"}
+            if type(result) is not dict or set(result)-allowed:
+                raise InvalidMove("Expected motion targets.")
+            req=result
+        try:
+            return super().dispatch(req)
+        except ArithmeticError:
+            if not self.cell.d.warning.number.any():
+                raise
+            self.log(unstable_attempt=self.result["attempts"],
+                     warning=self.cell.d.warning.number.tolist())
+            self.reset()
+            return [note("Simulation became unstable. Reset to the initial state."), *self.capture()]
+
+
+def worker(folder,task,seed,warm):
+    preflight()
+    # Native engine warnings otherwise share stdout with the JSON reply stream.
+    mujoco.set_mju_user_warning(lambda msg: print(msg,file=sys.stderr,flush=True))
+    folder.mkdir(parents=True,exist_ok=True)
+    trial=Trial(folder,task,seed)
+    with gzip.open(folder/"motion.jsonl.gz","wt",compresslevel=2) as trial.record:
+        items=[note(trial.prompt),*trial.capture()]
+        if warm:
+            joint_eval.save(folder/"initial.json",items)
+            joint_eval.save(folder/"result.json",trial.result)
+            trial.bot.close()
+            return
+        epoch=float(sys.stdin.readline())
+        trial.end=time.monotonic()+epoch-time.time()
+        joint_eval.save(folder/"result.json",trial.result)
+        for row in sys.stdin:
+            if time.monotonic()>=trial.end:
+                break
+            request=json.loads(row)
+            trial.log(request=request)
+            trial.result["calls"]+=1
+            try:
+                reply=dict(success=True,contentItems=trial.dispatch(request))
+            except InvalidMove as e:
+                trial.log(invalid=str(e))
+                reply=dict(success=False,contentItems=[note(str(e))])
+            if trial.result["success"]:
+                trial.result["reason"]="success"
+            trial.result["elapsed_s"] = round(time.monotonic()+BUDGET-trial.end,2)
+            joint_eval.save(folder/"result.json",trial.result)
+            reply["contentItems"].append(trial.status())
+            print(dumps(None if trial.result["success"] else reply),file=sys.__stdout__,flush=True)
+    trial.bot.close()
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder",type=Path)
+    parser.add_argument("task")
+    parser.add_argument("seed",type=int)
+    parser.add_argument("--warm",action="store_true")
+    args=parser.parse_args()
+    with contextlib.redirect_stdout(sys.stderr):
+        worker(args.folder,args.task,args.seed,args.warm)

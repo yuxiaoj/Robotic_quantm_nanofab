@@ -1,0 +1,329 @@
+<mujoco model="mla">
+  <compiler angle="radian" meshdir="assets/meshes" autolimits="true" inertiafromgeom="auto" fusestatic="false" />
+  <option timestep=".0004" integrator="implicitfast" iterations="80" tolerance="1e-10" cone="elliptic" impratio="10">
+    <flag multiccd="enable" />
+  </option>
+  <statistic center="-0.095363 -0.059001 0.879540" extent="3.452633" />
+  <visual>
+    <global offwidth="1280" offheight="1120" azimuth="106.9227" elevation="-13.3958" fovy="29.7568" />
+    <map znear="0.0014482" />
+  </visual>
+  <default>
+    <default class="visual">
+      <geom type="mesh" group="2" contype="0" conaffinity="0" density="0" />
+    </default>
+    <default class="contact">
+      <geom group="3" contype="2" conaffinity="1" rgba=".8 .3 .1 .3" condim="4" friction=".8 .002 .0001" solref=".003 1" solimp=".95 .995 .0001" />
+    </default>
+  </default>
+  <asset>
+    <material name="ivory" rgba="0.8470588235 0.8352941176 0.7882352941 1" specular="0.29" shininess="0.5" />
+    <material name="white" rgba="0.9019607843 0.9019607843 0.8745098039 1" specular="0.29" shininess="0.5" />
+    <material name="warm" rgba="0.8588235294 0.8274509804 0.7294117647 1" specular="0.29" shininess="0.5" />
+    <material name="alloy" rgba="0.7254901961 0.7607843137 0.7803921569 1" specular="0.675" shininess="0.5" />
+    <material name="steel" rgba="0.8196078431 0.8392156863 0.8470588235 1" specular="0.71" shininess="0.5" />
+    <material name="brushed" rgba="0.6705882353 0.7098039216 0.7215686275 1" specular="0.6699999999999999" shininess="0.5" />
+    <material name="darkmetal" rgba="0.2666666667 0.2862745098 0.3254901961 1" specular="0.625" shininess="0.5" />
+    <material name="black" rgba="0.09019607843 0.1058823529 0.1254901961 1" specular="0.38" shininess="0.5" />
+    <material name="rubber" rgba="0.0862745098 0.1019607843 0.1176470588 1" specular="0.255" shininess="0.5" />
+    <material name="graphite" rgba="0.2039215686 0.2196078431 0.231372549 1" specular="0.42000000000000004" shininess="0.5" />
+    <material name="purple" rgba="0.1607843137 0.2 0.4039215686 1" specular="0.275" shininess="0.5" />
+    <material name="blue" rgba="0.1607843137 0.337254902 0.5450980392 1" specular="0.5" shininess="0.5" />
+    <material name="cyan" rgba="0.1725490196 0.5725490196 0.768627451 1" specular="0.49" shininess="0.5" />
+    <material name="bluepaint" rgba="0.1137254902 0.3294117647 0.5607843137 1" specular="0.38" shininess="0.5" />
+    <material name="bronze" rgba="0.6901960784 0.5921568627 0.3882352941 1" specular="0.65" shininess="0.5" />
+    <material name="orange" rgba="0.7098039216 0.2941176471 0.1647058824 1" specular="0.36" shininess="0.5" />
+    <material name="copper" rgba="0.7333333333 0.5098039216 0.4039215686 1" specular="0.625" shininess="0.5" />
+    <material name="gold" rgba="0.7882352941 0.6509803922 0.3254901961 1" specular="0.655" shininess="0.5" />
+    <material name="ink" rgba="0.08235294118 0.1137254902 0.1450980392 1" specular="0.265" shininess="0.5" />
+    <material name="paper" rgba="0.9333333333 0.9176470588 0.8705882353 1" specular="0.255" shininess="0.5" />
+    <material name="red" rgba="0.7411764706 0.2470588235 0.1803921569 1" specular="0.35" shininess="0.5" />
+    <material name="green" rgba="0.1568627451 0.4666666667 0.2862745098 1" specular="0.37" shininess="0.5" />
+    <material name="yellow" rgba="0.8470588235 0.7215686275 0.1725490196 1" specular="0.355" shininess="0.5" />
+    <material name="violet" rgba="0.4 0.3764705882 0.631372549 1" specular="0.375" shininess="0.5" />
+    <material name="optic" rgba="0.1607843137 0.231372549 0.3333333333 1" specular="0.45" shininess="0.5" />
+    <material name="glass" rgba="0.631372549 0.7568627451 0.7725490196 1" specular="0.275" shininess="0.5" />
+    <material name="window" rgba="0.2 0.3058823529 0.2509803922 1" specular="0.295" shininess="0.5" />
+    <material name="led" rgba="0.4862745098 0.8862745098 0.5843137255 1" specular="0.3" shininess="0.5" />
+    <material name="screen" rgba="0.2823529412 0.4 0.231372549 1" specular="0.275" shininess="0.5" />
+    <material name="screenink" rgba="0.09411764706 0.1764705882 0.1294117647 1" specular="0.25" shininess="0.5" />
+    <material name="ceramic" rgba="0.9019607843 0.8745098039 0.7921568627 1" specular="0.26" shininess="0.5" />
+    <material name="wafer" rgba="0.2431372549 0.2509803922 0.3607843137 1" specular="0.6" shininess="0.5" />
+    <material name="wire" rgba="0.1607843137 0.1803921569 0.1960784314 1" specular="0.3" shininess="0.5" />
+    <material name="foil" rgba="0.7019607843 0.7215686275 0.737254902 1" specular="0.7" shininess="0.5" />
+    <material name="etched" rgba="0.6156862745 0.6705882353 0.6941176471 1" specular="0.325" shininess="0.5" />
+    <material name="tape" rgba="0.8352941176 0.8235294118 0.7490196078 1" specular="0.255" shininess="0.5" />
+    <material name="vermiculite" rgba="0.4509803922 0.3843137255 0.2549019608 1" specular="0.26" shininess="0.5" />
+    <material name="satin" rgba="0.7843137255 0.7882352941 0.7803921569 1" specular="0.675" shininess="0.5" />
+    <material name="polish" rgba="0.8549019608 0.8588235294 0.8509803922 1" specular="0.735" shininess="0.5" />
+    <material name="charcoal" rgba="0.1882352941 0.1921568627 0.2156862745 1" specular="0.5700000000000001" shininess="0.5" />
+    <material name="signal" rgba="0.7098039216 0.1333333333 0.1764705882 1" specular="0.37" shininess="0.5" />
+    <material name="clean_white" rgba="0.9098039216 0.9098039216 0.8862745098 1" specular="0.27" shininess="0.5" />
+    <material name="acrylic" rgba="0.937254902 0.968627451 0.9764705882 0.12" specular="0.25" shininess="0.5" />
+    <material name="smoked" rgba="0.8352941176 0.8196078431 0.8078431373 0.24" specular="0.25" shininess="0.5" />
+    <material name="amber" rgba="0.9647058824 0.831372549 0.5764705882 0.27" specular="0.25" shininess="0.5" />
+    <material name="indigo" rgba="0.09411764706 0.1803921569 0.2862745098 1" specular="0.33" shininess="0.5" />
+    <material name="teal" rgba="0.2235294118 0.4784313725 0.5529411765 1" specular="0.33999999999999997" shininess="0.5" />
+    <material name="display" rgba="0.07843137255 0.1450980392 0.2039215686 1" specular="0.355" shininess="0.5" />
+    <material name="ice" rgba="0.5725490196 0.8588235294 1 1" specular="0.25" shininess="0.5" />
+    <material name="coral" rgba="1 0.3803921569 0.3137254902 1" specular="0.26" shininess="0.5" />
+    <material name="chip" rgba="0.2862745098 0.2235294118 0.3764705882 1" specular="0.65" shininess="0.5" />
+    <mesh name="base__alloy" file="base__alloy.obj" />
+    <mesh name="base__black" file="base__black.obj" />
+    <mesh name="base__brushed" file="base__brushed.obj" />
+    <mesh name="base__charcoal" file="base__charcoal.obj" />
+    <mesh name="base__coral" file="base__coral.obj" />
+    <mesh name="base__darkmetal" file="base__darkmetal.obj" />
+    <mesh name="base__display" file="base__display.obj" />
+    <mesh name="base__graphite" file="base__graphite.obj" />
+    <mesh name="base__indigo" file="base__indigo.obj" />
+    <mesh name="base__ink" file="base__ink.obj" />
+    <mesh name="base__ivory" file="base__ivory.obj" />
+    <mesh name="base__optic" file="base__optic.obj" />
+    <mesh name="base__paper" file="base__paper.obj" />
+    <mesh name="base__polish" file="base__polish.obj" />
+    <mesh name="base__rubber" file="base__rubber.obj" />
+    <mesh name="base__satin" file="base__satin.obj" />
+    <mesh name="base__signal" file="base__signal.obj" />
+    <mesh name="base__steel" file="base__steel.obj" />
+    <mesh name="base__white" file="base__white.obj" />
+    <mesh name="base__yellow" file="base__yellow.obj" />
+    <mesh name="chip__chip" file="chip__chip.obj" />
+    <mesh name="chip__gold" file="chip__gold.obj" />
+    <mesh name="chip__satin" file="chip__satin.obj" />
+    <mesh name="leaf_L__satin" file="leaf_L__satin.obj" />
+    <mesh name="leaf_R__satin" file="leaf_R__satin.obj" />
+    <mesh name="light_btn__yellow" file="light_btn__yellow.obj" />
+    <mesh name="release_stop__paper" file="release_stop__paper.obj" />
+    <mesh name="release_stop__signal" file="release_stop__signal.obj" />
+    <mesh name="sash__amber" file="sash__amber.obj" />
+    <mesh name="sash__signal" file="sash__signal.obj" />
+    <mesh name="stage_x__black" file="stage_x__black.obj" />
+    <mesh name="stage_x__charcoal" file="stage_x__charcoal.obj" />
+    <mesh name="stage_x__ink" file="stage_x__ink.obj" />
+    <mesh name="stage_x__ivory" file="stage_x__ivory.obj" />
+    <mesh name="stage_x__polish" file="stage_x__polish.obj" />
+    <mesh name="stage_x__steel" file="stage_x__steel.obj" />
+    <mesh name="stage_x__yellow" file="stage_x__yellow.obj" />
+    <mesh name="stage_y__darkmetal" file="stage_y__darkmetal.obj" />
+    <mesh name="stage_y__satin" file="stage_y__satin.obj" />
+    <mesh name="stop_btn__signal" file="stop_btn__signal.obj" />
+    <mesh name="tool__satin" file="tool__satin.obj" />
+    <mesh name="vacuum_btn__satin" file="vacuum_btn__satin.obj" />
+    <mesh name="vacuum_lamp__teal" file="vacuum_lamp__teal.obj" />
+    <mesh name="window_btn__red" file="window_btn__red.obj" />
+    <mesh name="heel" inertia="convex" vertex="-0.001025 -0.00475 0.105 -0.001025 0.00475 0.105 0.001025 -0.00475 0.105 0.001025 0.00475 0.105 -0.001025 -0.00475 0.12025 -0.001025 0.00475 0.12025 0.001025 -0.00475 0.12025 0.001025 0.00475 0.12025 -0.001025 -0.004727127452 0.1207155814 -0.001025 0.004727127452 0.1207155814 0.001025 -0.004727127452 0.1207155814 0.001025 0.004727127452 0.1207155814 -0.001025 -0.004658730082 0.121176679 -0.001025 0.004658730082 0.121176679 0.001025 -0.004658730082 0.121176679 0.001025 0.004658730082 0.121176679 -0.001025 -0.004545466595 0.1216288522 -0.001025 0.004545466595 0.1216288522 0.001025 -0.004545466595 0.1216288522 0.001025 0.004545466595 0.1216288522 -0.001025 -0.004388427779 0.1220677463 -0.001025 0.004388427779 0.1220677463 0.001025 -0.004388427779 0.1220677463 0.001025 0.004388427779 0.1220677463 -0.001025 -0.004189126006 0.1224891345 -0.001025 0.004189126006 0.1224891345 0.001025 -0.004189126006 0.1224891345 0.001025 0.004189126006 0.1224891345 -0.001025 -0.003949480658 0.1228889586 -0.001025 0.003949480658 0.1228889586 0.001025 -0.003949480658 0.1228889586 0.001025 0.003949480658 0.1228889586 -0.001025 -0.003671799653 0.1232633681 -0.001025 0.003671799653 0.1232633681 0.001025 -0.003671799653 0.1232633681 0.001025 0.003671799653 0.1232633681 -0.001025 -0.003358757211 0.1236087572 -0.001025 0.003358757211 0.1236087572 0.001025 -0.003358757211 0.1236087572 0.001025 0.003358757211 0.1236087572 -0.001025 -0.0030133681 0.1239217997 -0.001025 0.0030133681 0.1239217997 0.001025 -0.0030133681 0.1239217997 0.001025 0.0030133681 0.1239217997 -0.001025 -0.002638958607 0.1241994807 -0.001025 0.002638958607 0.1241994807 0.001025 -0.002638958607 0.1241994807 0.001025 0.002638958607 0.1241994807 -0.001025 -0.0022391345 0.124439126 -0.001025 0.0022391345 0.124439126 0.001025 -0.0022391345 0.124439126 0.001025 0.0022391345 0.124439126 -0.001025 -0.001817746304 0.1246384278 -0.001025 0.001817746304 0.1246384278 0.001025 -0.001817746304 0.1246384278 0.001025 0.001817746304 0.1246384278 -0.001025 -0.001378852217 0.1247954666 -0.001025 0.001378852217 0.1247954666 0.001025 -0.001378852217 0.1247954666 0.001025 0.001378852217 0.1247954666 -0.001025 -0.0009266790296 0.1249087301 -0.001025 0.0009266790296 0.1249087301 0.001025 -0.0009266790296 0.1249087301 0.001025 0.0009266790296 0.1249087301 -0.001025 -0.0004655814166 0.1249771275 -0.001025 0.0004655814166 0.1249771275 0.001025 -0.0004655814166 0.1249771275 0.001025 0.0004655814166 0.1249771275 -0.001025 -1.5e-05 0.125 -0.001025 1.5e-05 0.125 0.001025 -1.5e-05 0.125 0.001025 1.5e-05 0.125" />
+    <mesh name="spring_L" inertia="convex" vertex="-0.0103 -0.00475 0.071 -0.0103 0.00475 0.071 -0.008 -0.00475 0.071 -0.008 0.00475 0.071 -0.001025 -0.00475 0.105 -0.001025 0.00475 0.105 -1.5e-05 -0.00475 0.105 -1.5e-05 0.00475 0.105" />
+    <mesh name="taper_L" inertia="convex" vertex="-0.008375714286 -0.0003 0.004 -0.008375714286 0.0003 0.004 -0.007885714286 -0.0003 0.004 -0.007885714286 0.0003 0.004 -0.01 -0.00361 0.028 -0.01 0.00361 0.028 -0.008 -0.00361 0.028 -0.008 0.00361 0.028 -0.0103 -0.00475 0.048 -0.0103 0.00475 0.048 -0.008 -0.00475 0.048 -0.008 0.00475 0.048" />
+    <mesh name="spring_R" inertia="convex" vertex="0.008 -0.00475 0.071 0.008 0.00475 0.071 0.0103 -0.00475 0.071 0.0103 0.00475 0.071 1.5e-05 -0.00475 0.105 1.5e-05 0.00475 0.105 0.001025 -0.00475 0.105 0.001025 0.00475 0.105" />
+    <mesh name="taper_R" inertia="convex" vertex="0.007885714286 -0.0003 0.004 0.007885714286 0.0003 0.004 0.008375714286 -0.0003 0.004 0.008375714286 0.0003 0.004 0.008 -0.00361 0.028 0.008 0.00361 0.028 0.01 -0.00361 0.028 0.01 0.00361 0.028 0.008 -0.00475 0.048 0.008 0.00475 0.048 0.0103 -0.00475 0.048 0.0103 0.00475 0.048" />
+  </asset>
+  <worldbody>
+    <light pos="2 -3 5" dir="-.3 .4 -1" diffuse=".75 .74 .71" directional="true" />
+    <body name="base" pos="0 0 0" euler="0 0 0">
+      <geom name="visual_base__alloy" mesh="base__alloy" material="alloy" class="visual" />
+      <geom name="visual_base__black" mesh="base__black" material="black" class="visual" />
+      <geom name="visual_base__brushed" mesh="base__brushed" material="brushed" class="visual" />
+      <geom name="visual_base__charcoal" mesh="base__charcoal" material="charcoal" class="visual" />
+      <geom name="visual_base__coral" mesh="base__coral" material="coral" class="visual" />
+      <geom name="visual_base__darkmetal" mesh="base__darkmetal" material="darkmetal" class="visual" />
+      <geom name="visual_base__display" mesh="base__display" material="display" class="visual" />
+      <geom name="visual_base__graphite" mesh="base__graphite" material="graphite" class="visual" />
+      <geom name="visual_base__indigo" mesh="base__indigo" material="indigo" class="visual" />
+      <geom name="visual_base__ink" mesh="base__ink" material="ink" class="visual" />
+      <geom name="visual_base__ivory" mesh="base__ivory" material="ivory" class="visual" />
+      <geom name="visual_base__optic" mesh="base__optic" material="optic" class="visual" />
+      <geom name="visual_base__paper" mesh="base__paper" material="paper" class="visual" />
+      <geom name="visual_base__polish" mesh="base__polish" material="polish" class="visual" />
+      <geom name="visual_base__rubber" mesh="base__rubber" material="rubber" class="visual" />
+      <geom name="visual_base__satin" mesh="base__satin" material="satin" class="visual" />
+      <geom name="visual_base__signal" mesh="base__signal" material="signal" class="visual" />
+      <geom name="visual_base__steel" mesh="base__steel" material="steel" class="visual" />
+      <geom name="visual_base__white" mesh="base__white" material="white" class="visual" />
+      <geom name="visual_base__yellow" mesh="base__yellow" material="yellow" class="visual" />
+      <geom name="base__Castor_tyre" type="cylinder" pos="-0.545 -0.535 0.039" size="0.039 0.018" zaxis="1 0 0" class="contact" />
+      <geom name="base__Castor_tyre_2" type="cylinder" pos="-0.545 0.535 0.039" size="0.039 0.018" zaxis="1 0 0" class="contact" />
+      <geom name="base__Castor_tyre_3" type="cylinder" pos="0.545 -0.535 0.039" size="0.039 0.018" zaxis="1 0 0" class="contact" />
+      <geom name="base__Castor_tyre_4" type="cylinder" pos="0.545 0.535 0.039" size="0.039 0.018" zaxis="1 0 0" class="contact" />
+      <geom name="base__Isolation_cabinet" type="box" pos="0 0.046 0.425" size="0.626 0.599 0.321" class="contact" />
+      <geom name="base__Window_pocket_fascia" type="box" pos="0 -0.638 0.456" size="0.624 0.012 0.352" class="contact" />
+      <geom name="base__Rear_upright" type="box" pos="-0.621 0.612 1.02" size="0.029 0.038 0.916" class="contact" />
+      <geom name="base__Rounded_corner_post" type="box" pos="-0.627 -0.61 1.017" size="0.023 0.04 0.913" class="contact" />
+      <geom name="base__Service_panel" type="box" pos="-0.636 0 1.012" size="0.009 0.575 0.906" class="contact" />
+      <geom name="base__Window_jamb" type="box" pos="-0.565 -0.596 1.132" size="0.052 0.052 0.325" class="contact" />
+      <geom name="base__Rear_upright_2" type="box" pos="0.621 0.612 1.02" size="0.029 0.038 0.916" class="contact" />
+      <geom name="base__Rounded_corner_post_2" type="box" pos="0.627 -0.61 1.017" size="0.023 0.04 0.913" class="contact" />
+      <geom name="base__Service_panel_2" type="box" pos="0.636 0 1.012" size="0.009 0.575 0.906" class="contact" />
+      <geom name="base__Window_jamb_2" type="box" pos="0.565 -0.596 1.132" size="0.052 0.052 0.325" class="contact" />
+      <geom name="base__Service_rear" type="box" pos="0 0.636 1.1" size="0.613 0.012 0.39" class="contact" />
+      <geom name="base__Header_panel" type="box" pos="0 0 1.692" size="0.629 0.648 0.229" class="contact" />
+      <geom name="base__Top_cover" type="box" pos="0 0.016 1.935" size="0.635 0.634 0.015" class="contact" />
+      <geom name="base__Granite_bed" type="box" pos="0 -0.05 0.78" size="0.51 0.495 0.034" class="contact" />
+      <geom name="base__Gantry_support" type="box" pos="-0.44 0.035 0.927" size="0.048 0.262 0.113" class="contact" />
+      <geom name="base__Gantry_support_2" type="box" pos="0.44 0.035 0.927" size="0.048 0.262 0.113" class="contact" />
+      <geom name="base__Optical_bridge" type="box" pos="0 0.04 1.144" size="0.485 0.289 0.104" class="contact" />
+      <geom name="base__Objective_mount" type="box" pos="-0.01 -0.157 1.022" size="0.067 0.081 0.018" class="contact" />
+      <geom name="base__Autofocus_head" type="box" pos="-0.01 -0.172 0.99" size="0.0445 0.063 0.018" class="contact" />
+      <geom name="base__Lens_cell" type="cylinder" pos="-0.01 -0.178 0.968" size="0.023 0.005" zaxis="0 0 1" class="contact" />
+      <geom name="base__X_way" type="box" pos="-0.095 -0.433 0.824" size="0.2875 0.0145 0.01" class="contact" />
+      <geom name="base__X_way_2" type="box" pos="-0.095 -0.169 0.824" size="0.2875 0.0145 0.01" class="contact" />
+      <geom name="base__Loading_ledge" type="box" pos="-0.275 -0.709 0.935" size="0.115 0.06 0.008" class="contact" />
+      <geom name="base__Ledge_mounting_rail" type="box" pos="-0.366 -0.66 0.847" size="0.006 0.011 0.081" class="contact" />
+      <geom name="base__Ledge_mounting_rail_2" type="box" pos="-0.184 -0.66 0.847" size="0.006 0.011 0.081" class="contact" />
+      <geom name="base__Loading_pad" type="box" pos="-0.217 -0.722 0.9445" size="0.0255 0.0255 0.0015" class="contact" />
+      <geom name="base__Tray_rim" type="box" pos="-0.241 -0.722 0.947" size="0.0015 0.0255 0.001" class="contact" />
+      <geom name="base__Tray_rim_2" type="box" pos="-0.217 -0.746 0.947" size="0.0225 0.0015 0.001" class="contact" />
+      <geom name="base__Tray_rim_3" type="box" pos="-0.193 -0.722 0.947" size="0.0015 0.0255 0.001" class="contact" />
+      <geom name="base__Tray_rim_4" type="box" pos="-0.217 -0.698 0.947" size="0.0225 0.0015 0.001" class="contact" />
+      <geom name="base__Tweezer_stand" type="box" pos="-0.331 -0.722 0.945" size="0.019 0.014 0.002" class="contact" />
+      <geom name="base__Slot_side_-1" type="box" pos="-0.34575 -0.722 0.963" size="0.00225 0.012 0.016" class="contact" />
+      <geom name="base__Slot_end_-1" type="box" pos="-0.331 -0.73075 0.963" size="0.0125 0.00325 0.016" class="contact" />
+      <geom name="base__Slot_side_1" type="box" pos="-0.31625 -0.722 0.963" size="0.00225 0.012 0.016" class="contact" />
+      <geom name="base__Slot_end_1" type="box" pos="-0.331 -0.71325 0.963" size="0.0125 0.00325 0.016" class="contact" />
+      <geom name="base__Vacuum_console" type="box" pos="0.373 -0.429 0.848" size="0.092 0.0615 0.034" class="contact" />
+      <geom name="base__Floor" type="box" pos="0 0 -0.025" size="1.75 1.5 0.025" class="contact" />
+      <site name="pickup_center" pos="-0.217 -0.722 0.946" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="tool_rest" pos="-0.331 -0.722 0.947" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <body name="stop_btn" pos="0.57 -0.667 1.123" euler="0 0 0" gravcomp="1">
+        <joint name="stop_btn" type="slide" axis="0 1 0" damping="8.0" frictionloss="0.08" range="0 0.006" stiffness="2200" />
+        <inertial mass="0.032" pos="0 -0.009 0" diaginertia="1.333333333e-05 1.333333333e-05 1.333333333e-05" />
+        <geom name="visual_stop_btn__signal" mesh="stop_btn__signal" material="signal" class="visual" />
+        <geom name="stop_btn__Push_face" type="cylinder" contype="1" conaffinity="3" pos="0 -0.012 0" size="0.025 0.003" zaxis="0 -1 0" class="contact" />
+        <site name="stop_btn_face" pos="0 -0.015 0" size=".0006" group="4" rgba=".1 .8 .4 1" />
+        <body name="release_stop" pos="0 -0.016 0" euler="0 0 0" gravcomp="1">
+          <joint name="release_stop" type="hinge" axis="0 -1 0" damping="0.0012" frictionloss="0.00126" range="0 0.8" stiffness="0.12" />
+          <inertial mass="0.035" pos="0 0 0" diaginertia="7.527916667e-06 1.458333333e-05 7.527916667e-06" />
+          <geom name="visual_release_stop__paper" mesh="release_stop__paper" material="paper" class="visual" />
+          <geom name="visual_release_stop__signal" mesh="release_stop__signal" material="signal" class="visual" />
+          <geom name="release_stop__Mushroom_cap" type="cylinder" pos="0 0 0" size="0.027 0.005" zaxis="0 -1 0" class="contact" />
+        </body>
+      </body>
+      <body name="light_btn" pos="0.57 -0.651 0.92" euler="0 0 0" gravcomp="1">
+        <joint name="light_btn" type="slide" axis="0 1 0" damping="8.0" frictionloss="0.08" range="0 0.004" stiffness="1100" />
+        <inertial mass="0.032" pos="0 -0.009 0" diaginertia="3.605333333e-06 3.605333333e-06 3.605333333e-06" />
+        <geom name="visual_light_btn__yellow" mesh="light_btn__yellow" material="yellow" class="visual" />
+        <geom name="light_btn__Push_face" type="cylinder" contype="1" conaffinity="3" pos="0 -0.012 0" size="0.013 0.003" zaxis="0 -1 0" class="contact" />
+        <site name="light_btn_face" pos="0 -0.015 0" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="window_btn" pos="0.57 -0.651 0.857" euler="0 0 0" gravcomp="1">
+        <joint name="window_btn" type="slide" axis="0 1 0" damping="8.0" frictionloss="0.08" range="0 0.004" stiffness="1100" />
+        <inertial mass="0.032" pos="0 -0.009 0" diaginertia="3.605333333e-06 3.605333333e-06 3.605333333e-06" />
+        <geom name="visual_window_btn__red" mesh="window_btn__red" material="red" class="visual" />
+        <geom name="window_btn__Push_face" type="cylinder" contype="1" conaffinity="3" pos="0 -0.012 0" size="0.013 0.003" zaxis="0 -1 0" class="contact" />
+        <site name="window_btn_face" pos="0 -0.015 0" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="sash" pos="0 -0.595 0.811" euler="0 0 0" gravcomp="1">
+        <joint name="sash" type="slide" axis="0 0 1" damping="20.6" frictionloss="0.225" range="0 0.642" />
+        <inertial mass="7" pos="0 0 -0.32" diaginertia="0.2389706667 0.8363506667 0.5974546667" />
+        <geom name="visual_sash__amber" mesh="sash__amber" material="amber" class="visual" />
+        <geom name="visual_sash__signal" mesh="sash__signal" material="signal" class="visual" />
+        <geom name="sash__Access_glazing" type="box" contype="1" conaffinity="3" pos="0 0 -0.324" size="0.506 0.004 0.32" class="contact" />
+        <geom name="sash__Sash_nose" type="box" contype="1" conaffinity="3" pos="0 0 0" size="0.506 0.011 0.0065" class="contact" />
+        <site name="window_edge" pos="0 -0.011 0" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="stage_x" pos="-0.16 -0.301 0.835" euler="0 0 0">
+        <joint name="stage_x" type="slide" axis="1 0 0" damping="74.8" frictionloss="0.3" range="0 0.15" />
+        <inertial mass="14" pos="0 0 0.024" diaginertia="0.1730458333 0.1829916667 0.3504351667" />
+        <geom name="visual_stage_x__black" mesh="stage_x__black" material="black" class="visual" />
+        <geom name="visual_stage_x__charcoal" mesh="stage_x__charcoal" material="charcoal" class="visual" />
+        <geom name="visual_stage_x__ink" mesh="stage_x__ink" material="ink" class="visual" />
+        <geom name="visual_stage_x__ivory" mesh="stage_x__ivory" material="ivory" class="visual" />
+        <geom name="visual_stage_x__polish" mesh="stage_x__polish" material="polish" class="visual" />
+        <geom name="visual_stage_x__steel" mesh="stage_x__steel" material="steel" class="visual" />
+        <geom name="visual_stage_x__yellow" mesh="stage_x__yellow" material="yellow" class="visual" />
+        <geom name="stage_x__X_saddle" type="box" contype="1" conaffinity="3" pos="0 0 0.022" size="0.1965 0.196 0.022" class="contact" />
+        <geom name="stage_x__Y_rail" type="box" pos="-0.143 0.008 0.05" size="0.0105 0.178 0.006" class="contact" />
+        <geom name="stage_x__Y_rail_2" type="box" pos="0.143 0.008 0.05" size="0.0105 0.178 0.006" class="contact" />
+        <geom name="stage_x__Shield" type="box" pos="0 -0.182 0.068" size="0.1965 0.015 0.024" class="contact" />
+        <body name="stage_y" pos="0 -0.027 0.058" euler="0 0 0">
+          <joint name="stage_y" type="slide" axis="0 1 0" damping="19.36" frictionloss="0.135" range="0 0.15" />
+          <inertial mass="4.8" pos="0 0 0.025" diaginertia="0.026568 0.04264 0.0668752" />
+          <geom name="visual_stage_y__darkmetal" mesh="stage_y__darkmetal" material="darkmetal" class="visual" />
+          <geom name="visual_stage_y__satin" mesh="stage_y__satin" material="satin" class="visual" />
+          <geom name="stage_y__Y_carriage" type="box" contype="1" conaffinity="3" pos="0 0 0.014" size="0.161 0.1235 0.014" class="contact" />
+          <geom name="stage_y__Platen_side_-1" type="box" pos="-0.06035 0 0.039" size="0.05865 0.119 0.011" class="contact" />
+          <geom name="stage_y__Platen_end_-1" type="box" pos="0 -0.06035 0.039" size="0.0017 0.05865 0.011" class="contact" />
+          <geom name="stage_y__Platen_side_1" type="box" pos="0.06035 0 0.039" size="0.05865 0.119 0.011" class="contact" />
+          <geom name="stage_y__Platen_end_1" type="box" pos="0 0.06035 0.039" size="0.0017 0.05865 0.011" class="contact" />
+          <site name="chuck_center" pos="0 0 0.05" size=".0006" group="4" rgba=".1 .8 .4 1" />
+        </body>
+      </body>
+      <body name="vacuum_btn" pos="0.416 -0.42 0.885" euler="0 0 0" gravcomp="1">
+        <joint name="vacuum_btn" type="slide" axis="0 0 -1" damping="8.0" frictionloss="0.08" range="0 0.004" stiffness="1100" />
+        <inertial mass="0.032" pos="0 0 0.009" diaginertia="4.181333333e-06 4.181333333e-06 4.181333333e-06" />
+        <geom name="visual_vacuum_btn__satin" mesh="vacuum_btn__satin" material="satin" class="visual" />
+        <geom name="vacuum_btn__Push_face" type="cylinder" contype="1" conaffinity="3" pos="0 0 0.012" size="0.014 0.003" zaxis="0 0 1" class="contact" />
+        <site name="vacuum_btn_face" pos="0 0 0.015" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="vacuum_lamp" pos="0.416 -0.388 0.887" euler="0 0 0">
+        <geom name="visual_vacuum_lamp__teal" mesh="vacuum_lamp__teal" material="teal" class="visual" />
+      </body>
+      <light name="bay" pos="0 -.45 1.34" dir="0 .14 -1" diffuse=".85 .83 .72" cutoff="68" castshadow="false" />
+    </body>
+    <body name="chip" pos="-0.2170000076 -0.7220000625 0.9462700486" quat="1 0 0 0">
+      <freejoint name="chip_pose" />
+      <inertial mass="0.00012582" pos="0 0 0" diaginertia="1.051557426e-09 1.051557426e-09 2.097e-09" />
+      <geom name="visual_chip__chip" mesh="chip__chip" material="chip" class="visual" />
+      <geom name="visual_chip__gold" mesh="chip__gold" material="gold" class="visual" />
+      <geom name="visual_chip__satin" mesh="chip__satin" material="satin" class="visual" />
+      <geom name="chip__Die" type="box" priority="2" condim="4" friction=".46 .00004 .00001" solref=".002 1" solimp=".9995 .9999 .00005" contype="1" conaffinity="3" pos="0 0 0" size="0.005 0.005 0.00027" class="contact" />
+      <site name="sample_grip" pos="0 0 0" size=".0006" group="4" rgba=".1 .8 .4 1" />
+    </body>
+    <body name="tool" pos="-0.33100003 -0.7220000625 0.9470000267" quat="1 0 0 0">
+      <freejoint name="tool_pose" />
+      <geom name="visual_tool__satin" mesh="tool__satin" material="satin" class="visual" />
+      <site name="tool_grip" pos="0 0 0.0595" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <body name="leaf_L" pos="0 0 0.105" euler="0 0 0">
+        <joint name="bend_L" type="hinge" axis="0 -1 0" damping="0.018" frictionloss="0" range="-0.025 0.095" stiffness="3.1" springref="0" />
+        <geom name="visual_leaf_L__satin" mesh="leaf_L__satin" material="satin" class="visual" />
+        <site name="tip_L" pos="-0.008 0 -0.105" size=".0006" group="4" rgba=".1 .8 .4 1" />
+        <site name="grip_L" pos="-0.00915 0 -0.0455" size=".0006" group="4" rgba=".1 .8 .4 1" />
+        <geom name="spring_L" type="mesh" mesh="spring_L" mass="0.00395" contype="1" conaffinity="3" rgba=".67 .72 .78 1" group="3" solref=".002 1" solimp=".9995 .9999 .00005" pos="0.0 0.0 -0.105000000" />
+        <geom name="grip_L" pos="-0.00915 0.0 -0.045500000" size="0.00115 0.00475 0.0115" type="box" mass="0.0032" rgba=".67 .72 .78 1" group="3" contype="1" conaffinity="3" solref=".007 1" solimp=".998 .999 .0003" priority="1" condim="6" friction=".82 .00325 .00015" />
+        <geom name="taper_L" type="mesh" mesh="taper_L" mass="0.00281295" contype="1" conaffinity="3" rgba=".67 .72 .78 1" group="3" solref=".002 1" solimp=".9995 .9999 .00005" pos="0.0 0.0 -0.105000000" />
+        <geom name="tip_L" pos="-0.008187857143 0.0 -0.103000000" size="0.000245 0.0003 0.002" type="box" mass="3.705e-05" rgba=".67 .72 .78 1" group="3" contype="1" conaffinity="3" solref=".004 1" solimp=".993 .998 .00008" priority="3" condim="4" euler="0 0.02857142857142857 0" friction="0.28 .00004 .000001" />
+      </body>
+      <body name="leaf_R" pos="0 0 0.105" euler="0 0 0">
+        <joint name="bend_R" type="hinge" axis="0 1 0" damping="0.018" frictionloss="0" range="-0.025 0.095" stiffness="3.1" springref="0" />
+        <geom name="visual_leaf_R__satin" mesh="leaf_R__satin" material="satin" class="visual" />
+        <site name="tip_R" pos="0.008 0 -0.105" size=".0006" group="4" rgba=".1 .8 .4 1" />
+        <site name="grip_R" pos="0.00915 0 -0.0455" size=".0006" group="4" rgba=".1 .8 .4 1" />
+        <geom name="spring_R" type="mesh" mesh="spring_R" mass="0.00395" contype="1" conaffinity="3" rgba=".67 .72 .78 1" group="3" solref=".002 1" solimp=".9995 .9999 .00005" pos="0.0 0.0 -0.105000000" />
+        <geom name="grip_R" pos="0.00915 0.0 -0.045500000" size="0.00115 0.00475 0.0115" type="box" mass="0.0032" rgba=".67 .72 .78 1" group="3" contype="1" conaffinity="3" solref=".007 1" solimp=".998 .999 .0003" priority="1" condim="6" friction=".82 .00325 .00015" />
+        <geom name="taper_R" type="mesh" mesh="taper_R" mass="0.00281295" contype="1" conaffinity="3" rgba=".67 .72 .78 1" group="3" solref=".002 1" solimp=".9995 .9999 .00005" pos="0.0 0.0 -0.105000000" />
+        <geom name="tip_R" pos="0.008187857143 0.0 -0.103000000" size="0.000245 0.0003 0.002" type="box" mass="3.705e-05" rgba=".67 .72 .78 1" group="3" contype="1" conaffinity="3" solref=".004 1" solimp=".993 .998 .00008" priority="3" condim="4" euler="0 -0.02857142857142857 0" friction="0.28 .00004 .000001" />
+      </body>
+      <geom name="heel" type="mesh" mesh="heel" mass="0.003" contype="1" conaffinity="3" rgba=".67 .72 .78 1" group="3" solref=".002 1" solimp=".9995 .9999 .00005" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="stop_btn_drive" joint="stop_btn" kp="10500" kv="30" forcerange="-20 20" ctrlrange="0 0.006" />
+    <position name="release_stop_drive" joint="release_stop" kp="0.95" kv="0.03" forcerange="-0.42 0.42" ctrlrange="0 0.8" />
+    <position name="light_btn_drive" joint="light_btn" kp="10500" kv="30" forcerange="-20 20" ctrlrange="0 0.004" />
+    <position name="window_btn_drive" joint="window_btn" kp="10500" kv="30" forcerange="-20 20" ctrlrange="0 0.004" />
+    <position name="sash_drive" joint="sash" kp="9500" kv="515" forcerange="-75 75" ctrlrange="0 0.642" />
+    <position name="stage_x_drive" joint="stage_x" kp="35000" kv="1870" forcerange="-100 100" ctrlrange="0 0.15" />
+    <position name="stage_y_drive" joint="stage_y" kp="12000" kv="484" forcerange="-45 45" ctrlrange="0 0.15" />
+    <position name="bend_L_drive" joint="bend_L" kp="6" kv="0.018" forcerange="-0.3 0.3" ctrlrange="-0.025 0.095" />
+    <position name="bend_R_drive" joint="bend_R" kp="6" kv="0.018" forcerange="-0.3 0.3" ctrlrange="-0.025 0.095" />
+    <position name="vacuum_btn_drive" joint="vacuum_btn" kp="10500" kv="30" forcerange="-20 20" ctrlrange="0 0.004" />
+  </actuator>
+  <sensor>
+    <jointpos name="stop_btn_position" joint="stop_btn" />
+    <jointpos name="release_stop_position" joint="release_stop" />
+    <jointpos name="light_btn_position" joint="light_btn" />
+    <jointpos name="window_btn_position" joint="window_btn" />
+    <jointpos name="sash_position" joint="sash" />
+    <jointpos name="stage_x_position" joint="stage_x" />
+    <jointpos name="stage_y_position" joint="stage_y" />
+    <jointpos name="bend_L_position" joint="bend_L" />
+    <jointpos name="bend_R_position" joint="bend_R" />
+    <jointpos name="vacuum_btn_position" joint="vacuum_btn" />
+  </sensor>
+  <equality>
+    <joint name="lock_stage_x" joint1="stage_x" polycoef="0 0 0 0 0" active="true" solref=".002 1" solimp=".99 .999 .0001" />
+    <joint name="lock_stage_y" joint1="stage_y" polycoef="0 0 0 0 0" active="true" solref=".002 1" solimp=".99 .999 .0001" />
+    <joint name="lock_sash" joint1="sash" polycoef="0 0 0 0 0" active="false" solref=".002 1" solimp=".99 .999 .0001" />
+    <joint name="lock_stop_btn" joint1="stop_btn" polycoef="0 0 0 0 0" active="false" solref=".002 1" solimp=".99 .999 .0001" />
+  </equality>
+</mujoco>
