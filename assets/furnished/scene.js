@@ -274,20 +274,20 @@ async function album(id) {
   const pictures=views.filter(([key])=>available(key));
   if (!pictures.length) state.three=true;
   const shots=state.three?views:pictures;
-  state.angle=options('angle',shots,state.angle);
   const orbit=$('orbit-toggle');
   orbit.hidden=!pictures.length;
   orbit.textContent=state.three?'Show render':'Inspect in 3D';
   orbit.setAttribute('aria-pressed',String(state.three));
-  $('prev').hidden=$('next').hidden=shots.length<2;
   if (state.three) {
     if (!await loadRoom(id)) return;
     if (items && refID!==state.key) {
       const key=state.key;
+      notice('Loading item poses…');
       const rows=await json(files+'items/'+key+'.gz');
       if(id!==revision) return;
       refs=rows;
       refID=key;
+      notice('');
     }
     $('show').hidden=items;
     $('measure').hidden=false;
@@ -302,6 +302,8 @@ async function album(id) {
     surface('photo');
     $('original').hidden=false;
   }
+  state.angle=options('angle',shots,state.angle);
+  $('prev').hidden=$('next').hidden=shots.length<2;
   const path=angle=>collection+'/'+angle;
   const strip=$('strip');
   function choose(key) {

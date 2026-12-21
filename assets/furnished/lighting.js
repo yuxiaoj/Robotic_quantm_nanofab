@@ -127,12 +127,10 @@ export function ceilingPanels(doc) {
   return {color, xy:lamps.map(lamp=>new THREE.Vector2(...lamp.position))};
 }
 
-export function reflectPanels(material,panels) {
+export function reflectPanels(material,panels,glass=false) {
   const finish = material.onBeforeCompile;
   const key = material.customProgramCacheKey();
-  material.customProgramCacheKey = function () {
-    return key + this.onBeforeCompile.toString();
-  };
+  material.customProgramCacheKey = () => key + (glass ? 'dielectricPanels' : 'metalPanels');
   material.onBeforeCompile = (shader,renderer) => {
     finish.call(material,shader,renderer);
     shader.uniforms.lampColor = {value:panels.color};
@@ -147,10 +145,11 @@ export function reflectPanels(material,panels) {
         metalPoint=(modelMatrix*part).xyz;
       `
     );
+    const reflectance = glass ? 'vec3(fresnel / loss)' : 'metalnessFactor * diffuseColor.rgb';
     shader.fragmentShader=reflection + shader.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 panelNormal=inverseTransformDirection(normal,viewMatrix);
       vec3 ceilingRadiance=panelReflection(panelNormal,max(.095,roughnessFactor));
-      outgoingLight += .87 * ceilingRadiance * metalnessFactor * diffuseColor.rgb;
+      outgoingLight += .87 * ceilingRadiance * ${reflectance};
       #include <opaque_fragment>
     `);
   };

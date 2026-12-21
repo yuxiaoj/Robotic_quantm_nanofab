@@ -5,6 +5,7 @@ import {roomLight, lightSurface, lightVolume, contactShading, ceilingPanels, ref
 import {tappedSurface} from './worktop.js';
 import {box, cylinder, grainTexture, coat} from './surface.js';
 import {ruler} from './ruler.js';
+import {liquidMesh, vertical} from './liquid.js';
 
 const up = new THREE.Vector3(0, 0, 1);
 const panelDirection = new THREE.Vector3(-0.20, -0.18, 1).normalize();
@@ -74,12 +75,18 @@ function finish(key, spec, textures) {
       material.roughness = Math.max(.032, spec.rough);
       material.opacity = Math.max(.08, 1-spec.transmit);
       if (key.includes('amber')) material.opacity = key.includes('amberglass') ? .77 : .49;
+      // A vessel's underside and the supporting shelf share a plane.
+      // Keep the shelf in front of the glass underside at contact.
+      material.polygonOffset = true;
+      material.polygonOffsetUnits = 2;
+      material.polygonOffsetFactor = .5;
       material.onBeforeCompile = shader => {
         shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
           float edge = 1. - abs(dot(normalize(vViewPosition), normal));
-          float loss = mix(opacity, .94, pow(edge, 2.4));
-          outgoingLight = .84 * (reflectedLight.indirectSpecular +
-                                 reflectedLight.directSpecular) / loss;
+          float fresnel = mix(.036, 1., pow(edge, 5.));
+          float loss = mix(opacity, .99, pow(edge, 3.3));
+          outgoingLight = (reflectedLight.indirectSpecular +
+                           .16 * reflectedLight.directSpecular) / loss;
           outgoingLight += max(0., opacity - .13) * totalDiffuse;
           diffuseColor.a = loss;
           #include <opaque_fragment>
@@ -233,7 +240,9 @@ function createModel(doc) {
           !name.startsWith('luminaire') && spec.base!=='newport') {
         lightSurface(material,field,floor);
       }
-      if (panels && spec.metal>=.48 && !material.transparent) reflectPanels(material,panels);
+      if (panels && (spec.transmit > .6 || (spec.metal >= .48 && !material.transparent))) {
+        reflectPanels(material,panels,spec.transmit > .6);
+      }
       materials.set(name, material);
     }
     const batches = new Map();
@@ -276,10 +285,12 @@ function createModel(doc) {
       }
       if (g.name.startsWith('wet/fluid')) {
         const fluid = retain(material.clone());
+        fluid.onBeforeCompile = material.onBeforeCompile;
+        fluid.customProgramCacheKey = material.customProgramCacheKey;
         fluid.transparent = true;
         fluid.depthWrite = false;
         const object = attach(g, geometry, fluid, true);
-        fluids.set(g.name, {object, g});
+        fluids.set(g.name, {object, g, initial:[...g.position, ...g.size]});
         continue;
       }
       if (material.transparent) {
@@ -314,18 +325,40 @@ function createModel(doc) {
     for (const lead of leads) lead.update();
     const digits = frame.digits || doc.start.digits;
     for (const [lamp, digit, mask] of lamps) lamp.visible = Boolean(digits?.[digit] & mask);
-    for (const [name, {object, g}] of fluids) {
-      const values = frame.liquid?.[name];
-      object.visible = frame.liquid ? Boolean(values) : name.includes('bottle');
-      if (!values) continue;
-      object.position.fromArray(values);
-      const radius = values[3] / g.size[0];
-      object.scale.set(radius, radius, g.shape === 'cylinder' ? values[4] / g.size[1] : radius);
+    for (const [name, sample] of fluids) {
+      const {object, g} = sample;
+      const values = frame.liquid ? frame.liquid[name] : name.includes('bottle') && sample.initial;
+      object.visible = Boolean(values);
+      if (!object.visible) continue;
+      if (g.shape === 'cylinder') {
+        sample.fill = values;
+        updateSurface(sample);
+      } else {
+        object.position.fromArray(values);
+        object.scale.setScalar(values[3] / g.size[0]);
+      }
       if (values.length >= 10) {
         object.material.color.copy(rgb(values.slice(6, 9)));
-        object.material.opacity = values[9];
+        object.material.opacity = Math.min(values[9], .19);
       }
     }
+  }
+
+  function updateSurface(sample) {
+    const {object, g, fill, last} = sample;
+    const q = bodies[g.body].quaternion;
+    const up = vertical(q.w,q.x,q.y,q.z);
+    if (last && fill[4] === last.height && up.every((x,i)=>Math.abs(x-last.up[i])<.00025)) return;
+    const surface = liquidMesh(g.name,fill,up);
+    const mesh = new THREE.BufferGeometry();
+    mesh.setAttribute('position', new THREE.Float32BufferAttribute(surface.vertices,3));
+    mesh.setAttribute('normal', new THREE.Float32BufferAttribute(surface.normals,3));
+    mesh.setIndex(surface.triangles);
+    resources.delete(object.geometry);
+    object.geometry.dispose();
+    object.geometry = retain(mesh);
+    object.position.set(0,0,0);
+    sample.last = {up,height:fill[4]};
   }
 
   function cutaway(position, target, width) {
@@ -349,6 +382,9 @@ function createModel(doc) {
       setRotation(bodies[i], poses, offset+3);
     }
     for (const lead of leads) lead.update();
+    for (const sample of fluids.values()) {
+      if (sample.object.visible && sample.fill) updateSurface(sample);
+    }
   }
 
   return {root, robot, prepare, pose, physics, cutaway, bodies, shots: doc.shots,
