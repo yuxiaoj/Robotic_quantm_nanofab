@@ -1,0 +1,40 @@
+{
+  "orientations": {
+    "Probe station": [
+      -0.296927,
+      -0.367589,
+      1.27
+    ],
+    "Stereo microscope and probe arms": [
+      -0.305488,
+      -0.239577,
+      0.26
+    ],
+    "Wafer on three posts": [
+      0.050461,
+      -0.374329,
+      0.19
+    ],
+    "YAM-7 Duo": [
+      -0.589956,
+      -0.544541,
+      1.04
+    ],
+    "Operator workstation": [
+      -0.844782,
+      -0.21319,
+      0.2
+    ],
+    "Tool drawers": [
+      0.415385,
+      -0.430378,
+      0.48
+    ],
+    "Entrance and parts cabinet": [
+      -2.177962,
+      -0.252192,
+      0.95
+    ]
+  },
+  "tourColumns": 16
+}

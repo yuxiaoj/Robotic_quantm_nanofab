@@ -1,0 +1,45 @@
+{
+  "orientations": {
+    "Optical table": [
+      0.095776,
+      -0.322983,
+      1.15
+    ],
+    "Cryostat": [
+      -0.13335,
+      -0.193361,
+      0.35
+    ],
+    "Lock-in amplifiers and timing electronics": [
+      0.147953,
+      0.023491,
+      0.49
+    ],
+    "Drivers and screws": [
+      0.50586,
+      -0.357934,
+      0.19
+    ],
+    "YAM-7 Duo": [
+      0.646672,
+      -0.422237,
+      1.04
+    ],
+    "Operator workstation": [
+      -0.481313,
+      -0.268669,
+      0.26
+    ],
+    "Tool drawers": [
+      0.776888,
+      -0.330165,
+      0.48
+    ],
+    "Parts cabinet": [
+      -2.214586,
+      -0.315512,
+      1.24
+    ]
+  },
+  "tourColumns": 16
+}
