@@ -69,7 +69,7 @@ const styles = {
   paint: [964,.068,.104], paper: [2100,.105,.11],
   plastic: [2450,.064,.11], powder: [1250,.105,.164],
   rubber: [1720,.139,.12], steel: [1280,.054,.24],
-  floor: [580,.580,.09], machined: [7800,.04,.13],
+  floor: [580,.185,.09], machined: [7800,.04,.13],
   generic: [3500,.034,.13],
 };
 
@@ -80,7 +80,7 @@ export function coat(material, key, spec, texture) {
   if (spec.base === 'newport') style = 'brushed';
   style ??= spec.metal > .72 ? 'machined' : 'generic';
   if (!styles[style]) return;
-  const [scale, tint, spread] = styles[style];
+  const [scale, tint, spread] = spec.base === 'newport' ? [4200,.025,.042] : styles[style];
   const axes = new THREE.Vector3(1,1,1);
   if (style === 'brushed') axes.set(.017,1.86,1.7);
   if (style === 'machined') axes.set(1,.9,.013);

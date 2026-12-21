@@ -1,9 +1,12 @@
 import * as THREE from 'three';
+import {reflectPanels} from './lighting.js';
 
 // One full-resolution Cycles counterbore, repeated around the focus
 // point when the thread is large enough to resolve. The far field uses
 // the same tap pitch on the texture of the continuous work surface.
-export function tappedSurface(parent, top, material, profile) {
+export function tappedSurface(parent, top, material, profile, panels) {
+  material.roughness=.35;
+  material.metalness=.97;
   const pitch=.0254;
   const radius=7;
   const halfX=Math.floor(top.size[0]/pitch);
@@ -22,6 +25,13 @@ export function tappedSurface(parent, top, material, profile) {
         vec2 d = abs(hole-field.xy);
         if (surface.z > -0.00001 && max(d.x,d.y) <= field.z
             && length(surface.xy - hole*.0254) < .003372) discard;
+      `).replace('#include <map_fragment>',`
+        #include <map_fragment>
+        // Within the drilled patch the mesh supplies the thread and
+        // counterbore. Use the unperforated steel finish between holes.
+        float interior = 1. - smoothstep(field.z+.12,field.z+.5,
+          max(abs(surface.x/.0254-field.x),abs(surface.y/.0254-field.y)));
+        diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.49,.50,.50),interior);
       `);
   };
   // Approximate the falloff of indirect light inside the blind hole.
@@ -35,6 +45,7 @@ export function tappedSurface(parent, top, material, profile) {
   const steel=new THREE.MeshStandardMaterial({
     color:new THREE.Color(.52,.54,.56), metalness:.97, roughness:.34, vertexColors:true
   });
+  if (panels) reflectPanels(steel,panels);
   const holes=new THREE.InstancedMesh(profile,steel,(2*radius+1)**2);
   holes.visible=false;
   holes.receiveShadow=true;

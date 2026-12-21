@@ -44,6 +44,10 @@ async function readScene(room) {
   Object.assign(doc.shots, catalog.models[room].extraViews);
   const group=catalog.models[room].group;
   doc.environment=media+'env/'+group+'.hdr';
+  if (catalog.models[room].light) doc.light=files+'light/'+group+'.webp';
+  if (catalog.models[room].bounce) {
+    doc.bounce=await (await asset(files+'light/'+group+'.gz')).arrayBuffer();
+  }
   if (group==='wafer') {
     // The XETCH panel already carries its pump legend.
     doc.solids=doc.solids.filter(g=>g.name!=='pump_legend');
@@ -217,10 +221,12 @@ async function loadRoom(id) {
       const pending = loadingScene = {room};
       const isActive = () => loadingScene===pending && task.room===room;
       pending.ready=(async ()=>{
-        const module=await import('./inspector.js');
-        const doc=await readScene(room);
+        const [module,doc,response]=await Promise.all([
+          import('./inspector.js'), readScene(room),
+          inspector ? null : asset(files+'light/response.gz').then(r=>r.arrayBuffer())
+        ]);
         if (!isActive()) return;
-        if (!inspector) inspector=await module.createInspector($('orbit'));
+        if (!inspector) inspector=await module.createInspector($('orbit'),response);
         await inspector.load(doc,isActive);
         if (!isActive()) return;
         sceneID=room;

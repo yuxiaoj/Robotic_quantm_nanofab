@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../../vendor/three/OrbitControls.js';
 import { mergeGeometries, toCreasedNormals } from '../../vendor/three/BufferGeometryUtils.js';
-import {roomLight, contactShading} from './lighting.js';
+import {roomLight, lightSurface, lightVolume, contactShading, ceilingPanels, reflectPanels} from './lighting.js';
 import {tappedSurface} from './worktop.js';
 import {box, cylinder, grainTexture, coat} from './surface.js';
 import {ruler} from './ruler.js';
@@ -221,9 +221,19 @@ function createModel(doc) {
       textures.set(name, texture);
     }
     const grain = retain(grainTexture(renderer));
+    const atlas = doc.light ? retain(await loader.loadAsync(doc.light)) : null;
+    const probes = doc.bounce && renderer.capabilities.isWebGL2 ? retain(lightVolume(doc.bounce)) : null;
+    const surfaces = new Set(doc.solids.filter(g => g.shell || g===floor).map(g=>g.material));
+    const panels = ceilingPanels(doc);
     for (const [name, spec] of Object.entries(doc.materials)) {
       const material = retain(finish(name, spec, textures));
       coat(material, name, spec, grain);
+      const field = surfaces.has(name) ? atlas : probes;
+      if (field && !material.transparent && !spec.glow && spec.metal < .82 &&
+          !name.startsWith('luminaire') && spec.base!=='newport') {
+        lightSurface(material,field,floor);
+      }
+      if (panels && spec.metal>=.48 && !material.transparent) reflectPanels(material,panels);
       materials.set(name, material);
     }
     const batches = new Map();
@@ -232,7 +242,7 @@ function createModel(doc) {
     for (const g of doc.solids) {
       let material = materials.get(g.material);
       if (g.name==='newport_surface' && doc.tap) {
-        worktop = tappedSurface(bodies[g.body],g,material,exportedMesh(doc.tap,false));
+        worktop = tappedSurface(bodies[g.body],g,material,exportedMesh(doc.tap,false),panels);
       }
       if (g.wire) {
         if (!cables.has(g.wire)) cables.set(g.wire, []);
@@ -377,7 +387,7 @@ function scaleBar(container) {
   };
 }
 
-export async function createInspector(container) {
+export async function createInspector(container, response) {
   const renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'high-performance'});
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.AgXToneMapping;
@@ -394,7 +404,7 @@ export async function createInspector(container) {
   const scale = scaleBar(container);
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xdfe7ea);
-  const ambient = contactShading(renderer);
+  const ambient = contactShading(renderer, response);
   let env;
 
   const key = new THREE.DirectionalLight(0xfff9ef, 1.28);

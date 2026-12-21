@@ -91,7 +91,7 @@ export function scoreTable(catalog, results, select) {
     const before = link((task.earlier.success ? 'Pass':'Fail')+' ↗','mobile.html?trial='+key+'&view=robot');
     row.insertCell().append(before);
   }
-  $('protocol').textContent = 'One EOS-alpha trial per task and layout. Each starts fresh with the goal, joint controls, three RGB-D cameras, tactile readings and a sandbox for calculations. Inference, moves and resets share one four-hour wall clock. Requests are unlimited. A reset restores the scene and preserves the conversation. The earlier lab used MuJoCo 3.3.7. These trials use MuJoCo 3.5.0, revised screw and immersion checks, new obstacles and new lighting. The score difference cannot isolate the effect of the furnishings.';
+  $('protocol').textContent = 'One fresh EOS-alpha trial per task and layout. The agent receives the goal, joint controls, three RGB-D cameras, tactile readings and a Python sandbox with inverse kinematics. Requests are unlimited and include calculations. A fault, a requested reset or an unfinished model turn can start another attempt. The scene resets and the conversation continues on the same four-hour clock. The earlier trials used MuJoCo 3.3.7. These use 3.5.0 and include revised screw and immersion checks, obstacles and lighting. The score difference cannot isolate the effect of the furnishings.';
   const mounts=runs.filter(run=>run.complete && run.task.startsWith('screw.'));
   if (mounts.length) mountTable(mounts);
   $('results').hidden = false;
