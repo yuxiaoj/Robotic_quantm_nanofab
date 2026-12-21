@@ -112,6 +112,16 @@ export function scoreTable(catalog, results, select) {
     row.insertCell().append(before);
   }
   $('protocol').textContent = 'One fresh EOS-alpha trial per task and layout. The agent receives the goal, joint controls, three RGB-D cameras, tactile readings and a Python sandbox with inverse kinematics. Requests are unlimited and include calculations. A fault, a requested reset or an unfinished model turn can start another attempt. The scene resets and the conversation continues on the same four-hour clock. The earlier trials used MuJoCo 3.3.7. These use 3.5.0 and include revised screw and immersion checks, obstacles and lighting. The score difference cannot isolate the effect of the furnishings.';
+  if (completed===trials.length) {
+    const endings=runs.flatMap(run=>run.attempts.slice(0,-1).map(a=>a.why));
+    const requested=endings.filter(why=>why==='agent_reset').length;
+    const turns=endings.filter(why=>why==='turn_ended').length;
+    const faults=endings.length-requested-turns;
+    const p=el('p','Across '+completed+' trials, EOS-alpha started '+(completed+endings.length)+
+      ' attempts. Of the '+endings.length+' resets, '+requested+' were requested by EOS-alpha, '+
+      turns+' followed an unfinished model turn and '+faults+' followed a task fault. Each replay lists the reason an attempt ended.');
+    $('protocol').before(p);
+  }
   const evidence=catalog.verified;
   if (evidence) {
     const check=el('p', 'Re-executing the recorded controls in MuJoCo 3.5.0 reproduced the positions, velocities and grades at all '+
