@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from '../../vendor/three/OrbitControls.js';
 import { mergeGeometries, toCreasedNormals } from '../../vendor/three/BufferGeometryUtils.js';
 import {roomLight, contactShading} from './lighting.js';
+import {tappedSurface} from './worktop.js';
+import {box, cylinder, grainTexture, coat} from './surface.js';
 
 const up = new THREE.Vector3(0, 0, 1);
 const panelDirection = new THREE.Vector3(-0.20, -0.18, 1).normalize();
@@ -31,12 +33,13 @@ function exportedMesh(data, sharp) {
   return geometry;
 }
 
-function primitive(g) {
+function primitive(g, material) {
   const [a, b, c] = g.size;
   switch (g.shape) {
     case 'plane': return new THREE.PlaneGeometry(2*a, 2*b);
-    case 'box': return new THREE.BoxGeometry(2*a, 2*b, 2*c);
-    case 'cylinder': return new THREE.CylinderGeometry(a, a, 2*b, 48).rotateX(Math.PI / 2);
+    case 'box': return material.map ? new THREE.BoxGeometry(2*a, 2*b, 2*c) : box(a,b,c);
+    case 'cylinder': return material.map || material.transparent
+      ? new THREE.CylinderGeometry(a, a, 2*b, 48).rotateX(Math.PI / 2) : cylinder(a,b);
     case 'capsule': return new THREE.CapsuleGeometry(a, 2*b, 5, 16).rotateX(Math.PI / 2);
     case 'sphere': return new THREE.SphereGeometry(a, 24, 12);
     case 'ellipsoid': return new THREE.SphereGeometry(1, 24, 12).scale(a, b, c);
@@ -64,11 +67,22 @@ function finish(key, spec, textures) {
     material.depthWrite = false;
     material.side = THREE.DoubleSide;
     if (glass) {
-      // Keep silhouettes readable without a full-scene refraction pass.
+      // Composite the room's reflected light and attenuate the background
+      // at a grazing angle. This keeps both walls of a beaker, the liquid
+      // and the dipper visible without a second pass through the scene.
+      material.roughness = Math.max(.032, spec.rough);
+      material.opacity = Math.max(.08, 1-spec.transmit);
+      if (key.includes('amber')) material.opacity = key.includes('amberglass') ? .77 : .49;
       material.onBeforeCompile = shader => {
-        shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>',
-          'diffuseColor.a += 0.48 * pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 3.0);\n' +
-          '#include <opaque_fragment>');
+        shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+          float edge = 1. - abs(dot(normalize(vViewPosition), normal));
+          float loss = mix(opacity, .94, pow(edge, 2.4));
+          outgoingLight = .84 * (reflectedLight.indirectSpecular +
+                                 reflectedLight.directSpecular) / loss;
+          outgoingLight += max(0., opacity - .13) * totalDiffuse;
+          diffuseColor.a = loss;
+          #include <opaque_fragment>
+        `);
       };
     }
   }
@@ -164,6 +178,7 @@ function createModel(doc) {
   const fluids = new Map();
   const lamps = [];
   const leads = [];
+  let worktop;
   const resources = new Set();
   const floor = doc.solids.find(g => g.name === 'epoxy_floor');
   const materials = new Map();
@@ -204,14 +219,20 @@ function createModel(doc) {
       if (name === 'newport') texture.offset.set(.25, .25);
       textures.set(name, texture);
     }
+    const grain = retain(grainTexture(renderer));
     for (const [name, spec] of Object.entries(doc.materials)) {
-      materials.set(name, retain(finish(name, spec, textures)));
+      const material = retain(finish(name, spec, textures));
+      coat(material, name, spec, grain);
+      materials.set(name, material);
     }
     const batches = new Map();
     const cables = new Map();
     const placement = new THREE.Object3D();
     for (const g of doc.solids) {
       let material = materials.get(g.material);
+      if (g.name==='newport_surface' && doc.tap) {
+        worktop = tappedSurface(bodies[g.body],g,material,exportedMesh(doc.tap,false));
+      }
       if (g.wire) {
         if (!cables.has(g.wire)) cables.set(g.wire, []);
         cables.get(g.wire).push(g);
@@ -227,6 +248,7 @@ function createModel(doc) {
         if (part.hasAttribute('color')) {
           if (!socketMaterials.has(g.material)) {
             const socket = retain(material.clone());
+            socket.onBeforeCompile = material.onBeforeCompile;
             socket.vertexColors = true;
             socketMaterials.set(g.material, socket);
           }
@@ -235,7 +257,7 @@ function createModel(doc) {
         attach(g, part, material, true);
         continue;
       }
-      const geometry = primitive(g);
+      const geometry = primitive(g, material);
       if (g.name.startsWith('indicator/')) {
         const [, digit, bit] = g.name.split('/');
         lamps.push([attach(g, geometry, material, true), +digit, 1 << +bit]);
@@ -295,7 +317,8 @@ function createModel(doc) {
     }
   }
 
-  function cutaway(position) {
+  function cutaway(position, target, width) {
+    worktop?.update(target,width);
     if (!floor) return;
     const x = position.x - floor.position[0];
     const y = position.y - floor.position[1];
@@ -320,6 +343,7 @@ function createModel(doc) {
   return {root, robot, prepare, pose, physics, cutaway, bodies, shots: doc.shots,
     dispose() {
       root.removeFromParent();
+      worktop?.dispose();
       for (const lead of leads) lead.tube.geometry.dispose();
       resources.forEach(resource => resource.dispose());
     },
@@ -418,7 +442,7 @@ export async function createInspector(container) {
     camera.updateProjectionMatrix();
     const field = 2*distance*slope;
     scale.update(field, height);
-    model.cutaway(camera.position);
+    model.cutaway(camera.position,controls.target,field*camera.aspect);
     // Concentrate the shadow map on the work when inspecting small parts.
     const span = Math.max(.025, Math.min(6, field*Math.max(1,camera.aspect)));
     key.target.position.copy(controls.target);

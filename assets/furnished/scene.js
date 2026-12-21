@@ -41,7 +41,25 @@ async function readScene(room) {
     }
   }
   Object.assign(doc.shots, catalog.models[room].extraViews);
-  doc.environment=media+'env/'+catalog.models[room].group+'.hdr';
+  const group=catalog.models[room].group;
+  doc.environment=media+'env/'+group+'.hdr';
+  if (group==='wafer') {
+    // The XETCH panel already carries its pump legend.
+    doc.solids=doc.solids.filter(g=>g.name!=='pump_legend');
+  }
+  if (group==='screw') {
+    const machined=await json(base+'optical-detail.gz');
+    for (const mesh of Object.values(machined)) {
+      mesh.verts=Float32Array.from(mesh.verts);
+      mesh.faces=Uint32Array.from(mesh.faces);
+      if (mesh.normals) mesh.normals=Float32Array.from(mesh.normals);
+    }
+    // Use the drilled shaft and the tap profile from the Cycles model.
+    const shaft=doc.solids.find(g=>g.name==='optical_post');
+    doc.meshes[shaft.mesh]=machined.post;
+    doc.solids=doc.solids.filter(g=>!g.name.startsWith('post_bore'));
+    doc.tap=machined.tap;
+  }
   return doc;
 }
 
@@ -482,8 +500,9 @@ async function replay(id) {
       screen.currentTime=0;
       function update() {
         const cut=clips.findLast(c=>c.at<=screen.currentTime+.001)||clips[0];
-        const fraction=Math.min(1,Math.max(0,(screen.currentTime-cut.at)/cut.length));
-        const time=cut.time+fraction*(cut.to-cut.time);
+        const times=run.film.times;
+        const frame=Math.floor(screen.currentTime*run.film.fps+1e-6);
+        const time=times[Math.min(times.length-1,frame)];
         hint('Attempt '+attempt.n+' · '+title(cut.name)+' · '+time.toFixed(2)+' s in simulation. Edited from recorded robot motion.');
       }
       screen.ontimeupdate=update;
