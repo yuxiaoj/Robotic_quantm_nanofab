@@ -156,7 +156,17 @@ export function checks(catalog) {
   audit.append(link('Download measurements',catalog.release+'physical-checks.zip'));
   const detail=el('p','Move objects uses MuJoCo 4.0.1 in the browser for a robot-free mechanical inspection. The Python simulator adds robot control, fluid tracking and grading. The four bake plates track temperature. Wet baths have no temperature model. Workstation screens and oscilloscope traces show stored data. Instrument readings in the robot replay follow the recorded state. ');
   detail.append(link('Tool dimensions and sources','mobile.html#equipment'));
-  panel.append(audit,detail);
+  const rest=el('p','Move objects starts with the added equipment settled under gravity. Across six layouts, its largest unforced movement in 15 s was 0.024 mm in the browser. A pull raised the USB loop by 89.4 mm. Within 1.5 s of release it came back to within 0.44 mm of its original height. Robot trials use the Python kit’s starting poses. ');
+  rest.append(link('Resting poses for MuJoCo and test data',catalog.release+'rest-poses.zip'));
+  panel.append(audit,rest,detail);
+  if (catalog.models['wafer-0'].lead) {
+    panel.append(el('h3','Fingertip contact with a connected cable'));
+    panel.append(el('p','In the wafer room, the left Sharpa fingertips pushed the USB lead and withdrew. A bend joint in the loop moved 18.69 mm and the keyboard moved less than 0.001 mm. A second sweep shifted the keyboard 122.71 mm after settling. Both plugs stayed attached. The largest 50 ms mean load on a hand link was 3.25 N.'));
+    const contact=el('p','This scripted run used joint targets and the wheeled base. Displacements are relative to a second run where the hand stopped above the desk. ');
+    contact.append(link('Watch the hand and lead','?trial=fab.bake_etch-0&mode=physics&source=lead#lab'),
+      ' · ',link('Replay code and measurements',catalog.release+'robot-usb.zip'));
+    panel.append(contact);
+  }
   panel.append(el('h3','Grip during travel'));
   panel.append(el('p','The Sharpa hand started with a posed grasp and the base moved sideways. At 1 s we varied the extra finger closure from 0% to 100% in steps of 5%. At full closure both samples travelled 246.7 mm. Removing the extra closure let the chip slip more than 3 mm after 60 ms and the wafer after 160 ms.'));
   panel.append(el('p','The smallest tested settings that held were 50% with the P-640-J tips on the chip and 60% with the 6WF paddle on the wafer. A hold required contact on both jaws, less than 1 mm of slip and less than 15° of tilt across at least 200 mm of travel. The slider replays each measured run. These settings apply to the two starting grasps in layout A.'));
@@ -166,6 +176,16 @@ export function checks(catalog) {
   }
   grips.append(link('Grip checks and data', catalog.release+'grip-checks.zip'));
   panel.append(grips);
+  if (catalog.models['chip-0'].jet && catalog.models['wafer-0'].jet) {
+    panel.append(el('h3','Retention under nitrogen'));
+    panel.append(el('p','A simulated jet aimed 24° below horizontal from 110 mm ejected the chip from the open Style 11 basket. It travelled up to 96.94 mm relative to the basket. The Style 2 slots limited that motion to 0.23 mm.'));
+    panel.append(el('p','In the four-inch wafer dipper, the oblique jet shifted the wafer 3.05 mm. Contact was absent at four successive 10 ms checks, exceeding the 30 ms tolerance. The grader flagged unsecured drying at 50 ms. A vertical jet maintained support. The item-only test continued after each fault to show the motion and landing. A robot attempt ends when the fault occurs.'));
+    const jets=el('p',null,'links');
+    jets.append(link('Chip and two dippers','?trial=fab.develop-0&mode=physics&source=jet#lab'),
+      link('Wafer and two jet angles','?trial=fab.etch_rinse-0&mode=physics&source=jet#lab'),
+      link('Jet checks and data',catalog.release+'nitrogen-checks.zip'));
+    panel.append(jets);
+  }
   $('mechanics').hidden=false;
 }
 

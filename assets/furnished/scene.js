@@ -8,6 +8,7 @@ const state = {};
 let catalog,results,task,model,run,attempt,media;
 let revision=0, sceneDoc,sceneID,inspector,tour,worker,motion,motionID,refs,refID;
 let raf,playClock,tracking,pose,loadingScene,videoTask,gripFrame;
+let videoTicket;
 
 async function asset(url) {
   const response = await fetchAsset(url);
@@ -176,9 +177,11 @@ function resetUI() {
   worker=null;
   tour?.clear();
   const video=$('video');
+  if (videoTicket!=null) video.cancelVideoFrameCallback(videoTicket);
+  videoTicket=null;
   video.onerror=video.ontimeupdate=video.onloadedmetadata=video.onended=video.onseeked=video.onplay=null;
   for(const key of ['source','attempt','angle','show','orbit-toggle','reset','original','controls',
-                     'push','follow','prev','next','measure','squeeze']) $(key).hidden=true;
+                     'push','follow','prev','next','measure','squeeze','inspect-frame']) $(key).hidden=true;
   $('events').replaceChildren();
   $('strip').replaceChildren();
   $('angle').onchange=null;
@@ -373,19 +376,70 @@ function video(url,id,onReady) {
   }
 }
 
+function videoReadings(screen, fps, length, update) {
+  function display(time) {
+    update(Math.min(length-1,Math.floor(time*fps+1e-5)));
+  }
+  screen.onseeked=()=>display(screen.currentTime);
+  if (screen.requestVideoFrameCallback) {
+    const id=revision;
+    const tick=(now, frame)=>{
+      if (revision!==id) return;
+      display(frame.mediaTime);
+      videoTicket=screen.requestVideoFrameCallback(tick);
+    };
+    videoTicket=screen.requestVideoFrameCallback(tick);
+  } else screen.ontimeupdate=screen.onseeked;
+  display(screen.currentTime);
+}
+
+async function contactFilm(id, source) {
+  const lead=source==='lead';
+  const file=lead ? 'lead' : 'jet-'+model.group;
+  const data=await json(files+'contact/'+file+'.json');
+  if (id!==revision) return;
+  const rows=lead ? data : data.rows;
+  const cuts=lead ? rows.flatMap((row,i)=>
+    row.phase===rows[i-1]?.phase ? [] : [{name:row.phase,at:row.time}]) : data.cuts;
+  const reading=$('push');
+  reading.hidden=false;
+  reading.title=lead ? 'Displacement relative to a second run with the hand held above the desk'
+                     : 'Motion relative to the dipper and highest jet force so far';
+  video(media+'contact/'+file+'.mp4',id,screen=>{
+    screen.currentTime=0;
+    eventList(cuts,cut=>{screen.currentTime=cut.at+.005;});
+    videoReadings(screen,lead ? 50/3 : 20,rows.length,index=>{
+      const row=rows[index];
+      if (lead) {
+        reading.textContent='Lead '+row.lead_mm.toFixed(1)+' mm · Keyboard '+row.keyboard_travel_mm.toFixed(1)+' mm';
+        hint('Scripted Sharpa contact · '+row.phase+' · '+row.time.toFixed(2)+
+          ' s. Peak contact during this frame was '+row.lead_contact_N.toFixed(2)+' N on the cable and '+
+          row.keyboard_contact_N.toFixed(2)+' N on the keyboard.');
+      } else {
+        const name=cuts.findLast(c=>c.at<=index/20).name;
+        reading.textContent='Motion '+row.travel_mm.toFixed(2)+' mm · Peak jet '+row.peak_mN.toFixed(1)+' mN';
+        hint(name+' · '+row.ms+' ms from the start of a 120 ms valve press. The item-only test continues after a grading failure. Motion plays at 0.04× speed.');
+      }
+    });
+  });
+}
+
 async function physics(id) {
   const sources=[['live','Interactive room']];
   if (model.pull) sources.push(['pull',task.layout ? 'Cable pull test · A' : 'Cable pull test']);
+  if (model.lead) sources.push(['lead','Sharpa contact · USB lead']);
+  if (model.jet) sources.push(['jet','Nitrogen jet test']);
   if (task.room==='tweezer-0') sources.push(['chip','Sharpa grip · chip'],['wafer','Sharpa grip · wafer']);
   state.source=options('source',sources,state.source);
   $('source').hidden=sources.length===1;
   if (['chip','wafer'].includes(state.source)) return carry(id,state.source);
+  if (['lead','jet'].includes(state.source)) return contactFilm(id,state.source);
   if (state.source==='pull') {
     const key=model.group+'-0';
     const data=await json(files+'pull/'+key+'.json');
     if (id!==revision) return;
-    function update(screen) {
-      const row=data[Math.min(data.length-1,Math.floor(screen.currentTime*20))];
+    function update(index) {
+      const row=data[index];
       $('push').textContent=row.phase+' · '+row.force_N.toFixed(2)+' N';
       hint('Applied force test at 0.4× speed. Keyboard travel '+row.keyboard_travel_mm.toFixed(1)+
            ' mm · lead lift '+row.lift_mm.toFixed(1)+' mm.');
@@ -394,8 +448,7 @@ async function physics(id) {
     $('push').title='Force applied during the current phase';
     video(media+'pull/'+key+'.mp4',id,screen=>{
       screen.currentTime=0;
-      screen.ontimeupdate=()=>update(screen);
-      update(screen);
+      videoReadings(screen,20,data.length,update);
     });
     return;
   }
@@ -442,7 +495,7 @@ function eventList(events,seek) {
   $('events').replaceChildren();
   for (const event of events) {
     const button=el('button',title(event.name));
-    button.append(el('span',event.time.toFixed(1)+' s'));
+    if (event.time!=null) button.append(el('span',event.time.toFixed(1)+' s'));
     button.onclick=()=>seek(event);
     $('events').append(button);
   }
@@ -466,14 +519,50 @@ function follow(frame,which) {
   tracking={which,yaw:yaw(point)};
 }
 
-function showAt(seconds) {
+function showAt(seconds, move) {
   const time=Math.min(+$('seek').max,Math.max(+$('seek').min,+seconds));
-  const frame=gripFrame ? gripFrame(time) : motion.at(attempt.n,time);
+  const frame=gripFrame ? gripFrame(time) : motion.at(attempt.n,time,move);
   inspector.pose(frame);
   follow(frame,$('follow').value);
   pose=frame;
   $('seek').value=time;
   $('time').textContent=time.toFixed(2)+' / '+(+$('seek').max).toFixed(2)+' s';
+}
+
+function inspectRecording(id, frameIndex) {
+  const button=$('inspect-frame');
+  button.hidden=false;
+  button.onclick=async()=>{
+    $('video').pause();
+    const frame=frameIndex();
+    let time, move, shot;
+    if (state.source==='film') {
+      notice('Opening the recorded view…');
+      try {
+        const cues=await json(files+'cuts/'+state.key+'.json');
+        if (id!==revision) return;
+        time=cues.film.times[frame];
+        move=cues.source_moves[frame];
+        shot=cues.cameras[frame];
+      } catch(error) {
+        if (id===revision) showError(error);
+        return;
+      }
+    } else {
+      time=attempt.samples[frame];
+    }
+    state.source='motion';
+    await render();
+    if (revision!==id+1 || $('controls').hidden) return;
+    if (shot) {
+      $('follow').value='';
+      const description=new Option(shot.title+' · recorded view','recorded',false,true);
+      description.disabled=true;
+      $('angle').prepend(description);
+      camera(shot,true);
+    }
+    showAt(time,move);
+  };
 }
 
 async function carry(id, sample) {
@@ -565,16 +654,16 @@ async function replay(id) {
   if (state.source==='film') {
     video(prefix+'.film.mp4',id,screen=>{
       screen.currentTime=0;
-      function update() {
-        const cut=clips.findLast(c=>c.at<=screen.currentTime+.001)||clips[0];
-        const times=run.film.times;
-        const frame=Math.floor(screen.currentTime*run.film.fps+1e-6);
-        const time=times[Math.min(times.length-1,frame)];
+      const {times,fps}=run.film;
+      let index=0;
+      videoReadings(screen,fps,times.length,frame=>{
+        index=frame;
+        const cut=clips.findLast(c=>c.at<=frame/fps+.001)||clips[0];
+        const time=times[frame];
         hint('Attempt '+attempt.n+' · '+title(cut.name)+' · '+time.toFixed(2)+' s in simulation. Edited from recorded robot motion.');
-      }
-      screen.ontimeupdate=update;
+      });
+      inspectRecording(id,()=>index);
       eventList(clips,event=>{screen.currentTime=event.at+.01;});
-      update();
     });
     return;
   }
@@ -583,17 +672,20 @@ async function replay(id) {
       const start=(attempt.first+.02)/3;
       const last=(attempt.first+attempt.samples.length-.15)/3;
       screen.currentTime=start;
+      const frameIndex=()=>Math.max(0,Math.min(attempt.samples.length-1,
+        Math.floor(3*screen.currentTime)-attempt.first));
       function update() {
         if (screen.currentTime < start-.006) screen.currentTime=start;
         if (screen.currentTime > last+.003) {
           screen.pause();
           screen.currentTime=last;
         }
-        const frame=Math.max(0,Math.min(attempt.samples.length-1,Math.floor(3*screen.currentTime)-attempt.first));
+        const frame=frameIndex();
         hint('Mast above, left and right wrists below. Observation '+(frame+1)+' / '+
           attempt.samples.length+' · '+attempt.samples[frame].toFixed(2)+' s in simulation. Playback shows three observations per second.');
       }
       screen.ontimeupdate=update;
+      inspectRecording(id,frameIndex);
       screen.onplay=()=>{if (screen.currentTime>=last-.02) screen.currentTime=start;};
       eventList(attempt.events,cue=>{ screen.currentTime=(cue.i+.04)/3; });
       update();
