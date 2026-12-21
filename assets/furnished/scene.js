@@ -154,7 +154,7 @@ function selectTrial(key,opts={}) {
     li.append(link(name,catalog.release+file));
     downloads.append(li);
   }
-  render();
+  return render();
 }
 
 function mode(next) {
@@ -827,7 +827,7 @@ function events() {
 
 function route() {
   const params=Object.fromEntries(new URLSearchParams(location.search));
-  selectTrial(params.trial,params);
+  return selectTrial(params.trial,params);
 }
 
 async function init() {
@@ -838,7 +838,10 @@ async function init() {
   scoreTable(catalog,results,key=>selectTrial(key,{mode:'trial'}));
   $('init').hidden=true;
   $('display').hidden=false;
-  route();
+  // The browser can process a fragment while the report is still hidden.
+  const fragment=location.hash;
+  await route();
+  if (fragment && fragment===location.hash) $(fragment.slice(1))?.scrollIntoView();
 }
 
 init().catch(error=>{
