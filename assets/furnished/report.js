@@ -128,7 +128,7 @@ export function scoreTable(catalog, results, select) {
   if (evidence) {
     const check=el('p', 'Re-executing the recorded controls in MuJoCo 3.5.0 reproduced the positions, velocities and grades at all '+
       format.format(evidence.observations)+' observations across '+evidence.attempts+' attempts. ');
-    check.append(link('Download replay code, measurements and Blender frames',catalog.release+'replay-checks.zip'));
+    check.append(link('Download replay code, verification results and frame data',catalog.release+'replay-checks.zip'));
     $('results').append(check);
   }
   const mounts=runs.filter(run=>run.complete && run.task.startsWith('screw.'));
@@ -201,6 +201,10 @@ export function checks(catalog) {
   const rest=el('p','Move objects starts with the added equipment settled under gravity. Across six layouts, its largest unforced movement in 15 s was 0.024 mm in the browser. A pull raised the USB loop by 89.4 mm. Within 1.5 s of release it came back to within 0.44 mm of its original height. Robot trials use the Python kit’s starting poses. ');
   rest.append(link('Resting poses for MuJoCo and test data',catalog.release+'rest-poses.zip'));
   panel.append(audit,rest,detail,friction,liquid);
+  const stud=el('p','The TR2 optical post has a 5/64″ (1.984 mm) hex socket in the top stud. The close-up uses an estimated 1.60 mm socket depth and 4.10 mm protrusion. The assembly task tightens a separate ¼-20 screw through the clamping fork. ');
+  stud.append(link('Inspect the post stud','?trial=screw.post-0&mode=photos&angle=post_stud&inspect=1#lab'),
+              ' · ',link('Thorlabs drawing','https://media.thorlabs.com/globalassets/items/t/tr/tr2/tr2/0335-e0w.pdf'));
+  panel.append(stud);
   if (catalog.models['wafer-0'].lead) {
     panel.append(el('h3','Fingertip contact with a connected cable'));
     panel.append(el('p','In the wafer room, the left Sharpa fingertips pushed the USB lead and withdrew. A bend joint in the loop moved 18.69 mm and the keyboard moved less than 0.001 mm. A second sweep shifted the keyboard 122.71 mm after settling. Both plugs stayed attached. The largest 50 ms mean load on a hand link was 3.25 N.'));

@@ -64,13 +64,13 @@ export function grainTexture(renderer) {
 // Spatial frequency (per metre), colour spread and roughness spread.
 // The physical model supplies the mean metalness and finish.
 const styles = {
-  brushed: [1280,.060,.232], cardboard: [1460,.34,.155],
+  brushed: [6000,.027,.031], cardboard: [1460,.34,.155],
   cloth: [2360,.210,.147], foil: [224,.050,.168],
   paint: [964,.068,.104], paper: [2100,.105,.11],
   plastic: [2450,.064,.11], powder: [1250,.105,.164],
-  rubber: [1720,.139,.12], steel: [1280,.054,.24],
-  floor: [580,.185,.09], machined: [7800,.04,.13],
-  generic: [3500,.034,.13],
+  rubber: [1720,.139,.12], steel: [5300,.032,.042],
+  floor: [580,.185,.09], machined: [7800,.028,.058],
+  generic: [4800,.034,.064],
 };
 
 export function coat(material, key, spec, texture) {
@@ -80,7 +80,7 @@ export function coat(material, key, spec, texture) {
   if (spec.base === 'newport') style = 'brushed';
   style ??= spec.metal > .72 ? 'machined' : 'generic';
   if (!styles[style]) return;
-  const [scale, tint, spread] = spec.base === 'newport' ? [4200,.025,.042] : styles[style];
+  const [scale, tint, spread] = spec.base === 'newport' ? [4200,.010,.012] : styles[style];
   const axes = new THREE.Vector3(1,1,1);
   if (style === 'brushed') axes.set(.017,1.86,1.7);
   if (style === 'machined') axes.set(1,.9,.013);

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from '../../vendor/three/OrbitControls.js';
 import { mergeGeometries, toCreasedNormals } from '../../vendor/three/BufferGeometryUtils.js';
-import {roomLight, lightSurface, lightVolume, contactShading, ceilingPanels, reflectPanels} from './lighting.js';
+import {roomLight, lightSurface, lightVolume, contactShading, ceilingPanels, reflectPanels, panelShadows} from './lighting.js';
 import {tappedSurface} from './worktop.js';
 import {box, cylinder, grainTexture, coat} from './surface.js';
 import {ruler} from './ruler.js';
@@ -59,12 +59,21 @@ function finish(key, spec, textures) {
   const color = map ? new THREE.Color(0xffffff) : rgb(spec.color);
   const material = new THREE.MeshStandardMaterial({
     color, map, metalness: spec.metal, roughness: Math.max(.07, spec.rough),
-    alphaTest: spec.decal ? .28 : 0,
+    alphaTest: spec.decal ? .01 : 0,
     side: spec.decal ? THREE.DoubleSide : THREE.FrontSide,
     transparent: glass || (!spec.decal && spec.color[3] < 1),
     opacity: glass ? Math.max(.17, 1-spec.transmit) : spec.color[3],
     envMapIntensity: 1,
   });
+  if (spec.decal) {
+    // Preserve partial coverage of small lettering as the atlas shrinks.
+    // Draw ink after the opaque surfaces and before glass and liquid.
+    material.blending = THREE.CustomBlending;
+    material.blendSrc = THREE.SrcAlphaFactor;
+    material.blendDst = THREE.OneMinusSrcAlphaFactor;
+    material.polygonOffset = true;
+    material.polygonOffsetUnits = -1;
+  }
   if (material.transparent) {
     material.depthWrite = false;
     material.side = THREE.DoubleSide;
@@ -75,6 +84,9 @@ function finish(key, spec, textures) {
       material.roughness = Math.max(.032, spec.rough);
       material.opacity = Math.max(.08, 1-spec.transmit);
       if (key.includes('amber')) material.opacity = key.includes('amberglass') ? .77 : .49;
+      // Dense amber glass occludes the shelf it sits on. Include the
+      // bottle wall in the depth and shadow maps after drawing the fill.
+      if (key.includes('amberglass')) material.depthWrite = true;
       // A vessel's underside and the supporting shelf share a plane.
       // Keep the shelf in front of the glass underside at contact.
       material.polygonOffset = true;
@@ -109,9 +121,10 @@ function setRotation(object, quaternion, first = 0) {
                         quaternion[first+3], quaternion[first]);
 }
 
-function shadeSocket(geometry, g) {
-  // Light from the environment is occluded deep inside a blind hex socket.
-  // The source transform puts Z=0 at the underside of the screw head.
+function shadeRecess(geometry, g) {
+  // Work in body coordinates. The room probes do not resolve light
+  // blocked inside a socket or a 0.7 mm chuck vacuum channel.
+  const chuck = g.name==='scene/station/surface/aluminum';
   const source = new THREE.Object3D();
   source.position.fromArray(g.position);
   setRotation(source, g.quaternion);
@@ -119,12 +132,21 @@ function shadeSocket(geometry, g) {
   const points = geometry.getAttribute('position');
   const colors = new Float32Array(points.count * 3);
   const v = new THREE.Vector3();
+  const n = new THREE.Vector3();
   const height = 2*g.position[2];
   const radius = Math.max(...g.size);
   for (let i = 0; i < points.count; ++i) {
     v.fromBufferAttribute(points, i).applyMatrix4(source.matrix);
-    const inside = Math.hypot(v.x, v.y) < radius*.82 && v.z > height*.2;
-    const light = inside ? 1 - .82*THREE.MathUtils.smoothstep(1-v.z/height, .05, .4) : 1;
+    let light = 1;
+    if (chuck) {
+      n.fromBufferAttribute(geometry.attributes.normal,i).applyQuaternion(source.quaternion);
+      const r = Math.hypot(v.x,v.y+.018);
+      if (r < .059 && v.z>.156 && (n.z < .9 || v.z<.1579)) {
+        light = .09+.15*THREE.MathUtils.smoothstep(v.z,.1562,.158);
+      }
+    } else if (Math.hypot(v.x,v.y)<radius*.82 && v.z>height*.2) {
+      light = 1 - .64*THREE.MathUtils.smoothstep(1-v.z/height, .05, .4);
+    }
     colors.fill(light, i*3, i*3+3);
   }
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
@@ -190,7 +212,7 @@ function createModel(doc) {
   const resources = new Set();
   const floor = doc.solids.find(g => g.name === 'epoxy_floor');
   const materials = new Map();
-  const socketMaterials = new Map();
+  const recessMaterials = new Map();
   const meshes = new Map();
   const textures = new Map();
   function retain(resource) {
@@ -204,7 +226,12 @@ function createModel(doc) {
       object.position.fromArray(g.position);
       setRotation(object, g.quaternion);
     }
-    object.castShadow = !g.shell && !material.transparent && g.name !== 'epoxy_floor';
+    object.castShadow = !g.shell && material.depthWrite && g.name !== 'epoxy_floor';
+    if (g.name.startsWith('wet/fluid/bottle')) object.renderOrder = -1;
+    if (doc.materials[g.material].decal) {
+      object.castShadow = false;
+      object.renderOrder = 1;
+    }
     object.receiveShadow = !g.shell;
     object.userData.body = g.body;
     bodies[g.body].add(object);
@@ -231,7 +258,8 @@ function createModel(doc) {
     const atlas = doc.light ? retain(await loader.loadAsync(doc.light)) : null;
     const probes = doc.bounce && renderer.capabilities.isWebGL2 ? retain(lightVolume(doc.bounce)) : null;
     const surfaces = new Set(doc.solids.filter(g => g.shell || g===floor).map(g=>g.material));
-    const panels = ceilingPanels(doc);
+    const panels = ceilingPanels(doc,renderer.capabilities.isWebGL2);
+    if (panels?.probes) retain(panels.probes.atlas);
     for (const [name, spec] of Object.entries(doc.materials)) {
       const material = retain(finish(name, spec, textures));
       coat(material, name, spec, grain);
@@ -240,9 +268,12 @@ function createModel(doc) {
           !name.startsWith('luminaire') && spec.base!=='newport') {
         lightSurface(material,field,floor);
       }
-      if (panels && (spec.transmit > .6 || (spec.metal >= .48 && !material.transparent))) {
+      const polished = spec.metal >= .48 || (spec.rough <= .69 && !spec.decal &&
+                         !spec.glow && !surfaces.has(name) && !name.startsWith('luminaire'));
+      if (panels && (spec.transmit > .6 || (polished && !material.transparent))) {
         reflectPanels(material,panels,spec.transmit > .6);
       }
+      panelShadows(material);
       materials.set(name, material);
     }
     const batches = new Map();
@@ -261,18 +292,20 @@ function createModel(doc) {
       if (g.shape === 'mesh') {
         if (!meshes.has(g.mesh)) {
           const part = exportedMesh(doc.meshes[g.mesh], !robots.has(g.body));
-          if (doc.bodies[g.body].startsWith('screw/') && g.position[2] > 0) shadeSocket(part, g);
+          const socket = doc.bodies[g.body].startsWith('screw/') && g.position[2] > 0;
+          if (socket || g.name==='scene/station/surface/aluminum') shadeRecess(part, g);
           meshes.set(g.mesh, part);
         }
         const part = meshes.get(g.mesh);
         if (part.hasAttribute('color')) {
-          if (!socketMaterials.has(g.material)) {
-            const socket = retain(material.clone());
-            socket.onBeforeCompile = material.onBeforeCompile;
-            socket.vertexColors = true;
-            socketMaterials.set(g.material, socket);
+          if (!recessMaterials.has(g.material)) {
+            const shaded = retain(material.clone());
+            shaded.onBeforeCompile = material.onBeforeCompile;
+            shaded.customProgramCacheKey = material.customProgramCacheKey;
+            shaded.vertexColors = true;
+            recessMaterials.set(g.material, shaded);
           }
-          material = socketMaterials.get(g.material);
+          material = recessMaterials.get(g.material);
         }
         attach(g, part, material, true);
         continue;
@@ -428,7 +461,6 @@ export async function createInspector(container, response) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.AgXToneMapping;
   renderer.toneMappingExposure = 1;
-  renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const canvas = renderer.domElement;
@@ -479,7 +511,11 @@ export async function createInspector(container, response) {
     if (w !== width || h !== height) {
       width = w;
       height = h;
-      renderer.setSize(w, h, false);
+      // Resolve fine threads and lettering even on a narrow phone screen.
+      // Limit supersampling as the area of the HDR render target grows.
+      const ratio = Math.min(Math.max(1.4,window.devicePixelRatio || 1),
+                             Math.max(1,Math.sqrt(1600000/(w*h))));
+      renderer.setDrawingBufferSize(w,h,ratio);
       camera.aspect = w/h;
     }
     const distance = camera.position.distanceTo(controls.target);
@@ -503,7 +539,7 @@ export async function createInspector(container, response) {
     shadow.far = span*3.2;
     shadow.updateProjectionMatrix();
     key.shadow.normalBias = span*.0011;
-    ambient.render(scene, camera);
+    ambient.render(scene, camera, distance, measure.active ? 0 : lens);
     measure.draw(camera, width, height);
   }
 

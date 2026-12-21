@@ -48,6 +48,10 @@ async function readScene(room) {
   if (catalog.models[room].bounce) {
     doc.bounce=await (await asset(files+'light/'+group+'.gz')).arrayBuffer();
   }
+  const bank=catalog.models[room].reflections;
+  if (bank) {
+    doc.reflections=await (await asset(media+'env/'+bank+'.gz')).arrayBuffer();
+  }
   if (group==='wafer') {
     // The XETCH panel already carries its pump legend.
     doc.solids=doc.solids.filter(g=>g.name!=='pump_legend');

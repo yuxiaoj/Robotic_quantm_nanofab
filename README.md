@@ -14,7 +14,9 @@ EOS-alpha passed **0/13 on the first attempt and 6/13 within four hours**. Each 
 - **Wafer and chip handling, 2/2.** EOS-alpha used a 6WF paddle for both wafers, P-640-P tips for the chip in layout A and 709.CF tips in B.
 - **Threaded installation, 3/6.** The first screw and driver lifted matched the fixture in all six trials. The M2 holder in B, M3 holder in A and optical post in B held their preload after tool withdrawal.
 
-The 197 room views, 87 item views and six 360° tours show the new settings. In **Move objects**, pull on tools, equipment or cables and open **Contact measurements** to inspect their mass, contact forces and sliding friction. The 3D replay and rendered pours reconstruct a level liquid surface from the measured fill. **Robot cameras** shows the images EOS-alpha received.
+The gallery has 199 room views, 87 item views and six 360° tours. In **Move objects**, open **Contact measurements** to inspect mass, contact forces and sliding friction. The 3D viewer and Blender renders reconstruct a level liquid surface from the recorded fill. **Robot cameras** shows the images EOS-alpha received. [Watch a Sharpa hand move a cable and keyboard](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/furnished.html?trial=fab.bake_etch-0&mode=physics&source=lead#lab)
+
+Re-executing the recorded controls in MuJoCo 3.5.0 reproduced the position and velocity digests and every grade field at all 3,125 observations across 59 attempts. The release includes the commands, original camera recordings and verification code. [Reproduce the trials](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/furnished-lab-v1/replay-checks.zip)
 
 ## Earlier mobile robot lab
 

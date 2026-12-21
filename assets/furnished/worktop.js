@@ -13,6 +13,8 @@ export function tappedSurface(parent, top, material, profile, panels) {
   const halfY=Math.floor(top.size[1]/pitch);
   const field={value:new THREE.Vector3(0,0,-1)};
   const coating=material.onBeforeCompile;
+  const key=material.customProgramCacheKey();
+  material.customProgramCacheKey=()=>key+'counterbores';
   material.onBeforeCompile=shader=>{
     coating(shader);
     shader.uniforms.field=field;
@@ -27,11 +29,17 @@ export function tappedSurface(parent, top, material, profile, panels) {
             && length(surface.xy - hole*.0254) < .003372) discard;
       `).replace('#include <map_fragment>',`
         #include <map_fragment>
-        // Within the drilled patch the mesh supplies the thread and
-        // counterbore. Use the unperforated steel finish between holes.
-        float interior = 1. - smoothstep(field.z+.12,field.z+.5,
-          max(abs(surface.x/.0254-field.x),abs(surface.y/.0254-field.y)));
-        diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.49,.50,.50),interior);
+        // Use the same steel across the boundary between geometry and
+        // texture. Resolve the inner shoulder while a bore spans pixels.
+        vec2 cell = surface.xy - hole*.0254;
+        float pitchPixel = max(length(dFdx(surface.xy)),length(dFdy(surface.xy)));
+        float resolved = 1.-smoothstep(.0015,.007,pitchPixel);
+        float steel = 1.;
+        if (max(d.x,d.y)>field.z) {
+          float rim = smoothstep(.0026-.5*pitchPixel,.00337+.5*pitchPixel,length(cell));
+          steel = mix(.15,1.,rim);
+        }
+        diffuseColor.rgb = mix(diffuseColor.rgb,steel*vec3(.49,.50,.50),resolved);
       `);
   };
   // Approximate the falloff of indirect light inside the blind hole.
@@ -39,7 +47,7 @@ export function tappedSurface(parent, top, material, profile, panels) {
   const light=new Float32Array(3*pos.count);
   for (let i=0;i<pos.count;i++) {
     const depth=-pos.getZ(i);
-    light.fill(.025+.975*Math.exp(-depth/.0017),3*i,3*i+3);
+    light.fill(.025+.975*Math.exp(-depth/.0032),3*i,3*i+3);
   }
   profile.setAttribute('color',new THREE.BufferAttribute(light,3));
   const steel=new THREE.MeshStandardMaterial({
