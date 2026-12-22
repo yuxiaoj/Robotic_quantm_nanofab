@@ -20,7 +20,7 @@ const task = 'probe.measure-0';
 const view = {mode:'photos',source:'album',angle:null,preset:'boxed',attempt:null,time:0};
 let rev = 0, catalog, media, trial, clip, timeline, captures, inspector, scene, sceneReady;
 let motion, marks, images, frameRequest, worker, controlsReady, playing, sampled;
-let highlights, trialID, continuous;
+let highlights, trialID, continuous, movieURL;
 const forces = forcePanel($('tool-loads'), event =>
   open('trial',{source:'robot',attempt:view.attempt,angle:'tweezers'},event.time_s));
 
@@ -37,7 +37,8 @@ function saveView() {
   if (view.angle != null) q.set('at',view.angle);
   if (view.mode === 'control') q.set('state',view.preset);
   if (view.mode === 'trial') q.set('attempt',view.attempt);
-  if (!$('controls').hidden) q.set('t',view.time.toFixed(3));
+  if (view.source==='robot' && !$('robot').checked) q.set('robot','0');
+  if (!$('controls').hidden) q.set('t',movie.hidden ? view.time.toFixed(3) : String(view.time));
   history.replaceState(null,'','?'+q+location.hash);
 }
 
@@ -123,7 +124,7 @@ function choose(key, fromClock=false) {
       inspector.view({target, eye:[target[0]+.19,target[1]+.19,target[2]+.19], lens:52});
     } else inspector.view(mode === 'demo' ? marks[key].view : key);
     if (mode === 'demo') inspector.pose(marks[key]);
-    if (mode === 'control' || mode === 'trial') inspector.showRobot(mode === 'trial');
+    if (mode==='control' || mode==='trial') inspector.showRobot(mode==='trial' && $('robot').checked);
   } else if (source === 'film' && !fromClock) seek(shot.cue);
   if (mode === 'demo' && source !== 'film') readings(shot.probe);
   saveView();
@@ -145,7 +146,7 @@ function cleanup() {
   $('measure').setAttribute('aria-pressed','false');
   $('strip').replaceChildren();
   for (const key of ['photo','movie','orbit','prev','next','original','experiment','operator','inspect',
-                     'session','instruments','measure','controls','assignment']) $(key).hidden = true;
+                     'session','instruments','measure','controls','assignment','visibility']) $(key).hidden = true;
   $('angle').hidden = false;
   movie.onloadedmetadata = movie.onerror = movie.onseeked = null;
   movie.removeAttribute('src');
@@ -211,6 +212,7 @@ async function open(mode, preferred={}, requestedTime) {
       if (token!==rev) return;
       hint('Drag to orbit. Scroll or pinch to zoom. Double-click to centre a part.');
       $('measure').hidden = mode==='control';
+      $('visibility').hidden = source!=='robot';
     }
     if (album || source==='orbit') {
       if (album) {
@@ -238,10 +240,10 @@ async function open(mode, preferred={}, requestedTime) {
     if (source==='live') {
       operate(token,preferred.preset);
     } else if (source==='highlights') {
-      video(token,clip+'.film.mp4',requestedTime || 0);
+      await video(token,clip+'.film.mp4',requestedTime || 0);
     } else if (source==='film' || source==='cameras') {
       const time = requestedTime ?? (source==='film' ? images[angle].start : 0);
-      video(token,source==='film' ? media+'demo.mp4' : clip+'.mp4',time);
+      await video(token,source==='film' ? media+'demo.mp4' : clip+'.mp4',time);
     } else {
       if (source==='robot') playback(motion.duration(view.attempt), requestedTime || 0);
       waiting('');
@@ -349,10 +351,16 @@ function showAttempt(n) {
     return;
   }
   for (const event of row.events) {
-    const button = el('button',names[event.name] || event.name);
-    button.onclick = () => seek(view.source==='cameras' ? (event.i-row.first)/3 : event.time);
+    const label = names[event.name] || title(event.name);
+    const button = el('button',label+' · '+event.time+' s');
+    button.title = 'Show the first recorded state at or after '+event.time+' s';
+    button.onclick = () => seek(view.source==='cameras' ? (event.i-row.first)/3 :
+                                motion.sampleAtOrAfter(view.attempt,event.time));
     $('moments').append(button);
   }
+  const end = el('button','End · '+row.grade.time_s+' s');
+  end.onclick = () => seek(span);
+  $('moments').append(end);
 }
 
 let span, offset;
@@ -367,7 +375,15 @@ function playback(duration,time) {
   seek(time);
 }
 
-function video(token,src,time) {
+async function video(token,src,time) {
+  // Keep the current clip seekable across attempts on hosts that ignore Range.
+  if (movie.dataset.url!==src) {
+    const data = await asset(src).then(response=>response.blob());
+    if (token!==rev) return;
+    if (movieURL) URL.revokeObjectURL(movieURL);
+    movie.dataset.url = src;
+    movieURL = URL.createObjectURL(data);
+  }
   movie.hidden = false;
   movie.onerror = () => {if (token===rev) error('Could not load video. Select another display to inspect the same run.')};
   movie.onloadedmetadata = () => {
@@ -376,7 +392,7 @@ function video(token,src,time) {
     playback(view.source==='cameras' ? (current().samples.length-1)/3 : movie.duration,time);
     $('inspect').hidden = view.source!=='highlights';
   };
-  movie.src = src;
+  movie.src = movieURL;
 }
 
 function draw(time) {
@@ -408,7 +424,7 @@ function draw(time) {
     readings(frame.probe);
   }
   if (view.mode==='trial') forces.show(simTime);
-  $('time').textContent = simTime.toFixed(2)+' s';
+  $('time').textContent = simTime.toFixed(3).replace(/0$/,'')+' s';
   $('time').title = 'Simulation time';
 }
 
@@ -465,19 +481,26 @@ function chooseStudy(study,files) {
   for (const option of $('study').options) {
     const row = catalog[option.value];
     const link = $(option.value===study?'result':'other-result');
-    option.disabled = link.hidden = !row;
-    if (!row) continue;
+    option.disabled = !row;
+    link.hidden = false;
+    if (!row) {
+      const label = option.value==='continuous' ? 'Continuous' : 'Resets allowed';
+      option.text = label+' · Pending';
+      link.removeAttribute('href');
+      link.textContent = label+' · Replay pending';
+      continue;
+    }
     link.href = '?view=trial'+(option.value==='continuous'?'&study=continuous':'')+'#station';
     link.textContent = option.text+' · '+status(row)+' →';
   }
   document.querySelector('[data-mode="trial"]').disabled = !trial;
   $('recording').hidden = !trial;
   if (!trial) return;
-  if (trial.film) modes.trial.highlights = 'Rendered highlights';
+  if (trial.film) modes.trial.highlights = 'Highlights · Attempt '+trial.top;
   $('outcome').textContent = 'EOS-alpha · '+status(trial);
   const count = continuous ? trial.faults.length : trial.attempts.length;
   const label = continuous ? ' recorded fault' : ' attempt';
-  $('summary').textContent = count+label+(count===1?'':'s')+' · '+trial.calls+' requests · '+wall(trial.elapsed_s);
+  $('summary').textContent = count+label+(count===1?'':'s')+' · '+trial.calls+' requests · '+wall(trial.elapsed_s)+' total';
   const restored = trial.reconnected;
   $('reconnect').hidden = !restored;
   if (restored) {
@@ -501,6 +524,11 @@ async function main() {
   $('objective').textContent = $('goal').textContent = catalog.goal;
   for (const link of document.querySelectorAll('[data-release]')) link.href = files.release+link.dataset.release;
   chooseStudy(params.get('study')==='continuous'?'continuous':'trial',files);
+  $('robot').checked = params.get('robot')!=='0';
+  $('robot').onchange = () => {
+    inspector.showRobot($('robot').checked);
+    saveView();
+  };
   $('study').onchange = () => {
     chooseStudy($('study').value,files);
     open('trial',{source:view.source});
@@ -523,6 +551,7 @@ async function main() {
     await open('trial',{source:'robot',attempt},time);
     if (next!==rev || !motion) return;
     inspector.view(highlights.cameras[index]);
+    inspector.showRobot($('robot').checked);
     inspector.pose(motion.at(attempt,time,highlights.source_moves[index]));
     readings(highlights.probe[index]);
     $('angle').add(new Option('Film camera','cut',false,true));
@@ -545,6 +574,7 @@ async function main() {
   const valid = Object.hasOwn(modes,selected) && (selected!=='trial' || trial);
   await open(valid ? selected : 'photos',{source:params.get('source'),angle:params.get('at'),
     preset:params.get('state'),attempt:Number(params.get('attempt'))},Number(params.get('t'))||undefined);
+  if (selected==='trial' && !trial) history.replaceState(null,'','?'+params+location.hash);
 }
 
 main().catch(error);

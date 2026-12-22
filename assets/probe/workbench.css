@@ -9,6 +9,7 @@
 #station #viewer:fullscreen #stage {max-height:none}
 #source {flex:0 1 auto}
 #angle {flex:1;min-width:125px}
+#visibility {display:flex;align-items:center;gap:6px;white-space:nowrap}
 #readings {grid-area:side;display:grid;gap:15px;min-width:0}
 #readings h2 {font-size:22px}
 #operator,#assignment,#session {
@@ -19,6 +20,7 @@
 .muted,#experiment label,#summary,#attempt-result,#guidance {font-size:14px;color:var(--mute)}
 #assignment .muted {margin-top:6px}
 #assignment p+p {margin-top:8px}
+#assignment a:not([href]) {color:var(--mute);text-decoration:none}
 #summary {margin:6px 0 14px}
 #study {width:100%;margin-bottom:12px}
 #attempt {width:100%}

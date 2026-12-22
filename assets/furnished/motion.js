@@ -160,7 +160,7 @@ function playback(model, coordinates) {
   function duration(attempt) {
     return clock[range(attempt)[1]-1][0];
   }
-  function at(attempt, seconds, move, coater) {
+  function bracket(attempt, seconds, move) {
     const [begin, end] = range(attempt);
     const time = Math.min(duration(attempt), Math.max(clock[begin][0], seconds));
     let low = begin, high = end;
@@ -181,6 +181,13 @@ function playback(model, coordinates) {
       }
     }
     const right = clock[left][0] === time ? left : low;
+    return {time,left,right};
+  }
+  function sampleAtOrAfter(attempt, seconds) {
+    return clock[bracket(attempt,seconds).right][0];
+  }
+  function at(attempt, seconds, move, coater) {
+    const {time,left,right} = bracket(attempt,seconds,move);
     const fraction = right === left ? 0 : (time-clock[left][0]) / (clock[right][0]-clock[left][0]);
     // Mast angles change instantly when the command for this interval starts.
     const mast = masts[clock[right][2]];
@@ -207,7 +214,7 @@ function playback(model, coordinates) {
     }
     return state;
   }
-  return {attempts: Object.keys(attempts).map(Number), duration, at};
+  return {attempts: Object.keys(attempts).map(Number), duration, sampleAtOrAfter, at};
 }
 
 export async function fetchAsset(url) {
