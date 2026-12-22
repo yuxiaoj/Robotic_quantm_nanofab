@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import sys
 from zipfile import ZipFile
 
 import mujoco
@@ -106,6 +107,7 @@ def verify_rows(result, rows, number, loads=None, chip=None):
 
 
 if __name__=='__main__':
+    mujoco.set_mju_user_warning(lambda msg: print(msg, file=sys.stderr))
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("archive",type=Path,help="Published trial ZIP")
     parser.add_argument("attempt",type=int,help="Number of the attempt")

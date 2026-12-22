@@ -89,7 +89,10 @@ class Cell:
             self._physics_step = WaferStep(self.m)
         elif task.split(".")[0] in physical_em.FAMILIES and hasattr(author(task), "Step"):
             self._physics_step = author(task).Step(self.m, self.d, self.monitor)
-        self.rigid_impacts = physical_em.FAMILIES.get(task.split(".")[0]) in ("tem", "sem")
+        # The standalone SEM used for fixture measurements has no room floor.
+        family = physical_em.FAMILIES.get(task.split(".")[0])
+        self.rigid_impacts = (family in ("tem", "sem")
+                              and mj.mj_name2id(self.m, mj.mjtObj.mjOBJ_GEOM, "epoxy_floor") >= 0)
         if self.rigid_impacts:
             from physical_em.impact import FloorStep
             self._physics_step = FloorStep(self.m, self.d, self._physics_step)
