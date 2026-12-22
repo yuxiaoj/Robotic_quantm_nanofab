@@ -1,0 +1,236 @@
+import {asset, json} from '../furnished/loader.js';
+import {el, link} from '../furnished/report.js';
+import {difference, jointTitle, modelName, replayPath} from './results.js?v=4';
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const human = text => text.replaceAll('_',' ');
+const number = new Intl.NumberFormat('en',{maximumFractionDigits:5});
+
+function storePosition(name,value) {
+  params.set(name,value);
+  history.replaceState(null,'','?'+params);
+}
+
+function download(label,url) {
+  const item = el('li');
+  item.append(link(label,url));
+  $('downloads').append(item);
+}
+
+function measurements(grade) {
+  for (const [name,passed] of Object.entries(grade.checks)) {
+    $('checks').append(el('dt',human(name)),el('dd',passed?'Pass':'Fail',passed?'pass':'fail'));
+  }
+  for (const [name,value] of Object.entries(grade.state)) {
+    if (value==null) continue;
+    const reading = typeof value==='number' ? number.format(value) : human(String(value));
+    $('metrics').append(el('dt',human(name)),el('dd',reading));
+  }
+}
+
+function robotLink(task, model, records) {
+  const robot = records.find(t=>t.counted && t.task===task && modelName(t)===model);
+  if (!difference[task]) return;
+  const info = $('comparison');
+  info.hidden = false;
+  info.append(el('p',difference[task]));
+  const destination = robot ? replayPath(robot) : '#results';
+  const label = robot ? 'Room robot replay · '+model+' →' : 'All room robot trials →';
+  info.append(link(label,'./em-rooms.html'+destination));
+}
+
+function commandLabel(frame,units) {
+  const [key,target] = frame.label.split(' -> ');
+  if (target==null) return key+' s';
+  return key+' → '+target+' '+units[key];
+}
+
+// Control descriptions come from the instrument manual the agent received.
+function describeControls(prompt) {
+  const names = {};
+  for (const line of prompt.split('\n')) {
+    const match = line.match(/^\s+(\w+): (.*?)\. Unit /);
+    if (match) names[match[1]] = match[2].replaceAll(': ',' · ');
+  }
+  return names;
+}
+
+function playback(frames, units, scene, trial, labels) {
+  const end = frames.length-1;
+  const last = frames[end].time;
+  const cue = $('cue');
+  const seek = $('seek');
+  seek.max = end;
+  const positions = {};
+  for (const name of Object.keys(frames[0].joints)) {
+    const value = el('dd');
+    positions[name] = value;
+    $('joints').querySelector('dl').append(el('dt',name),value);
+  }
+  for (const [key,name] of Object.entries(scene.views)) $('view').add(new Option(name,key));
+  if (Object.hasOwn(scene.views,params.get('angle'))) $('view').value = params.get('angle');
+  $('restore').onclick = () => scene.view($('view').value);
+  $('view').onchange = () => {
+    scene.view($('view').value);
+    storePosition('angle',$('view').value);
+  };
+  $('restore').disabled = $('view').disabled = false;
+  $('hint').textContent = 'Drag to orbit. Scroll or pinch to zoom. Select a command to see its first recorded pose.';
+
+  trial.commandFrames.forEach((i,n)=>{
+    const label = (n+1)+' · '+trial.commandStarts[n]+' s · '+commandLabel(frames[i],units);
+    cue.add(new Option(label,i));
+  });
+  let index, time, request, previous;
+  function show(i) {
+    index = i;
+    const frame = frames[index];
+    scene.pose(frame);
+    cue.selectedIndex = trial.commandFrames.findLastIndex(start=>start<=i);
+    seek.value = i;
+    $('time').textContent = frame.time+' / '+last+' s';
+    const key = frame.label.split(' ')[0];
+    const value = frame.joints[key];
+    $('measurement').hidden = value==null;
+    if (value!=null) {
+      const measured = units[key]==='m' ? number.format(value*1000)+' mm' : number.format(value)+' rad';
+      $('measurement').textContent = (labels[key]||human(key))+' · Joint reading '+measured;
+    }
+    if ($('joints').open) {
+      for (const [key,value] of Object.entries(frame.joints)) {
+        positions[key].textContent = number.format(value)+' '+units[key];
+      }
+    }
+  }
+  function pause() {
+    cancelAnimationFrame(request);
+    request = null;
+    $('play').textContent = 'Play';
+    storePosition('frame',index);
+  }
+  function advance(now) {
+    time += (now-previous)*Number($('speed').value)/1000;
+    previous = now;
+    let i = index;
+    while (i<end && frames[i+1].time<=time) i++;
+    if (i!==index) show(i);
+    if (index===end) pause();
+    else request = requestAnimationFrame(advance);
+  }
+  $('play').onclick = () => {
+    if (request!=null) return pause();
+    if (index===end) show(0);
+    time = frames[index].time;
+    previous = performance.now();
+    $('play').textContent = 'Pause';
+    request = requestAnimationFrame(advance);
+  };
+  seek.oninput = () => {
+    show(Number(seek.value));
+    pause();
+  };
+  cue.onchange = () => {
+    show(Number(cue.value));
+    pause();
+  };
+  $('joints').ontoggle = () => show(index);
+  $('controls').hidden = $('actions').hidden = false;
+  document.addEventListener('visibilitychange',()=>{
+    if (document.hidden && request!=null) pause();
+  });
+  const start = Number(params.get('frame'));
+  scene.view($('view').value);
+  show(Number.isInteger(start) ? Math.min(end,Math.max(0,start)) : 0);
+}
+
+async function reference(url) {
+  const video = $('video');
+  for (const id of ['view','restore','canvas','grading','manual','joints','state']) $(id).hidden = true;
+  $('verdict').append(el('h3','Scripted reference · Passed','pass'));
+  $('hint').textContent = 'Scripted instrument movements. Select a model above to see its recorded final attempt in 3D.';
+  const blob = await (await asset(url)).blob();
+  video.hidden = false;
+  video.src = URL.createObjectURL(new Blob([blob],{type:'video/mp4'}));
+  video.onerror = () => unavailable(new Error('The reference film could not be decoded.'));
+  video.onloadedmetadata = () => {
+    const time = Number(params.get('t'));
+    if (time>0) video.currentTime = Math.min(video.duration,time);
+  };
+  video.onseeked = video.onpause = () => storePosition('t',video.currentTime.toFixed(3));
+}
+
+function unavailable(error) {
+  const element = $('panel').hidden ? $('status') : $('load');
+  element.hidden = false;
+  const message = el('div');
+  message.append(el('p','Unable to open the recording. '+error.message));
+  const button = el('button','Try again');
+  button.onclick = ()=>location.reload();
+  message.append(button);
+  element.replaceChildren(message);
+}
+
+async function open() {
+  const catalogue = await json('./em/catalog.json?v=2');
+  const base = catalogue.media+'joint/';
+  const index = await json(base+'index.json');
+  const task = params.get('task') || 'tem.insert';
+  if (!Object.hasOwn(index,task)) throw Error('Unknown instrument task.');
+  const entry = index[task];
+  const model = params.get('model') || entry.trials[0].model;
+  const trial = entry.trials.find(t=>t.model===model);
+  if (!trial && model!=='reference') throw Error('Unknown trial model.');
+
+  const room = task.startsWith('tem')?'tem':'sem';
+  $('back').href = './em-rooms.html?'+new URLSearchParams({room,task})+'#joint';
+  for (const key of Object.keys(index)) $('task').add(new Option(jointTitle(key),key));
+  for (const {model} of entry.trials) $('record').add(new Option(model,model));
+  $('record').add(new Option('Scripted reference','reference'));
+  $('task').value = task;
+  $('record').value = model;
+  $('task').onchange = $('record').onchange = () => {
+    location.search = new URLSearchParams({task:$('task').value,model:$('record').value});
+  };
+  $('task-title').textContent = jointTitle(task);
+  $('task-id').textContent = task;
+  $('objective').textContent = entry.goal;
+  $('full-screen').hidden = !document.fullscreenEnabled;
+  $('full-screen').onclick = () => document.fullscreenElement ?
+    document.exitFullscreen() : $('viewer').requestFullscreen();
+  $('status').hidden = true;
+  $('panel').hidden = $('choose-motion').hidden = false;
+  const glb = base+entry.instrument+'.glb';
+  const video = base+task+'/reference.mp4';
+  download('Instrument model (GLB, Z up)',glb);
+  download('Scripted reference (MP4)',video);
+  robotLink(task,model,catalogue.trials);
+  if (trial) {
+    const file = base+task+'/'+trial.id+'.json.gz';
+    download('Body poses and joint readings (JSON.gz)',file);
+    const manualURL = base+task+'/prompt.txt';
+    download('Original prompt and controls (TXT)',manualURL);
+    const timeout = trial.reason==='wall time' || trial.reason.includes('TimeoutError');
+    const outcome = trial.success ? 'Passed' : timeout ? 'Time limit reached' : 'Goal missed';
+    $('verdict').append(el('h3',model+' · '+outcome,trial.success?'pass':'fail'),
+      el('p','Attempt '+trial.attempts+' (final) · '+trial.moves+' command'+(trial.moves===1?'':'s')));
+    if (task==='tem_bench.st_load' || task==='tem_bench.st_unload') {
+      const start = task==='tem_bench.st_load' ? 'The grid starts in the tweezers.' :
+        'The grid starts in its seat with the tweezers open.';
+      $('verdict').append(el('p',start+' The agent sets the jaw opening directly. A rule grips the grid when the gap closes to 0.3 mm or less and the tips are within 0.8 mm of the rim horizontally and vertically. Opening past 0.3 mm releases it.'));
+    }
+    measurements(trial);
+    const [frames,{createScene},prompt] = await Promise.all([
+      json(file),import('./scene.js'),asset(manualURL).then(r=>r.text())
+    ]);
+    $('manual').querySelector('pre').textContent = prompt;
+    const scene = await createScene($('canvas'),glb,entry,task);
+    window.addEventListener('pagehide',e=>{if (!e.persisted) scene.close();});
+    playback(frames,entry.units,scene,trial,describeControls(prompt));
+  } else {
+    await reference(video);
+  }
+  $('load').hidden = true;
+}
+
+open().catch(unavailable);

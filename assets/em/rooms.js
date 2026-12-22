@@ -1,6 +1,6 @@
 import {el, link, wall} from '../furnished/report.js';
 import {asset, json} from '../furnished/loader.js';
-import {best, description, jointResults, modelName, physicsChecks, robotResults, trialID, trialLink} from './results.js?v=3';
+import {best, description, jointResults, modelName, physicsChecks, robotResults, trialID, trialLink} from './results.js?v=4';
 
 const $ = id => document.getElementById(id);
 const video = $('video');
@@ -13,7 +13,7 @@ const names = {
   height_checked:'Height checked', gauge_removed:'Gauge removed',
   no_tool_call:'Model ended its turn without a tool call', direct_reset:'Model requested a reset',
   part_dropped:'Part dropped', robot_contact_with_sample:'Robot touched sample',
-  specimen_end_touched:'Robot touched specimen end', force_limit:'Force limit exceeded',
+  specimen_end_touched:'Holder tip touched its storage tube', force_limit:'Force limit exceeded',
   cost_cap:'Spending limit', infrastructure:'Gateway rejected request'
 };
 const wording = key => names[key] || key.replaceAll('_',' ');
@@ -179,6 +179,9 @@ function attemptOutcome() {
     const side = grade.peak_mean_N.left > grade.peak_mean_N.right ? 'left' : 'right';
     const part = side+' '+wording(grade.peak_link[side]).replace('link','arm link ');
     ending.append(el('p','Peak over 50 ms · '+number.format(grade.peak_mean_N[side])+' N on '+part+' (35 N limit)'));
+  }
+  if (attempt.failure==='specimen_end_touched') {
+    ending.append(el('p','The rule used during this trial penalized contact with the holder’s own tube. The current TEM rule allows it.'));
   }
   if (attempt.failure) {
     const button = el('button','Inspect fault');

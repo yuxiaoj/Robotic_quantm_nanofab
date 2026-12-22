@@ -547,11 +547,11 @@ function showTrials(id, study, agent, records, open) {
 }
 
 const microscopyTitle = 'Electron microscopy rooms';
-const jointStudyTitle = 'Electron microscopy · Joint control';
+const jointStudyTitle = 'Electron microscopy · Instrument and tool control';
 
 async function microscopyTrials() {
-  const [data, {best, description, modelName, replayPath, jointTitle}] = await Promise.all([
-    json('./assets/em/catalog.json'), import('./assets/em/results.js?v=3')
+  const [data, {best, description, modelName, replayPath, jointTitle, instrumentPath}] = await Promise.all([
+    json('./assets/em/catalog.json'), import('./assets/em/results.js?v=4')
   ]);
   const robot = [];
   for (const [id, room] of Object.entries(data.rooms)) {
@@ -567,8 +567,10 @@ async function microscopyTrials() {
   const joint = data.joint.rows.flatMap(({task, cells}) => {
     const name = jointTitle(task);
     const goal = emRooms + '?task=' + encodeURIComponent(task) + '#joint';
+    const preparesSample = /\.(st_load|dt_load|clamp|load)$/.test(task);
     return data.joint.models.map((agent, i) => ({
-      task, name, agent, goal, keywords:jointStudyTitle,
+      task, name, agent, goal, keywords:jointStudyTitle + ' joint control' + (preparesSample ? ' sample preparation' : ''),
+      replay:new URL(instrumentPath(task,agent),emRooms).href,
       status:cells[i].startsWith('Pass') ? 'passed' : 'failed'
     }));
   });
@@ -580,23 +582,26 @@ function jointStudyLink(tasks, agent, query = '') {
   if (agent) filters.set('agent', agent);
   if (query) filters.set('q', query);
   const row = make('p');
-  row.append(link(tasks + ' instrument tasks · Joint control →', './?' + filters));
+  row.append(link(tasks + ' tasks · Direct instrument and tool control →', './?' + filters));
   return row;
 }
 
 function showMicroscopy(trials, joint, relatedRooms) {
-  content.append(make('h2', sections.em + (joint ? ' · Joint control' : ' · Robot trials')));
+  content.append(make('h2', sections.em + (joint ? ' · Direct instrument and tool control' : ' · Robot trials')));
   if (relatedRooms) {
     const recorded = [...new Set(relatedRooms.robot.map(t => t.task))];
-    content.append(make('p', 'Models set instrument joints directly in all ' + relatedRooms.jointTasks +
-      ' tasks. Only ' + recorded.join(' and ') + ' have recordings from separate mobile robot trials.'));
+    content.append(make('p', 'Models set the position of instrument parts and tools directly. ' +
+      'For example, they can set the gap between tweezer tips. Only ' + recorded.join(' and ') +
+      ' also have separate room trials with robotic hands.'));
   }
   for (const task of new Set(trials.map(t => t.task))) {
     const records = trials.filter(t => t.task === task);
     const first = records[0];
     const single = records.length === 1;
     const models = single ? first.agent : records.length + ' models';
-    const label = total(records) + ' passed · ' + (joint ? 'Joint results →' : single ? 'Replay →' : 'All trials →');
+    const grouping = joint ? 'Instrument replays →' : 'All trials →';
+    const individual = joint ? 'Instrument replay →' : 'Replay →';
+    const label = total(records) + ' passed · ' + (single ? individual : grouping);
     const action = link(label, single && first.replay ? first.replay : first.goal);
     action.setAttribute('aria-label', [task, models, joint ? 'Joint control' : 'Robot trials', label].join(' · '));
     const item = make('div', '', 'assisted');

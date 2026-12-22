@@ -27,6 +27,10 @@ export function jointTitle(id) {
   return stations[station]+' · '+actions[action];
 }
 
+export function instrumentPath(task,model) {
+  return './em-replay.html?'+new URLSearchParams({task,model});
+}
+
 const models = {
   'openai/gpt-6.3-astra-xhigh': 'GPT-6.3 Astra',
   'openai/gpt-6.2-sol-xhigh': 'GPT-6.2 Sol',
@@ -150,6 +154,7 @@ export function jointResults(data, roomTrials) {
   function select() {
     table.tBodies[0].replaceChildren();
     const result = data.rows[task.selectedIndex];
+    document.querySelector('#reference-link').href = instrumentPath(result.task,'reference');
     const paired = roomTrials.filter(t=>t.counted && t.task===result.task);
     const note = document.querySelector('#pairing');
     table.classList.toggle('paired',paired.length>0);
@@ -171,6 +176,10 @@ export function jointResults(data, roomTrials) {
       const reason = details.join(', ').replace(': failed ',' · Unmet goals · ')
         .replace(': wall time',' · Time limit reached').replace(': ',' · ');
       status.append(el('strong',verdict,verdict==='Pass'?'pass':'fail'),el('small',reason));
+      const motion = link('Instrument replay →',instrumentPath(result.task,model));
+      motion.className = 'instrument-link';
+      motion.setAttribute('aria-label', 'Instrument replay · '+result.task+' · '+model);
+      status.append(motion);
       if (paired.length) {
         const robot = paired.find(t=>modelName(t)===model);
         const recording = cell(row,'Room robot');

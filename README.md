@@ -4,7 +4,9 @@
 
 ## Electron microscopy
 
-The TEAM 0.5 TEM and Helios 5 UX SEM results come from `sim_env_contrib/em_rooms_page.html`. Eight models each ran once per room with resets allowed. **0/16 robot trials** met the goal before reaching the spending limit. Direct control of the instrument joints yielded **100/126 passes** across 18 tasks. Both scripted references passed. [Scores, cameras and replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-rooms.html#results) · [Trial and room files](https://github.com/yuxiaoj/Robotic_quantm_nanofab/tree/em-media)
+The TEAM 0.5 TEM and Helios 5 UX SEM results come from `sim_env_contrib/em_rooms_page.html`. Eight models each ran once per room with resets allowed. **0/16 robot trials** met the goal before reaching the spending limit. Both scripted room references passed. [Room scores, cameras and robot replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-rooms.html#results)
+
+Direct control of instrument parts and tools yielded **100/126 passes across 18 tasks**. Each 3D replay uses the final attempt's recorded poses and commands. Six tasks load a TEM grid or secure a SEM stub. The agent can set tool positions directly, including the tweezer jaw opening. The two robot tasks, `tem.insert` and `sem.mount`, start with loaded holders and require additional handling and grading checks. [Instrument and tool replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-rooms.html#joint) · [Sample preparation](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=evaluations&study=em-joint&q=sample+preparation) · [Data and models](https://github.com/yuxiaoj/Robotic_quantm_nanofab/tree/em-media)
 
 ## EOS-alpha Ultra trials without resets
 

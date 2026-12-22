@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Instrument and tool replay · TEM &amp; SEM · Quantum Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./furnished/scene.css">
+  <link rel="stylesheet" href="./em/rooms.css?v=4">
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="../nav.js?v=2"></script>
+  <script type="module" src="./em/instrument.js"></script>
+</head>
+<body>
+<lab-nav section="em"></lab-nav>
+<main class="bound" id="instrument">
+  <div class="title">
+    <h1>Instrument and tool replay</h1>
+    <a id="back" href="./em-rooms.html#joint">← All 18 tasks and scores</a>
+  </div>
+  <p id="status" role="status">Loading instrument trials…</p>
+  <div id="choose-motion" hidden>
+    <label>Task<select id="task"></select></label>
+    <label>Recording<select id="record"></select></label>
+  </div>
+  <div id="panel" hidden>
+    <section id="viewer" aria-label="Instrument motion">
+      <div id="toolbar">
+        <select id="view" aria-label="Camera" disabled></select>
+        <button id="restore" disabled>Reset view</button>
+        <button id="full-screen" title="Toggle full screen" aria-label="Toggle full screen"></button>
+      </div>
+      <div id="stage">
+        <div id="canvas"></div>
+        <video id="video" controls playsinline hidden></video>
+        <div id="load" role="status">Loading recorded motion…</div>
+      </div>
+      <div id="controls" hidden>
+        <button id="play">Play</button>
+        <input id="seek" type="range" min="0" value="0" step="1" aria-label="Instrument playback position">
+        <output id="time" for="seek"></output>
+      </div>
+      <div id="actions" hidden>
+        <select id="cue" aria-label="Jump to joint command"></select>
+        <select id="speed" aria-label="Playback speed">
+          <option value="0.25">¼×</option><option value="0.5">½×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option>
+          <option value="4">4×</option><option value="8">8×</option>
+        </select>
+      </div>
+      <p id="measurement" hidden></p>
+      <p id="hint"></p>
+    </section>
+    <aside>
+      <h2 id="task-title"></h2>
+      <code id="task-id"></code>
+      <p id="objective"></p>
+      <section id="verdict" aria-label="Result"></section>
+      <section id="comparison" hidden></section>
+      <details id="grading" open><summary>Final checks</summary><dl id="checks"></dl></details>
+      <details id="manual"><summary>Original prompt and controls</summary><pre></pre></details>
+      <details id="joints"><summary>Current joint positions</summary><dl></dl></details>
+      <details id="state"><summary>Final measurements</summary><dl id="metrics"></dl></details>
+      <details><summary>Downloads</summary><ul id="downloads"></ul></details>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

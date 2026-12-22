@@ -69,6 +69,26 @@ aside summary {font-size:15px}
 #joint-scores.paired th:nth-child(2) {width:14%}
 #joint-scores.paired #paired-title {width:22%;white-space:normal}
 #pairing {display:block;margin-top:10px;font-weight:450}
+#joint-scores .instrument-link {display:inline-block;margin-top:5px;font-size:13px}
+#reference-link {display:inline-block;font-size:14px;margin-top:8px}
+#choose-motion {max-width:780px;display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-bottom:16px}
+#choose-motion label {font-size:13px;font-weight:610;min-width:0}
+#choose-motion select {display:block;width:100%;font-size:15px;font-weight:450;text-overflow:ellipsis}
+#instrument {padding-bottom:28px}
+#instrument #view {flex:1;min-width:0;font-size:14px}
+#instrument #restore {font-size:14px}
+#instrument #stage {aspect-ratio:5/3}
+#instrument #controls {margin-bottom:6px}
+#instrument #actions {margin-top:9px}
+#instrument #speed {flex:0 0 auto}
+#instrument canvas {display:block;width:100%;height:100%}
+#instrument #task-title {font-size:21px}
+#instrument dl {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+#instrument dt {overflow-wrap:anywhere}
+#instrument #measurement {margin:12px 14px 0;font-size:14px;font-variant-numeric:tabular-nums}
+#instrument #manual pre {max-height:300px;overflow:auto;white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif}
+#comparison {border-top:1px solid var(--edge);padding:15px 0;font-size:14px}
+#comparison p {margin-bottom:10px}
 #joint-task {display:block;width:100%;font-size:15px;font-weight:480;margin-top:6px;text-overflow:ellipsis}
 .report {scroll-margin:16px}
 .sheet {border:1px solid var(--edge);background:var(--paper);overflow:hidden;border-radius:10px}
@@ -97,6 +117,9 @@ td small,th small {display:block;color:var(--mute);font-weight:450;margin-top:3p
   .bars span {width:5px}
 }
 @media(max-width:700px) {
+  #choose-motion {grid-template-columns:minmax(0,1fr)}
+  #choose-motion select {font-size:14px}
+  #instrument #stage {aspect-ratio:4/3}
   #rooms {display:grid;grid-template-columns:1fr 1fr}
   #rooms button {min-width:0}
   aside {padding:18px 16px 6px}

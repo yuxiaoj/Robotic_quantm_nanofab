@@ -7,9 +7,9 @@
   <meta name="description" content="Explore the TEAM 0.5 and Helios 5 UX rooms and replay the electron microscopy trials.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./furnished/scene.css">
-  <link rel="stylesheet" href="./em/rooms.css?v=3">
+  <link rel="stylesheet" href="./em/rooms.css?v=4">
   <script type="module" src="../nav.js?v=2"></script>
-  <script type="module" src="./em/rooms.js?v=3"></script>
+  <script type="module" src="./em/rooms.js?v=4"></script>
 </head>
 <body>
 <lab-nav section="em"></lab-nav>
@@ -18,7 +18,7 @@
     <h1>Electron microscopy</h1>
     <nav aria-label="Results">
       <a href="#results">2 robot tasks ↓</a>
-      <a href="#joint">18 joint-control tasks ↓</a>
+      <a href="#joint">18 instrument &amp; tool tasks ↓</a>
       <a href="#mechanics">Physics checks ↓</a>
     </nav>
   </div>
@@ -112,6 +112,7 @@
         <summary>Why attempts restarted and trials stopped</summary>
         <p>The original prompts describe the procedure and the controls for a wheeled YAM-7 Duo with Sharpa hands. A task fault, reset request or turn without a tool call could start a fresh attempt. Attempts shared one four-hour clock and a $10.50 spending limit. All 16 scored trials ended on the spending rule. Recorded costs ranged from $8.93 to $10.84.</p>
         <p>The 16 trials included 217 resets. Haiku 5.5 ended 177 turns without a tool call. Grok 4.7 requested one reset. In 30 attempts, the compressive force on one robot part averaged more than 35 N over 50 ms. Five more resets followed a dropped part and four followed prohibited contact. Each attempt in the replay lists its end condition.</p>
+        <p>Two TEM attempts ended when the tip of the holder touched its storage tube. The December 21 rule revision allows that contact. The reported trials used the earlier rule.</p>
         <p>The models received color and depth images from three cameras. The gateway retained 12 recent observations, or four for the two Microsoft-hosted models. The viewer includes all recorded color observations. The room films show the robot from an external camera.</p>
         <p>The contributor omitted two brief test runs. For the Haiku replays, we matched the recorded model responses to the camera observations to correct repeated timestamps and costs in the source viewer.</p>
       </details>
@@ -119,11 +120,12 @@
 
     <section class="report" id="joint" aria-labelledby="joint-title">
       <div class="study-heading">
-        <h2 id="joint-title">Direct joint control · 18 instrument tasks</h2>
+        <h2 id="joint-title">Direct instrument and tool control · 18 tasks</h2>
         <a id="joint-data" download="joint-results.csv">Download scores (CSV)</a>
       </div>
-      <p>Seven models read instrument measurements and set the positions of the moving parts directly. Each had up to 120 requests and 30 minutes per task including resets. <strong id="joint-caption"></strong></p>
-      <p><strong>Only two task IDs also have robot replays.</strong> The room versions of <code>tem.insert</code> and <code>sem.mount</code> add physical handling and extra grading requirements. The other 16 have instrument-only results. <a href="#results">All robot replays ↑</a></p>
+      <p>Seven models controlled aligned instrument parts and tools through position targets. Each had 120 requests and 30 minutes per task, including resets. <strong id="joint-caption"></strong> Each 3D replay shows the final attempt.</p>
+      <p>In single-tilt TEM loading, the grid starts in the tweezers. The agent commands their height, sideways travel and jaw opening. These controls stand in for a hand holding and squeezing the tweezers. <a href="../?tab=evaluations&amp;study=em-joint&amp;q=sample+preparation">See the 6 sample preparation tasks →</a></p>
+      <p><strong>Room robot</strong> links to separate trials for <code>tem.insert</code> and <code>sem.mount</code>. The YAM-7 Duo with Sharpa hands starts with the sample already in its holder. <a href="#results">All robot replays ↑</a></p>
       <div class="joint-panel">
         <details class="sheet" id="joint-index" open>
           <summary>Browse 10 TEM and 8 SEM tasks</summary>
@@ -132,8 +134,9 @@
         <div class="sheet">
           <table id="joint-scores">
             <caption>
-              <label for="joint-task">Joint-control scores by task</label>
+              <label for="joint-task">Direct-control scores by task</label>
               <select id="joint-task"></select>
+              <a id="reference-link">Watch scripted instrument reference →</a>
               <span class="note" id="pairing" hidden></span>
             </caption>
             <thead><tr><th scope="col">Model</th><th scope="col">All 18</th><th scope="col" id="joint-selected"></th><th scope="col" id="paired-title" hidden>Room robot</th></tr></thead>
