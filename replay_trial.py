@@ -54,6 +54,8 @@ def verify_rows(result, rows, number, loads=None, chip=None):
         raise ValueError("This recording used MuJoCo "+result["mujoco"])
     trial=Playback(result["task"],result["seed"],measured=loads is not None)
     cell=trial.cell
+    if cell.rigid_impacts:
+        cell._physics_step.enabled = result.get("rigid_impacts", False)
     from physical_em import FAMILIES
     from physical_em.inspection import contact_pairs, task_geoms
     selected = task_geoms(cell.m) if cell.task.split(".")[0] in FAMILIES else None

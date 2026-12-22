@@ -27,6 +27,16 @@ proportionally to limit how fast a compressed grid separates from a tool.
 Zero indicates that the solver was active from the start. Both optional
 fields allow earlier archives to reproduce their original solver.
 
+The column and SEM rooms use smaller time steps when loose parts strike
+the floor. The SEM applies the same response when a freely falling part
+lands on the preparation table above 0.30 m/s. The solver estimates
+vertical motion from translation and rotation and targets 40 µm or less
+per step near impact. The target normal response time is 50 µs. MuJoCo
+limits it to at least twice the step duration. The friction coefficients
+and the control clocks for the arms, hands and base are preserved.
+The four independent follow-up trials include `rigid_impacts: true` in
+`result.json`. Earlier trials replay with their recorded impact response.
+
 The broker gives each agent a single continuous scene. The two tasks
 `tem_room.insert` and `sem_room.mount` have four hours of wall time.
 The other 18 tasks each have two hours. Prompts and observed RGB images

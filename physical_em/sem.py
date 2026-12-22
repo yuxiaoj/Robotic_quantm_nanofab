@@ -187,10 +187,10 @@ class Step(ScrewStep):
         self.cylinders = {m.geom(k).id for k in names}
         self.retries = 0
 
-    def __call__(self,m,d):
+    def __call__(self,m,d,before_solve=None):
         for connection in self.connections:
             connection.update(d)
-        return checked_step(m,d,self,"invalid_sem_contact")
+        return checked_step(m,d,self,"invalid_sem_contact",before_solve)
 
 
 def local(frame,other):

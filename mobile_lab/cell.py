@@ -89,6 +89,10 @@ class Cell:
             self._physics_step = WaferStep(self.m)
         elif task.split(".")[0] in physical_em.FAMILIES and hasattr(author(task), "Step"):
             self._physics_step = author(task).Step(self.m, self.d, self.monitor)
+        self.rigid_impacts = physical_em.FAMILIES.get(task.split(".")[0]) in ("tem", "sem")
+        if self.rigid_impacts:
+            from physical_em.impact import FloorStep
+            self._physics_step = FloorStep(self.m, self.d, self._physics_step)
         self.protected = np.isin(self.m.geom_bodyid,[self.m.body(n).id for n in self.monitor.samples])
         if robot:
             self.base = base.Drive(self.m,self.d)

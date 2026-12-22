@@ -29,7 +29,7 @@ def expire(*_):
     raise Expired()
 
 
-def worker(folder, task, seed, handle, log, legacy_frames=0, impact_frames=0):
+def worker(folder, task, seed, handle, log, legacy_frames=0, impact_frames=0, legacy_floor=False):
     cores = 12 if task.split(".")[0] in FAMILIES else 16
     cmd = ["srun","--jobid="+handle,"--exact","-N1","-n1",f"-c{cores}","--gres=none",
            "--cpu-bind=threads","--resv-ports=0",sys.executable,"-B","-u",
@@ -38,6 +38,8 @@ def worker(folder, task, seed, handle, log, legacy_frames=0, impact_frames=0):
         cmd.extend(["--legacy-frames",str(legacy_frames)])
     if impact_frames:
         cmd.extend(["--impact-frames",str(impact_frames)])
+    if legacy_floor:
+        cmd.append("--legacy-floor")
     env=dict(os.environ,OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",LP_NUM_THREADS="4",MUJOCO_GL="egl")
     return subprocess.Popen(cmd,text=True,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
 
@@ -96,6 +98,7 @@ def run(warm,out,allocation,previous=None):
     api_events=[]
     turns_continued=[]
     legacy_frames=impact_frames=0
+    legacy_floor=False
     if (start.get("model") != "eos-alpha" or start.get("effort") != "ultra" or
             start.get("wall_s") != budget(task) or not start.get("continuous") or
             "reset" in schema["inputSchema"]["properties"]):
@@ -113,7 +116,8 @@ def run(warm,out,allocation,previous=None):
             if process is None:
                 while not allocation.is_file():
                     time.sleep(.25)
-                process=worker(out,task,seed,allocation.read_text().strip(),log,legacy_frames,impact_frames)
+                process=worker(out,task,seed,allocation.read_text().strip(),log,
+                               legacy_frames,impact_frames,legacy_floor)
                 print(deadline,file=process.stdin,flush=True)
             print(json.dumps(req,separators=(",",":")),file=process.stdin,flush=True)
             payload=process.stdout.readline()
@@ -129,6 +133,7 @@ def run(warm,out,allocation,previous=None):
                 frontier = json.loads((previous/"result.json").read_bytes())
                 if frontier.get("reason") != "infrastructure" or frontier["attempts"] != 1:
                     raise ValueError("Only an interrupted worker is eligible for reconnection")
+                legacy_floor = not frontier.get("rigid_impacts",False)
                 if task.startswith("tem_bench."):
                     legacy_frames=frontier.get("adaptive_after_frames",frontier["frames"])
                     impact_frames=frontier.get("impact_after_frames",frontier["frames"])

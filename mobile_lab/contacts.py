@@ -2,7 +2,7 @@
 import mujoco as mj
 
 
-def checked_step(model, data, guard, failure):
+def checked_step(model, data, guard, failure, before_solve=None):
     mj.mj_step1(model, data)
     if guard.impossible_contact(model, data):
         tolerance = model.opt.ccd_tolerance
@@ -17,4 +17,6 @@ def checked_step(model, data, guard, failure):
                 return failure
         finally:
             model.opt.ccd_tolerance = tolerance
+    if before_solve is not None:
+        before_solve(model, data)
     mj.mj_step2(model, data)

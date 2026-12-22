@@ -82,6 +82,8 @@ toggle the pump. A green light means the chip has sealed the central port.
         self.result.update(seed=seed,wall_s=self.budget,model="eos-alpha",max_calls=None,
                            profile="mobile-yam7-sharpa",controller="SmoothSide + swerve",
                            furnished=True,mujoco=mujoco.__version__,effort="ultra",continuous=True)
+        if self.cell.rigid_impacts:
+            self.result["rigid_impacts"] = True
 
     def new_cell(self):
         return Cell(self.mode,self.seed)
@@ -180,12 +182,15 @@ toggle the pump. A green light means the chip has sealed the central port.
         return answer
 
 
-def worker(folder,task,seed,warm,legacy_frames=0,impact_frames=0):
+def worker(folder,task,seed,warm,legacy_frames=0,impact_frames=0,legacy_floor=False):
     preflight()
     # Native engine warnings otherwise share stdout with the JSON reply stream.
     mujoco.set_mju_user_warning(lambda msg: print(msg,file=sys.stderr,flush=True))
     folder.mkdir(parents=True,exist_ok=True)
     trial=Trial(folder,task,seed)
+    if trial.cell.rigid_impacts and legacy_floor:
+        trial.cell._physics_step.enabled = False
+        trial.result["rigid_impacts"] = False
     if task.startswith("tem_bench."):
         trial.result["adaptive_after_frames"] = legacy_frames
         trial.result["impact_after_frames"] = impact_frames
@@ -232,6 +237,8 @@ if __name__=="__main__":
                         help="Number of TEM bench exposures recorded before adaptive contact refinement")
     parser.add_argument("--impact-frames",type=int,default=0,
                         help="Number of exposures recorded before the improved impact solver")
+    parser.add_argument("--legacy-floor",action="store_true",
+                        help="Continue a trial recorded before rigid drop contacts were introduced")
     args=parser.parse_args()
     with contextlib.redirect_stdout(sys.stderr):
-        worker(args.folder,args.task,args.seed,args.warm,args.legacy_frames,args.impact_frames)
+        worker(args.folder,args.task,args.seed,args.warm,args.legacy_frames,args.impact_frames,args.legacy_floor)
