@@ -62,10 +62,13 @@ def verify_rows(result, rows, number, loads=None, chip=None):
         chip_contacts = ChipContacts(cell)
         cell._physics_step = chip_contacts.step
     seen=0
+    refinement = result.get("adaptive_after_frames")
     for row in rows:
         if row["attempt"]!=number:
             continue
         if row["action"] is not None:
+            if cell.task.startswith("tem_bench."):
+                cell._physics_step.adaptive = refinement is not None and row["i"] >= refinement
             # The final observation can occur partway through a request.
             action=dict(row["action"],seconds=.02*row["ticks"])
             if trial._advance(action)!=row["ticks"]:

@@ -2,6 +2,7 @@
 from math import degrees, acos, hypot
 from xml.etree.ElementTree import SubElement
 
+import mujoco as mj
 import numpy as np
 
 from mobile_lab.faults import FaultMonitor
@@ -77,6 +78,8 @@ class Step:
     The narrow phase needs millimeter tools localized to much less than
     the thickness of a copper grid. Substeps include the entire robot.
     """
+    adaptive = True
+
     def __init__(self, m, d, monitor):
         m.opt.ccd_tolerance = 1e-11
         self.monitor = monitor
@@ -92,6 +95,10 @@ class Step:
         self.thickness[monitor.gids==GRID] = g.GRID_T*.001
         self.thickness[np.isin(monitor.gids,(SPACER,CLIP))] = .00012
         self.retries = 0
+        self.probe = mj.MjData(m)
+        self.state_kind = mj.mjtState.mjSTATE_INTEGRATION
+        self.start = np.empty(mj.mj_stateSize(m,self.state_kind))
+        self.micro = np.flatnonzero((m.geom_priority>=3) & (m.geom_solref[:,0]==.0002))
 
     def impossible_contact(self,m,d):
         deep = d.contact.dist < -g.GRID_T*.001
@@ -114,9 +121,36 @@ class Step:
             count = 40
         if near and not self.monitor.single and np.max(abs(points-self.catch),axis=1).min()<.00085:
             count = 100
+        if not self.adaptive:
+            return self.interval(m,d,dt,count)
+        mj.mj_getState(m,d,self.start,self.state_kind)
+        reason = self.interval(m,d,dt,count)
+        if not reason:
+            return None
+        # Re-solve the entire uncommitted millisecond, including the robot
+        # and tools. First refine only time. For impacts that still compress
+        # the thin disk too far, resolve a faster critically damped contact.
+        # The original limits, damping ratios and friction still apply.
+        original = m.geom_solref[self.micro,0].copy()
+        finer = max(40,count*2)
+        tries = ((finer,None),(finer,2*dt/finer),(200,2*dt/200),(1000,2*dt/1000))
+        try:
+            for steps,response in tries:
+                mj.mj_setState(m,d,self.start,self.state_kind)
+                d.warning.number[:] = 0
+                if response is not None:
+                    m.geom_solref[self.micro,0] = np.minimum(original,response)
+                self.retries += 1
+                reason = self.interval(m,d,dt,steps)
+                if not reason:
+                    return None
+            return reason
+        finally:
+            m.geom_solref[self.micro,0] = original
+
+    def interval(self,m,d,dt,count):
         mon = self.monitor
-        # Cell restores the mechanical state on an invalid integration.
-        # Keep events and measurements atomic across the same interval.
+        # Discard events, peaks and grasp dwell from every rejected solve.
         prior = vars(mon).copy()
         prior.update(history=mon.history.copy(),pending_faults=mon.pending_faults.copy(),
                      _permanent=mon._permanent.copy())
@@ -128,6 +162,16 @@ class Step:
                     vars(mon).update(prior)
                     return reason or "numerical_interruption"
                 mon.contacts()
+            if self.adaptive:
+                # step2 advances qpos, but d.contact describes the preceding
+                # force solve. Check the commit boundary on a separate data
+                # object, leaving those force readings and warm starts intact.
+                self.probe.qpos[:] = d.qpos
+                mj.mj_kinematics(m,self.probe)
+                mj.mj_collision(m,self.probe)
+                if self.impossible_contact(m,self.probe):
+                    vars(mon).update(prior)
+                    return "invalid_specimen_contact"
         finally:
             m.opt.timestep = dt
 

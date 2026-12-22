@@ -29,11 +29,13 @@ def expire(*_):
     raise Expired()
 
 
-def worker(folder, task, seed, handle, log):
+def worker(folder, task, seed, handle, log, legacy_frames=0):
     cores = 12 if task.split(".")[0] in FAMILIES else 16
     cmd = ["srun","--jobid="+handle,"--exact","-N1","-n1",f"-c{cores}","--gres=none",
            "--cpu-bind=threads","--resv-ports=0",sys.executable,"-B","-u",
            "-m","mobile_lab.evaluation",str(folder),task,str(seed)]
+    if legacy_frames:
+        cmd.extend(["--legacy-frames",str(legacy_frames)])
     env=dict(os.environ,OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",LP_NUM_THREADS="4",MUJOCO_GL="egl")
     return subprocess.Popen(cmd,text=True,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
 
@@ -46,6 +48,8 @@ def captures(folder):
                 yield row["digest"], row["private"], row["ticks"], row["action"]
             if "base" in row:
                 yield row["base"]
+            if "contacts" in row:
+                yield row["contacts"]
 
 
 def reconnect(old, out, handle, initial):
@@ -89,6 +93,7 @@ def run(warm,out,allocation,previous=None):
     reason=None
     api_events=[]
     turns_continued=[]
+    legacy_frames=0
     if (start.get("model") != "eos-alpha" or start.get("effort") != "ultra" or
             start.get("wall_s") != budget(task) or not start.get("continuous") or
             "reset" in schema["inputSchema"]["properties"]):
@@ -106,7 +111,7 @@ def run(warm,out,allocation,previous=None):
             if process is None:
                 while not allocation.is_file():
                     time.sleep(.25)
-                process=worker(out,task,seed,allocation.read_text().strip(),log)
+                process=worker(out,task,seed,allocation.read_text().strip(),log,legacy_frames)
                 print(deadline,file=process.stdin,flush=True)
             print(json.dumps(req,separators=(",",":")),file=process.stdin,flush=True)
             payload=process.stdout.readline()
@@ -122,7 +127,12 @@ def run(warm,out,allocation,previous=None):
                 frontier = json.loads((previous/"result.json").read_bytes())
                 if frontier.get("reason") != "infrastructure" or frontier["attempts"] != 1:
                     raise ValueError("Only an interrupted worker is eligible for reconnection")
+                if task.startswith("tem_bench."):
+                    legacy_frames=frontier.get("adaptive_after_frames",frontier["frames"])
                 initial = reconnect(previous, out, handle, initial)
+                if legacy_frames==frontier["frames"]:
+                    initial.append(note("Fine contact stepping is now available after an integration fault. "
+                                        "Your scene, controls, previous faults and original deadline persist."))
                 info["reconnected"] = dict(calls=frontier["calls"], frames=frontier["frames"],
                     scene_s=frontier["grade"]["time_s"], stopped_wall_s=frontier["elapsed_s"],
                     resumed_wall_s=round(time.time()-t0, 2), captures_matched=True)

@@ -13,6 +13,15 @@ The per-task goals and checks are in `physical_em/tem.py`, `bench.py` and
 The interactive viewer needs a display and starts paused. The replay command
 re-executes recorded joint and wheel commands and checks the state hash,
 grade and solved contact forces at every camera exposure. Use MuJoCo 3.5.0.
+In a TEM bench recording, `adaptive_after_frames` gives the number of
+exposures made before adaptive contact stepping became available. Earlier
+records and the prefix of a reconnected trial use the original integrator.
+When an update would compress a part beyond its thickness the adaptive
+integrator retries the uncommitted millisecond with smaller substeps, then,
+if needed, a shorter contact response time. It checks the end pose before
+accepting that millisecond. The friction and overlap thresholds apply to
+every substep.
+
 The broker gives each agent a single continuous scene. The two tasks
 `tem_room.insert` and `sem_room.mount` have four hours of wall time.
 The other 18 tasks each have two hours. Prompts and observed RGB images
