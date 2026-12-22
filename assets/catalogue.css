@@ -184,6 +184,7 @@ body:has(#gallery:not([hidden])) {background:#f4f7f5}
 #gallery th,#gallery td {border-top:1px solid var(--line); padding:10px 12px; white-space:nowrap}
 #gallery tr>*:first-child {padding-left:21px; white-space:normal}
 #gallery tr>*:last-child {padding-right:21px; text-align:right}
+#gallery td[data-label="Faults"] {white-space:normal;max-width:20ch}
 #gallery td .trace {display:inline-block; margin-left:12px; font-size:13px}
 #gallery th {font-weight:610}
 #gallery tbody tr:hover {background:#fafcfb}

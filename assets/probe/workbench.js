@@ -108,6 +108,12 @@ function markView(key) {
   }
 }
 
+function padCentre(frame) {
+  const [x,y,z] = frame.pose[scene.bodies.indexOf('probe/chip')];
+  // The deposited strip sits on the top face of a 525 µm die.
+  return [x, y, z+.0002625];
+}
+
 function choose(key, fromClock=false) {
   if (!images?.[key]) return;
   const {mode, source} = view;
@@ -118,7 +124,10 @@ function choose(key, fromClock=false) {
     $('photo').alt = shot.title;
     $('original').href = media+'photos/'+shot.image+'.webp';
   } else if (source === 'orbit' || source === 'live' || source === 'robot') {
-    if (key==='tweezers') {
+    if (key==='pads') {
+      const target = padCentre(motion.at(view.attempt,view.time));
+      inspector.view({target,eye:[target[0],target[1]-.002,target[2]+.014],lens:169});
+    } else if (key==='tweezers') {
       const frame = motion.at(view.attempt,view.time);
       const target = graspPoint(frame.pose[scene.bodies.indexOf('probe/pick')]);
       inspector.view({target, eye:[target[0]+.19,target[1]+.19,target[2]+.19], lens:52});
@@ -168,7 +177,9 @@ async function open(mode, preferred={}, requestedTime) {
   const orbit = ['robot','live','orbit'].includes(source);
   $('source').hidden = mode === 'control';
   images = mode === 'demo' ? catalog.marks : catalog.shots;
-  if (source==='robot') images = {...images,tweezers:{title:'Track the tweezers'}};
+  if (source==='robot') {
+    images = {...images,pads:{title:'Pads A and B · close-up'},tweezers:{title:'Track the tweezers'}};
+  }
   const titleMap = Object.fromEntries(Object.entries(images).map(([k,row])=>[k,row.title]));
   const defaultAngle = mode === 'trial' ? 'room' : mode === 'control' ? 'probes' : null;
   const pickup = source==='robot' && preferred.angle==='pickup';
@@ -358,8 +369,11 @@ function showAttempt(n) {
                                 motion.sampleAtOrAfter(view.attempt,event.time));
     $('moments').append(button);
   }
-  const end = el('button','End · '+row.grade.time_s+' s');
-  end.onclick = () => seek(span);
+  const end = el('button',(row.grade.success?'Valid reading':'End')+' · '+row.grade.time_s+' s');
+  end.onclick = () => {
+    seek(span);
+    if (row.grade.success && view.source==='robot' && view.angle==='room') choose('pads');
+  };
   $('moments').append(end);
 }
 
@@ -420,6 +434,7 @@ function draw(time) {
   } else {
     const frame = motion.at(view.attempt,view.time);
     inspector.pose(frame);
+    if (view.angle==='pads') inspector.focus(padCentre(frame));
     if (view.angle==='tweezers') inspector.focus(graspPoint(frame.pose[scene.bodies.indexOf('probe/pick')]));
     readings(frame.probe);
   }

@@ -2,9 +2,17 @@
 
 [Standalone instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=instruments) · [Lab rooms, Gen 1](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=gen1) · [Lab rooms, Gen 2](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=gen2) · [Evaluations and replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=evaluations)
 
-## Continuous trials
+## EOS-alpha Ultra trials without resets
 
-Every mobile task and layout had an unsuccessful attempt in a prior study. EOS-alpha gets one fresh Ultra session, four hours of wall time, unlimited requests and the robot control manual. After a fault, queued motion stops. The robot has to work from the resulting physical state. A goal reached with zero recorded faults earns a clean pass. Reaching the goal after a recorded fault counts as a recovery. Some missed grasps and slips on the work surface go unflagged. Permanent process faults disqualify a trial. [Scores and fault replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/repeats.html?study=continuous#results) · [Simulator and recordings](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/continuous-lab-v1)
+EOS-alpha met **7 of 14 goals (50%)** in one trial per layout. It passed the wafer bake and etch, both chip-and-wafer pickups, three of six screw installations and the two-probe measurement. All seven passes had zero recorded faults. Of the five trials with a recorded fault, **0 of 5** later reached the full goal.
+
+The 13 furnished mobile lab layouts and the probe station each had at least one unsuccessful attempt. EOS-alpha received the goal, robot controls and camera views in a fresh sandbox for each layout. Each trial had one four-hour clock, unlimited requests and zero scene resets. A fault stopped queued motion. The robot could inspect the scene and keep working. Permanent process errors disqualified the trial. [All 14 scores, prompts and replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/repeats.html?study=continuous#results) · [Selection record, simulator and trial downloads](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/continuous-lab-v1)
+
+Six trials reached the deadline. The spin-and-bake trial stalled while closing the chip box. Its client disconnected with 12 min 6 s left. In a post-trial replay, rejecting impossible contact points let the robot’s original command close the box. This check is excluded from the score. Seven other clients reconnected early in their trials. Each resumed on its original clock after replaying its own commands and matching all prior state hashes and grades. [Box contact tests and replay verification](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/continuous-lab-v1)
+
+In pickup layout A, the chip fell off its seat into the open box at 64.8 s. The robot retrieved it from the bottom and completed both pickups. The grader flags drops below the bench, so this in-box recovery counted as a clean pass. [Watch the slip](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/repeats.html?study=continuous&trial=tweezer.transfer-0&run=1&t=64.6&angle=case-floor&speed=0.25#panel) · [Watch the regrasp](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/repeats.html?study=continuous&trial=tweezer.transfer-0&run=1&t=100&angle=case-floor&speed=0.25#panel)
+
+At the probe station the robot connected probes 1 and 3 to the meter and contacted pads A and B. It measured **146.690 Ω at 100 µA**. Correcting for the simulated leads and contacts gives **1.09 µΩ·m** for the NiCr strip. [Inspect both probe tips at the reading](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/probe.html?study=continuous&view=trial&source=robot&at=pads&t=679.59)
 
 ## Five-run trials and probe station
 

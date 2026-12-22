@@ -2,7 +2,7 @@ import {el, link, wall, title, measurements} from '../furnished/report.js?v=2';
 import {asset, json, readScene} from '../furnished/loader.js';
 import {loadMotion} from '../furnished/motion.js';
 import {forcePanel, graspPoint} from './readings.js';
-import {probe, continuousTitle, continuousProtocol, trialURL, recovery} from './continuous.js';
+import {probe, continuousTitle, continuousProtocol, trialURL, recovery, failureLabel, faultCount, screwNote} from './continuous.js?v=2';
 import {chipChecks} from './chip.js';
 
 const $ = id => document.getElementById(id);
@@ -14,10 +14,33 @@ const continuous = search.get('study')==='continuous';
 const rates = continuous ? [['clean','Clean pass'],['success','Goal in 4 h']] :
                            [['first','First attempt'],['success','Within 4 h']];
 const probeKey = probe.task+'-0';
+const orbitHint = 'Drag to orbit, scroll or pinch to zoom, double-click to focus. The replay follows simulation time.';
+const closeUps = {
+  'fab.develop-0': {
+    id:'dipper-grip',title:'Dipper handle at the developer bath',
+    target:[-.22377,-.34592,1.04261], eye:[-.32388,-.17253,1.08666], lens:82
+  },
+  'fab.coat_bake-0': {
+    id:'box-cover',title:'Chip box cover',
+    target:[1.61515,-3.72329,.99308], eye:[1.3975,-3.72329,1.29264], lens:62
+  },
+  'fab.write_develop-0': {
+    id:'chip-fall',title:'Chip leaving the writer',follow:'sample',
+    target:[-1.12788,-.76991,1.10843], eye:[-1.24876,-.81865,1.25466], lens:82
+  },
+  'tweezer.transfer-0': {
+    id:'case-floor',title:'Chip seat and box floor',follow:'chip',
+    target:[.941,.226,1.019], eye:[1.010,.231,1.101], lens:86
+  },
+  'fab.etch_rinse-0': {
+    id:'wafer-dipper',title:'Wafer and dipper',follow:'sample',
+    target:[1.68,-3.83,1.04],eye:[2.042,-3.787,1.347],lens:52
+  }
+};
 let catalog, lab, scores, release, task, key, run, attempt, mode, timeline;
 let inspector, scene, motion, sceneID, motionID, frame, yaw;
 let token = 0, animation, seconds = 0;
-let film, inspectFrame, drops;
+let film, inspectFrame, drops, rawHinge;
 const readings = forcePanel($('forces-now'), ({tool,time_s}) => {
   open(key, run.run, {attempt:attempt.n, follow:tool, t:time_s});
 });
@@ -46,6 +69,7 @@ function bookmark(time = seconds, sample = seek.value) {
     options.follow = $('follow').value;
     if (!$('robot').checked) options.robot = 'hide';
     if (inspectFrame != null) options.frame = inspectFrame;
+    if (rawHinge && time===832.43) options.raw='1';
   }
   return address(key, run.run, options);
 }
@@ -68,7 +92,7 @@ function status(run) {
   if (!run?.complete) return 'Pending';
   if (run.recovered) return 'Recovered';
   if (run.success) return 'Passed';
-  return run.reason === 'wall_limit' ? 'Timed out' : 'Failed';
+  return failureLabel(run) || (run.reason === 'wall_limit' ? 'Timed out' : 'Failed');
 }
 
 function continuousPage() {
@@ -80,7 +104,7 @@ function continuousPage() {
   $('other-study').href = './repeats.html#results';
   $('numbers').querySelector('summary').textContent = 'Trial measurements';
   $('score-title').textContent = 'All 14 trials';
-  $('score-protocol').textContent = 'Fractions use completed trials. The goal count includes recoveries. ' +
+  $('score-protocol').textContent = 'Fractions use all closed trials. The goal count includes recoveries. ' +
     'Faults include contact and force violations and numerical interruptions. Select a trial to inspect the events in 3D.';
   $('score-table').setAttribute('aria-label','Clean passes and physical goals reached within four hours');
   const columns = ['Task and layout', ...rates.map(([,label])=>label), 'Recording and faults'];
@@ -107,10 +131,7 @@ function runLinks(container, trial, active) {
     if (!record?.complete || active) return;
     const item = link('Replay trial',trialURL(trial,true));
     if (container.id === 'runs') localClick(item, () => open(trial,1));
-    else {
-      const count = record.faults.length;
-      container.append(el('span',count+' fault'+(count===1?'':'s')+' · '));
-    }
+    else container.append(el('span',faultCount(record,true)+' · '));
     container.append(item);
     return;
   }
@@ -185,6 +206,23 @@ function report(keys) {
     cell.className = 'records';
     cell.textContent = note;
   }
+  if (continuous) {
+    const documents = el('p');
+    documents.append(link('Trial enrollment',release+'enrollment.json'));
+    if (all.length===keys.length && all.every(run=>run.complete)) {
+      const passed = all.filter(run=>run.success).length;
+      const percent = clock.format(100*passed/all.length);
+      const clean = all.filter(run=>run.clean).length;
+      const faulted = all.filter(run=>run.faults.length).length;
+      const recovered = all.filter(run=>run.recovered).length;
+      $('score-title').textContent = passed+' of '+all.length+' goals reached ('+percent+'%)';
+      $('score-protocol').textContent = clean+' clean passes. Of the '+faulted+
+        ' trials with a recorded fault, '+recovered+' reached the goal. The total includes the interrupted coat-and-bake trial.';
+      documents.append(' · ',link('Verification report',release+'verification.json'),
+                       ' · ',link('Box hinge diagnostics',release+'closure-checks.zip'));
+    }
+    $('score-protocol').after(documents);
+  }
   $('results').hidden = false;
 }
 
@@ -253,6 +291,122 @@ function faultTarget(fault) {
   if (task.task.startsWith('screw.')) return 'screw/'+task.task.split('.')[1];
 }
 
+function inspectAt(label, options) {
+  const jump = link(label,address(key,run.run,options)+'#panel');
+  localClick(jump,() => {
+    open(key,run.run,options);
+    $('viewer').scrollIntoView();
+  });
+  return jump;
+}
+
+function developerBath() {
+  const alarm = run.faults.find(f => f.name==='overdeveloped' && f.time_s===516.45);
+  if (!alarm) return;
+  const slip = inspectAt('slipped from the left hand',{t:470.58,speed:'0.25',angle:'dipper-grip'});
+  const limit = inspectAt('overdevelopment alarm',{t:alarm.time_s,follow:'sample'});
+  const note = el('p');
+  note.append('The basket ',slip,' and fell 11.6 mm. The chip stayed submerged inside the basket '+
+    'and lost floor contact for 60 ms. During the 69.47 s bath, the two stretches of support lasted '+
+    '19.24 s and 50.19 s. The grader requires 55 s of continuous support. The ',limit,
+    ' triggered at 65.01 s of cumulative exposure.');
+  const checks = el('details');
+  checks.append(el('summary','Why the support timer restarted'),el('p',
+    'In a replay at 1 ms intervals, the nearest chip corner lifted 3.88 mm clear of the basket floor. '+
+    'After a 30 ms allowance, three 10 ms checks found no contact. On the fourth, the simulated chip '+
+    'overlapped the floor by 0.315 mm, exceeding the 0.300 mm seating tolerance. '+
+    'These checks broke support for 40 ms. By the alarm, the second stretch had reached 45.73 s. '+
+    'The 3D viewer interpolates between poses recorded every 100 ms during the slip.'));
+  $('verdict').append(note,checks);
+}
+
+function coverStalled() {
+  return continuous && key==='fab.coat_bake-0' && attempt.grade.time_s===832.43;
+}
+
+function coverPose() {
+  const hint = $('hint');
+  if (seconds<832.43) rawHinge = false;
+  if (seconds<832.4) {
+    if (hint.textContent!==orbitHint) hint.textContent=orbitHint;
+    return seconds;
+  }
+  // Each endpoint is a recorded pose. Interpolating the unstable joint
+  // between them would spin the cover thousands of times.
+  const options = {t:832.43,angle:'box-cover'};
+  if (!rawHinge) options.raw='1';
+  const jump = link(rawHinge ? 'Show preceding pose' : 'Show unstable pose at 832.43 s',
+                    address(key,run.run,options)+'#panel');
+  localClick(jump,() => {
+    pause();
+    rawHinge = !rawHinge;
+    show(832.43);
+    save(bookmark());
+  });
+  hint.replaceChildren(rawHinge ? 'Unstable pose at 832.43 s · ' : 'Pose held at 832.40 s · ',jump);
+  return rawHinge ? 832.43 : 832.4;
+}
+
+function trialNotes() {
+  const screw = screwNote(key,run,attempt.grade);
+  if (screw) $('verdict').append(el('p',screw));
+  if (key==='tweezer.transfer-0' && run.clean) {
+    const slip = inspectAt('slipped off its seat',{t:64.6,speed:'0.25',angle:'case-floor'});
+    const grip = inspectAt('gripped it at 100 s',{t:100,speed:'0.25',angle:'case-floor'});
+    const note = el('p');
+    note.append('The chip ',slip,', lost contact with the tapered jaws at 64.758 s and landed on '+
+      'the box floor at 64.924 s, 5.78 mm below its seat. The tips ',grip,
+      '. By 103 s the chip was 17.08 mm above the seat. '+
+      'The grader counted a clean pass because the chip stayed above the 0.88 m drop threshold.');
+    $('verdict').append(note);
+  }
+  if (key==='fab.develop-0') developerBath();
+  if (key==='fab.etch_rinse-0' && attempt.grade.time_s===766.34) {
+    const carry = inspectAt('carried the wafer back in the dipper',{t:750,angle:'wafer-dipper'});
+    const end = inspectAt('766.34 s',{t:766.34,angle:'wafer-dipper'});
+    const note = el('p');
+    note.append('The wafer passed the 30 s etch, 59.87 s rinse and nitrogen drying. After the left '+
+      'thumb hit the splash guard at 725.48 s, the robot ',carry,'. At ',end,' the wafer still rested '+
+      'on the dipper, 11.87 mm to the side and 8.30 mm above its original position. Its 2.24° tilt passed. '+
+      'A return requires 0.30 s of stable contact with the carrier and a center gap under 6 mm. '+
+      'The final gap was 14.48 mm.');
+    $('verdict').append(note);
+  }
+  if (key==='fab.write_develop-0' && run.faults[0]?.time_s===252.22) {
+    const drop = inspectAt('fell 1.11 m from the tweezers',{t:251.7,speed:'0.25',angle:'chip-fall'});
+    const note = el('p');
+    note.append('After the 10 s exposure in the MLA150, the chip ',drop,' to the floor. '+
+      'The drop alarm triggered at 252.22 s when the chip was 47 cm above the floor. By 252.6 s it lay flat. '+
+      'The robot moved it along the floor, but its center stayed below 4 mm in every subsequent recorded pose.');
+    $('verdict').append(note);
+  }
+  if (coverStalled()) {
+    const before = inspectAt('832.40 s',{t:832.4,angle:'box-cover'});
+    const raw = inspectAt('unstable pose at 832.43 s',{t:832.43,angle:'box-cover',raw:'1'});
+    const note = el('p');
+    note.append('As the left index finger pressed the chip box cover, the simulated hinge jumped to '+
+      '99,445.615 rad. Its range is 0–2.3 rad. The simulator reported 151.599 N averaged over 50 ms '+
+      'during the instability. All 168 solver warnings refer to the same frozen state. '+
+      'The 3D view holds the recorded pose at ',before,' or shows the ',raw,'.');
+    if (run.film) note.append(' The highlights stop at the earlier pose.');
+    $('verdict').append(note);
+    if (run.reason==='infrastructure') {
+      $('verdict').append(el('p','The session ended '+wall(14400-run.elapsed_s)+' early when the broker '+
+        'rejected a notification from the model client and disconnected it. Restoring the exact simulation '+
+        'state would have exceeded the remaining time. This trial counts as a failed goal.'));
+    }
+    const diagnostic = el('details');
+    diagnostic.append(el('summary','The same command closed the box in diagnostic replays'),el('p',
+      'The solver placed a contact point 43.5 billion meters from the cover, making its force estimate '+
+      'unreliable. Two replays of the closing command from 829.80 s met the return requirement at 835.32 s. '+
+      'With 0.25 ms steps, the highest 50 ms average load on any link during closure was 0.7385 N. '+
+      'A replay at 1 ms recalculated contact at ten steps and gave a peak of 0.7365 N. '+
+      'The score uses the original trial.'),
+      link('Box hinge diagnostics (ZIP)',release+'closure-checks.zip'));
+    $('verdict').append(diagnostic);
+  }
+}
+
 function continuousVerdict() {
   const heading = el('h3','Continuous trial');
   const label = run.clean ? 'Clean pass' : status(run);
@@ -262,7 +416,10 @@ function continuousVerdict() {
   const count = run.faults.length;
   const text = count+' recorded fault'+(count===1?'':'s');
   $('verdict').replaceChildren(heading,el('p',used),el('p',reason+' · '+text));
-  if (attempt.grade.failure) $('verdict').append(el('p','Failure · '+title(attempt.grade.failure)));
+  if (attempt.grade.failure && attempt.grade.failure!==attempt.why) {
+    $('verdict').append(el('p','Failure · '+title(attempt.grade.failure)));
+  }
+  trialNotes();
   const restored = run.reconnected;
   if (restored) {
     const details = el('details');
@@ -281,24 +438,31 @@ function continuousVerdict() {
   if (count && run.windows_after_first_fault!=null) {
     const n = run.windows_after_first_fault;
     const time = attempt.grade.time_s-run.faults[0].time_s;
-    const note = 'After the first fault, simulation time advanced by '+clock.format(time)+
-      ' s. The recording includes '+clock.format(n)+' further observation'+(n===1?'':'s')+
-      ' at later simulation times.';
-    $('verdict').append(el('p',note));
+    const calls = run.calls_after_first_fault;
+    const requests = calls==null ? '' : clock.format(calls)+' more request'+(calls===1?'':'s')+' · ';
+    const progress = time===0 ? 'scene stayed at '+clock.format(attempt.grade.time_s)+' s' :
+                                clock.format(time)+' s of further simulation';
+    const observed = clock.format(n)+' later observation'+(n===1?'':'s')+' with advancing time';
+    $('verdict').append(el('p','After the first fault · '+requests+progress+' · '+observed));
   }
   $('faults').hidden = count===0;
   $('fault-count').textContent = 'Inspect faults in 3D · '+count;
   $('fault-list').replaceChildren();
+  const groups = new Map();
   for (const fault of run.faults) {
+    const id = JSON.stringify(fault);
+    if (!groups.has(id)) groups.set(id,{fault,hits:0});
+    groups.get(id).hits++;
+  }
+  for (const {fault,hits} of groups.values()) {
     const when = fault.time_s;
     const item = el('li');
-    const options = {t:when,follow:faultTarget(fault)};
-    const jump = link(title(fault.name)+' · '+clock.format(when)+' s',address(key,run.run,options));
-    localClick(jump,() => {
-      open(key,run.run,options);
-      $('viewer').scrollIntoView();
-    });
-    item.append(jump);
+    const options = {t:when};
+    if (coverStalled() && when===832.43) options.angle='box-cover';
+    else if (key==='fab.write_develop-0' && when===252.22) options.angle='chip-fall';
+    else options.follow=faultTarget(fault);
+    const times = hits>1 ? ' · '+clock.format(hits)+' times' : '';
+    item.append(inspectAt(title(fault.name)+' · '+clock.format(when)+' s'+times,options));
     const body = [fault.side,fault.link?.replaceAll('_',' ')].filter(Boolean).join(' ');
     const force = fault.load_N==null ? '' : clock.format(fault.load_N)+' N';
     const type = fault.recoverable===false ? 'Irreversible' : '';
@@ -371,11 +535,22 @@ async function loadScene(room, active) {
   sceneID = room;
 }
 
+function initialTrack() {
+  const angle = $('angle').value;
+  if (angle==='robot') return 'chassis';
+  return angle===closeUps[key]?.id ? closeUps[key].follow || '' : '';
+}
+
 function cameraOptions(options) {
   const angles = $('angle');
   angles.replaceChildren();
   for (const [id,shot] of Object.entries(scene.shots)) angles.add(new Option(shot.title,id));
   angles.value = Object.hasOwn(scene.shots,options.angle) ? options.angle : 'robot';
+  if (continuous && closeUps[key]) {
+    const shot = closeUps[key];
+    angles.add(new Option(shot.title,shot.id));
+    if (options.angle===shot.id) angles.value=shot.id;
+  }
   if (inspectFrame != null) {
     angles.add(new Option('Film camera · ' + film.cameras[inspectFrame].title,'film'));
     if (!options.angle || options.angle==='film') angles.value='film';
@@ -397,7 +572,7 @@ function cameraOptions(options) {
     const target = readings.toolLabels[id] || label.toLowerCase();
     if (scene.bodies.includes(id)) follow.add(new Option('Follow ' + target,id));
   }
-  follow.value = options.follow ?? (angles.value === 'robot' ? 'chassis' : '');
+  follow.value = options.follow ?? initialTrack();
   if (follow.selectedIndex<0) follow.value = '';
   $('robot').checked = options.robot !== 'hide';
 }
@@ -407,7 +582,9 @@ function setCamera() {
   const id = $('follow').value;
   const pose = frame.pose[scene.bodies.indexOf(id)];
   if (id === 'chassis') $('angle').value = 'robot';
-  if (id && id !== 'chassis' && pose) {
+  if ($('angle').value===closeUps[key]?.id && (!id || id===closeUps[key].follow)) {
+    inspector.view(closeUps[key]);
+  } else if (id && id !== 'chassis' && pose) {
     const tool = readings.toolLabels[id];
     const target = tool ? graspPoint(pose) : pose.slice(0,3);
     const hand = /^(left|right)_/.test(id);
@@ -473,7 +650,8 @@ function show(position, moveVideo = true) {
     seconds = value;
     const move = inspectFrame != null && seconds === film.film.times[inspectFrame] ?
                  film.source_moves[inspectFrame] : null;
-    frame = motion.at(attempt.n,seconds,move);
+    const poseTime = coverStalled() ? coverPose() : seconds;
+    frame = motion.at(attempt.n,poseTime,move);
     inspector.pose(frame);
     track();
   }
@@ -484,7 +662,7 @@ function show(position, moveVideo = true) {
 function events() {
   const items = mode==='film' ? film.film.cuts : [
     {name:'start',time:0,i:attempt.first}, ...attempt.events,
-    {name:attempt.why,time:attempt.grade.time_s,i:attempt.first+attempt.samples.length-1}
+    {name:continuous?run.reason:attempt.why,time:attempt.grade.time_s,i:attempt.first+attempt.samples.length-1}
   ];
   $('events').replaceChildren();
   for (const event of items) {
@@ -560,6 +738,7 @@ async function replay(options, active) {
   const chosen = useFilm ? film.film.attempt : Number(options.attempt);
   attempt = attempts.find(a => a.n === chosen) ||
             attempts.find(a => a.n === timeline.top) || attempts.at(-1);
+  rawHinge = coverStalled() && options.raw==='1';
   const measured = run.grips || run.loads;
   if (options.at==='pickup' && !measured?.includes(attempt.n)) {
     attempt = attempts.find(a => measured?.includes(a.n)) || attempt;
@@ -630,7 +809,7 @@ async function replay(options, active) {
   }
   cameraOptions(options);
   $('actions').hidden = false;
-  $('hint').textContent = 'Drag to orbit, scroll or pinch to zoom, double-click to focus. The replay follows simulation time.';
+  $('hint').textContent = orbitHint;
   const instant = inspectFrame == null ? 0 : film.film.times[inspectFrame];
   ready(options.t != null ? Number(options.t) : instant);
 }
@@ -736,7 +915,7 @@ function bind() {
     open(key,record.run,options);
   };
   $('angle').onchange = () => {
-    $('follow').value = $('angle').value==='robot' ? 'chassis' : '';
+    $('follow').value = initialTrack();
     setCamera();
     events();
     save(bookmark());

@@ -1,5 +1,5 @@
 import {sections} from './nav.js';
-import {probe, continuousTitle, continuousProtocol, trialURL, recovery} from './assets/repeats/continuous.js';
+import {probe, continuousTitle, continuousProtocol, trialURL, recovery, failureLabel, faultCount} from './assets/repeats/continuous.js?v=2';
 
 const params = new URLSearchParams(location.search);
 const gallery = document.getElementById('gallery');
@@ -462,7 +462,9 @@ function table(records, title) {
     const actions = r.replay ? watch(r.replay, identifier) : link('Details', r.goal);
     const info = repeated ? r.calls ?? '—' : r.layout || 'Fixed';
     const final = r.result?.recovered ? outcome('recovered') : outcome(r.status);
-    const count = single ? r.result?.faults?.length : r.attempts;
+    const failure = failureLabel(r.result);
+    if (failure) final.textContent = failure;
+    const count = single ? faultCount(r.result) : r.attempts;
     const cells = [info, first, final, count ?? '—', actions];
     cells.forEach((value, i) => {
       const cell = row.insertCell();

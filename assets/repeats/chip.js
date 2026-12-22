@@ -44,7 +44,9 @@ export function chipChecks(data, continuous, scores, address, release) {
     for (const fall of check.falls) {
       if (!fall.while_raised) outside++;
       const time = Math.max(0,fall.start_s-.2).toFixed(3);
-      const url = address(key,run,{attempt,t:time,follow:'chip',speed:'0.25'})+'#panel';
+      const options = {attempt,t:time,follow:'chip',speed:'0.25'};
+      if (continuous && key==='tweezer.transfer-0') options.angle='case-floor';
+      const url = address(key,run,options)+'#panel';
       const item = el('li');
       const source = fall.while_raised ? 'during lift' : 'outside lift';
       item.append(link(session+' · '+fall.start_s+' s',url),
