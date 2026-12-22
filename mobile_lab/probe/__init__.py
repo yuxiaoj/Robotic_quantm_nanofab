@@ -3,6 +3,7 @@ import mujoco as mj
 
 from mobile_lab.process_demo import shot
 from mobile_lab.room import bench
+from ..faults import FaultMonitor
 from . import microscope, station
 from .contact import Chuck
 
@@ -55,11 +56,12 @@ def shots(m,d,task,seed):
     }
 
 
-class Monitor:
+class Monitor(FaultMonitor):
     samples = ("probe/chip",)
 
     def __init__(self,m,d,task,seed):
         from . import meter
+        super().__init__()
         self.m, self.d = m,d
         setup(m,d)
         self.chuck = Chuck(m,d)
@@ -70,7 +72,15 @@ class Monitor:
         self.ring = [m.geom(f"indicator/20/{i}").id for i in range(20)]
         self.update(0.)
 
+    def acknowledge(self):
+        if "chip_fell_off_bench" in self.pending_faults:
+            self.hold = 0.
+            for event in ("load", "vacuum", "microscope", "contact"):
+                self.events.pop(event, None)
+        super().acknowledge()
+
     def update(self,dt):
+        self.check_drop("chip_fell_off_bench", self.d.body("probe/chip").xpos[2], .88, .90)
         c = self.chuck
         c.update(dt)
         self.smu.update(dt,c.contacts)
@@ -98,12 +108,13 @@ class Monitor:
 
     def score(self):
         c, opt = self.chuck,self.optics
-        return dict(self.reading,success=self.hold>=.2-1e-9,stable_s=round(self.hold,3),
+        return dict(self.reading,success=self.hold>=.2-1e-9 and not self.failure,
+                    stable_s=round(self.hold,3),
                     loaded=self.loaded,chip_offset_mm=round(c.center_error*1e3,4),
                     vacuum=self.holding,locked=self.locked,in_focus=self.sharp,in_view=self.in_view,
                     defocus_um=round(opt["defocus_m"]*1e6,2),
                     contact=c.on.copy(),force_mN=(c.force*1e3).round(4).tolist(),
-                    failure=None,milestones=list(self.events),events_s=self.events.copy())
+                    failure=self.failure,milestones=list(self.events),events_s=self.events.copy())
 
     def display(self):
         """Only the optical settings, indicator lights and front-panel readout."""

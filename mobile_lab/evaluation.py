@@ -2,7 +2,6 @@
 import argparse
 import contextlib
 import gzip
-import io
 import json
 from pathlib import Path
 import sys
@@ -20,9 +19,13 @@ from joint_fk import geometry
 from live_clock import prepare
 from robot import InvalidMove, number
 from retry import note
-from run import dumps
+from run import dumps, read_pixels
 
 BUDGET = 4*3600
+RULES = """
+You have one continuous session, four hours of wall time including computation and unlimited requests. Scene time is paused between requested windows. Remain in the same physical scene throughout. Keep working from the current state until you reach the goal or run out of time.
+Keep hands and robot off protected samples. Keep each robot segment below 35 N of compressive load averaged over 50 ms. A new fault interrupts the requested window and cancels queued commands. The next observation shows the resulting state. Diagnose and recover using the robot. A fault costs a clean pass. Permanent process errors disqualify the run.
+"""
 
 
 class Trial(joint_eval.Trial):
@@ -31,12 +34,13 @@ class Trial(joint_eval.Trial):
         self.tasks = {task: task}
         self.goals = author(task).GOALS
         super().__init__(folder,task,BUDGET)
-        self.prompt = self.prompt.replace("All contacts are allowed.",
-            "Direct contact between the robot and a silicon sample ends the attempt. "
-            "Handle silicon using the tools.").replace("Joint angles only.", "Arms take joint angles only.")
+        _, marker, manual = self.prompt.partition("Simulated tactile readings")
+        if not marker:
+            raise RuntimeError("Missing tactile manual")
+        self.prompt = self.goals[task] + RULES + marker + manual.replace("calls and retries","calls")
+        self.prompt = self.prompt.replace("Joint angles only.", "Arms take joint angles only.")
         self.prompt = self.prompt.replace("0–5 s", "0–65 s")
         self.prompt += """
-There is no request count limit. The four-hour clock includes computation and resets.
 Both arms, wrist cameras and the overhead camera travel on a four-wheel steerable base.
 World coordinates stay fixed. obs['base']['xy_mm_yaw_deg'] and target are measured and
 commanded base centre X, Y in mm and yaw in degrees. At yaw 0 the robot faces +Y;
@@ -51,11 +55,9 @@ magnification (1 to 8). obs['base']['mast'] reports the settings. Mast only defa
 to zero seconds. Top-level base and mast fields can accompany an arm move, a trajectory
 or be returned by a plan. seconds accepts 0 to 65. Use only as much time as you need.
 """
-        feedback = json.loads(Path(__file__).with_name("experience.json").read_text())
-        previous = feedback.get(f"{task}-{seed}")
-        if previous:
-            self.prompt += "\nYour earlier trial in this layout\n" + previous + "\n"
         props = self.spec["inputSchema"]["properties"]
+        props.pop("reset",None)
+        self.spec["description"] = "Send joint targets, query depth, run your own planner, or observe the current scene."
         for key, desc in (("base","Relative right mm, forward mm, and left turn degrees."),
                           ("mast","Absolute pan left, tilt down (degrees) and magnification.")):
             props[key] = dict(type="array",items=dict(type="number"),minItems=3,maxItems=3,description=desc)
@@ -73,15 +75,14 @@ toggle the pump. A green light means the chip has sealed the central port.
         joint_eval.save(folder/"tool.json",self.spec)
         self.result.update(seed=seed,wall_s=BUDGET,model="eos-alpha",max_calls=None,
                            profile="mobile-yam7-sharpa",controller="SmoothSide + swerve",
-                           furnished=True,mujoco=mujoco.__version__)
+                           furnished=True,mujoco=mujoco.__version__,effort="ultra",continuous=True)
 
     def new_cell(self):
         return Cell(self.mode,self.seed)
 
     def reset(self):
         if self.result["attempts"]:
-            elapsed = time.monotonic()+BUDGET-self.end
-            self.log(ended=self.result["attempts"],elapsed_s=round(min(BUDGET,elapsed),2))
+            raise InvalidMove("This session has one continuous scene. Continue from the current state.")
         super().reset()
 
     def capture(self,action=None,ticks=0):
@@ -94,16 +95,7 @@ toggle the pump. A green light means the chip has sealed the central port.
         return items
 
     def advance(self, action):
-        # MuJoCo can reset the entire state after a nonfinite acceleration.
-        # Commit motion frames only after the request has completed normally.
-        recording = self.record
-        self.record = io.StringIO()
-        try:
-            ticks = self._advance(action)
-            recording.write(self.record.getvalue())
-            return ticks
-        finally:
-            self.record = recording
+        return self._advance(action)
 
     def _advance(self, action):
         move = dict(action)
@@ -125,6 +117,7 @@ toggle the pump. A green light means the chip has sealed the central port.
             self.cell.base.aim(settings["mast"])
         self.result["moves"] += 1
         count=round(seconds/.02)
+        faults = len(self.cell.faults)
         for i in range(count+1):
             row=self.queue.pop(self.tick,{})
             for side, arm in self.cell.arms.items():
@@ -138,13 +131,20 @@ toggle the pump. A green light means the chip has sealed the central port.
             self.tick+=1
             if self.tick%5==0:
                 self.frame()
+            if len(self.cell.faults)>faults:
+                self.queue.clear()
+                return i+1
             if self.cell.done:
                 return i+1
 
     def dispatch(self, req):
+        if "reset" in req:
+            raise InvalidMove("No scene reset is available. Inspect or move in the current scene.")
+        req = dict(req)
+        req.pop("intent", None)
+        if "depth" in req:
+            return [note(dumps(read_pixels(req, self.depth)))]
         if "plan" in req:
-            req=dict(req)
-            req.pop("intent",None)
             plan=req["plan"]
             if isinstance(plan,dict) and isinstance(plan.get("code"),str):
                 req["plan"] = dict(plan,code=self.prefix+plan["code"])
@@ -161,15 +161,15 @@ toggle the pump. A green light means the chip has sealed the central port.
             if type(result) is not dict or set(result)-allowed:
                 raise InvalidMove("Expected motion targets.")
             req=result
-        try:
-            return super().dispatch(req)
-        except ArithmeticError:
-            if not self.cell.d.warning.number.any():
-                raise
-            self.log(unstable_attempt=self.result["attempts"],
-                     warning=self.cell.d.warning.number.tolist())
-            self.reset()
-            return [note("Simulation became unstable. Reset to the initial state."), *self.capture()]
+        previous = len(self.cell.faults)
+        ticks = self.advance(req)
+        answer = self.capture(req, ticks)
+        for fault in self.cell.faults[previous:]:
+            cause = fault["name"].replace("_"," ")
+            status = "" if fault["recoverable"] else " Permanent process error."
+            answer.append(note(f"Fault at {fault['time_s']:.3f} s. {cause}.{status} "
+                               "Queued motion cancelled. Continue from the observed state."))
+        return answer
 
 
 def worker(folder,task,seed,warm):

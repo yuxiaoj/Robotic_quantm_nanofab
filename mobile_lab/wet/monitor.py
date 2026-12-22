@@ -4,6 +4,7 @@ from itertools import product
 
 import numpy as np
 
+from ..faults import FaultMonitor
 from .dippers import CHIP, SLOT, SLOTS, WAFER, NAMES
 from .fluids import DENSITY, DEV, DI, USED, Fluid, withdraw
 from .scene import DECK, HOOD_X, RACK_X
@@ -11,10 +12,11 @@ from .spray import Nozzle
 from .vessels import STOCK_ML, CHEMICALS
 
 
-class Monitor:
+class Monitor(FaultMonitor):
     samples = ['sample']
 
     def __init__(self, m, d, task, seed):
+        super().__init__()
         self.m, self.d = m, d
         self.wafer = task == 'fab.etch_rinse'
         self.fluid = Fluid(m,d,task)
@@ -28,7 +30,6 @@ class Monitor:
         self.corners = np.array(list(product((-1,1),repeat=3)))*self.size
         self.holders = [d.body(k) for k in ([WAFER] if self.wafer else [CHIP,SLOT])]
         self.water, self.gas = Nozzle(m,d,'water'), Nozzle(m,d,'gas')
-        self.failure = None
         self.milestones = []
         self.beakers, self.dippers, self.chemicals = {}, {}, {}
         self.tools = {}
@@ -145,17 +146,17 @@ class Monitor:
             self.fluid.force(cup.id, -buoyancy, self.sample.xpos)
             self.fluid.coat(cup,self.film_ml*immersed,dt,not self.wafer)
             if (self.wafer and not di) or (not self.wafer and not di and not dev):
-                self.failure = self.failure or 'off_spec_bath'
+                self.fault('off_spec_bath')
             if not self.wafer and dev:
                 self.developer_fraction = cup.ml[DEV]/cup.ml.sum()
                 if not eligible:
-                    self.failure = self.failure or 'development_before_exposure'
+                    self.fault('development_before_exposure')
                 if immersed < 1:
                     self.partial += dt
                 else:
                     self.dose += dt
                     if self.dose > 65.+1e-7:
-                        self.failure = self.failure or 'overdeveloped'
+                        self.fault('overdeveloped')
             seated = bool(self.holder)
             at_bench = abs(cup.p[0]) < 1.21 and -.47 < cup.p[1] < .46 and cup.p[2] > .86
             correct_liquid = di if self.wafer else dev
@@ -201,11 +202,11 @@ class Monitor:
             return
         if self.holder != (WAFER if self.wafer else SLOT):
             self.unsupported += dt
-            self.failure = self.failure or 'unrestrained_nitrogen_drying'
+            self.fault('unrestrained_nitrogen_drying')
         else:
             self.tools['dry'] = dict(dipper=NAMES[self.holder])
         if not self.rinsed or f.film[:DI].sum() > .00010:
-            self.failure = self.failure or 'drying_before_rinse'
+            self.fault('drying_before_rinse')
         f.mist += withdraw(f.film, f.film.sum()*(-math.expm1(-dt*exposure/.60)))
         self.dry += dt
         if f.film.sum() <= self.film_ml/150 and not self.failure:
@@ -217,7 +218,7 @@ class Monitor:
         if self.wafer:
             return True
         if f.spill.sum() >= .25:
-            self.failure = self.failure or 'spill_limit'
+            self.fault('spill_limit')
             return False
         collected = (f.waste[DEV] > 0 and f.waste[USED] > 0 and
                      STOCK_ML-f.bottles[0].ml[DEV]-f.waste[DEV] < .002 and

@@ -6,6 +6,7 @@ import numpy as np
 
 from benchmarks.thread import Threads
 from ..contacts import checked_step
+from ..faults import FaultMonitor
 from .beamline import beamline
 from .bench import JAW_KINDS, TOP, holder, layout, rack, table
 from .parts import SCREWS, materials
@@ -101,10 +102,11 @@ class ScrewStep:
         return checked_step(m, d, self, "invalid_screw_contact")
 
 
-class Monitor:
+class Monitor(FaultMonitor):
     samples = ("sample/small", "sample/large")
 
     def __init__(self, m, d, task, seed):
+        super().__init__()
         self.m, self.d = m,d
         self.key = task.split(".")[1]
         self.spec = SCREWS[self.key]
@@ -136,7 +138,6 @@ class Monitor:
         self.selector[list(self.jaws)] = True
         self.force = np.zeros(6)
         self.milestones = []
-        self.failure = None
         self.grip = None
         self.lifted_by = set()
         self.in_socket = False
@@ -148,6 +149,22 @@ class Monitor:
     def mark(self, milestone):
         if milestone not in self.milestones:
             self.milestones.append(milestone)
+
+    def acknowledge(self):
+        if "cross_threaded" in self.pending_faults:
+            # A crooked start never engages the weld. The next start must
+            # still pass the angular and alignment checks in Threads.update().
+            self.thread.crossed = None
+        if "screw_off_bench" in self.pending_faults:
+            self.lifted_by.clear()
+            self.grip = None
+            if self.key in self.selected["screw"]:
+                self.selected["screw"].remove(self.key)
+            self.tightened = self.success = False
+            self.driven = self.dwell = 0.
+            self.milestones[:] = [event for event in self.milestones
+                                  if event in ("driver_lifted", "tweezer_lifted")]
+        super().acknowledge()
 
     def contacts(self):
         """Both jaws must exert opposing positive normal forces on the target screw."""
@@ -202,9 +219,8 @@ class Monitor:
         for th in self.threads.values():
             th.update()
         if self.thread.crossed:
-            self.failure = "cross_threaded"
-        if self.screw.xpos[2] < TOP*.001-.045:
-            self.failure = "screw_off_bench"
+            self.fault("cross_threaded", recoverable=True)
+        self.check_drop("screw_off_bench", self.screw.xpos[2], TOP*.001-.045, TOP*.001)
 
         for (group,key),(b,z0) in self.tools.items():
             if b.xipos[2]>z0+.012 and key not in self.selected[group]:

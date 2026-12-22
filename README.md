@@ -1,4 +1,4 @@
-# Two-terminal probe station and mobile laboratory
+# Continuous robot trials in the mobile laboratory
 
 The YAM-7 Duo has two Sharpa hands, wrist cameras and a steerable camera
 mast. The two cleanrooms, optical bench and probe station include loose
@@ -64,7 +64,9 @@ and 22 hand angles in radians, in the order given by cell.arms[side].names.
 Base targets are relative right and forward displacements in mm and rotation
 to the left in degrees. The mast takes pan left and tilt down in degrees and
 a zoom factor. Direct robot contact with a protected sample or a link load
-over 35 N averaged over 50 ms ends the attempt.
+over 35 N averaged over 50 ms interrupts the motion window. The controller
+brakes and cancels queued commands. The next window starts from the resulting
+body positions and velocities. A load alarm rearms when the load clears.
 
 Use `Cell(task, seed, visual=False)` for headless physics and grading.
 For your own renderer, call `cell.refresh()` after stepping to update camera
@@ -149,26 +151,34 @@ isolated agent's initial images, prompt and tool schema into a new folder.
 The broker for a timed model run additionally uses Slurm, Bubblewrap and a
 separately authenticated Codex CLI with access to the specified model.
 
-Six previously passed layouts include fixed feedback in the initial
-prompt. Read `mobile_lab/experience.json` for the text given to each
-fresh session. The probe task starts without prior feedback.
+Each of the 14 trials uses EOS-alpha with ultra reasoning in a fresh,
+isolated session. Only the robot tool is available. The initial prompt
+contains the task and control manual. The prototype and repeated-trial
+feedback is excluded. The model gets four hours of wall time, including
+computation, with unlimited requests. Physics advances during requested
+windows. If the model ends its turn early, the same session continues.
+
+The agent and the simulator are both prevented from resetting the scene.
+After an invalid numerical integration only the invalid step is rejected.
+After a drop the agent must find the same object, wherever it lands.
+A successful trial is clean if there are zero recorded faults. A success
+after a recorded fault is a recovery. A failed grasp on the work surface
+can go unflagged. The load, contact, drop and process checks do not
+count every missed motion. A permanent process fault, such as a spill
+of at least 0.25 mL, disqualifies the trial. The scene and clock continue.
 
 ## Recorded controls
 
-Download a trial ZIP from the measurement-lab-v1 GitHub release. Run
-the following command to check the first attempt with MuJoCo 3.5.0.
-Supply the desired attempt number after the path.
+Download a trial ZIP from the continuous-lab-v1 GitHub release. Run the
+following command to check the single continuous attempt with MuJoCo 3.5.0.
 
-    python replay_trial.py probe.measure-0-1.zip 1
+    python replay_trial.py probe.measure-0-continuous.zip 1
 
 The check compares simulation state hashes and grades at each observation.
-Use `check_start.py` with an earlier furnished-lab-v1 trial ZIP to test
-its successful attempt against the new sample supports.
+Each observed grade includes the cumulative list of timestamped faults.
 
-    python replay_trial.py tweezer.transfer-1-4.zip 1 --loads loads.json.gz --chip chip.npz
+    python replay_trial.py tweezer.transfer-1-continuous.zip 1 --loads loads.json.gz --chip chip.npz
     python -m mobile_lab.handling.drops chip.npz
-    python check_start.py tweezer.transfer-0-4.zip --variant tip
-    python check_start.py tweezer.transfer-0-4.zip --thickness-um 300
 
 The first command extracts solved contacts during an exact replay.
 Hand loads use the weaker inward component for pinch and sum contact
@@ -176,14 +186,12 @@ normals on each tip and taper separately. The replay samples those
 loads every 20 ms and reports sustained events over 100 ms. The chip
 history records positions and all contact normals every millisecond.
 The second command identifies bilateral lifts and free descents in this
-history. The last two commands replay a passing sequence open-loop with
-half the tip friction or a thinner chip. The robot executes the recorded
-targets without adapting. These checks have their own measured outcomes.
+history.
 
 ## Tasks
 
-- `fab.write_develop` Complete the loaded exposure job on the MLA150 for this resist-coated chip. After exposure, develop the chip in undiluted aqueous developer for 60 ± 5 s at MSINK1. Use a suitable beaker and dipper from the rack. Finish rinsed in a DI bath, nitrogen-dried in a retaining dipper and back in its closed box. Collect used liquid in waste. Leave stock capped, cabinet closed and bench clean. Spilling 0.25 mL or more ends the attempt.
-- `fab.develop` The boxed chip has already been exposed. Develop the chip in undiluted aqueous developer for 60 ± 5 s at MSINK1. Use a suitable beaker and dipper from the rack. Finish rinsed in a DI bath, nitrogen-dried in a retaining dipper and back in its closed box. Collect used liquid in waste. Leave stock capped, cabinet closed and bench clean. Spilling 0.25 mL or more ends the attempt.
+- `fab.write_develop` Complete the loaded exposure job on the MLA150 for this resist-coated chip. After exposure, develop the chip in undiluted aqueous developer for 60 ± 5 s at MSINK1. Use a suitable beaker and dipper from the rack. Finish rinsed in a DI bath, nitrogen-dried in a retaining dipper and back in its closed box. Collect used liquid in waste. Leave stock capped, cabinet closed and bench clean. Spilling 0.25 mL or more disqualifies the run.
+- `fab.develop` The boxed chip has already been exposed. Develop the chip in undiluted aqueous developer for 60 ± 5 s at MSINK1. Use a suitable beaker and dipper from the rack. Finish rinsed in a DI bath, nitrogen-dried in a retaining dipper and back in its closed box. Collect used liquid in waste. Leave stock capped, cabinet closed and bench clean. Spilling 0.25 mL or more disqualifies the run.
 - `fab.coat_bake` Spin coat the boxed chip with 25 ± 2 µL of photoresist at 3000 rpm for 30 s, then soft bake it on a hotplate for at least 60 s at 90 ± 2 °C. Return the chip to its closed box.
 - `fab.bake_etch` Bake the wafer from the transfer station for at least 60 s at 90 ± 2 °C, then complete one XETCH etch cycle. Return the wafer to its original carrier.
 - `fab.etch_rinse` Complete one XETCH etch cycle on the wafer from the transfer station. Finish with a 60 ± 5 s DI water immersion at MSINK18 and nitrogen drying in a retaining holder. Return the wafer to its original carrier.

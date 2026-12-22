@@ -1,7 +1,7 @@
 """Run an EOS-alpha thread outside the Slurm worker with only the robot tool.
 
-Warm images allow the wall clock to start before the four-hour allocation
-opens. The model reasons about the identical reset state during worker setup.
+Warm images allow the model to inspect the starting scene while the single
+physics worker starts. The deadline includes setup and model computation.
 """
 import argparse
 import contextlib
@@ -45,9 +45,13 @@ def run(warm,out,allocation):
     process=None
     reason=None
     api_events=[]
-    turn_resets=[]
+    turns_continued=[]
+    if (start.get("model") != "eos-alpha" or start.get("effort") != "ultra" or
+            start.get("wall_s") != 14400 or not start.get("continuous") or
+            "reset" in schema["inputSchema"]["properties"]):
+        raise ValueError("Expected a continuous EOS-alpha Ultra assignment")
     with (out/"worker.log").open("w") as log, client("eos-alpha") as proc:
-        model=session.Codex(proc)
+        model=session.Codex(proc,effort=start["effort"])
         info=model.start(schema)
         t0=time.time()
         deadline=t0+start["wall_s"]
@@ -75,9 +79,10 @@ def run(warm,out,allocation):
                     model.run(user_message(initial),handle,lambda msg:None)
                 except RuntimeError as exc:
                     text = str(exc)
-                    transient = ("429","503","502","504","overloaded","stream disconnected",
-                                 "temporarily unavailable","error sending request","Connection reset")
-                    if not any(code in text for code in transient):
+                    transient = ("429", "502", "503", "504", "overloaded", "stream disconnected",
+                                 "temporarily unavailable", "error sending request", "connection reset",
+                                 "codex turn failed", "codex turn interrupted", "timed out")
+                    if not any(code in text.lower() for code in transient):
                         raise
                     api_events.append(round(time.time()-t0,2))
                     time.sleep(min(60,10+5*len(api_events)))
@@ -87,10 +92,10 @@ def run(warm,out,allocation):
                         initial += json.loads((warm/"initial.json").read_text())
                     continue
                 if not reason:
-                    current = out/"result.json"
-                    attempt = json.loads(current.read_text())["attempts"] if current.exists() else 1
-                    turn_resets.append(attempt)
-                    initial=[note("Goal unfinished. Try again."),*handle({"reset":True})["contentItems"]]
+                    turns_continued.append(round(time.time()-t0,2))
+                    remaining = int(max(0,deadline-time.time()))
+                    initial = [note(f"Goal unfinished. Continue from the current state. "
+                                    f"{remaining} seconds remaining. Use the robot to diagnose and recover.")]
         except Expired:
             reason="wall_limit"
         except Exception as exc:
@@ -100,7 +105,8 @@ def run(warm,out,allocation):
             signal.alarm(0)
             if process:
                 # Drain any final observation so the physics worker can flush its motion file.
-                process.stdin.close()
+                with contextlib.suppress(BrokenPipeError):
+                    process.stdin.close()
                 process.stdin = None
                 try:
                     process.communicate(timeout=24)
@@ -114,7 +120,8 @@ def run(warm,out,allocation):
                 reason="infrastructure"
             result.update(info,reason=reason,complete=reason in ("success","wall_limit"),
                           elapsed_s=round(min(start["wall_s"],time.time()-t0),2),
-                          usage=model.usage,api_errors_s=api_events,turn_resets=turn_resets)
+                          usage=model.usage,api_errors_s=api_events,turn_resets=[],
+                          turns_continued_s=turns_continued)
             save(result_file,result)
             print(task,seed,reason,flush=True)
 

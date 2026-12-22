@@ -304,7 +304,7 @@ class Coater(Device):
             if not covered or self.pressure> -4 or load>capacity:
                 self.clamp(False)
                 if self.received and "coated" not in self.env.milestones:
-                    self.env.failure="lost_resist_seal"
+                    self.env.fault("lost_resist_seal")
         elif covered and self.pressure< -48 and idle:
             self.clamp(True)
             self.env.mark("vacuum_sealed")
@@ -330,7 +330,7 @@ class Coater(Device):
         if self.program is None:
             return
         if not closed or not self.locked:
-            self.env.failure="spin_interlock"
+            self.env.fault("spin_interlock", recoverable=True)
             self.d.actuator("rpm").ctrl[0]=0
             return
         t=self.d.time-self.program

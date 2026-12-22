@@ -13,8 +13,9 @@ DISABLED = ('apps', 'plugins', 'remote_plugin', 'hooks', 'memories', 'browser_us
 
 
 class Codex:
-    def __init__(self, proc):
+    def __init__(self, proc, effort=EFFORT):
         self.proc = proc
+        self.effort = effort
         self.thread = None
         self.usage = {}
         self.calls = set()
@@ -63,16 +64,16 @@ class Codex:
         info = self.request('thread/start', dict(
             model=MODEL, allowProviderModelFallback=False, approvalPolicy='never',
             ephemeral=True, environments=[], selectedCapabilityRoots=[], sandbox='read-only',
-            dynamicTools=[dict(type='function', **spec)], config={'model_reasoning_effort': EFFORT}))
+            dynamicTools=[dict(type='function', **spec)], config={'model_reasoning_effort': self.effort}))
         self.thread = info['thread']['id']
-        if (info['instructionSources'] or info['reasoningEffort'] != EFFORT or info['model'] != MODEL):
+        if (info['instructionSources'] or info['reasoningEffort'] != self.effort or info['model'] != MODEL):
             raise RuntimeError('Unexpected model, effort or instruction source')
         self.tool = spec['name']
         return {'thread': self.thread, 'model': info['model'], 'effort': info['reasoningEffort']}
 
     def run(self, initial, handler, message):
         response = self.request('turn/start', dict(threadId=self.thread,
-            environments=[], model=MODEL, effort=EFFORT, input=initial))
+            environments=[], model=MODEL, effort=self.effort, input=initial))
         turn = response['turn']['id']
         while True:
             msg = self.read()

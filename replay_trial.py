@@ -44,9 +44,14 @@ class Playback(Trial):
 def verify(archive, number, loads=None, chip=None):
     with ZipFile(archive) as f:
         result=json.loads(f.read("result.json"))
-        if mujoco.__version__!=result["mujoco"]:
-            raise ValueError("This recording used MuJoCo "+result["mujoco"])
-        rows=gzip.decompress(f.read("observations.jsonl.gz")).splitlines()
+        with f.open("observations.jsonl.gz") as stream, gzip.open(stream) as rows:
+            return verify_rows(result,map(json.loads,rows),number,loads,chip)
+
+
+def verify_rows(result, rows, number, loads=None, chip=None):
+    """Replay a stream of captures and check every recorded state and grade."""
+    if mujoco.__version__!=result["mujoco"]:
+        raise ValueError("This recording used MuJoCo "+result["mujoco"])
     trial=Playback(result["task"],result["seed"],measured=loads is not None)
     cell=trial.cell
     if chip is not None:
@@ -54,7 +59,7 @@ def verify(archive, number, loads=None, chip=None):
         chip_contacts = ChipContacts(cell)
         cell._physics_step = chip_contacts.step
     seen=0
-    for row in map(json.loads,rows):
+    for row in rows:
         if row["attempt"]!=number:
             continue
         if row["action"] is not None:

@@ -5,12 +5,14 @@ import numpy as np
 
 from . import SMALL, THICKNESS, WAFER, layout
 from .tools import TOOLS
+from ..faults import FaultMonitor
 
 
-class Monitor:
+class Monitor(FaultMonitor):
     samples = ["chip", "wafer"]
 
     def __init__(self, m, d, task, seed):
+        super().__init__()
         self.m, self.d = m, d
         slots, self.stations = layout(seed)
         self.kinds = [kind for kind, _, _ in slots.values()]
@@ -31,13 +33,21 @@ class Monitor:
         self.peak_grip = np.zeros(2)
         self.milestones = []
         self.readings = {}
-        self.failure = None
         self.wrench = np.zeros(6)
         self.update(0.)
 
     def record(self, key):
         if key not in self.milestones:
             self.milestones.append(key)
+
+    def acknowledge(self):
+        for i, key in enumerate(self.samples):
+            if key+"_fell_off_bench" in self.pending_faults:
+                self.holds[i] = self.returns[i] = 0.
+                self.readings[key].update(picked_with=None, hold_s=0.)
+                self.milestones[:] = [event for event in self.milestones
+                                      if not event.startswith(key+"_")]
+        super().acknowledge()
 
     def _contacts(self):
         self.loads.fill(0.)
@@ -69,8 +79,7 @@ class Monitor:
             edge = WAFER*math.hypot(*s[:2])/2 if key=="wafer" else SMALL*sum(abs(s[:2]))/2
             clearance = body.xpos[2] - home[2] - edge + THICKNESS[key]/2*(1-abs(s[2]))
             self.peak_height[i] = max(self.peak_height[i],clearance)
-            if body.xpos[2] < .88:
-                self.failure = key+"_fell_off_bench"
+            self.check_drop(key+"_fell_off_bench", body.xpos[2], .88, .90)
 
             weaker = self.loads[i].min(axis=1)
             winner = int(weaker.argmax())

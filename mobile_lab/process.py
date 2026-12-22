@@ -3,13 +3,14 @@ import math
 import numpy as np
 from .stations import stations, CHIP, WAFER
 from .devices import Aligner, Coater, Plates, Xetch
+from .faults import FaultMonitor
 from .services import services
 from . import wet
 
 DEVELOP = ("Develop the chip in undiluted aqueous developer for 60 ± 5 s at MSINK1. "
            "Use a suitable beaker and dipper from the rack. Finish rinsed in a DI bath, nitrogen-dried "
            "in a retaining dipper and back in its closed box. Collect used liquid in waste. "
-           "Leave stock capped, cabinet closed and bench clean. Spilling 0.25 mL or more ends the attempt.")
+           "Leave stock capped, cabinet closed and bench clean. Spilling 0.25 mL or more disqualifies the run.")
 GOALS = {
     "fab.write_develop": "Complete the loaded exposure job on the MLA150 for this resist-coated chip. "
                          "After exposure, " + DEVELOP[0].lower()+DEVELOP[1:],
@@ -34,17 +35,17 @@ def build(root,task,seed):
     return (1.60,-3.11,math.pi)
 
 
-class Monitor:
+class Monitor(FaultMonitor):
     samples = ["sample"]
 
     def __init__(self,m,d,task,seed):
+        super().__init__()
         self.m, self.d, self.task = m,d,task
         self.sample=d.body("sample")
         self.silicon=m.geom("sample_surface").id
         self.tool_geoms=np.array(["/tip_" in m.geom(i).name for i in range(m.ngeom)])
         self.wafer=task in WAFER_TASKS
         self.home=WAFER if self.wafer else CHIP
-        self.failure=None
         self.return_s=0.
         self.events={}
         self.milestones=[]
@@ -63,14 +64,35 @@ class Monitor:
             self.events[key]=round(self.d.time,3)
             self.milestones.append(key)
 
+    def forget(self, *keys):
+        for key in keys:
+            if key in self.events:
+                del self.events[key]
+                self.milestones.remove(key)
+
+    def acknowledge(self):
+        if "sample_dropped" in self.pending_faults:
+            self.forget("sample_picked_up", "returned")
+            self.return_s = 0.
+        if "spin_interlock" in self.pending_faults:
+            # The interlock cuts motor drive. A new run needs a fresh
+            # button press after coast-down. Keep the actual resist dose.
+            self.spin.program = None
+            self.spin.at_speed = 0.
+            if self.task == "fab.coat_bake":
+                self.plates.at_temp = self.return_s = 0.
+                self.forget("coated", "on_hotplate", "baked", "returned")
+        if self.wash:
+            self.wash.acknowledge()
+        super().acknowledge()
+
     def update(self,dt):
         d = self.d
         pairs=d.contact.geom
         row,col=np.nonzero(pairs==self.silicon)
         self.contact = set(pairs[i,1-j] for i,j in zip(row,col) if d.contact.dist[i]<=0.)
         pos=self.sample.xpos
-        if pos[2]<.5:
-            self.failure="sample_dropped"
+        self.check_drop("sample_dropped", pos[2], .5, .90)
         if not self.wafer and d.joint("box_cover").qpos[0]>.9:
             self.mark("box_opened")
         carried = any(self.tool_geoms[g] for g in self.contact)
@@ -91,7 +113,8 @@ class Monitor:
             self.wet_grade=self.wash.score()
             for event in self.wet_grade["milestones"]:
                 self.mark(event)
-            self.failure=self.failure or self.wet_grade.get("failure")
+            for code, recoverable in self.wash.pending_faults.items():
+                self.fault(code, recoverable)
             finished=ready and self.wet_grade["success"]
         elif self.wafer:
             finished="unloaded" in self.events
@@ -107,7 +130,7 @@ class Monitor:
             self.mark("returned")
 
     def score(self):
-        result=dict(success="returned" in self.events and not self.failure,
+        result=dict(success=self.return_s>=.30-1e-8 and not self.failure,
                     failure=self.failure,milestones=list(self.milestones), events_s=self.events.copy(),
                     bake_s=round(self.plates.best,2), sample_C=round(self.plates.temperature,1))
         if self.wafer:

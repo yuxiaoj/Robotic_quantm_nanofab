@@ -53,7 +53,11 @@ class Cell:
         self.d = mj.MjData(self.m)
         self.arms = {}
         self.done = False
-        self.failure = None
+        self.faults = []
+        self.active_limits = set()
+        self.m.opt.disableflags |= int(mj.mjtDisableBit.mjDSBL_AUTORESET)
+        self.state_kind = mj.mjtState.mjSTATE_INTEGRATION
+        self.last_valid = np.empty(mj.mj_stateSize(self.m,self.state_kind))
         self.drive_gains = self.m.actuator_gainprm.copy()
         self.drive_bias = self.m.actuator_biasprm.copy()
         self.base = None
@@ -106,6 +110,60 @@ class Cell:
             return readouts(self.m,self.monitor)
         return []
 
+    @property
+    def failure(self):
+        return self.monitor.failure
+
+    def fault(self, name, recoverable=True, **details):
+        self.faults.append(dict(name=name, time_s=round(self.d.time,3),
+                                recoverable=recoverable, **details))
+
+    def integrate(self):
+        """Commit one millisecond, or reject only the invalid integration.
+
+        MuJoCo's automatic initial-pose reset is disabled. A warning or
+        impossible contact must leave the last valid physical state intact.
+        """
+        m,d = self.m,self.d
+        mj.mj_getState(m,d,self.last_valid,self.state_kind)
+        reason = self._physics_step(m,d)
+        if not reason and not d.warning.number.any():
+            return True
+        mj.mj_setState(m,d,self.last_valid,self.state_kind)
+        mj.mj_forward(m,d)
+        d.warning.number[:] = 0
+        self.fault(reason or "numerical_interruption")
+        return False
+
+    def check_limits(self):
+        self.tactile.measure()
+        self.load.measure()
+        g = self.d.contact.geom
+        sample = self.protected[g].any(axis=1)
+        contact = sample.any() and np.any(self.chassis[g[sample]].any(axis=1) &
+                                          (self.d.contact.dist[sample] <= 0))
+        limits = set()
+        if contact:
+            limits.add("robot_contact_with_sample")
+            if "robot_contact_with_sample" not in self.active_limits:
+                self.fault("robot_contact_with_sample")
+        peak = int(self.load.mean.argmax())
+        if self.load.mean[peak] > 35:
+            limits.add("force_limit")
+            if "force_limit" not in self.active_limits:
+                side, link = self.load.keys[peak]
+                self.fault("force_limit", side=side, link=link,
+                           load_N=round(float(self.load.mean[peak]),3))
+        self.active_limits = limits
+
+    def brake(self):
+        """Stop future targets without repositioning bodies or zeroing velocities."""
+        for arm in self.arms.values():
+            arm.target[:] = arm.setpoint
+            arm.still()
+        if self.base:
+            self.base.command(0,0,0)
+
     def step(self, commands):
         if self.done:
             raise RuntimeError("This attempt has ended")
@@ -116,48 +174,43 @@ class Cell:
                 self.base.aim(q)
             else:
                 self.arms[s].target[:] = self.arms[s].expand(q)
+        before = len(self.faults)
         for _ in range(2):
+            start = self.d.time
             if self.base:
                 self.base.update(.01)
             for _ in range(round(.01/self.m.opt.timestep)):
                 for arm in self.arms.values():
                     arm.drive()
-                failure = self._physics_step(self.m,self.d)
-                if failure:
-                    self.failure = failure
-                    self.done = True
-                    return
+                if not self.integrate():
+                    break
                 if self.base:
-                    self.tactile.measure()
-                    self.load.measure()
-                    g = self.d.contact.geom
-                    sample = self.protected[g].any(axis=1)
-                    if sample.any() and np.any(self.chassis[g[sample]].any(axis=1) &
-                                               (self.d.contact.dist[sample] <= 0)):
-                        self.failure = "robot_contact_with_sample"
-                    if max(self.load.peak_N.values())>35:
-                        self.failure = "force_limit"
-                    if self.failure:
-                        self.done = True
-                        return
-            if self.d.warning.number.any():
-                raise ArithmeticError(f"MuJoCo warning {self.d.warning.number}")
-            self.monitor.update(.01)
-            result = self.monitor.score()
-            self.failure = result.get("failure")
-            self.done = bool(result["success"] or self.failure)
+                    self.check_limits()
+            elapsed = round(self.d.time-start,6)
+            if elapsed:
+                self.monitor.update(elapsed)
+            if self.monitor.pending_faults:
+                for code,recoverable in self.monitor.pending_faults.items():
+                    self.fault(code,recoverable)
+                self.monitor.acknowledge()
+            self.done = bool(self.monitor.score()["success"] and not self.active_limits)
+            if len(self.faults)>before:
+                self.brake()
+                break
             if self.done:
                 break
 
     def score(self):
         result = dict(self.monitor.score(),time_s=round(self.d.time,3))
+        result["success"] = bool(result["success"] and not self.active_limits)
         if hasattr(self._physics_step, "retries"):
             result["ccd_retries"] = self._physics_step.retries
         if self.base:
             result.update(distance_m=round(self.base.traveled,3),
                           peak_mean_N=self.load.peak_N.copy(),peak_link=self.load.peak_part.copy())
-        if self.failure:
-            result.update(success=False, failure=self.failure)
+        result.update(faults=self.faults.copy(),
+                      clean=bool(result["success"] and not self.faults),
+                      recovered=bool(result["success"] and self.faults))
         return result
 
     def display(self):
