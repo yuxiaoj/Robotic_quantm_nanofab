@@ -9,7 +9,7 @@ const number = new Intl.NumberFormat('en',{maximumFractionDigits:5});
 
 function storePosition(name,value) {
   params.set(name,value);
-  history.replaceState(null,'','?'+params);
+  history.replaceState(null,'','?'+params+location.hash);
 }
 
 function download(label,url) {
