@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five-run results · Quantum Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./furnished/scene.css">
+  <link rel="stylesheet" href="./repeats/results.css">
+  <link rel="stylesheet" href="./repeats/readings.css">
+  <link rel="stylesheet" href="./repeats/squeeze.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="../nav.js"></script>
+  <script type="module" src="./repeats/results.js"></script>
+  <script type="module" src="./repeats/squeeze.js"></script>
+</head>
+<body>
+<lab-nav section="evaluations"></lab-nav>
+<main class="bound">
+  <div class="title">
+    <h1 id="study-title">Five-run results</h1>
+    <nav>
+      <a id="all-runs" href="#results">All 30 runs ↓</a>
+      <a href="#forces">Squeeze tests ↓</a>
+      <a id="other-study" href="?study=continuous#results">Continuous trials →</a>
+      <a href="./furnished.html#results">Initial trials →</a>
+    </nav>
+  </div>
+  <p id="protocol" class="intro">EOS-alpha repeated the six combinations of task and layout it passed in the furnished lab.
+    For each combination, five independent runs received the same feedback. Each had four hours including resets and unlimited requests.</p>
+  <p id="startup" role="status">Loading results…</p>
+
+  <section id="panel" aria-label="Task and trial viewer" hidden>
+    <div id="pick">
+      <label for="trial">Task and layout</label>
+      <select id="trial"></select>
+      <div id="task-score"><code id="id"></code><span id="rate"></span></div>
+      <div id="runs" role="group" aria-label="Replay a run"></div>
+    </div>
+    <section id="viewer" aria-label="Station and robot replay">
+      <div id="toolbar">
+        <nav id="tabs" aria-label="Choose a view">
+          <button data-view="photos">Station views</button>
+          <button data-view="film" hidden>Highlights</button>
+          <button data-view="motion">3D replay</button>
+          <button data-view="cameras">Robot cameras</button>
+        </nav>
+        <button id="full-screen" aria-label="Toggle full screen" title="Full screen"></button>
+      </div>
+      <div id="which" hidden>
+        <strong id="run-label"></strong>
+        <select id="attempt" aria-label="Attempt and outcome"></select>
+      </div>
+      <div id="stage">
+        <div id="orbit" hidden></div>
+        <video id="video" muted playsinline preload="auto" hidden></video>
+        <img id="photo" alt="" hidden>
+        <div id="load" role="status" hidden></div>
+        <button id="prev" class="arrow" aria-label="Previous photo">‹</button>
+        <button id="next" class="arrow" aria-label="Next photo">›</button>
+      </div>
+      <div id="controls" hidden>
+        <button id="play">Play</button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option>
+          <option value="4">4×</option><option value="8">8×</option>
+        </select>
+        <input id="seek" type="range" value="0" min="0" step="any" aria-label="Playback position">
+        <output id="time"></output>
+      </div>
+      <div id="actions" hidden>
+        <select id="angle" aria-label="Camera angle"></select>
+        <select id="follow" aria-label="Camera tracking"></select>
+        <label><input type="checkbox" id="robot" checked> Show robot</label>
+      </div>
+      <div id="hint"></div>
+      <a id="inspect" hidden>Inspect this frame in 3D →</a>
+      <div id="strip" aria-label="Station views"></div>
+      <div id="events" aria-label="Jump to a measured event"></div>
+    </section>
+    <aside>
+      <div id="verdict" hidden></div>
+      <details id="forces-now" open hidden></details>
+      <details id="faults" open hidden>
+        <summary id="fault-count"></summary>
+        <ol id="fault-list"></ol>
+      </details>
+      <details id="numbers" hidden>
+        <summary>Attempt measurements</summary><dl id="metrics"></dl>
+        <p id="chip-count" hidden></p>
+      </details>
+      <details id="prompt" open>
+        <summary>Task goal</summary>
+        <p id="goal"></p>
+        <p id="assignment" hidden><a id="full-prompt">Full assignment</a> · <a id="command-set">Available commands</a></p>
+        <p id="cases" hidden>Raised rims around the wafer posts and chip seat form open sample boxes.
+          <a href="#pickup">How the carriers affect pickup ↓</a></p>
+      </details>
+      <details id="feedback" open>
+        <summary>Feedback given to EOS-alpha</summary>
+        <blockquote id="notes"></blockquote>
+        <a id="baseline">Replay the initial trial →</a>
+      </details>
+      <details id="files">
+        <summary>Downloads</summary>
+        <ul id="downloads"></ul>
+      </details>
+    </aside>
+  </section>
+
+  <section id="results" class="report" hidden>
+    <h2 id="score-title">All runs</h2>
+    <p id="score-protocol">Each fraction counts passes out of completed runs. Each run starts a fresh session.
+      After a reset, the robot and objects return to their starting positions. The agent keeps its conversation,
+      planning memory and remaining time. A replay opens on the passing attempt or the one ranked highest by
+      milestone progress. Use the attempt menu to see the others.</p>
+    <table id="score-table" aria-label="First-attempt and four-hour results for each task and layout">
+      <thead>
+        <tr><th>Task and layout</th><th>First attempt</th><th>Within 4 h</th><th>Individual runs</th></tr>
+      </thead>
+      <tbody id="scores"></tbody>
+      <tfoot id="total"></tfoot>
+    </table>
+    <p>For the four retained layouts, we replayed the earlier passing commands in the current simulator.
+      All four final grades matched. At all 538 recorded observations, the SHA-256 hashes of the joint
+      positions and velocities also matched.</p>
+    <details>
+      <summary>What happens after a drop or reset?</summary>
+      <p>The agent can recover an object that slips onto the work surface or request a reset. A sample falling off the pickup bench ends the attempt automatically. The same rule applies when a single robot link exceeds 35 N averaged over 50 ms or the robot touches protected silicon. The attempt menu shows why each attempt ended.</p>
+      <p>In layout B, run 4, the chip fell off the bench at 154.37 s. The next attempt began with identical positions and velocities and passed. This run counts as a first-attempt failure and a pass within four hours.</p>
+      <p><a href="?trial=tweezer.transfer-1&amp;run=4&amp;attempt=1&amp;t=153.9&amp;follow=chip#panel">Watch the fall</a>
+        · <a href="?trial=tweezer.transfer-1&amp;run=4&amp;attempt=2&amp;t=0#panel">See the restart</a></p>
+      <p>A numerical instability can also trigger an automatic reset. In layout B, run 3, MuJoCo stopped the first attempt during a motion. Its replay ends at the last stable observation. EOS-alpha passed on the next attempt within the same time budget.</p>
+    </details>
+    <section id="pickup" class="report">
+      <h2>How the carriers affect pickup</h2>
+      <p>For both pickup layouts, the five runs changed two things together. EOS-alpha received prior feedback,
+        and raised rims enclosed the original wafer posts and chip seat. A scripted reference completed the pickup
+        in both new layouts.</p>
+      <p>Replaying the original passing commands with the new carriers failed on both layouts.
+        On <a href="?trial=tweezer.transfer-0">layout A</a> the chip flipped and the wafer rose only 0.253 mm.
+        On <a href="?trial=tweezer.transfer-1">layout B</a> the chip pickup passed, but the wafer never met
+        the level-hold requirement.</p>
+      <p>In a replay, open <strong>Tweezer forces</strong> to jump to a pickup or peak load.
+        The <a href="#forces">squeeze tests</a> show how much force each tool needs to close.</p>
+    </section>
+  </section>
+  <section class="report" id="forces">
+    <h2>How hard do the fingers have to squeeze?</h2>
+    <p>Compare three grip positions. A shorter lever arm requires more force to close the jaws.
+       The simulations use estimated spring rates and friction. Forces are per finger, applied equally to both sides.
+       <a href="#chip-tests">Chip thickness, friction and drops ↓</a></p>
+    <div class="squeeze-study">
+      <div>
+        <label>Tool <select id="model-choice"></select></label>
+        <img id="tool-shot" alt="" loading="lazy">
+        <p id="spring-spec"></p>
+        <a id="product">Manufacturer dimensions →</a>
+        <section id="slip" hidden>
+          <h3>Holding the empty tool</h3>
+          <p id="slip-setup"></p>
+          <dl>
+            <div><dt>Drop ≥ 1 mm</dt><dd id="slips"></dd></div>
+            <div><dt>Drop &lt; 1 mm</dt><dd id="holds"></dd></div>
+            <div><dt>Static estimate</dt><dd id="static"></dd></div>
+          </dl>
+        </section>
+      </div>
+      <div>
+        <canvas id="force-curve" role="img" aria-label="Jaw opening versus force per finger. Values at contact and closure are in the table."></canvas>
+        <table aria-label="Forces at three distances from the tips">
+          <thead><tr><th>From tips</th><th>Touch gauge</th><th>Close empty</th><th>Jaw load*</th></tr></thead>
+          <tbody id="grip-sites"></tbody>
+        </table>
+        <p id="gauge-description"></p>
+      </div>
+    </div>
+    <details>
+      <summary>Force test and calibration</summary>
+      <p>In MuJoCo the heel is held still and two spherical, frictionless pushers slowly increase their inward force.
+         The graph shows the smallest free opening between the jaw faces. Closure means a gap of 2 µm or less.
+         The loaded test balances a rigid gauge between both jaws.</p>
+      <p>Each leaf uses a passive torsion spring and viscous damping. In a slow squeeze, finger force times its lever arm balances spring torque plus jaw force times the jaw lever arm. Grip location, friction and the angle of contact also affect slipping during pickup.</p>
+      <p>In the slip test, only the two pads support the tool. Each pad starts at 0.40 N for 0.18 s,
+         then reduces its force over 0.10 s and holds the new value for 0.20 s. The two readings
+         bracket a 1 mm drop at the grip point. For parallel faces, the static estimate per finger
+         is the tool’s weight divided by twice the handle friction coefficient.</p>
+      <p>Manufacturer references supply dimensions and materials. Spring rates, friction, damping and the plastic-tool openings are estimates. Physical force–travel measurements are needed to calibrate the model.</p>
+      <p>In the simulator kit, run <code>python -m mobile_lab.handling.squeeze</code> for the curves and
+         <code>python -m mobile_lab.handling.slip</code> for the hanging test.</p>
+      <p><a href="./repeats/squeeze.json">Squeeze readings (JSON)</a> ·
+         <a href="./repeats/slip.json">Slip readings (JSON)</a></p>
+    </details>
+  </section>
+  <section id="chip-tests" class="report">
+    <h2>Chip thickness, friction and drops</h2>
+    <div class="chip-results">
+      <div>
+        <h3>Which samples completed the transfer?</h3>
+        <p>We replayed the passing commands from two of the five-run trials,
+           changing one parameter at a time. Friction tests halve the sliding
+           coefficient on the specified tool surfaces.</p>
+        <table aria-label="Samples successfully transferred under different model parameters">
+          <thead><tr><th>Test</th>
+            <th><a href="?trial=tweezer.transfer-0&amp;run=4">A · Run 4</a></th>
+            <th><a href="?trial=tweezer.transfer-1&amp;run=2">B · Run 2</a></th>
+          </tr></thead>
+          <tbody id="chip-table"></tbody>
+        </table>
+        <p>“Both” means the chip and wafer each met the lift, level hold and release requirements.</p>
+      </div>
+      <div>
+        <h3 id="drop-heading">Chip drops in the five-run trials</h3>
+        <p id="drop-count"></p>
+        <ul id="drop-links"></ul>
+        <p>In <a href="?trial=tweezer.transfer-1&amp;run=4&amp;attempt=1&amp;t=153.831&amp;speed=0.25&amp;follow=chip#panel">layout B, run 4</a>
+           of the five-run trials, the modeled taper faces penetrated the chip by about 1.77 mm
+           just before it escaped. All five solver time steps from 0.05 to 1 ms ejected the chip.
+           Its peak height ranged from 75 to 93 mm above the seat. The overlap makes the predicted
+           launch speed and trajectory unreliable.</p>
+        <details>
+          <summary>How drops were counted</summary>
+          <p>A lift starts at a rise of 1 mm and requires at least 20 ms of load on both jaws of one tool.
+             A drop is a descent of at least 1 mm while no solid supports the chip.
+             A chip can also fall off its seat before a two-jaw lift.</p>
+          <p>The check uses 1 ms contact and position samples. Descents within 100 ms of each other count as one drop.
+             Each link shows the largest uninterrupted descent and opens a quarter-speed replay just before the drop.
+             Between stored poses the 3D view interpolates the motion.</p>
+          <p><a href="./repeats/chip.json">Summary (JSON)</a>
+             <a id="chip-traces" hidden>Chip contact traces (ZIP)</a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="bound">
+  <a href="../?tab=evaluations">All evaluations</a>
+  <a href="#panel">Back to viewer ↑</a>
+</footer>
+</body>
+</html>

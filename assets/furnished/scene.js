@@ -1,4 +1,5 @@
-import {fetchAsset,loadMotion} from './motion.js';
+import {asset, json, readScene} from './loader.js';
+import {loadMotion} from './motion.js';
 import {checks,contactReadings,el,link,outcome,scoreTable,title} from './report.js';
 import {coaterEvents,resistPose} from './resist.js';
 
@@ -10,72 +11,6 @@ let catalog,results,task,model,run,attempt,media;
 let revision=0, sceneDoc,sceneID,inspector,tour,worker,motion,motionID,refs,refID;
 let raf,playClock,tracking,pose,loadingScene,videoTask,gripFrame;
 let videoTicket, doses;
-
-async function asset(url) {
-  const response = await fetchAsset(url);
-  if (!response.ok) throw Error('Download failed ('+response.status+').');
-  if (!url.endsWith('.gz')) return response;
-  const blob = await response.blob();
-  const magic = new Uint8Array(await blob.slice(0,2).arrayBuffer());
-  const stream = magic[0]===31 && magic[1]===139 ?
-    blob.stream().pipeThrough(new DecompressionStream('gzip')) : blob.stream();
-  return new Response(stream);
-}
-
-async function json(url) {
-  return (await asset(url)).json();
-}
-
-async function readScene(room) {
-  const base = media+'scene/';
-  const doc = await json(base+room+'.gz');
-  // A shared buffer holds each distinct mesh field once, in its native
-  // precision. Cache it across layouts using the browser's HTTP cache.
-  const libraries = new Map();
-  await Promise.all(doc.libraries.map(async name => {
-    const buffer = await asset(base+name+'.bin.gz');
-    libraries.set(name, await buffer.arrayBuffer());
-  }));
-  for (const mesh of Object.values(doc.meshes)) {
-    for (const [key, [bank, offset, count]] of Object.entries(mesh)) {
-      const Type = key === 'faces' ? Uint32Array : Float32Array;
-      mesh[key] = new Type(libraries.get(bank), offset, count);
-    }
-  }
-  Object.assign(doc.shots, catalog.models[room].extraViews);
-  const group=catalog.models[room].group;
-  doc.environment=media+'env/'+group+'.hdr';
-  if (catalog.models[room].light) doc.light=files+'light/'+group+'.webp';
-  if (catalog.models[room].bounce) {
-    doc.bounce=await (await asset(files+'light/'+group+'.gz')).arrayBuffer();
-  }
-  if (catalog.models[room].bay) {
-    const data=await (await asset(files+'light/'+group+'-bay.gz')).arrayBuffer();
-    doc.bay={...catalog.models[room].bay, data};
-  }
-  const bank=catalog.models[room].reflections;
-  if (bank) {
-    doc.reflections=await (await asset(media+'env/'+bank+'.gz')).arrayBuffer();
-  }
-  if (group==='wafer') {
-    // The XETCH panel already carries its pump legend.
-    doc.solids=doc.solids.filter(g=>g.name!=='pump_legend');
-  }
-  if (group==='screw') {
-    const machined=await json(base+'optical-detail.gz');
-    for (const mesh of Object.values(machined)) {
-      mesh.verts=Float32Array.from(mesh.verts);
-      mesh.faces=Uint32Array.from(mesh.faces);
-      if (mesh.normals) mesh.normals=Float32Array.from(mesh.normals);
-    }
-    // Use the drilled shaft and the tap profile from the Cycles model.
-    const shaft=doc.solids.find(g=>g.name==='optical_post');
-    doc.meshes[shaft.mesh]=machined.post;
-    doc.solids=doc.solids.filter(g=>!g.name.startsWith('post_bore'));
-    doc.tap=machined.tap;
-  }
-  return doc;
-}
 
 function options(id, entries, preferred) {
   const list=$(id);
@@ -249,7 +184,7 @@ async function loadRoom(id) {
       const isActive = () => loadingScene===pending && task.room===room;
       pending.ready=(async ()=>{
         const [module,doc,response]=await Promise.all([
-          import('./inspector.js'), readScene(room),
+          import('./inspector.js'), readScene(room, model, media),
           inspector ? null : asset(files+'light/response.gz').then(r=>r.arrayBuffer())
         ]);
         if (!isActive()) return;

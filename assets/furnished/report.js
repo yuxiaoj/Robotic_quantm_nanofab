@@ -363,14 +363,16 @@ export function outcome(task,run,attempt,mode,showReplay) {
   const show=mode==='items'||(mode==='trial'&&attempt);
   $('numbers').hidden=!show;
   if (!show) return;
-  const metrics=$('metrics');
+  measurements($('metrics'), task, mode==='items' ? task.grade : attempt.grade);
+}
+
+export function measurements(metrics, task, g) {
   metrics.replaceChildren();
   function add(label,value,unit='') {
     if (value == null) return;
     const text=typeof value==='number'?format.format(value):String(value);
     metrics.append(el('dt',label),el('dd',text+' '+unit));
   }
-  const g = mode==='items' ? task.grade : attempt.grade;
   add('Simulated time',g.time_s,'s');
   add('Base travel',g.distance_m,'m');
   if (g.peak_mean_N) add('Peak link load',Math.max(...Object.values(g.peak_mean_N)),'N');

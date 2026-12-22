@@ -1,6 +1,18 @@
 # Fabrication & electronics
 
-[Furnished lab](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/furnished.html) · [Revised rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/benches.html) · [All tasks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html) · [Robot results](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/tasks.html#results) · [Earlier rooms](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/rooms.html#new) · [Live instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/)
+[Standalone instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=instruments) · [Lab rooms, Gen 1](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=gen1) · [Lab rooms, Gen 2](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=gen2) · [Evaluations and replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=evaluations)
+
+## Continuous trials
+
+Every mobile task and layout had an unsuccessful attempt in a prior study. EOS-alpha gets one fresh Ultra session, four hours of wall time, unlimited requests and the robot control manual. After a fault, queued motion stops. The robot has to work from the resulting physical state. A goal reached with zero recorded faults earns a clean pass. Reaching the goal after a recorded fault counts as a recovery. Some missed grasps and slips on the work surface go unflagged. Permanent process faults disqualify a trial. [Scores and fault replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/repeats.html?study=continuous#results) · [Simulator and recordings](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/continuous-lab-v1)
+
+## Five-run trials and probe station
+
+Five independent EOS-alpha runs repeated each of the six previously passed layouts. Each session received the same written feedback for its layout and could reset the scene on a single four-hour clock. Of 30 runs, **4 passed on the first attempt and 8 within four hours**. The two pickup layouts start from open chip and wafer cases. They accounted for 7 passes, and the small sample holder accounted for 1. [Individual runs, prompts and replay controls](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/repeats.html#results)
+
+In the 29 pickup attempts, the 5 × 5 × 0.525 mm chip lost contact and fell during 2 of 27 observed lifts. Two other falls occurred outside those lifts. In one ejection, the solver reported 1.77 mm of overlap at each jaw. Treat its predicted trajectory with caution. The jaw spring rates and sliding coefficients are estimates. [Contact traces, drop criteria and sensitivity checks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/repeats.html#chip-tests)
+
+The probe station has four XYZ manipulators, a movable chuck with a brake and vacuum, a zoom microscope, four loose BNC leads and a two-terminal source meter. The item demonstration measures 146.55 Ω at 100 µA. Subtracting simulated lead and contact resistances gives 146.06 Ω for the NiCr strip and 1.09 µΩ·m using the strip geometry. [Operate the station and inspect the robot trial](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/probe.html) · [MuJoCo, Blender and Python downloads](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/measurement-lab-v1)
 
 ## Furnished mobile lab
 

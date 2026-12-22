@@ -197,11 +197,15 @@ function playback(model, coordinates) {
       const blend=(time-ticks[j-1])/(ticks[j]-ticks[j-1]);
       pose=worldFrames(model,qpos[j-1],qpos[j],blend,mast);
     } else pose=worldFrames(model,a,b,fraction,mast);
-    return {
-      time, move: clock[right][1], mast, pose, digits: model.digits?.[clock[left][4]],
-      liquid: liquidFrame(liquids[clock[left][3]], liquids[clock[right][3]],
-                          fraction, model.film, pose, a, b)
-    };
+    const state = {time, move:clock[right][1], mast, pose, digits:model.digits?.[clock[left][4]]};
+    if (model.probe) {
+      // A meter reading belongs to one contact state at an actual physics tick.
+      state.probe = model.probe[clock[left][3]];
+    } else {
+      state.liquid = liquidFrame(liquids[clock[left][3]], liquids[clock[right][3]],
+                                 fraction, model.film, pose, a, b);
+    }
+    return state;
   }
   return {attempts: Object.keys(attempts).map(Number), duration, at};
 }

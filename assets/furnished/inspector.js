@@ -7,7 +7,7 @@ import {box, cylinder, grainTexture, coat} from './surface.js';
 import {ruler} from './ruler.js';
 import {liquidMesh, liquidStream, vertical} from './liquid.js';
 import {vessel, streamMaterial} from './glass.js';
-import {polishedFace} from './benchReflection.js';
+import {chuckCenter, polishedFace} from './benchReflection.js';
 import {resistMesh} from './resist.js';
 import {jacketGeometry} from './jacket.js';
 
@@ -170,7 +170,7 @@ function setRotation(object, quaternion, first = 0) {
 function shadeRecess(geometry, g) {
   // Work in body coordinates. The room probes do not resolve light
   // blocked inside a socket or a 0.7 mm chuck vacuum channel.
-  const chuck = g.name==='scene/station/surface/aluminum';
+  const chuck = chuckCenter(g);
   const source = new THREE.Object3D();
   source.position.fromArray(g.position);
   setRotation(source, g.quaternion);
@@ -186,9 +186,10 @@ function shadeRecess(geometry, g) {
     let light = 1;
     if (chuck) {
       n.fromBufferAttribute(geometry.attributes.normal,i).applyQuaternion(source.quaternion);
-      const r = Math.hypot(v.x,v.y+.018);
-      if (r < .059 && v.z>.156 && (n.z < .9 || v.z<.1579)) {
-        light = .09+.15*THREE.MathUtils.smoothstep(v.z,.1562,.158);
+      const r = Math.hypot(v.x-chuck[0],v.y-chuck[1]);
+      const z = v.z-chuck[2];
+      if (r < .059 && z>-.002 && (n.z < .9 || z<-.0001)) {
+        light = .09+.15*THREE.MathUtils.smoothstep(z,-.0018,0);
       }
     } else if (Math.hypot(v.x,v.y)<radius*.82 && v.z>height*.2) {
       light = 1 - .64*THREE.MathUtils.smoothstep(1-v.z/height, .05, .4);
@@ -356,7 +357,7 @@ function createModel(doc) {
         if (!meshes.has(g.mesh)) {
           const part = exportedMesh(doc.meshes[g.mesh], !robots.has(g.body));
           const socket = doc.bodies[g.body].startsWith('screw/') && g.position[2] > 0;
-          if (socket || g.name==='scene/station/surface/aluminum') shadeRecess(part, g);
+          if (socket || chuckCenter(g)) shadeRecess(part, g);
           meshes.set(g.mesh, part);
         }
         const part = meshes.get(g.mesh);
@@ -370,7 +371,7 @@ function createModel(doc) {
           }
           material = recessMaterials.get(g.material);
         }
-        if (g.name==='scene/station/surface/aluminum') ambient.bind?.(material);
+        if (chuckCenter(g)) ambient.bind?.(material);
         const object = attach(g, part, material, true);
         if (g.name.startsWith('wet/cup') && g.name.endsWith('/glass')) {
           const index = Number(doc.bodies[g.body].slice(-1));
@@ -432,6 +433,10 @@ function createModel(doc) {
     root.add(stream);
   }
 
+  function indicators(digits) {
+    for (const [lamp, digit, mask] of lamps) lamp.visible = Boolean(digits?.[digit] & mask);
+  }
+
   function pose(frame) {
     for (const [i, values] of Object.entries(frame.pose)) {
       const body = bodies[i];
@@ -440,8 +445,7 @@ function createModel(doc) {
     }
     for (const lead of leads) lead.update();
     doseView?.(frame.resist);
-    const digits = frame.digits || doc.start.digits;
-    for (const [lamp, digit, mask] of lamps) lamp.visible = Boolean(digits?.[digit] & mask);
+    indicators(frame.digits || doc.start.digits);
     const jet = liquidStream(frame, doc.bodies);
     for (const [name, sample] of fluids) {
       const {object, g} = sample;
@@ -502,7 +506,8 @@ function createModel(doc) {
     }
   }
 
-  function physics(poses) {
+  function physics(poses, digits) {
+    if (digits) indicators(digits);
     for (let i = 0, offset = 0; offset < poses.length; ++i, offset += 7) {
       bodies[i].position.fromArray(poses, offset);
       setRotation(bodies[i], poses, offset+3);
@@ -839,8 +844,8 @@ export async function createInspector(container, response) {
       gripMode = mode;
       canvas.style.cursor = mode ? 'grab' : '';
     },
-    physics(poses) {
-      model?.physics(poses);
+    physics(poses, digits) {
+      model?.physics(poses, digits);
       invalidate();
     },
     dispose() {

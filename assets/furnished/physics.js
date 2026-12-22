@@ -35,7 +35,7 @@ function limit(vector, maximum) {
 }
 
 class Room {
-  constructor(mj, spec) {
+  constructor(mj, spec, probeClass, preset) {
     this.mj = mj;
     this.spec = spec;
     const m = this.m = compile(mj, spec);
@@ -56,7 +56,11 @@ class Room {
       this.dt = this.opt.timestep;
       this.d = new mj.MjData(m);
       this.wrench = new mj.DoubleBuffer(6);
-      this.reset();
+      this.reset(preset);
+      if (probeClass) {
+        this.probe = new probeClass(mj, m, this.d);
+        this.probe.reset(spec.presets[preset]?.probe);
+      }
     } catch (error) {
       this.dispose();
       throw error;
@@ -64,20 +68,25 @@ class Room {
   }
 
   dispose() {
+    this.probe?.dispose();
     this.wrench?.delete();
     this.d?.delete();
     this.m.delete();
   }
 
-  reset() {
+  reset(preset) {
     const {mj, m, d, spec} = this;
+    const initial = spec.presets?.[preset] ?? spec;
     mj.mj_resetData(m, d);
-    d.qpos.set(spec.qpos);
-    d.ctrl.set(spec.ctrl);
-    d.eq_active.set(spec.active);
+    d.qpos.set(initial.qpos);
+    d.ctrl.set(initial.ctrl);
+    d.eq_active.set(initial.active);
+    if (initial.qvel) d.qvel.set(initial.qvel);
+    this.steps = 0;
     this.release();
     this.picked = null;
     mj.mj_forward(m, d);
+    this.probe?.reset(initial.probe);
   }
 
   grab(body, local, target) {
@@ -186,17 +195,19 @@ class Room {
     for (const speed of this.d.qvel) fastest = Math.max(fastest, Math.abs(speed));
     const count = Math.max(1, Math.min(8, Math.ceil(fastest*this.dt/.09)));
     this.opt.timestep = this.dt/count;
+    this.probe?.beforeStep();
     for (let i = 0; i < count; ++i) {
       if (this.grip) this.pull();
       this.mj.mj_step(this.m, this.d);
     }
     this.opt.timestep = this.dt;
+    if (this.probe && ++this.steps % 10 === 0) this.probe.update(10*this.dt);
   }
 
   idle() {
     const {m, d} = this;
     const elapsed = d.time - this.released;
-    if (this.grip || elapsed < 1) return false;
+    if (this.grip || this.probe?.busy || elapsed < 1) return false;
     // Cable hinges can drift long after a visible movement has settled.
     // Park a quiet room, or pause after five seconds until the next grip.
     if (elapsed > 5) return true;
@@ -255,7 +266,8 @@ class Room {
       travel = 1000*Math.hypot(...point.map((v,i)=>v-this.picked.origin[i]));
     }
     const contact = this.inspect ? this.contacts() : null;
-    postMessage({op:'pose', poses, force:this.force, time:d.time, travel, contact}, [poses.buffer]);
+    postMessage({op:'pose', poses, force:this.force, time:d.time, travel, contact,
+                 probe:this.probe?.read()}, [poses.buffer]);
   }
 }
 
@@ -298,7 +310,7 @@ function resume() {
   timer = setTimeout(advance, 10);
 }
 
-async function load(url) {
+async function load(url, preset) {
   stop();
   request?.abort();
   const {signal} = request = new AbortController();
@@ -307,8 +319,9 @@ async function load(url) {
   try {
     library ??= loadMuJoCo();
     const [mj, spec] = await Promise.all([library, readModel(url, signal)]);
+    const probe = spec.presets ? await import('../probe/monitor.js') : null;
     if (signal.aborted) return;
-    room = new Room(mj, spec);
+    room = new Room(mj, spec, probe?.Probe, preset);
     postMessage({op: 'ready', movable: [...room.movable]});
     room.post();
     resume();
@@ -323,10 +336,15 @@ function point(value) {
 
 self.onmessage = ({data}) => {
   try {
-    if (data.op === 'load') return load(data.url);
+    if (data.op === 'load') return load(data.url, data.preset);
     if (!room) return;
     if (data.op === 'reset') {
-      room.reset();
+      room.reset(data.preset);
+      room.post();
+      resume();
+    } else if (data.op === 'command' && room.probe) {
+      room.probe.command(data.name, data.value);
+      room.released = room.d.time;
       room.post();
       resume();
     } else if (data.op === 'inspect') {

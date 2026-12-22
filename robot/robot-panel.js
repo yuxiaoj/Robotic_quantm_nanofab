@@ -30,7 +30,7 @@ export async function gallery(instruments,open,dual=false,floor=false){
     link.textContent='Robot floor stands →';
     intro.querySelector('h1 + p').append(document.createElement('br'),link);
   }
-  intro.querySelector('.side-note').innerHTML='Live MuJoCo in your browser<br>Manual arm and finger control<br><a href="../">Instrument page (bench fixtures) →</a>';
+  intro.querySelector('.side-note').innerHTML='Live MuJoCo in your browser<br>Manual arm and finger control';
   const data=await fetch(path(floor?'stands.json':dual?'dual.json':'tasks.json'),{signal:AbortSignal.timeout(15000)});
   if(!data.ok)throw Error('Robot tasks unavailable (HTTP '+data.status+')');
   const tasks=await data.json();

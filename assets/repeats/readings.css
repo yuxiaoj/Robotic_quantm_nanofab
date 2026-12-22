@@ -1,0 +1,17 @@
+.force-panel {padding:12px 0;font-size:14px}
+.force-panel select {width:100%;margin-top:9px;min-width:0;text-overflow:ellipsis}
+.force-panel p {margin:8px 0;color:var(--mute);font-size:13px;line-height:1.42}
+.force-panel .trace-links,.contact-head {display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+.force-panel .trace-links {font-size:13px}
+.contact {margin:10px 0;background:#fff;border:1px solid var(--edge);border-radius:7px;overflow:hidden}
+.contact-head {padding:7px 12px 0}
+.contact-head span,.touches {color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.touches {padding:0 12px}
+.contact .force-values {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 12px;margin:8px 0}
+.force-values dt {font-size:13px}
+.force-values dd {text-align:left;font-size:15px;color:var(--focus);font-weight:650}
+.contact details {padding:6px 12px;background:#f7f9f8}
+.contact details summary {font-size:13px;font-weight:550}
+.contact details dl {font-size:13px;gap:4px 8px}
+#viewer>.force-panel {padding:10px 14px}
+#viewer>.force-panel select {max-width:490px}

@@ -1,0 +1,26 @@
+#forces p {max-width:88ch}
+.squeeze-study {display:grid;grid-template-columns:minmax(240px,32%) minmax(0,1fr);gap:3vw;align-items:start;margin:20px 0}
+.squeeze-study>div {min-width:0}
+.squeeze-study label {display:flex;align-items:center;gap:10px}
+.squeeze-study select {flex:1;min-width:0}
+#tool-shot {width:100%;border-radius:9px;aspect-ratio:1.5;display:block;margin-top:12px}
+#spring-spec, #gauge-description, #product {font-size:14px}
+#slip {font-variant-numeric:tabular-nums;border-top:1px solid var(--edge);margin-top:14px;padding-top:10px}
+#slip h3 {margin:0;font-size:16px}
+#slip p {margin:6px 0;font-size:14px}
+#slip dl {display:flex;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;margin:10px 0 0}
+#slip dt {font-size:13px;color:var(--mute)}
+#slip dd {font-size:15px;font-weight:650;text-align:left;margin:0}
+#forces code {display:inline;overflow-wrap:anywhere}
+#force-curve {width:100%;height:clamp(244px,25vw,325px);display:block;background:white;border:1px solid var(--edge);border-radius:10px}
+#forces table {width:100%;margin-top:8px;font-size:14px;table-layout:fixed;font-variant-numeric:tabular-nums;text-align:left}
+#forces th,#forces td {padding:5px;text-align:right}
+#forces thead {white-space:normal}
+#forces th:first-child {text-align:left}
+#grip-sites th {color:var(--series)}
+@media(max-width:732px) {
+  .squeeze-study {display:flex;flex-direction:column}
+  .squeeze-study>div {width:100%}
+  #tool-shot {max-width:420px}
+  #forces th,#forces td {font-size:13px;padding:5px 2px}
+}

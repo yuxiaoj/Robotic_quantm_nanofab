@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Probe station · Quantum Lab</title>
+  <meta name="description" content="Operate a four-needle probe station, inspect a two-terminal NiCr measurement and replay both mobile robot studies.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./furnished/scene.css">
+  <link rel="stylesheet" href="./repeats/readings.css">
+  <link rel="stylesheet" href="./probe/workbench.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="../nav.js"></script>
+  <script type="module" src="./probe/workbench.js"></script>
+</head>
+<body>
+<lab-nav section="gen2"></lab-nav>
+<main class="bound">
+  <div class="title">
+    <h1>Two-terminal probe station</h1>
+    <nav><a href="#physics">Physics checks</a><a href="#downloads">Models &amp; data</a></nav>
+  </div>
+  <div id="station">
+    <section id="viewer" aria-label="Probe station">
+      <div id="toolbar">
+        <nav id="tabs" aria-label="Station views">
+          <button data-mode="photos">Room views</button>
+          <button data-mode="demo">Item demo</button>
+          <button data-mode="control">Operate</button>
+          <button data-mode="trial">EOS-alpha replay</button>
+        </nav>
+        <button id="full-screen" aria-label="Fullscreen" title="Fullscreen"></button>
+      </div>
+      <div id="stage">
+        <img id="photo" alt="" hidden>
+        <video id="movie" muted playsinline hidden></video>
+        <div id="orbit" hidden></div>
+        <div id="load" role="status">Loading station…</div>
+        <button class="arrow" id="prev" aria-label="Previous view" hidden>‹</button>
+        <button class="arrow" id="next" aria-label="Next view" hidden>›</button>
+      </div>
+      <div id="actions">
+        <select id="source" aria-label="Display"></select>
+        <select id="angle" aria-label="View"></select>
+        <a id="original" target="_blank" rel="noopener" hidden>Full resolution ↗</a>
+        <button id="measure" aria-pressed="false" hidden>Measure</button>
+        <button id="inspect" hidden>Inspect frame in 3D</button>
+      </div>
+      <div id="controls" hidden>
+        <button id="play">Play</button>
+        <input id="seek" type="range" min="0" step=".01" aria-label="Position">
+        <output id="time"></output>
+        <select id="rate" aria-label="Playback speed">
+          <option value=".25">¼×</option><option value=".5">½×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option>
+          <option value="5">5×</option><option value="15">15×</option>
+        </select>
+      </div>
+      <p id="hint" hidden></p>
+      <div id="strip"></div>
+    </section>
+    <aside id="readings">
+      <section id="assignment">
+        <h2>Measure film resistivity</h2>
+        <p class="muted">NiCr on silicon · 10 × 10 mm die</p>
+        <p id="goal"></p>
+        <p><a id="result" href="?view=trial" hidden></a></p>
+        <p><a id="other-result" hidden></a></p>
+      </section>
+      <section id="session" hidden>
+        <select id="study" aria-label="Robot study">
+          <option value="trial">Resets allowed</option>
+          <option value="continuous">Continuous · no resets</option>
+        </select>
+        <h2 id="outcome"></h2>
+        <p id="summary"></p>
+        <select id="attempt" aria-label="Replay attempt"></select>
+        <p id="attempt-result"></p>
+        <div id="moments"></div>
+        <p id="reconnect" class="muted" hidden></p>
+        <details id="faults" hidden>
+          <summary id="fault-count">Inspect faults in 3D</summary>
+          <p id="continued"></p>
+          <ul id="fault-list"></ul>
+        </details>
+        <details id="tool-loads" hidden></details>
+      </section>
+      <section id="experiment" hidden>
+        <label for="preset">Starting state</label>
+        <div class="line">
+          <select id="preset">
+            <option value="boxed">Chip in closed box</option>
+            <option value="ready">Tips above the pads</option>
+            <option value="landed">Tips in contact</option>
+          </select>
+          <button id="reset" title="Restore this starting state">Reset</button>
+        </div>
+      </section>
+      <section id="instruments" hidden>
+        <div class="lens">
+          <div><span>Microscope · 5×</span><output id="fov"></output></div>
+          <canvas id="scope" width="512" height="512" aria-label="Microscope field"></canvas>
+        </div>
+        <div id="meter">
+          <div class="meter-title"><strong>Source meter</strong><span id="status"></span></div>
+          <div class="values" aria-label="Measured voltage, current and resistance">
+            <div><output id="volts"></output>mV</div>
+            <div><output id="amps"></output>µA</div>
+            <div><output id="resistance"></output>Ω</div>
+          </div>
+          <p id="resistivity" hidden></p>
+        </div>
+        <div id="indicators" aria-label="Stage and vacuum indicators">
+          <span id="brake"></span><span id="seal"></span>
+        </div>
+        <table id="needles" aria-label="Needle connections and measured normal load">
+          <thead><tr><th>Probe</th><th>Port</th><th>Contact</th><th>Load, mN</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="satisfied" hidden>Valid two-terminal measurement</p>
+        <details id="diagnostics">
+          <summary>Alignment and resistance</summary>
+          <dl>
+            <dt>Die offset on chuck</dt><dd id="die-offset"></dd>
+            <dt>Die defocus</dt><dd id="defocus"></dd>
+            <dt>Vacuum pressure</dt><dd id="pressure"></dd>
+            <dt>Lead resistance</dt><dd id="series-leads"></dd>
+            <dt>Contact resistance</dt><dd id="series-contacts"></dd>
+            <dt>Apparent ρ</dt><dd id="apparent"></dd>
+          </dl>
+          <p class="muted">These values come from the simulation state. The two-terminal meter reports the combined resistance.</p>
+        </details>
+      </section>
+    </aside>
+    <section id="operator" hidden>
+      <div id="dial-types">
+        <label>Adjust <select id="group">
+          <option value="chuck">Sample &amp; chuck</option>
+          <option value="scope">Microscope</option>
+          <option value="probe/1">Probe 1</option><option value="probe/2">Probe 2</option>
+          <option value="probe/3">Probe 3</option><option value="probe/4">Probe 4</option>
+          <option value="leads">BNC connections</option>
+        </select></label>
+        <span id="guidance"></span>
+      </div>
+      <div id="feeds"></div>
+      <div id="extras"></div>
+      <output id="fixture" aria-live="polite"></output>
+    </section>
+  </div>
+  <section class="below" id="protocol">
+    <h2>What earns a pass</h2>
+    <p id="objective"></p>
+    <p>Two latched leads on HI and LO must conduct through separate pads. The robot uses joint targets on the mobile YAM-7 Duo with Sharpa hands. The reference fixture and the on-screen dials are available in the manual demonstration.</p>
+    <p id="study-rules"></p>
+    <div class="links">
+      <a id="prompt" href="./probe/prompt.txt">Exact agent prompt</a>
+      <a id="interface" href="./probe/tool.json">Robot interface</a>
+      <a id="results" href="../?tab=evaluations&amp;q=probe.measure">All results</a>
+    </div>
+  </section>
+  <section class="below" id="physics">
+    <h2>Physics checks</h2>
+    <div class="explain">
+      <article>
+        <h3>Four positioners</h3>
+        <p>Each XYZ dial turns a 100 TPI feed over 12 mm of travel. A fourth screw pivots the arm about a 16 mm lever. A 32 mm tungsten cantilever with a 0.508 mm shaft ends in a rounded 20 µm point. The two transverse spring axes approximate its bending stiffness.</p>
+        <p id="pairs"></p>
+        <div class="refs"><a href="https://www.probestation.tw/product/38">Micromanipulator</a> · <a href="https://www.probestation.tw/product/34">Tungsten needle</a></div>
+      </article>
+      <article>
+        <h3>Sliding and braking</h3>
+        <p>The XY brake progressively increases resistance to sliding. The die stays free to slip. Covering the 1.6 mm vacuum port with the pump on adds up to 0.121 N of normal force at −60 kPa. The table shows travel under a sliding probe.</p>
+        <table id="slip"><thead><tr><th>Travel</th><th>Released</th><th>Secured</th></tr></thead><tbody></tbody></table>
+      </article>
+      <article>
+        <h3>Microscope field</h3>
+        <p>Stage motion moves the die through the optical axis. Z and focus change blur. The model uses a 5× objective, 115 mm working distance, 0.55× relay and a 1–1.2× camera crop. The simulated ring light, diffraction, noise and defocus determine the camera image.</p>
+        <p id="optics-check"></p>
+        <div class="refs"><a href="https://industry.nikon.com/en-us/products/industrial-microscopy/stereo-microscope-zoom/smz745-smz745t/">Nikon stereo head and relay</a></div>
+      </article>
+      <article>
+        <h3>From resistance to resistivity</h3>
+        <p>The source supplies 100 µA with a 100 mV compliance limit. The meter reads V/I. For the 1.34 mm strip, 100 µm wide and 100 nm thick, the grader computes ρ = (V/I − R<sub>leads</sub> − R<sub>contacts</sub>) wt/L.</p>
+        <p id="nominal"></p>
+        <div class="refs"><a href="https://download.tek.com/document/2110_2Wire4WireKelvinResistanceAppNote.pdf">Keithley two-wire measurement</a> · <a href="https://www.kanthal.com/en/products/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/nikrothal-80/">NiCr reference</a> · <a href="https://qsl.net/p/pa0hoo/connectortypes/4-miniature-coaxial-connectors/bnc50.pdf">Radiall BNC</a></div>
+      </article>
+      <article>
+        <h3>Leads and sockets</h3>
+        <p>Each needle has a flexible lead and a loose BNC plug. The plug slides into a socket and a spring-loaded collar turns over two studs. In the connector test, all 12 ordered pairs latched. Each resisted a 30 N pull with less than 4 µm of slip.</p>
+        <a class="refs" href="./probe/connectors.json">Connector test data</a>
+      </article>
+      <article>
+        <h3>Die pickup</h3>
+        <p>The station uses a widened soft-tip P-640-J. At 59 mm from the tips, a slow squeeze takes 1.50 N per finger to reach the 10 mm die. Another 0.50 N per finger produces 0.22 N at each tip in the simulated gauge test.</p>
+        <a class="refs" href="./repeats.html?tool=probe#forces">Compare grip positions and closing forces</a>
+      </article>
+    </div>
+    <p>Checks use MuJoCo 3.5.0. The interactive browser model uses MuJoCo 4.0.1. Brake drag, friction, vacuum, ring illumination and electrical contact resistances are modeled estimates. The physical station has yet to be calibrated against these values.</p>
+  </section>
+  <section class="below" id="downloads">
+    <h2>Models &amp; data</h2>
+    <div class="links">
+      <a id="simulator">Python simulator</a><a data-release="probe-0.zip">MuJoCo scene</a>
+      <a data-release="probe-0.blend">Blender scene</a>
+      <a id="recording" hidden>Trial archive</a>
+      <a href="./probe/checks.json">Station checks</a>
+      <a href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/tree/measurement-lab-v1/mobile_lab/probe">Source on GitHub ↗</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

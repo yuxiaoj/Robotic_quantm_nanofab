@@ -1,5 +1,10 @@
 import * as THREE from 'three';
 
+export function chuckCenter(g) {
+  if (g.name === 'scene/station/surface/aluminum') return [0,-.018,.158];
+  if (g.name === 'chuck/z/surface/aluminum') return [0,0,0];
+}
+
 // The upper faces of the tapped Newport table and the probe chuck.
 // The planes follow the MuJoCo body, including during a recorded move.
 export function polishedFace(doc, bodies) {
@@ -7,9 +12,9 @@ export function polishedFace(doc, bodies) {
   if (table) return {
     body:bodies[table.body], center:[0,0,0], halfSize:table.size.slice(0,2), rough:.35,
   };
-  const chuck = doc.solids.find(g => g.name === 'scene/station/surface/aluminum');
+  const chuck = doc.solids.find(chuckCenter);
   if (chuck) return {
-    body:bodies[chuck.body], center:[0,-.018,.158], halfSize:[.086,.086], rough:.32,
+    body:bodies[chuck.body], center:chuckCenter(chuck), halfSize:[.086,.086], rough:.32,
   };
 }
 

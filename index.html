@@ -2,43 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fabrication &amp; electronics · Quantum Lab</title>
+<title>Quantum Lab</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./style.css?v=20">
-<style>
-#task-guide {margin-left:auto;color:var(--accent)}
-#robot {margin-left:0}
-#mobile-link {color:var(--accent)}
-#furnished-link {color:var(--accent)}
-@media(max-width:540px){
-  #task-guide,header .revised-link {font-size:0}
-  #task-guide:before{content:"Tasks";font-size:12px}
-  header .revised-link:before{content:"Rooms";font-size:12px}
-}
-@media(max-width:440px) {
-  #mobile-link,#furnished-link {font-size:0}
-  #mobile-link:before {content:"Mobile";font-size:12px}
-  #furnished-link:before {content:"Furnished";font-size:12px}
-}
-@media(max-width:370px){#robot{font-size:0}#robot:before{content:"Arms";font-size:12px}}
-@media(max-width:1010px){header .gallery-link,header span{display:none}}
-@media(max-width:360px){header{gap:6px;padding:0 6px}}
-</style>
+<link rel="stylesheet" href="./style.css?v=21">
+<link rel="stylesheet" href="./assets/catalogue.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 </head>
 <body>
-<header><a href="./" id="home">Quantum Lab</a><span>/</span>
-  <a class="gallery-link" href="./">Fabrication &amp; electronics</a>
-  <a id="task-guide" href="./assets/tasks.html">Rooms &amp; tasks</a>
-  <a class="revised-link" href="./assets/benches.html">Revised rooms</a>
-  <a id="mobile-link" href="./assets/mobile.html">Mobile lab</a>
-  <a id="furnished-link" href="./assets/furnished.html">Furnished lab</a>
-  <a id="robot" href="./robot/">Dual arms ↗</a>
-</header>
-<div id="gallery">
-  <p class="tag">Sample preparation · optics · cryogenics</p>
-  <h1>Fabrication &amp; electronics</h1>
-  <p>Open a live instrument, inspect a rendered close-up, or <a href="./robot/">work with two robot arms</a>.</p>
+<lab-nav></lab-nav>
+<div id="gallery" role="main">
+  <noscript>
+  <h1>Standalone instruments</h1>
+  <p>Enable JavaScript to use the instrument controls and browse robot trials.</p>
   <div class="grid"><!-- fab cards -->
 <article class="card"><a href="./?scene=mla"><img loading="lazy" decoding="async" width="720" height="600" src="./assets/mla/card.jpg?v=20" alt="Heidelberg MLA150"></a><div class="caption"><div class="tag">4 tasks · live physics</div><h2><a href="./?scene=mla">Heidelberg MLA150</a></h2><p>Maskless aligner · write head, vacuum chuck &amp; interlocked window</p><div class="links"><a href="./?scene=mla">Live 3D →</a><a href="./?scene=mla&amp;still=overview">10 stills</a></div></div></article>
 <article class="card"><a href="./?scene=etcher_2"><img loading="lazy" decoding="async" width="720" height="600" src="./assets/etcher_2/card.jpg?v=20" alt="XACTIX XETCH X3"></a><div class="caption"><div class="tag">4 tasks · live physics</div><h2><a href="./?scene=etcher_2">XACTIX XETCH X3</a></h2><p>XeF₂ etcher · pump, lift lid &amp; swinging microscope</p><div class="links"><a href="./?scene=etcher_2">Live 3D →</a><a href="./?scene=etcher_2&amp;still=overview">11 stills</a></div></div></article>
@@ -56,12 +31,14 @@
 <article class="card"><a href="./?scene=sma"><img loading="lazy" decoding="async" width="720" height="600" src="./assets/sma/card.jpg?v=18" alt="SMA patch panel"></a><div class="caption"><div class="tag">1 task · live physics</div><h2><a href="./?scene=sma">SMA patch panel</a></h2><p>Threaded connectors · torque wrench</p><div class="links"><a href="./?scene=sma">Live 3D →</a><a href="./?scene=sma&amp;still=overview">14 stills</a></div></div></article>
 <article class="card"><a href="./?scene=fridge"><img loading="lazy" decoding="async" width="720" height="600" src="./assets/fridge/card.jpg?v=18" alt="Cryostat sample assembly"></a><div class="caption"><div class="tag">2 tasks · live physics</div><h2><a href="./?scene=fridge">Cryostat sample assembly</a></h2><p>Dilution insert · sample box &amp; coax lines</p><div class="links"><a href="./?scene=fridge">Live 3D →</a><a href="./?scene=fridge&amp;still=overview">21 stills</a></div></div></article>
 <!-- /fab cards --></div>
+  </noscript>
 </div>
 <main id="lab" hidden>
   <div class="viewport">
     <div class="toolbar">
       <select id="instrument" aria-label="Select instrument"></select>
       <div class="modes"><button id="live">Live 3D</button><button id="stills">Rendered stills</button></div>
+      <a id="robot" href="./robot/">Dual arms →</a>
       <button id="expand" aria-label="Toggle full screen" title="Full screen"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 2H2v4m12 0V2h-4M2 10v4h4m4 0h4v-4"/></svg></button>
     </div>
     <section id="stage">
@@ -106,9 +83,27 @@
   </aside>
 </main>
 <script type="module">
-if(location.hash || new URLSearchParams(location.search).has('scene')) {
-  import('./app.js?v=23').catch(e=>{document.getElementById('gallery').hidden=false;
-    const p=document.createElement('p');p.textContent='Viewer unavailable: '+e.message;document.getElementById('gallery').prepend(p);});
+import {sections} from './nav.js';
+
+const params = new URLSearchParams(location.search);
+const viewer = params.has('scene') || (location.hash && !params.has('tab'));
+const tab = params.get('tab');
+const section = viewer ? 'instruments' : Object.hasOwn(sections, tab) ? tab : 'gen2';
+document.querySelector('lab-nav').setAttribute('section', section);
+document.title = sections[section] + ' · Quantum Lab';
+const gallery = document.getElementById('gallery');
+try {
+  if (viewer) await import('./app.js?v=24');
+  else {
+    const {browse} = await import('./catalogue.js');
+    await browse(section);
+  }
+} catch (error) {
+  gallery.hidden = false;
+  const message = document.createElement('p');
+  message.setAttribute('role', 'alert');
+  message.textContent = 'Unable to load this view. ' + error.message;
+  gallery.append(message);
 }
 </script>
 </body>

@@ -6,38 +6,35 @@
 <title>Rooms &amp; tasks · Quantum Lab</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./rooms/guide.css">
+<script type="module" src="../nav.js"></script>
 <script defer src="./rooms/scenes.js"></script>
 <script defer src="./rooms/prior.js"></script>
-<script defer src="./rooms/guide.js"></script>
+<script defer src="./rooms/labels.js"></script>
+<script defer src="./rooms/guide.js?v=2"></script>
 </head>
 <body>
+<lab-nav section="gen1"></lab-nav>
 <header>
   <div class="wrap">
-    <a class="brand" href="../">← Quantum Lab</a>
-    <nav aria-label="Explore">
+    <nav aria-label="Gen 1 rooms and comparison">
       <a id="catalog-tab" href="#catalog" aria-current="page">Task guide</a>
-      <a id="scores-tab" href="#results">Robot results</a>
+      <a id="scores-tab" href="#results">Compare with standalone</a>
       <a href="./benches.html">Revised rooms</a>
-      <a href="./mobile.html">Mobile lab</a>
-      <a href="./furnished.html">Furnished lab</a>
-      <a href="./rooms.html#new">Room viewer →</a>
+      <a href="./rooms.html#new">Earlier rooms →</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <section id="catalog">
     <div class="heading">
-      <h1>Rooms &amp; tasks</h1>
+      <h1>Gen 1 task guide</h1>
       <a class="download" id="runner">Download Python task runner ↓</a>
     </div>
-    <p class="intro">The wheeled YAM-7 Duo has <strong>9 goals in 4 rooms</strong>, including work across
-      instruments and tool selection in two layouts. <a href="./furnished.html">Explore the furnished lab</a> ·
-      <a href="./furnished.html#results">EOS-alpha results and replays</a> · <a href="./mobile.html">Earlier mobile lab</a></p>
     <p class="intro">The station directory below covers <strong>44 goals in 13 instrument rooms</strong>. Of these,
       33 came from the original live gallery and nine were added to the standalone benches before the rebuild.
       The remaining two are new tasks on the Newport optical table.</p>
     <p class="aside">The <a href="./benches.html">revised rooms</a> add 125 loose objects and
-      <a href="./benches.html#grasps">five Sharpa grasp tests</a>. The scores in Robot results use the earlier rooms.</p>
+      <a href="./benches.html#grasps">five Sharpa grasp tests</a>. The <a href="#results">comparison</a> uses the earlier rooms.</p>
     <div id="groups" aria-label="Filter by the origin of a room goal" role="group"></div>
     <p class="aside">The live gallery has 38 goals at 15 stations. Five of those goals (013–015) and two later
       tweezer pickups (021) have standalone models only.
@@ -64,10 +61,10 @@
   </section>
   <section id="comparison" hidden>
     <div class="heading">
-      <h1>Robot results</h1>
+      <h1>Standalone and Gen 1 results</h1>
       <a class="download" href="./rooms.html#results">Watch room trials →</a>
     </div>
-    <p class="intro">These YAM-7 Duo and Sharpa trials used the first furnished rooms at seed 0.
+    <p class="intro">These YAM-7 Duo and Sharpa trials used the earlier Gen 1 rooms at seed 0.
       Each agent had <strong>60 minutes per goal</strong>. A reset restored the scene and kept the conversation and remaining time.</p>
     <p class="aside">For checks with the additional loose tools and updated surfaces, see <a href="./benches.html">Revised rooms</a>.</p>
     <div class="filters agents">
@@ -92,7 +89,7 @@
     <details id="rules" class="rules">
       <summary>Trial rules and score definitions</summary>
       <div id="protocols"></div>
-      <h3>Furnished rooms</h3>
+      <h3>Earlier Gen 1 rooms</h3>
       <p>A mean load above 35 N over 50 ms on a robot link ended the attempt. An agent could also request a reset.
         Each goal had to pass in full on one attempt. Physics advanced during requested motions and holds.
         First-attempt scores count the first start of each scored trial. API interruptions are unscored.</p>

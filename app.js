@@ -248,8 +248,10 @@ function updateRobotLink() {
   $('robot').href = './robot/?task=stand.yam7-sharpa.'+task;
 }
 function setLiveTask(task = catalog[current].tasks[0].id) {
+  if (task === liveTask) return;
   liveTask = task;
-  if(live) updateRobotLink();
+  for (const item of $('tasks').children) item.classList.toggle('selected', item.dataset.task === task);
+  if (live) address();
 }
 async function startBaseline(task, paused = false) {
   setLiveTask(task);
@@ -260,6 +262,7 @@ function address(){
   updateRobotLink();
   const q=new URLSearchParams({scene:current});
   if(!live)q.set('still',$('image').value);
+  else if (liveTask !== catalog[current].tasks[0].id) q.set('task', liveTask);
   history.replaceState(null,'','?'+q);
 }
 function photo(n){
@@ -283,7 +286,7 @@ $('prev').onclick=()=>stepPhoto(-1);$('next').onclick=()=>stepPhoto(1);
 $('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.querySelector('.viewport').requestFullscreen();
 $('live').onclick=()=>setMode(true);
 $('stills').onclick=()=>setMode(false);
-function select(key,still){
+function select(key,still,task){
   if(!Object.hasOwn(catalog,key))key=Object.keys(catalog)[0];
   if(info&&!latest.paused)rpc('pause',{value:true});
   model?.inspection?.canvas.remove();
@@ -315,7 +318,7 @@ function select(key,still){
       h('p',{textContent:'I2RT lists an 802.7 mm workspace range for the YAM-7. The model uses the I2RT arm and Sharpa Wave joint spacing at full scale. The stand, swivel and hand adapters are estimates.'}),
       ...sources.map(ref=>h('p',{},h('a',{textContent:ref.evidence,href:ref.url,target:'_blank',rel:'noopener'}))));
   }
-  liveTask = c.tasks[0].id;
+  liveTask = c.tasks.some(t => t.id === task) ? task : c.tasks[0].id;
   $('image').replaceChildren(...Object.keys(c.images).map(n=>opt(n,label(n))));
   $('image').value=still&&Object.hasOwn(c.images,still)?still:'overview';
   $('photos').replaceChildren(...Object.keys(c.images).map(n=>
@@ -407,14 +410,18 @@ $('inspect').onclick=async()=>{
 };
 
 function buildTasks(c) {
-  $('tasks').replaceChildren(...c.tasks.map(t => h('div', { className: 'task' },
+  const cards = c.tasks.map(t => h('div', { className: 'task' },
     h('div', {}, h('b', { textContent: t.title }), ...(t.description ? [h('p', { textContent: t.description })] : []), h('small', { textContent: `${t.id} · native baseline ${t.native.success ? 'succeeds' : 'fails'} in ${t.native.duration_s} s` })),
     h('button', { className: 'primary', textContent: 'Run baseline', onclick: () => {
       $('run').hidden = false;
       $('runtext').textContent = 'Starting…';
       if(info.meta.switches) chooseView(closeUps[t.id] || closeUps[current]);
       startBaseline(t.id).catch(e => showError(e.message));
-    } }))));
+    } })));
+  cards.forEach((card, i) => { card.dataset.task = c.tasks[i].id; });
+  const selected = cards.find(card => card.dataset.task === liveTask);
+  selected.classList.add('selected');
+  $('tasks').replaceChildren(selected, ...cards.filter(card => card !== selected));
 }
 
 // ------------------------------------------------------------------ manual controls
@@ -636,4 +643,4 @@ function updatePanel(s) {
   for (const sl of sliders) if (document.activeElement !== sl.input && s.targets[sl.name] != null) { sl.input.value = s.targets[sl.name]; sl.show(); }
 }
 
-select(query.get('scene')||location.hash.slice(1),query.get('still'));
+select(query.get('scene')||location.hash.slice(1),query.get('still'),query.get('task'));
