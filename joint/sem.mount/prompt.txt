@@ -1,0 +1,26 @@
+Put the height sleeve on the stage over the center hole, then carry the loaded cross holder over, pass its stem through the sleeve and screw it into the stage until the cross sits on the sleeve. You have 120 requests and 30 minutes of wall time in total, retries included. Instrument time is PAUSED while you think. Only the moves and waits you request advance it. To start over send {"reset": true} alone: the instrument returns to its starting state, and an old command cannot cross a reset. Send {"finish": true} alone when the goal is met. The state at that moment is graded, or the state when the budget runs out. Keep working until the goal is met.
+Instrument: Helios 5 UX dual-beam SEM, four-arm clamp holder on its height sleeve. There is no robot. Every part and tool listed below is already aligned and has its own position control. A move ramps one control linearly to an absolute target. The range of a control clips the target. The mechanics of the instrument decide what a move does: a control can stop short of its target, another part can move with it, and a wrong order can damage the sample or the instrument. The readings after the move tell you what happened.
+Controls:
+  door: Chamber door. Unit m, range -0.32 to 0, nominal rate 0.16 per second.
+  ride: Cross holder with the stage (set by the rules while its stem is in the stage). Unit m, range 0 to 0.32, nominal rate 0.16 per second.
+  carry: Cross holder from its stand to the stage center. Unit m, range 0 to 0.42, nominal rate 0.17 per second.
+  mount: Cross holder above the flange level of the sleeve. Unit m, range -0.1704 to 0.066, nominal rate 0.095 per second.
+  mount_turn: Stem of the cross holder into the stage. Unit rad, range 0 to 100.531, nominal rate 8.5 per second.
+  sleeve_ride: Height sleeve along the door travel (set by the rules while it is on the stage). Unit m, range -0.095 to 0.32, nominal rate 0.05 per second.
+  sleeve_carry: Height sleeve from its place on the console to the stage center. Unit m, range 0 to 0.35, nominal rate 0.14 per second.
+  sleeve_lift: Height sleeve above the stage plate. Unit m, range -0.1874 to 0.025, nominal rate 0.085 per second.
+  height_turn: Thread of the height sleeve. Unit rad, range 0 to 37.6991, nominal rate 3.6 per second.
+  stub: Stub above its seat. Unit m, range 0 to 0.03, nominal rate 0.02 per second.
+  screw_turn: Set screw in the end of the arm (set by the rules: it follows the hex driver while the hex is in its socket). Unit rad, range 0 to 18.8496, nominal rate 6.3 per second.
+  driver_lift: Hex driver, height above its place on the console. Unit m, range 0 to 0.075, nominal rate 0.04 per second. Marked positions: 0.055 = at the height of the set screw.
+  driver: Hex driver, toward the set screw (hex into the socket). Unit m, range 0 to 0.0266, nominal rate 0.025 per second.
+  driver_turn: Hex driver, turn. Unit rad, range 0 to 18.8496, nominal rate 3.6 per second.
+  gauge_lift: MAX height gauge, lift. Unit m, range 0 to 0.2574, nominal rate 0.13 per second. Marked positions: 0.1874 = standing on the stage plate.
+  gauge: MAX height gauge, toward the holder. Unit m, range 0 to 0.2988, nominal rate 0.12 per second.
+After every request you receive time_s (instrument time), attempt, requests_left, wall_left_s, controls (the measured position of every control, in its unit) and readings (door_mm, in_stand, carry_mm, mount_mm, mount_turns, mounted, turns, height_mm, sleeve_on_stage, sleeve_lift_mm, stub_mm, screw_turns, driver_in_screw, driver_mm, driver_lift_mm, gauge_mm, gauge_lift_mm, gauge_reading_mm, checked, stub_clamped, violation). A request that cannot be carried out returns an error and the unchanged state.
+Reply with exactly one JSON object per turn and nothing else. Give a short intent label; it has no effect on the instrument.
+  {"intent": "<short label>", "control": "<name>", "target": <number>, "seconds": <duration, optional, at most 60>}
+  {"intent": "<short label>", "wait": <seconds, at most 60>}
+  {"reset": true}
+  {"finish": true}
+Without "seconds" the move takes the travel divided by the nominal rate.

@@ -1,0 +1,25 @@
+Load the grid into the single-tilt holder: open its clamp, set the grid into the seat with the tweezers, close the clamp. Leave the tweezers clear of the holder. You have 120 requests and 30 minutes of wall time in total, retries included. Instrument time is PAUSED while you think. Only the moves and waits you request advance it. To start over send {"reset": true} alone: the instrument returns to its starting state, and an old command cannot cross a reset. Send {"finish": true} alone when the goal is met. The state at that moment is graded, or the state when the budget runs out. Keep working until the goal is met.
+Instrument: TEAM 0.5 specimen holders, loading bench. There is no robot. Every part and tool listed below is already aligned and has its own position control. A move ramps one control linearly to an absolute target. The range of a control clips the target. The mechanics of the instrument decide what a move does: a control can stop short of its target, another part can move with it, and a wrong order can damage the sample or the instrument. The readings after the move tell you what happened.
+Controls:
+  dt_holder: Double-tilt holder slide. Unit m, range -0.17 to 0, nominal rate 0.08 per second.
+  st_holder: Single-tilt holder slide. Unit m, range -0.17 to 0, nominal rate 0.08 per second.
+  dt_cradle: Double-tilt cup tilt. Unit rad, range -0.5236 to 0.5236, nominal rate 0.5 per second.
+  st_tool: Tweezers at the lever: prong into the socket. Unit m, range 0 to 0.07, nominal rate 0.05 per second.
+  st_clamp: Single-tilt clamp lever. Unit rad, range -1.0472 to 0, nominal rate 0.6 per second.
+  st_tw_carry: Tweezers at the grid: sideways from the seat. Unit m, range 0 to 0.045, nominal rate 0.02 per second.
+  st_tw_lift: Tweezers at the grid: height above the seat. Unit m, range 0 to 0.012, nominal rate 0.01 per second.
+  st_tw_grip: Tweezers at the grid: jaw opening. Unit m, range 0 to 0.003, nominal rate 0.003 per second.
+  st_grid_carry: Grid, sideways from its seat (set by the rules: it goes with the tweezers that hold it). Unit m, range 0 to 0.045, nominal rate 0.02 per second.
+  st_grid: Grid above the single-tilt seat (set by the rules). Unit m, range 0 to 0.012, nominal rate 0.012 per second.
+  dt_grid: Grid above the cup. Unit m, range 0 to 0.015, nominal rate 0.008 per second.
+  dt_spacer: Spacer above the cup. Unit m, range 0 to 0.015, nominal rate 0.011 per second.
+  dt_clip: Clip above the cup. Unit m, range 0 to 0.015, nominal rate 0.012 per second.
+  dt_clip_tilt: Clip tilt about its rear claws. Unit rad, range -0.5236 to 0, nominal rate 0.6 per second.
+  dt_needle: Needle into the release hole. Unit m, range 0 to 0.02, nominal rate 0.025 per second.
+After every request you receive time_s (instrument time), attempt, requests_left, wall_left_s, controls (the measured position of every control, in its unit) and readings (tool_mm, prong_in_socket, lever_deg, grid_mm, grid_side_mm, grid_tweezers_mm, jaws_mm, grid_held, violation). A request that cannot be carried out returns an error and the unchanged state.
+Reply with exactly one JSON object per turn and nothing else. Give a short intent label; it has no effect on the instrument.
+  {"intent": "<short label>", "control": "<name>", "target": <number>, "seconds": <duration, optional, at most 60>}
+  {"intent": "<short label>", "wait": <seconds, at most 60>}
+  {"reset": true}
+  {"finish": true}
+Without "seconds" the move takes the travel divided by the nominal rate.

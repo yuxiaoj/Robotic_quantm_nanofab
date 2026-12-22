@@ -1,0 +1,14 @@
+Disconnect the cable of the double-tilt holder and take the holder out of the column. You have 120 requests and 30 minutes of wall time in total, retries included. Instrument time is PAUSED while you think. Only the moves and waits you request advance it. To start over send {"reset": true} alone: the instrument returns to its starting state, and an old command cannot cross a reset. Send {"finish": true} alone when the goal is met. The state at that moment is graded, or the state when the budget runs out. Keep working until the goal is met.
+Instrument: TEAM 0.5 TEM, holder port, double-tilt holder with its cable. There is no robot. Every part and tool listed below is already aligned and has its own position control. A move ramps one control linearly to an absolute target. The range of a control clips the target. The mechanics of the instrument decide what a move does: a control can stop short of its target, another part can move with it, and a wrong order can damage the sample or the instrument. The readings after the move tell you what happened.
+Controls:
+  door: Enclosure door. Unit rad, range -2.0071 to 0, nominal rate 0.9 per second.
+  insert: Holder travel. Unit m, range 0 to 0.2142, nominal rate 0.08 per second.
+  roll: Holder roll. Unit rad, range -2.2689 to 0.1745, nominal rate 1.4 per second.
+  plug: Cable plug into the stage socket. Unit m, range 0 to 0.08, nominal rate 0.08 per second.
+After every request you receive time_s (instrument time), attempt, requests_left, wall_left_s, controls (the measured position of every control, in its unit) and readings (door_deg, insert_mm, roll_deg, airlock, violation, cable). A request that cannot be carried out returns an error and the unchanged state.
+Reply with exactly one JSON object per turn and nothing else. Give a short intent label; it has no effect on the instrument.
+  {"intent": "<short label>", "control": "<name>", "target": <number>, "seconds": <duration, optional, at most 60>}
+  {"intent": "<short label>", "wait": <seconds, at most 60>}
+  {"reset": true}
+  {"finish": true}
+Without "seconds" the move takes the travel divided by the nominal rate.
