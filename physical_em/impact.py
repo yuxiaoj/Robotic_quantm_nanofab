@@ -89,10 +89,11 @@ class FloorStep:
         segment = np.empty(6)
         maximum = -1.
         for root in self.struck.union(falling):
-            # Existing supports or a hand grasp use the ordinary worktop solve.
+            # Let the part rebound from a fixed tool rest during a strike.
+            # Contact with a moving body can constrain the part during handling.
             other = contacts[(owners == root).sum(axis=1) == 1]
             touched = other[self.owners[other] != root]
-            held = (touched != table).any()
+            held = (m.body_weldid[m.geom_bodyid[touched]] != 0).any()
             mask = self.root == root
             motion = travel[mask].max()
             # Follow subsequent rebounds until the part settles or another
