@@ -1,6 +1,6 @@
 import {el, link, wall} from '../furnished/report.js';
 import {asset, json} from '../furnished/loader.js';
-import {best, description, jointResults, modelName, physicsChecks, robotResults, trialID, trialLink} from './results.js';
+import {best, description, jointResults, modelName, physicsChecks, robotResults, trialID, trialLink} from './results.js?v=2';
 
 const $ = id => document.getElementById(id);
 const video = $('video');

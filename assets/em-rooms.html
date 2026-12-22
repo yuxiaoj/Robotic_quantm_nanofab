@@ -7,9 +7,9 @@
   <meta name="description" content="Explore the TEAM 0.5 and Helios 5 UX rooms and replay the electron microscopy trials.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./furnished/scene.css">
-  <link rel="stylesheet" href="./em/rooms.css">
+  <link rel="stylesheet" href="./em/rooms.css?v=2">
   <script type="module" src="../nav.js?v=2"></script>
-  <script type="module" src="./em/rooms.js"></script>
+  <script type="module" src="./em/rooms.js?v=2"></script>
 </head>
 <body>
 <lab-nav section="em"></lab-nav>
@@ -17,8 +17,8 @@
   <div class="title">
     <h1>Electron microscopy</h1>
     <nav aria-label="Results">
-      <a href="#results">Robot trials ↓</a>
-      <a href="#joint">Joint controls ↓</a>
+      <a href="#results">2 robot tasks ↓</a>
+      <a href="#joint">18 joint-control tasks ↓</a>
       <a href="#mechanics">Physics checks ↓</a>
     </nav>
   </div>
@@ -98,7 +98,7 @@
     </div>
 
     <section class="report" id="results" aria-labelledby="robot-title">
-      <h2 id="robot-title">Robot trials</h2>
+      <h2 id="robot-title">Robot trials · 2 room tasks</h2>
       <p id="robot-summary"></p>
       <div class="sheet">
         <table id="robot">
@@ -118,25 +118,43 @@
     </section>
 
     <section class="report" id="joint" aria-labelledby="joint-title">
-      <h2 id="joint-title">Joint-control trials</h2>
-      <p>Models read instrument measurements and set joint targets directly. Each task allowed 120 requests and 30 minutes including resets. The model could operate the instrument without a robot or cameras.</p>
-      <div class="joint-choice">
-        <label for="joint-task">Task</label>
-        <select id="joint-task"></select>
-        <a id="joint-data" download="joint-results.csv">Download all scores (CSV)</a>
+      <div class="study-heading">
+        <h2 id="joint-title">Direct joint control · 18 instrument tasks</h2>
+        <a id="joint-data" download="joint-results.csv">Download scores (CSV)</a>
       </div>
-      <div class="sheet">
-        <table id="joint-scores">
-          <caption id="joint-caption"></caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">All tasks</th><th scope="col" id="joint-selected"></th></tr></thead>
-          <tbody></tbody>
-        </table>
+      <p>Seven models operated the instruments directly using readings and joint targets. Each had up to 120 requests and 30 minutes per task including resets. <strong id="joint-caption"></strong></p>
+      <p class="note">The <a href="#results">two robot room tasks</a> reuse the IDs <code>tem.insert</code> and <code>sem.mount</code>.</p>
+      <div class="joint-panel">
+        <details class="sheet" id="joint-index" open>
+          <summary>Browse 10 TEM and 8 SEM tasks</summary>
+          <div id="task-groups"></div>
+        </details>
+        <div class="sheet">
+          <table id="joint-scores">
+            <caption>
+              <label for="joint-task">Model scores by task</label>
+              <select id="joint-task"></select>
+            </caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">All tasks</th><th scope="col" id="joint-selected"></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
     </section>
     <section id="mechanics" class="report">
       <h2>Physics checks</h2>
       <p>Each test applies a limited force or changes a reference motion. A pass means the simulator reported the expected outcome, including rejection of an incorrect procedure.</p>
       <div id="check-tables"></div>
+      <details id="contact-tasks">
+        <summary>Related tool-contact tasks · 4 scripted demonstrations</summary>
+        <p>Folders <code>024</code>–<code>026</code> also contain four scripted loading tests using force-limited tools. The TEM tests turn the loaded holder upside down. The SEM tests pull on the secured stub with 2 N of force.</p>
+        <ul>
+          <li>TEM · Load a grid under the single-tilt lever clamp. <code>tem_bench.st_load_contact</code></li>
+          <li>TEM · Seat a grid and spacer under the double-tilt clip. <code>tem_bench.dt_load_contact</code></li>
+          <li>SEM · Secure a stub in the four-arm holder with an M3 set screw. <code>sem.load_contact</code></li>
+          <li>SEM · Secure a stub in the multi-stub disk with a 6-32 set screw. <code>sem_disk.load_contact</code></li>
+        </ul>
+      </details>
     </section>
     <footer>
       <span class="note">Source · <code>sim_env_contrib/em_rooms_page.html</code> · <a href="./em/catalog.json">Results (JSON)</a></span>

@@ -47,10 +47,25 @@ aside summary {font-size:15px}
 #hint:empty {display:none}
 #status {padding:24px 0}
 #load p {text-align:center}
-#joint-task {font-size:15px;min-width:min(260px,100%)}
-.joint-choice {display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0}
-.joint-choice label {font-weight:600}
-.joint-choice a {font-size:14px;margin-left:auto}
+.study-heading {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.study-heading a {font-size:14px}
+.joint-panel {display:grid;gap:16px;align-items:start;grid-template-columns:1fr}
+.joint-panel>.sheet {min-width:0}
+@media(min-width:971px) {
+  .joint-panel:has(#joint-index[open]) {grid-template-columns:minmax(375px,39%) minmax(0,1fr)}
+}
+#joint-index {padding:14px 16px}
+#joint-index fieldset {border:0;padding:0;min-width:0;margin:18px 0 0}
+#joint-index legend {font-weight:610;font-size:14px;margin-bottom:5px}
+#joint-index fieldset div {display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:6px}
+#joint-index button {display:flex;align-items:center;justify-content:space-between;gap:3px;text-align:left;font-size:14px}
+#joint-index button span {font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}
+#joint-index button[aria-pressed=true] {background:var(--hover);color:var(--focus);border-color:var(--focus);font-weight:600}
+#joint-scores {table-layout:fixed}
+#joint-scores th:first-child {width:30%}
+#joint-scores :is(th,td):nth-child(2) {width:19%}
+#joint-scores td:last-child {width:51%}
+#joint-task {display:block;width:100%;font-size:15px;font-weight:480;margin-top:6px;text-overflow:ellipsis}
 .report {scroll-margin:16px}
 .sheet {border:1px solid var(--edge);background:var(--paper);overflow:hidden;border-radius:10px}
 caption {text-align:left;font-size:16px;font-weight:630;padding:14px 16px}
@@ -68,6 +83,9 @@ td small,th small {display:block;color:var(--mute);font-weight:450;margin-top:3p
 #mechanics .sheet {margin-top:14px}
 #mechanics td {width:auto}
 #mechanics tbody th {width:48%;font-weight:500}
+#contact-tasks ul {margin:0;padding-left:20px}
+#contact-tasks li {margin:5px 0}
+#contact-tasks code {overflow-wrap:anywhere;color:var(--mute)}
 .note code {overflow-wrap:anywhere}
 @media(max-width:930px) {
   #panel {grid-template-columns:minmax(0,1fr)}
@@ -88,7 +106,9 @@ td small,th small {display:block;color:var(--mute);font-weight:450;margin-top:3p
   .bars span {width:8px;height:7px}
   #mechanics tr {grid-template-columns:3fr 1fr}
   #joint-scores tr {grid-template-columns:1fr 2fr}
-  .joint-choice a {margin-left:0}
+  #joint-scores :is(th,td):nth-child(n) {width:auto}
+  #joint-index button {font-size:13px;padding:6px}
+  #joint-task {font-size:13px}
   #robot-controls {gap:6px;padding:0 8px 8px}
   #robot-controls select {padding-left:4px}
 }

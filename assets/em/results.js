@@ -7,6 +7,21 @@ export const description = {
        'Install the sleeve and threaded holder on the Helios 5 UX stage. Check the sample height with the MAX gauge, return the gauge and close the chamber.']
 };
 
+const stations = {
+  tem:'TEM · Single-tilt holder', tem_dt:'TEM · Double-tilt holder',
+  tem_bench:'TEM · Loading bench', sem:'SEM · Four-arm holder', sem_disk:'SEM · Multi-stub disk'
+};
+const actions = {
+  open:'Open door', insert:'Insert', remove:'Remove', clamp:'Clamp stub', mount:'Mount', load:'Load and mount',
+  st_load:'Load single-tilt', st_unload:'Unload single-tilt',
+  dt_load:'Load double-tilt', dt_unload:'Unload double-tilt'
+};
+
+export function jointTitle(id) {
+  const [station,action] = id.split('.');
+  return stations[station]+' · '+actions[action];
+}
+
 const models = {
   'openai/gpt-6.3-astra-xhigh': 'GPT-6.3 Astra',
   'openai/gpt-6.2-sol-xhigh': 'GPT-6.2 Sol',
@@ -89,22 +104,38 @@ export function jointResults(data) {
   const table = document.querySelector('#joint-scores');
   const trials = data.rows.length * data.models.length;
   const passed = data.passed.reduce((total,n)=>total+n,0);
-  document.querySelector('#joint-caption').textContent = passed+' of '+trials+' trials passed across '+
-    data.rows.length+' instrument tasks';
-  const stations = {
-    tem:'TEM · Single-tilt holder', tem_dt:'TEM · Double-tilt holder',
-    tem_bench:'TEM · Loading bench', sem:'SEM · Four-arm holder', sem_disk:'SEM · Multi-stub disk'
-  };
-  const actions = {
-    open:'Open door', insert:'Insert', remove:'Remove', clamp:'Clamp stub', mount:'Mount', load:'Load and mount',
-    st_load:'Load single-tilt holder', st_unload:'Unload single-tilt holder',
-    dt_load:'Load double-tilt holder', dt_unload:'Unload double-tilt holder'
-  };
+  document.querySelector('#joint-caption').textContent = passed+' of '+trials+' trials passed.';
+  const index = document.querySelector('#joint-index');
+  const groups = document.querySelector('#task-groups');
+  const narrow = matchMedia('(max-width:970px)');
+  index.open = !narrow.matches;
+  const controls = {};
+  for (const [key,name] of Object.entries(stations)) {
+    const group = el('fieldset');
+    controls[key] = el('div');
+    group.append(el('legend',name),controls[key]);
+    groups.append(group);
+  }
   for (const r of data.rows) {
     const [station,action] = r.task.split('.');
     const passes = r.cells.filter(cell=>cell.startsWith('Pass')).length;
-    const name = stations[station]+' · '+actions[action]+' ('+passes+'/'+data.models.length+')';
-    task.add(new Option(name,r.task));
+    const score = passes+'/'+data.models.length;
+    task.add(new Option(jointTitle(r.task)+' ('+score+')',r.task));
+    const button = el('button',actions[action]);
+    button.append(el('span',score));
+    button.dataset.task = r.task;
+    button.title = r.task+' · '+score+' models passed';
+    button.setAttribute('aria-label',jointTitle(r.task)+' · '+score+' models passed');
+    button.onclick = () => {
+      task.value = r.task;
+      task.onchange();
+      if (narrow.matches) {
+        index.open = false;
+        task.focus({preventScroll:true});
+        document.querySelector('#joint').scrollIntoView();
+      }
+    };
+    controls[station].append(button);
   }
 
   const records = [['Task', ...data.models], ...data.rows.map(r=>[r.task,...r.cells])];
@@ -115,6 +146,9 @@ export function jointResults(data) {
     table.tBodies[0].replaceChildren();
     const result = data.rows[task.selectedIndex];
     document.querySelector('#joint-selected').textContent = result.task;
+    for (const b of groups.querySelectorAll('button')) {
+      b.setAttribute('aria-pressed',b.dataset.task===result.task);
+    }
     data.models.forEach((model,i)=>{
       const row = heading(table,model);
       cell(row,'All tasks',data.passed[i]+' / '+data.rows.length);

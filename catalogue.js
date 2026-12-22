@@ -547,33 +547,52 @@ function showTrials(id, study, agent, records, open) {
 }
 
 const microscopyTitle = 'Electron microscopy rooms';
+const jointStudyTitle = 'Electron microscopy · Joint control';
 
 async function microscopyTrials() {
-  const [data, {description, modelName, replayPath}] = await Promise.all([
-    json('./assets/em/catalog.json'), import('./assets/em/results.js')
+  const [data, {description, modelName, replayPath, jointTitle}] = await Promise.all([
+    json('./assets/em/catalog.json'), import('./assets/em/results.js?v=2')
   ]);
-  const records = [];
+  const robot = [];
   for (const [id, room] of Object.entries(data.rooms)) {
     for (const t of data.trials.filter(t => t.counted && t.room === id)) {
-      records.push({
+      robot.push({
         task:t.task, name:description[id][0], room:room.name, agent:modelName(t),
-        keywords:[microscopyTitle, room.sub, t.model].join(' '), status:t.success ? 'passed' : 'failed',
+        keywords:[microscopyTitle, 'robot', room.sub, t.model].join(' '), status:t.success ? 'passed' : 'failed',
         replay:new URL(replayPath(t), emRooms).href, goal:emRooms + '?room=' + id + '#results'
       });
     }
   }
-  return records;
+  const joint = data.joint.rows.flatMap(({task, cells}) => {
+    const name = jointTitle(task);
+    const goal = emRooms + '?task=' + encodeURIComponent(task) + '#joint';
+    return data.joint.models.map((agent, i) => ({
+      task, name, agent, goal, keywords:jointStudyTitle,
+      status:cells[i].startsWith('Pass') ? 'passed' : 'failed'
+    }));
+  });
+  return {robot, joint, jointTasks:data.joint.rows.length};
 }
 
-function showMicroscopy(trials) {
+function jointStudyLink(tasks, agent, query = '') {
+  const filters = new URLSearchParams({tab:'evaluations', study:'em-joint'});
+  if (agent) filters.set('agent', agent);
+  if (query) filters.set('q', query);
+  const row = make('p');
+  row.append(link(tasks + ' instrument tasks · Joint control →', './?' + filters));
+  return row;
+}
+
+function showMicroscopy(trials, joint) {
+  content.append(make('h2', sections.em + (joint ? ' · Joint control' : ' · Robot trials')));
   for (const task of new Set(trials.map(t => t.task))) {
     const records = trials.filter(t => t.task === task);
     const first = records[0];
     const single = records.length === 1;
     const models = single ? first.agent : records.length + ' models';
-    const label = total(records) + ' passed · ' + (single ? 'Replay →' : 'All trials →');
-    const action = link(label, single ? first.replay : first.goal);
-    action.setAttribute('aria-label', [task, models, label].join(' · '));
+    const label = total(records) + ' passed · ' + (joint ? 'Results →' : single ? 'Replay →' : 'All trials →');
+    const action = link(label, single && first.replay ? first.replay : first.goal);
+    action.setAttribute('aria-label', [task, models, joint ? 'Joint control' : 'Robot trials', label].join(' · '));
     const item = make('div', '', 'assisted');
     item.append(make('strong', first.name), make('code', task), make('small', models), action);
     content.append(item);
@@ -582,19 +601,20 @@ function showMicroscopy(trials) {
 
 function evaluations(data, microscopy, heading) {
   const groups = studies(data);
-  groups.em = {title:microscopyTitle, section:'em', records:microscopy || []};
+  groups.em = {title:microscopyTitle, section:'em', records:microscopy?.robot || []};
+  groups['em-joint'] = {title:jointStudyTitle, section:'em', records:microscopy?.joint || []};
   const choices = {'':'All evaluations'};
   for (const [id, study] of Object.entries(groups)) choices[id] = study.title;
   choices.experience = 'Five repeats with prior feedback';
   const chosen = select('Evaluation', 'study', choices);
   const agents = {'':'All agents', 'EOS-alpha':'EOS-alpha', 'Fable 5.2':'Fable 5.2'};
-  for (const trial of groups.em.records) agents[trial.agent] = trial.agent;
+  for (const trial of [...groups.em.records, ...groups['em-joint'].records]) agents[trial.agent] = trial.agent;
   const agent = select('Agent', 'agent', agents);
   const emResults = link('TEM & SEM results →', emRooms + '#results');
   heading.append(emResults);
   return () => {
     emResults.hidden = Boolean(chosen.value);
-    if (chosen.value === 'em' && !microscopy) {
+    if (groups[chosen.value]?.section === 'em' && !microscopy) {
       emResults.hidden = false;
       content.append(make('p', 'Unable to load electron microscopy trials.'));
       return;
@@ -606,13 +626,23 @@ function evaluations(data, microscopy, heading) {
         (!agent.value || agent.value === r.agent) &&
         matches(r.task, r.key, r.name, r.room, r.agent, r.keywords, r.layout && 'Layout ' + r.layout));
       if (!filtered.length) continue;
+      if (study.section === 'em') {
+        const joint = id === 'em-joint';
+        if (joint && !chosen.value && new Set(filtered.map(t => t.task)).size === microscopy.jointTasks) {
+          if (section !== 'em') content.append(make('h2', sections.em));
+          content.append(jointStudyLink(microscopy.jointTasks, agent.value, search.value.trim()));
+        } else {
+          showMicroscopy(filtered, joint);
+          if (chosen.value === 'em' && microscopy.joint.some(r => !agent.value || r.agent === agent.value)) {
+            content.append(jointStudyLink(microscopy.jointTasks, agent.value));
+          }
+        }
+        section = 'em';
+        continue;
+      }
       if (section !== study.section) {
         section = study.section;
         content.append(make('h2', sections[section]));
-      }
-      if (id === 'em') {
-        showMicroscopy(filtered);
-        continue;
       }
       for (const person of ['EOS-alpha', 'Fable 5.2']) {
         const records = filtered.filter(r => r.agent === person);

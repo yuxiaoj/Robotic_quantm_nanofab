@@ -101,7 +101,7 @@ try {
     destination.hash = location.hash;
     location.replace(destination);
   } else {
-    const {browse} = await import('./catalogue.js?v=2');
+    const {browse} = await import('./catalogue.js?v=3');
     await browse(section);
   }
 } catch (error) {
