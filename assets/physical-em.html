@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the TEAM 0.5 TEM and Helios 5 UX SEM, inspect MuJoCo contact geometry and replay mobile YAM-7 Duo robot trials.">
+  <title>Robot tasks · TEM &amp; SEM · Quantum Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./furnished/scene.css">
+  <link rel="stylesheet" href="./em/rooms.css?v=6">
+  <link rel="stylesheet" href="./physical-em/viewer.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="../nav.js?v=3"></script>
+  <script type="module" src="./physical-em/viewer.js"></script>
+</head>
+<body>
+<lab-nav section="em"></lab-nav>
+<main id="lab" class="bound">
+  <div class="title">
+    <h1>Electron microscopy</h1>
+    <nav class="collections" aria-label="Task viewers">
+      <a href="#lab" aria-current="page">20 robot tasks</a>
+      <a id="mechanics" href="./physical-mechanics.html">Mechanics</a>
+      <a id="original-room" href="./em-rooms.html">Original 2 workflows</a>
+      <a id="direct-control" href="./em-replay.html">18 direct-control tasks</a>
+    </nav>
+    <a href="#results">Robot scores ↓</a>
+  </div>
+  <p id="status" role="status">Loading microscopy tasks…</p>
+  <noscript><a href="./physical-em/catalog.json">Download the task catalog and scores</a></noscript>
+  <div id="report" hidden>
+    <div class="choose-task">
+      <nav id="rooms" aria-label="Microscope">
+        <button data-group="tem">TEM <span>· TEAM 0.5</span></button>
+        <button data-group="sem">SEM <span>· Helios 5 UX</span></button>
+      </nav>
+      <label for="task">Task</label>
+      <select id="task"></select>
+      <label id="trial-label" for="trial" hidden>Trial</label>
+      <select id="trial" hidden>
+        <option value="scored">Scored run</option>
+        <option value="development">Earlier diagnostic</option>
+      </select>
+    </div>
+    <div id="panel">
+      <section id="viewer" aria-label="Task views and playback">
+        <div id="toolbar">
+          <nav id="tabs" aria-label="Recording type">
+            <button data-mode="images">Images</button>
+            <button data-mode="motion">3D replay</button>
+            <button data-mode="cameras">Robot cameras</button>
+            <button data-mode="film">Highlights</button>
+          </nav>
+          <button id="full-screen" title="Toggle full screen" aria-label="Toggle full screen"></button>
+        </div>
+        <div id="stage">
+          <img id="photo" alt="" hidden>
+          <div id="orbit" hidden></div>
+          <video id="video" playsinline muted preload="metadata" hidden></video>
+          <button id="prev" class="arrow" aria-label="Previous image" hidden>‹</button>
+          <button id="next" class="arrow" aria-label="Next image" hidden>›</button>
+          <output id="shape" hidden></output>
+          <div id="load" role="status" hidden></div>
+        </div>
+        <div id="actions">
+          <select id="angle" aria-label="View"></select>
+          <label id="robot-control"><input id="robot" type="checkbox"> Robot</label>
+          <label id="collision-control"><input id="collision" type="checkbox"> Collision geometry</label>
+          <button id="measure" aria-pressed="false">Measure</button>
+          <button id="to3d">Inspect in 3D</button>
+          <button id="tocameras">Match cameras</button>
+          <a id="original" target="_blank" rel="noopener">Full image</a>
+        </div>
+        <div id="controls" hidden>
+          <button id="play">Play</button>
+          <input id="seek" type="range" min="0" step="1" value="0" aria-label="Playback position">
+          <output id="time"></output>
+          <select id="speed" aria-label="Playback speed">
+            <option value=".25">¼×</option><option value=".5">½×</option>
+            <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+          </select>
+        </div>
+        <p id="hint"></p>
+        <div id="strip" aria-label="Available views"></div>
+        <section id="reading" aria-label="Recorded observations" hidden>
+          <div id="sample">
+            <button id="previous-sample" aria-label="Previous observation">‹</button>
+            <output id="sample-number"></output>
+            <button id="next-sample" aria-label="Next observation">›</button>
+            <select id="event" aria-label="Jump to a recorded milestone or fault"></select>
+          </div>
+          <details id="forces">
+            <summary>Forces at this observation</summary>
+            <div id="touch"></div>
+            <p class="note">The agent saw the largest current load on one segment per side. The 35 N limit uses a 50 ms mean. The table shows private solver data from the last physics step before exposure. Each pair lists the total normal and shear loads and maximum overlap.</p>
+            <div class="scroller">
+              <table id="contacts">
+                <thead><tr><th scope="col">Bodies</th><th scope="col">Sliding µ</th><th scope="col">Normal</th><th scope="col">Shear</th><th scope="col">Overlap</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p id="empty-contacts" hidden>No loaded instrument contacts at this observation.</p>
+          </details>
+          <details id="capture">
+            <summary>Command and observations</summary>
+            <label for="field">Record</label>
+            <select id="field">
+              <option value="action">Preceding command</option>
+              <option value="obs">Robot readings</option>
+              <option value="grade">Private task checks and measurements</option>
+            </select>
+            <pre id="record"></pre>
+          </details>
+        </section>
+      </section>
+      <aside aria-labelledby="task-title">
+        <h2 id="task-title"></h2>
+        <code id="task-id"></code>
+        <p id="objective"></p>
+        <section id="verdict" aria-label="Robot trial outcome"></section>
+        <details id="grading" hidden>
+          <summary>Final checks</summary>
+          <dl id="checks"></dl>
+        </details>
+        <details id="fault-log" hidden>
+          <summary id="fault-count">Faults</summary>
+          <p class="note">Select a fault to inspect the next recorded pose. Force-limit readings are 50 ms means.</p>
+          <ol id="faults"></ol>
+        </details>
+        <details id="numbers" hidden>
+          <summary>Final measurements</summary>
+          <dl id="metrics"></dl>
+        </details>
+        <details id="sweep" hidden>
+          <summary>Largest contact overlaps</summary>
+          <p id="sweep-info" class="note"></p>
+          <dl id="overlaps"></dl>
+        </details>
+        <details id="grid-overlap" hidden>
+          <summary>Grid contact at each physics step</summary>
+          <p class="note">The simulated grid is 20 µm thick. Contact depth is the overlap of two collision shapes along their contact normal. The component perpendicular to the grid face shows how much of that overlap lies along its thickness. The two maxima can occur at different times.</p>
+          <dl id="grid-depths"></dl>
+          <p class="note">The duration at or above 10 µm sums the accepted substeps. Overlap approaching the grid thickness limits the accuracy of the contact model. The replay draws the grid as a rigid body.</p>
+          <div id="grid-comparison"></div>
+        </details>
+        <details id="impacts" hidden>
+          <summary>Impact test with the same controls</summary>
+          <p class="note">For one second after the indicated start time, MuJoCo replayed the scored trial’s motor commands from the same state. The test recorded the deepest overlap at every physics step, including between 3D replay frames.</p>
+          <div id="impact-values"></div>
+          <p class="note">The revised solver shortens the normal contact response to 50 µs and targets at most 40 µm of vertical travel per step near impact. The 20 µm test checks sensitivity to step size. Friction coefficients match across tests. Impact loads and the final resting pose depend on the assumed stiffness and damping.</p>
+        </details>
+        <details id="files">
+          <summary>Task files and downloads</summary>
+          <ul id="downloads"></ul>
+        </details>
+      </aside>
+    </div>
+    <section id="results" class="report" aria-labelledby="score-heading">
+      <h2 id="score-heading">Robot scores</h2>
+      <p id="summary"></p>
+      <p>Each task starts in a fresh MuJoCo scene at seed 0. EOS-alpha on Ultra controls a mobile YAM-7 Duo with two Sharpa hands, a mast camera and two wrist cameras. The scene persists across commands and faults. Requests are unlimited and include depth queries, planning and robot commands. Only timed commands advance simulation time. The wall clock also includes model and computation time.</p>
+      <p id="grid-protocol" hidden>The four TEM grid scores use a 20 µm contact limit and a fixed version of the solver from the start. The Trial menu also contains an earlier diagnostic and a follow-up with a 5 µm limit. The earlier diagnostic includes a solver change and an agent reconnection during the original time limit.</p>
+      <p>A clean pass meets every task requirement without faults. A recovered pass meets the requirements after a fault. Direct contact with a protected sample or a compressive load above 35 N on any robot segment, averaged over 50 ms, interrupts motion. A permanent fault such as crushing the grid disqualifies the trial. The robot can still work until the time limit.</p>
+      <p>Replay verification checks the joint positions and velocities, task grade and contact measurements against the original run at every camera exposure. Each trial archive includes the commands, observations, camera images and joint motion.</p>
+      <div id="scores"></div>
+    </section>
+    <footer>
+      <nav class="links" aria-label="Source data">
+        <a href="./physical-em/catalog.json">Results (JSON)</a>
+        <a id="source">Simulator source</a>
+        <a id="release">Downloads</a>
+      </nav>
+      <a href="#lab">Back to viewer ↑</a>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

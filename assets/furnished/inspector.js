@@ -836,6 +836,12 @@ export async function createInspector(container, response) {
       invalidate();
     },
     view, focus, measure,
+    hitAt: firstHit,
+    updateBodies(update) {
+      if (!model) return;
+      update(model.bodies, model.root);
+      invalidate();
+    },
     viewpoint() {
       return {eye:camera.position.toArray(), target:controls.target.toArray(), lens};
     },

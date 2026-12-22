@@ -83,7 +83,7 @@
   </aside>
 </main>
 <script type="module">
-import {emRooms, sections} from './nav.js?v=2';
+import {emRobot, emRooms, sections} from './nav.js?v=3';
 
 const params = new URLSearchParams(location.search);
 const tab = params.get('tab');
@@ -95,13 +95,13 @@ const gallery = document.getElementById('gallery');
 try {
   if (viewer) await import('./app.js?v=24');
   else if (section === 'em') {
-    const destination = new URL(emRooms);
     params.delete('tab');
+    const destination = new URL(params.toString() || location.hash ? emRooms : emRobot);
     destination.search = params;
     destination.hash = location.hash;
     location.replace(destination);
   } else {
-    const {browse} = await import('./catalogue.js?v=6');
+    const {browse} = await import('./catalogue.js?v=7');
     await browse(section);
   }
 } catch (error) {

@@ -6,10 +6,10 @@
   <title>Instrument tasks · TEM &amp; SEM · Quantum Lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./furnished/scene.css">
-  <link rel="stylesheet" href="./em/rooms.css?v=5">
+  <link rel="stylesheet" href="./em/rooms.css?v=6">
   <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
   <script type="module" src="../nav.js?v=2"></script>
-  <script type="module" src="./em/instrument.js?v=6"></script>
+  <script type="module" src="./em/instrument.js?v=7"></script>
 </head>
 <body>
 <lab-nav section="em"></lab-nav>
@@ -17,8 +17,9 @@
   <div class="title">
     <h1>Electron microscopy</h1>
     <nav class="collections" aria-label="Task viewers">
-      <a id="room-viewer" href="./em-rooms.html">2 robot workflows</a>
-      <a href="#instrument" aria-current="page">18 instrument tasks</a>
+      <a id="robot-viewer" href="./physical-em.html">20 robot tasks</a>
+      <a id="room-viewer" href="./em-rooms.html">Original 2 workflows</a>
+      <a href="#instrument" aria-current="page">18 direct-control tasks</a>
     </nav>
     <nav aria-label="Instrument results">
       <a href="#browse">Browse tasks ↓</a>
@@ -26,7 +27,7 @@
       <a id="offline-report" href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/em-rooms-v1/em_rooms_page.zip">Offline ZIP (86 MB)</a>
     </nav>
   </div>
-  <p class="control-method">The agent moves tools and instrument parts directly. Only the two room workflows use robotic hands.</p>
+  <p class="control-method">In this study, agents set positions on tools and instrument parts directly. <a id="robot-task" href="./physical-em.html">View this task with robotic hands →</a></p>
   <p id="status" role="status">Loading instrument trials…</p>
   <div id="choose-motion" hidden>
     <label>Task<select id="task"></select></label>

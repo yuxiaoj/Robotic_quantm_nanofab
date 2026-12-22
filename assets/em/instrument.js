@@ -330,6 +330,7 @@ async function open() {
   const room = task.startsWith('tem')?'tem':'sem';
   const rooms = './em-rooms.html?'+new URLSearchParams({room,task});
   $('room-viewer').href = rooms;
+  $('robot-viewer').href = $('robot-task').href = './physical-em.html?task=' + encodeURIComponent(task);
   $('back').href = rooms+'#joint';
   for (const key of Object.keys(index)) $('task').add(new Option(jointTitle(key),key));
   for (const r of entry.trials) $('record').add(new Option(r.model+' · '+(r.success?'Pass':'Fail'),r.model));

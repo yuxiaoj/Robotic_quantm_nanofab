@@ -1,4 +1,4 @@
-import {emRooms, sections} from './nav.js?v=2';
+import {emRooms, sections} from './nav.js?v=3';
 import {probe, continuousTitle, continuousProtocol, trialURL, recovery, failureLabel, faultCount} from './assets/repeats/continuous.js?v=2';
 
 const params = new URLSearchParams(location.search);
@@ -546,12 +546,14 @@ function showTrials(id, study, agent, records, open) {
   content.append(panel);
 }
 
-const microscopyTitle = 'Electron microscopy rooms';
+const microscopyTitle = 'Electron microscopy · Original 2 robot workflows';
 const jointStudyTitle = 'Electron microscopy · Instrument and tool control';
+const emRobotTitle = 'TEM & SEM · 20 robot tasks · EOS-alpha Ultra';
 
 async function microscopyTrials() {
-  const [data, {best, description, modelName, replayPath, jointTitle, instrumentPath, imagesPath, thumbnail}] = await Promise.all([
-    json('./assets/em/catalog.json'), import('./assets/em/results.js?v=5')
+  const [data, {best, description, modelName, replayPath, jointTitle, instrumentPath, imagesPath, thumbnail}, physical] = await Promise.all([
+    json('./assets/em/catalog.json'), import('./assets/em/results.js?v=5'),
+    json('./assets/physical-em/catalog.json').catch(() => null)
   ]);
   const robot = [];
   for (const [id, room] of Object.entries(data.rooms)) {
@@ -575,7 +577,15 @@ async function microscopyTrials() {
       status:cells[i].startsWith('Pass') ? 'passed' : 'failed'
     }));
   });
-  return {robot, joint, jointTasks:data.joint.rows.length};
+  const mobile = (physical?.tasks || []).map(t => ({
+    task:t.id, name:t.title, agent:'EOS-alpha',
+    keywords:'Ultra YAM-7 Duo Sharpa robot ' + t.goal,
+    image:t.images[0] && './assets/' + t.images[0].thumb,
+    replay:'./assets/physical-em.html?task=' + encodeURIComponent(t.id),
+    result:t.result, hours:t.wall_s/3600,
+    status:t.result?.success ? 'passed' : t.result?.reason === 'wall_limit' ? 'timed out' : 'pending'
+  }));
+  return {robot, joint, mobile, jointTasks:data.joint.rows.length};
 }
 
 function jointStudyLink(tasks, agent, query = '') {
@@ -588,12 +598,11 @@ function jointStudyLink(tasks, agent, query = '') {
 }
 
 function showMicroscopy(trials, joint, relatedRooms) {
-  content.append(make('h2', sections.em + (joint ? ' · Direct instrument and tool control' : ' · Robot trials')));
+  content.append(make('h2', sections.em + (joint ? ' · Direct instrument and tool control' : ' · Original robot workflows')));
   if (relatedRooms) {
-    const recorded = [...new Set(relatedRooms.robot.map(t => t.task))];
     content.append(make('p', 'Models set the position of instrument parts and tools directly. ' +
-      'For example, they can set the gap between tweezer tips. Only ' + recorded.join(' and ') +
-      ' also have separate room trials with robotic hands.'));
+      'For example, they can set the gap between tweezer tips.'));
+    content.append(link('See these tasks with YAM-7 arms and Sharpa hands →','./?tab=evaluations&study=em-robot'));
   }
   for (const task of new Set(trials.map(t => t.task))) {
     const records = trials.filter(t => t.task === task);
@@ -628,8 +637,39 @@ function showMicroscopy(trials, joint, relatedRooms) {
   }
 }
 
+function showRobotMicroscopy(trials, expand) {
+  content.append(make('h2', emRobotTitle));
+  const summary = make('p', total(trials) + ' goals reached. One continuous trial per task with no scene reset. ');
+  if (!expand) summary.append(link('All scores and replays →', './?tab=evaluations&study=em-robot'));
+  else summary.append(link('Detailed scores and physics follow-ups →', './assets/physical-em.html#results'));
+  content.append(summary);
+  if (!expand) return;
+  for (const trial of trials) {
+    const item = make('div', '', 'assisted');
+    if (trial.image) {
+      const preview = link('', trial.replay, 'em-preview');
+      const image = make('img');
+      image.src = trial.image;
+      image.alt = trial.name;
+      image.loading = 'lazy';
+      preview.append(image);
+      item.append(preview);
+    }
+    const result = trial.result;
+    let outcome = 'Pending';
+    if (result?.success) outcome = result.grade.clean ? 'Clean pass' : 'Recovered';
+    else if (result?.grade.failure) outcome = 'Disqualified';
+    else if (result) outcome = result.reason === 'wall_limit' ? 'Time limit' : 'Interrupted';
+    item.append(make('strong', trial.name), make('code', trial.task),
+      make('small', trial.hours + ' h · ' + outcome),
+      link(result ? 'Robot replay →' : 'View setup →', result ? trial.replay + '&mode=motion' : trial.replay));
+    content.append(item);
+  }
+}
+
 function evaluations(data, microscopy, heading) {
   const groups = studies(data);
+  groups['em-robot'] = {title:emRobotTitle, section:'em', records:microscopy?.mobile || []};
   groups.em = {title:microscopyTitle, section:'em', records:microscopy?.robot || []};
   groups['em-joint'] = {title:jointStudyTitle, section:'em', records:microscopy?.joint || []};
   const choices = {'':'All evaluations'};
@@ -639,7 +679,7 @@ function evaluations(data, microscopy, heading) {
   const agents = {'':'All agents', 'EOS-alpha':'EOS-alpha', 'Fable 5.2':'Fable 5.2'};
   for (const trial of [...groups.em.records, ...groups['em-joint'].records]) agents[trial.agent] = trial.agent;
   const agent = select('Agent', 'agent', agents);
-  const emResults = link('TEM & SEM results →', emRooms + '#results');
+  const emResults = link('TEM & SEM robot results →', './?tab=evaluations&study=em-robot');
   heading.append(emResults);
   return () => {
     emResults.hidden = Boolean(chosen.value);
@@ -655,6 +695,11 @@ function evaluations(data, microscopy, heading) {
         (!agent.value || agent.value === r.agent) &&
         matches(r.task, r.key, r.name, r.room, r.agent, r.keywords, r.layout && 'Layout ' + r.layout));
       if (!filtered.length) continue;
+      if (id === 'em-robot') {
+        showRobotMicroscopy(filtered, Boolean(chosen.value || search.value.trim()));
+        section = 'em';
+        continue;
+      }
       if (study.section === 'em') {
         const joint = id === 'em-joint';
         if (joint && !chosen.value && new Set(filtered.map(t => t.task)).size === microscopy.jointTasks) {

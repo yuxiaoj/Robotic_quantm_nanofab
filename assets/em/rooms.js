@@ -466,6 +466,7 @@ function render() {
   const task = p.get('task');
   const available = data.joint.rows.some(r=>r.task===task && task.startsWith(selected));
   $('instrument-viewer').href = imagesPath(available ? task : selected==='tem' ? 'tem_bench.st_load' : 'sem.clamp');
+  $('robot-viewer').href = './physical-em.html?task=' + (selected==='tem' ? 'tem_room.insert' : 'sem_room.mount');
   $('task-id').textContent = room.task;
   $('goal').textContent = room.goal;
   const trials = data.trials.filter(t=>t.room===selected);

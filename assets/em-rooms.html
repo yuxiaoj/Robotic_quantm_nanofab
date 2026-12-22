@@ -7,9 +7,9 @@
   <meta name="description" content="Explore the TEAM 0.5 and Helios 5 UX rooms and replay the electron microscopy trials.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./furnished/scene.css">
-  <link rel="stylesheet" href="./em/rooms.css?v=5">
+  <link rel="stylesheet" href="./em/rooms.css?v=6">
   <script type="module" src="../nav.js?v=2"></script>
-  <script type="module" src="./em/rooms.js?v=5"></script>
+  <script type="module" src="./em/rooms.js?v=6"></script>
 </head>
 <body>
 <lab-nav section="em"></lab-nav>
@@ -17,8 +17,9 @@
   <div class="title">
     <h1>Electron microscopy</h1>
     <nav class="collections" aria-label="Task viewers">
-      <a href="#lab" aria-current="page">2 robot workflows</a>
-      <a id="instrument-viewer" href="./em-replay.html?task=tem_bench.st_load&amp;mode=images">18 instrument tasks</a>
+      <a id="robot-viewer" href="./physical-em.html">20 robot tasks</a>
+      <a href="#lab" aria-current="page">Original 2 workflows</a>
+      <a id="instrument-viewer" href="./em-replay.html?task=tem_bench.st_load&amp;mode=images">18 direct-control tasks</a>
     </nav>
     <nav aria-label="Results">
       <a href="#results">Robot scores ↓</a>

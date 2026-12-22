@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Microscope mechanics · Quantum Lab</title>
+  <meta name="description" content="Inspect simulated contacts, clearances and interlocks for 20 electron microscopy tasks with eight fixture recordings and synchronized cross-sections.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./furnished/scene.css">
+  <link rel="stylesheet" href="./physical-em/mechanics.css">
+  <script type="module" src="../nav.js?v=3"></script>
+  <script type="module" src="./physical-em/mechanics.js"></script>
+</head>
+<body>
+<lab-nav section="em"></lab-nav>
+<main class="bound">
+  <div class="title">
+    <h1>Microscope mechanics</h1>
+    <nav aria-label="Microscopy evaluations">
+      <a id="robot" href="./physical-em.html">20 robot tasks</a>
+      <a href="../?tab=evaluations&amp;study=em-robot">Robot scores</a>
+      <a href="./em-rooms.html#joint">Direct-control scores</a>
+    </nav>
+  </div>
+  <p>These eight fixtures use scripted forces and tool motions. Select <strong>Cross-section</strong> during playback to see how the parts fit inside the opening.</p>
+  <noscript><p>Enable JavaScript to browse the tests.</p></noscript>
+
+  <nav id="clips" aria-label="Fixture recordings"></nav>
+  <div class="workspace" hidden>
+    <div>
+      <section class="player" aria-label="Fixture recording" tabindex="0">
+        <div class="caption">
+          <label>
+            <span>Chapter</span>
+            <strong id="chapter-text"></strong>
+            <select id="chapter" aria-label="Jump to chapter" disabled></select>
+          </label>
+          <div class="sim-time">
+            <span>Simulation</span>
+            <b id="seconds">—</b>
+          </div>
+          <button id="section-toggle" aria-controls="section" aria-pressed="false" disabled>Cross-section</button>
+        </div>
+        <div class="picture">
+          <video playsinline muted preload="auto"></video>
+          <div id="section" hidden>
+            <p id="section-message" role="status"></p>
+            <canvas id="section-drawing" role="button" tabindex="0" aria-pressed="false" hidden></canvas>
+            <ul id="section-key"></ul>
+          </div>
+          <button id="start" title="Play recording" aria-label="Play recording" hidden></button>
+          <div id="status" role="status">
+            <span></span>
+            <button hidden>Retry</button>
+          </div>
+        </div>
+        <fieldset disabled>
+          <button class="play" title="Play or pause (space)">Play</button>
+          <button id="previous" title="Previous frame (left arrow)" aria-label="Previous frame"></button>
+          <button id="next-frame" title="Next frame (right arrow)" aria-label="Next frame"></button>
+          <input id="frame" type="range" min="0" max="0" step="1" value="0" aria-label="Frame">
+          <span id="frame-count">—</span>
+          <select id="speed" aria-label="Playback speed" title="Playback speed">
+            <option value=".25">0.25×</option>
+            <option value=".5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+          <button id="full-screen" title="Toggle full screen" aria-label="Toggle full screen"></button>
+        </fieldset>
+        <p id="section-note" hidden></p>
+      </section>
+      <nav id="files" aria-label="Fixture files" hidden>
+        <a id="movie">MP4</a>
+        <a id="times">Frame times (JSON)</a>
+        <a id="data">Test scripts &amp; results (ZIP)</a>
+      </nav>
+    </div>
+
+    <section class="reporting" aria-labelledby="case">
+      <h2 id="case"></h2>
+      <p id="action"></p>
+      <h3>Fixture measurements</h3>
+      <dl id="numbers"></dl>
+      <h3>Failure tests</h3>
+      <p id="failures"></p>
+      <details>
+        <summary>Further test results</summary>
+        <div id="further"></div>
+      </details>
+      <details>
+        <summary>Dimensions, assumptions &amp; sources</summary>
+        <div id="model"></div>
+      </details>
+      <details>
+        <summary>How fixtures and robot trials work</summary>
+        <p id="method"></p>
+        <p>The fixture videos use close-up inspection cameras. Playback time follows the video frames. The simulation clock shows the original time of each frame and can jump between shots.</p>
+        <p>Robot scores come from separate trials. A model drives the wheeled base of a YAM-7 Duo and sets joint targets for its two arms and Sharpa hands. It observes color and depth from a mast camera and two wrist cameras, along with joint positions and simulated touch readings. Grasping and tool use depend on contact forces.</p>
+      </details>
+      <h3>Related robot tasks</h3>
+      <nav id="tasks" aria-label="Related robot tasks"></nav>
+    </section>
+  </div>
+</main>
+</body>
+</html>

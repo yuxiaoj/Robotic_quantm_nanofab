@@ -21,10 +21,16 @@ export async function readScene(room, model, media, files = "./furnished/") {
   // A shared buffer holds each distinct mesh field once, in its native
   // precision. Cache it across layouts using the browser's HTTP cache.
   const libraries = new Map();
-  await Promise.all(doc.libraries.map(async name => {
+  const downloads = doc.libraries.map(async name => {
     const buffer = await asset(base+name+'.bin.gz');
     libraries.set(name, await buffer.arrayBuffer());
-  }));
+  });
+  if (doc.textureLibrary) {
+    downloads.push(json(base+doc.textureLibrary+'.gz').then(textures=>{
+      doc.textures = Object.fromEntries(doc.textures.map(name=>[name,textures[name]]));
+    }));
+  }
+  await Promise.all(downloads);
   for (const mesh of Object.values(doc.meshes)) {
     for (const [key, [bank, offset, count]] of Object.entries(mesh)) {
       const Type = key === 'faces' ? Uint32Array : Float32Array;

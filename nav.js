@@ -8,6 +8,7 @@ export const sections = {
 const compact = {instruments:'Instruments', gen1:'Gen 1', gen2:'Gen 2'};
 const root = new URL('./', import.meta.url);
 export const emRooms = new URL('assets/em-rooms.html', root).href;
+export const emRobot = new URL('assets/physical-em.html', root).href;
 
 // The viewers have their own header and navigation styles.
 class LabNavigation extends HTMLElement {
@@ -50,7 +51,7 @@ class LabNavigation extends HTMLElement {
         <a href="${root}">Quantum Lab</a>
         <nav aria-label="Quantum Lab">
           ${Object.entries(sections).map(([key, title]) => `
-            <a href="${key === 'em' ? emRooms : root + '?tab=' + key}" data-tab="${key}" aria-label="${title}">
+            <a href="${key === 'em' ? emRobot : root + '?tab=' + key}" data-tab="${key}" aria-label="${title}">
               <span class="full">${title}</span><span class="short">${compact[key] || title}</span>
             </a>`).join('')}
         </nav>

@@ -1,6 +1,6 @@
 .bound {width:min(93%,1360px)}
 .title nav {gap:6px 16px;flex-wrap:wrap}
-.title .collections {display:grid;grid-template-columns:auto auto;gap:2px;padding:3px;border-radius:9px;background:var(--paper);border:1px solid var(--edge)}
+.title .collections {display:grid;grid-template-columns:repeat(3,auto);gap:2px;padding:3px;border-radius:9px;background:var(--paper);border:1px solid var(--edge)}
 .collections a {padding:7px 12px;text-align:center;border-radius:6px}
 .collections a[aria-current] {color:var(--paper);background:var(--focus)}
 #rooms button span {font-weight:450}
