@@ -1,0 +1,94 @@
+.bound {width:min(93%,1360px)}
+.title nav {gap:6px 16px;flex-wrap:wrap}
+#rooms button span {font-weight:450}
+#panel {grid-template-columns:minmax(0,1fr) clamp(325px,32%,420px);grid-template-rows:auto}
+#viewer {min-width:0;grid-row:1}
+aside {grid-row:1;min-width:0;padding:22px 24px 10px;background:var(--paper);border:1px solid var(--edge);border-radius:11px}
+aside h2 {font-size:clamp(21px,2vw,27px);text-wrap:balance}
+aside p,aside details {font-size:14px}
+aside summary {font-size:15px}
+#task-id {display:block;color:var(--mute);margin-top:4px;font-size:13px}
+#objective {margin-top:13px}
+#verdict {margin-top:17px}
+#verdict ul {padding-left:18px;margin:6px 0;font-size:14px}
+#verdict .links {margin-top:12px;gap:8px 20px}
+.counts {display:flex;gap:8px 32px;color:var(--mute);flex-wrap:wrap;font-size:13px}
+.counts strong {display:block;color:var(--ink);font-size:25px;line-height:1.25;font-variant-numeric:tabular-nums}
+#metrics {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+#metrics dt {overflow-wrap:anywhere}
+#verdict .progress {font-weight:600;color:var(--ink);margin-top:14px}
+#stage {width:100%;max-height:65dvh}
+#stage[data-kind=video] {aspect-ratio:960/684}
+#stage[data-kind=camera],#stage[data-kind=all] {aspect-ratio:16/9}
+#viewer:fullscreen #stage {max-height:none}
+@media(max-height:430px) {
+  #viewer:fullscreen #stage {min-height:30vh}
+}
+#triptych {display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}
+#triptych button {position:relative;min-height:0;min-width:0;background:transparent;border:0;padding:0}
+#triptych button:first-child {grid-column:1/-1;width:50%;justify-self:center}
+#triptych img {display:block;width:100%;height:100%;object-fit:contain}
+#triptych span {position:absolute;bottom:0;left:0;background:#102321c7;color:#fff;font-size:12px;padding:2px 7px}
+#robot-controls {display:flex;align-items:end;gap:10px;padding:0 12px 11px}
+#robot-controls label {font-size:13px;font-weight:600;color:var(--mute);flex:1;min-width:0}
+#robot-controls label:first-child {flex:1.4}
+#robot-controls select {display:block;width:100%;font-size:14px;font-weight:450}
+#actions select {max-width:none;flex:1;min-width:0;text-overflow:ellipsis}
+#actions #chapter {flex-basis:250px}
+#match {color:var(--focus);margin-right:auto}
+#strip {scroll-padding-inline:14px}
+#actions a {margin-left:0}
+#command {font-size:14px;margin:0 14px}
+#points {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+#waypoint {min-width:50px;flex:1}
+#point {font-variant-numeric:tabular-nums}
+#targets {color:var(--mute);max-height:230px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto}
+#viewer:fullscreen #command {display:none}
+#hint:empty {display:none}
+#status {padding:24px 0}
+#load p {text-align:center}
+#joint-task {font-size:15px;min-width:min(260px,100%)}
+.joint-choice {display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0}
+.joint-choice label {font-weight:600}
+.joint-choice a {font-size:14px;margin-left:auto}
+.report {scroll-margin:16px}
+.sheet {border:1px solid var(--edge);background:var(--paper);overflow:hidden;border-radius:10px}
+caption {text-align:left;font-size:16px;font-weight:630;padding:14px 16px}
+tbody tr:last-child :is(th,td) {border:0}
+tbody th {min-width:0}
+td small,th small {display:block;color:var(--mute);font-weight:450;margin-top:3px;font-size:13px}
+.sheet tbody th {width:26%}
+.sheet td {width:37%}
+#robot th small {overflow-wrap:anywhere}
+.sheet .score-link {display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.bars {display:flex;align-items:center;gap:2px}
+.bars span {width:8px;height:14px;background:var(--edge);border-radius:2px}
+.bars .done {background:var(--focus)}
+#mechanics table {width:100%}
+#mechanics .sheet {margin-top:14px}
+#mechanics td {width:auto}
+#mechanics tbody th {width:48%;font-weight:500}
+.note code {overflow-wrap:anywhere}
+@media(max-width:930px) {
+  #panel {grid-template-columns:minmax(0,1fr)}
+  aside {grid-row:2}
+  .bars span {width:5px}
+}
+@media(max-width:700px) {
+  #rooms {display:grid;grid-template-columns:1fr 1fr}
+  #rooms button {min-width:0}
+  aside {padding:18px 16px 6px}
+  .sheet thead {clip-path:inset(50%);height:1px;width:1px;position:absolute;overflow:hidden}
+  .sheet tbody tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:11px 14px;border-top:1px solid var(--edge)}
+  .sheet tbody th,#mechanics tbody th {grid-column:1/-1;width:auto;border:0;padding:0}
+  .sheet td {width:auto;overflow-wrap:anywhere;border:0;padding:5px 8px 2px 0}
+  .sheet td::before {display:block;content:attr(data-label);color:var(--mute);font-weight:460;font-size:12px}
+  .sheet .score-link {display:grid;gap:2px}
+  .bars {margin-top:5px}
+  .bars span {width:8px;height:7px}
+  #mechanics tr {grid-template-columns:3fr 1fr}
+  #joint-scores tr {grid-template-columns:1fr 2fr}
+  .joint-choice a {margin-left:0}
+  #robot-controls {gap:6px;padding:0 8px 8px}
+  #robot-controls select {padding-left:4px}
+}

@@ -1,4 +1,4 @@
-import {sections} from './nav.js';
+import {emRooms, sections} from './nav.js?v=2';
 import {probe, continuousTitle, continuousProtocol, trialURL, recovery, failureLabel, faultCount} from './assets/repeats/continuous.js?v=2';
 
 const params = new URLSearchParams(location.search);
@@ -546,35 +546,84 @@ function showTrials(id, study, agent, records, open) {
   content.append(panel);
 }
 
-function evaluations(data) {
+const microscopyTitle = 'Electron microscopy rooms';
+
+async function microscopyTrials() {
+  const [data, {description, modelName, replayPath}] = await Promise.all([
+    json('./assets/em/catalog.json'), import('./assets/em/results.js')
+  ]);
+  const records = [];
+  for (const [id, room] of Object.entries(data.rooms)) {
+    for (const t of data.trials.filter(t => t.counted && t.room === id)) {
+      records.push({
+        task:t.task, name:description[id][0], room:room.name, agent:modelName(t),
+        keywords:[microscopyTitle, room.sub, t.model].join(' '), status:t.success ? 'passed' : 'failed',
+        replay:new URL(replayPath(t), emRooms).href, goal:emRooms + '?room=' + id + '#results'
+      });
+    }
+  }
+  return records;
+}
+
+function showMicroscopy(trials) {
+  for (const task of new Set(trials.map(t => t.task))) {
+    const records = trials.filter(t => t.task === task);
+    const first = records[0];
+    const single = records.length === 1;
+    const models = single ? first.agent : records.length + ' models';
+    const label = total(records) + ' passed · ' + (single ? 'Replay →' : 'All trials →');
+    const action = link(label, single ? first.replay : first.goal);
+    action.setAttribute('aria-label', [task, models, label].join(' · '));
+    const item = make('div', '', 'assisted');
+    item.append(make('strong', first.name), make('code', task), make('small', models), action);
+    content.append(item);
+  }
+}
+
+function evaluations(data, microscopy, heading) {
   const groups = studies(data);
+  groups.em = {title:microscopyTitle, section:'em', records:microscopy || []};
   const choices = {'':'All evaluations'};
   for (const [id, study] of Object.entries(groups)) choices[id] = study.title;
   choices.experience = 'Five repeats with prior feedback';
   const chosen = select('Evaluation', 'study', choices);
-  const agent = select('Agent', 'agent', {'':'All agents', 'EOS-alpha':'EOS-alpha', 'Fable 5.2':'Fable 5.2'});
+  const agents = {'':'All agents', 'EOS-alpha':'EOS-alpha', 'Fable 5.2':'Fable 5.2'};
+  for (const trial of groups.em.records) agents[trial.agent] = trial.agent;
+  const agent = select('Agent', 'agent', agents);
+  const emResults = link('TEM & SEM results →', emRooms + '#results');
+  heading.append(emResults);
   return () => {
+    emResults.hidden = Boolean(chosen.value);
+    if (chosen.value === 'em' && !microscopy) {
+      emResults.hidden = false;
+      content.append(make('p', 'Unable to load electron microscopy trials.'));
+      return;
+    }
     let section;
     for (const [id, study] of Object.entries(groups)) {
       if (chosen.value && chosen.value !== id) continue;
       const filtered = study.records.filter(r =>
         (!agent.value || agent.value === r.agent) &&
-        matches(r.task, r.key, r.name, r.room, r.layout && 'Layout ' + r.layout));
+        matches(r.task, r.key, r.name, r.room, r.agent, r.keywords, r.layout && 'Layout ' + r.layout));
       if (!filtered.length) continue;
       if (section !== study.section) {
         section = study.section;
         content.append(make('h2', sections[section]));
+      }
+      if (id === 'em') {
+        showMicroscopy(filtered);
+        continue;
       }
       for (const person of ['EOS-alpha', 'Fable 5.2']) {
         const records = filtered.filter(r => r.agent === person);
         if (records.length) showTrials(id, study, person, records, Boolean(chosen.value || search.value.trim()));
       }
     }
-    if ((!chosen.value || chosen.value === 'experience') && !groups.experience.records.length &&
-        agent.value !== 'Fable 5.2' && !search.value.trim()) {
+    if (agent.value && agent.value !== 'EOS-alpha') return;
+    if ((!chosen.value || chosen.value === 'experience') && !groups.experience.records.length && !search.value.trim()) {
       content.append(make('p', 'Five-run results are pending.'));
     }
-    if (!chosen.value && agent.value !== 'Fable 5.2') assisted();
+    if (!chosen.value) assisted();
   };
 }
 
@@ -632,10 +681,13 @@ export async function browse(section) {
         gen2(data, version.value);
       };
     } else {
-      const [data] = await Promise.all([loadGen2(), loadRooms()]);
-      note.textContent = 'Scores show passes out of completed trials for the selected tasks. Final scores include any retries within the time limit.';
+      const [data, microscopy] = await Promise.all([
+        loadGen2(), microscopyTrials().catch(() => null), loadRooms()
+      ]);
+      search.placeholder = 'Station, task name, ID or model';
+      note.textContent = 'Counts show how many graded trials passed. Final scores include any retries allowed by each study’s time and spending limits.';
       heading.append(link('Compare standalone with Gen 1 →', './assets/tasks.html#results'));
-      render = evaluations(data);
+      render = evaluations(data, microscopy, heading);
     }
   } finally {
     loading.remove();

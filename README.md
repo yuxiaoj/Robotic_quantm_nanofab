@@ -1,6 +1,10 @@
 # Fabrication & electronics
 
-[Standalone instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=instruments) · [Lab rooms, Gen 1](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=gen1) · [Lab rooms, Gen 2](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=gen2) · [Evaluations and replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=evaluations)
+[Standalone instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=instruments) · [Lab rooms, Gen 1](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=gen1) · [Lab rooms, Gen 2](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=gen2) · [TEM & SEM](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-rooms.html) · [Evaluations and replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=evaluations)
+
+## Electron microscopy
+
+The TEAM 0.5 TEM and Helios 5 UX SEM results come from `sim_env_contrib/em_rooms_page.html`. Eight models each ran once per room with resets allowed. **0/16 robot trials** met the goal before reaching the spending limit. Direct control of the instrument joints yielded **100/126 passes** across 18 tasks. Both scripted references passed. [Scores, cameras and replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-rooms.html#results) · [Trial and room files](https://github.com/yuxiaoj/Robotic_quantm_nanofab/tree/em-media)
 
 ## EOS-alpha Ultra trials without resets
 

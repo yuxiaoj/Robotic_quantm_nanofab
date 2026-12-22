@@ -83,19 +83,25 @@
   </aside>
 </main>
 <script type="module">
-import {sections} from './nav.js';
+import {emRooms, sections} from './nav.js?v=2';
 
 const params = new URLSearchParams(location.search);
-const viewer = params.has('scene') || (location.hash && !params.has('tab'));
 const tab = params.get('tab');
+const viewer = tab !== 'em' && (params.has('scene') || (location.hash && !params.has('tab')));
 const section = viewer ? 'instruments' : Object.hasOwn(sections, tab) ? tab : 'gen2';
 document.querySelector('lab-nav').setAttribute('section', section);
 document.title = sections[section] + ' · Quantum Lab';
 const gallery = document.getElementById('gallery');
 try {
   if (viewer) await import('./app.js?v=24');
-  else {
-    const {browse} = await import('./catalogue.js');
+  else if (section === 'em') {
+    const destination = new URL(emRooms);
+    params.delete('tab');
+    destination.search = params;
+    destination.hash = location.hash;
+    location.replace(destination);
+  } else {
+    const {browse} = await import('./catalogue.js?v=2');
     await browse(section);
   }
 } catch (error) {

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TEM &amp; SEM · Quantum Lab</title>
+  <meta name="description" content="Explore the TEAM 0.5 and Helios 5 UX rooms and replay the electron microscopy trials.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./furnished/scene.css">
+  <link rel="stylesheet" href="./em/rooms.css">
+  <script type="module" src="../nav.js?v=2"></script>
+  <script type="module" src="./em/rooms.js"></script>
+</head>
+<body>
+<lab-nav section="em"></lab-nav>
+<main id="lab" class="bound">
+  <div class="title">
+    <h1>Electron microscopy</h1>
+    <nav aria-label="Results">
+      <a href="#results">Robot trials ↓</a>
+      <a href="#joint">Joint controls ↓</a>
+      <a href="#mechanics">Physics checks ↓</a>
+    </nav>
+  </div>
+  <p id="status" role="status">Loading the TEM and SEM results…</p>
+  <noscript><p>Enable JavaScript to browse the replays or <a href="./em/catalog.json">download the results</a>.</p></noscript>
+  <div id="report" hidden>
+    <nav id="rooms" aria-label="Microscope">
+      <button data-room="tem">TEM <span>· TEAM 0.5</span></button>
+      <button data-room="sem">SEM <span>· Helios 5 UX</span></button>
+    </nav>
+    <div id="panel">
+      <section id="viewer" aria-label="Room and replay viewer">
+        <div id="toolbar">
+          <nav id="tabs" aria-label="Recording type">
+            <button data-mode="photos">Room views</button>
+            <button data-mode="reference">Reference</button>
+            <button data-mode="trial">Robot replay</button>
+          </nav>
+          <button id="full-screen" title="Toggle full screen" aria-label="Toggle full screen"></button>
+        </div>
+        <div id="robot-controls" hidden>
+          <label>Model<select id="source"></select></label>
+          <label>View<select id="camera"></select></label>
+        </div>
+        <div id="stage">
+          <img id="photo" alt="" hidden>
+          <video id="video" controls playsinline preload="metadata" hidden></video>
+          <div id="triptych" hidden></div>
+          <button class="arrow" id="prev" aria-label="Previous image" hidden>‹</button>
+          <button class="arrow" id="next" aria-label="Next image" hidden>›</button>
+          <div id="load" role="status" hidden></div>
+        </div>
+        <div id="actions">
+          <select id="angle" aria-label="Room view" hidden></select>
+          <select id="chapter" aria-label="Jump to a chapter" hidden></select>
+          <select id="attempt" aria-label="Attempt" hidden></select>
+          <button id="match" hidden>Robot cameras here</button>
+          <a id="original" target="_blank" rel="noopener">Full image</a>
+        </div>
+        <div id="controls" hidden>
+          <button id="play">Play</button>
+          <input id="seek" type="range" min="0" value="0" step="1" aria-label="Camera observation">
+          <output id="time"></output>
+        </div>
+        <p id="hint"></p>
+        <div id="strip" aria-label="Room views"></div>
+        <div id="events" aria-label="Jump to a milestone"></div>
+        <details id="command" hidden>
+          <summary>Command leading to this observation</summary>
+          <div id="points" hidden>
+            <label for="waypoint">Trajectory point</label>
+            <input id="waypoint" type="range" min="0" value="0" step="1">
+            <output id="point" for="waypoint"></output>
+          </div>
+          <pre id="targets"></pre>
+          <a id="commands" target="_blank" rel="noopener">All recorded joint targets (JSON)</a>
+        </details>
+      </section>
+      <aside aria-labelledby="task-title">
+        <h2 id="task-title"></h2>
+        <code id="task-id"></code>
+        <p id="objective"></p>
+        <section id="verdict" aria-label="Outcome"></section>
+        <details id="assignment">
+          <summary>Original task goal</summary>
+          <p id="goal"></p>
+        </details>
+        <details id="numbers">
+          <summary>Measurements</summary>
+          <dl id="metrics"></dl>
+        </details>
+        <details id="files">
+          <summary>Assignment and downloads</summary>
+          <ul id="downloads"></ul>
+        </details>
+      </aside>
+    </div>
+
+    <section class="report" id="results" aria-labelledby="robot-title">
+      <h2 id="robot-title">Robot trials</h2>
+      <p id="robot-summary"></p>
+      <div class="sheet">
+        <table id="robot">
+          <caption>Most milestones reached in a single attempt</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">TEM · Insert holder</th><th scope="col">SEM · Mount holder</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="pilot" class="note"></p>
+      <details>
+        <summary>Why attempts restarted and trials stopped</summary>
+        <p>The original prompts describe the procedure and the controls for a wheeled YAM-7 Duo with Sharpa hands. A task fault, reset request or turn without a tool call could start a fresh attempt. Attempts shared one four-hour clock and a $10.50 spending limit. All 16 scored trials ended on the spending rule. Recorded costs ranged from $8.93 to $10.84.</p>
+        <p>The 16 trials included 217 resets. Haiku 5.5 ended 177 turns without a tool call. Grok 4.7 requested one reset. In 30 attempts, the compressive force on one robot part averaged more than 35 N over 50 ms. Five more resets followed a dropped part and four followed prohibited contact. Each attempt in the replay lists its end condition.</p>
+        <p>The models received color and depth images from three cameras. The gateway retained 12 recent observations, or four for the two Microsoft-hosted models. The viewer includes all recorded color observations. The room films show the robot from an external camera.</p>
+        <p>The contributor omitted two brief test runs. For the Haiku replays, we matched the recorded model responses to the camera observations to correct repeated timestamps and costs in the source viewer.</p>
+      </details>
+    </section>
+
+    <section class="report" id="joint" aria-labelledby="joint-title">
+      <h2 id="joint-title">Joint-control trials</h2>
+      <p>Models read instrument measurements and set joint targets directly. Each task allowed 120 requests and 30 minutes including resets. The model could operate the instrument without a robot or cameras.</p>
+      <div class="joint-choice">
+        <label for="joint-task">Task</label>
+        <select id="joint-task"></select>
+        <a id="joint-data" download="joint-results.csv">Download all scores (CSV)</a>
+      </div>
+      <div class="sheet">
+        <table id="joint-scores">
+          <caption id="joint-caption"></caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">All tasks</th><th scope="col" id="joint-selected"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="mechanics" class="report">
+      <h2>Physics checks</h2>
+      <p>Each test applies a limited force or changes a reference motion. A pass means the simulator reported the expected outcome, including rejection of an incorrect procedure.</p>
+      <div id="check-tables"></div>
+    </section>
+    <footer>
+      <span class="note">Source · <code>sim_env_contrib/em_rooms_page.html</code> · <a href="./em/catalog.json">Results (JSON)</a></span>
+      <a href="#lab">Back to viewer ↑</a>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
