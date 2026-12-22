@@ -35,6 +35,7 @@ function saveView() {
   const q = new URLSearchParams({view:view.mode,source:view.source});
   if (continuous) q.set('study','continuous');
   if (view.angle != null) q.set('at',view.angle);
+  if (images.cut) q.set('frame',images.cut.frame);
   if (view.mode === 'control') q.set('state',view.preset);
   if (view.mode === 'trial') q.set('attempt',view.attempt);
   if (view.source==='robot' && !$('robot').checked) q.set('robot','0');
@@ -124,7 +125,8 @@ function choose(key, fromClock=false) {
     $('photo').alt = shot.title;
     $('original').href = media+'photos/'+shot.image+'.webp';
   } else if (source === 'orbit' || source === 'live' || source === 'robot') {
-    if (key==='pads') {
+    if (key==='cut') inspector.view(highlights.cameras[shot.frame]);
+    else if (key==='pads') {
       const target = padCentre(motion.at(view.attempt,view.time));
       inspector.view({target,eye:[target[0],target[1]-.002,target[2]+.014],lens:169});
     } else if (key==='tweezers') {
@@ -180,31 +182,40 @@ async function open(mode, preferred={}, requestedTime) {
   if (source==='robot') {
     images = {...images,pads:{title:'Pads A and B · close-up'},tweezers:{title:'Track the tweezers'}};
   }
-  const titleMap = Object.fromEntries(Object.entries(images).map(([k,row])=>[k,row.title]));
   const defaultAngle = mode === 'trial' ? 'room' : mode === 'control' ? 'probes' : null;
   const pickup = source==='robot' && preferred.angle==='pickup';
-  const angle = select('angle',titleMap,pickup ? 'tweezers' : preferred.angle || defaultAngle);
+  const requestedAngle = pickup ? 'tweezers' : preferred.angle;
   $('angle').disabled = true;
   $('angle').hidden = source === 'cameras' || source === 'highlights';
   try {
     if (mode === 'trial') {
       if (!trial) throw Error('Robot trial is still running.');
-      if (source==='highlights') {
+      const frame = preferred.frame;
+      const fromFilm = source==='robot' && trial.film && Number.isInteger(frame) && frame>=0;
+      if (source==='highlights' || fromFilm) {
         const index = highlights || await json(clip+'.film.json');
         if (token!==rev) return;
         highlights = index;
+      }
+      if (source==='highlights') {
         hint('Highlights from attempt '+highlights.attempt+'. Select a moment below or inspect the current frame in 3D.');
       }
       const best = pickup && !trial.grips.includes(trial.top) ? trial.grips[0] : trial.top;
       showAttempt(source==='highlights' ? highlights.attempt : preferred.attempt || best);
+      if (fromFilm && view.attempt===highlights.attempt && frame<highlights.frames) {
+        images.cut = {title:'Film camera · '+highlights.cameras[frame].title,frame};
+        requestedTime ??= highlights.film.times[frame];
+      }
       if (trial.loads.includes(view.attempt)) {
         const file = 'loads/'+trialID+'-'+view.attempt+'.json.gz';
         await forces.load(media+file);
         if (token!==rev) return;
         if (pickup) requestedTime = forces.firstGrab()?.time_s;
-        if (angle==='tweezers') $('tool-loads').open = true;
+        if (requestedAngle==='tweezers') $('tool-loads').open = true;
       }
     }
+    const titleMap = Object.fromEntries(Object.entries(images).map(([k,row])=>[k,row.title]));
+    const angle = select('angle',titleMap,Object.hasOwn(images,requestedAngle) ? requestedAngle : defaultAngle);
     if (mode === 'photos') $('assignment').hidden = false;
     else $('instruments').hidden = false;
     if (orbit) {
@@ -432,7 +443,10 @@ function draw(time) {
     if (sampled!==nth) readings(captures[current().first+nth]);
     sampled = nth;
   } else {
-    const frame = motion.at(view.attempt,view.time);
+    // Several observations may share a time. Match the film's exact move at its cue.
+    const index = images.cut?.frame;
+    const move = index!=null && view.time===highlights.film.times[index] ? highlights.source_moves[index] : null;
+    const frame = motion.at(view.attempt,view.time,move);
     inspector.pose(frame);
     if (view.angle==='pads') inspector.focus(padCentre(frame));
     if (view.angle==='tweezers') inspector.focus(graspPoint(frame.pose[scene.bodies.indexOf('probe/pick')]));
@@ -558,20 +572,8 @@ async function main() {
     $('measure').setAttribute('aria-pressed',active);
     hint(active ? 'Select two surface points to measure their separation.' : 'Drag to orbit. Scroll to zoom.');
   };
-  $('inspect').onclick = async () => {
-    const index = sampled;
-    const time = highlights.film.times[index];
-    const attempt = highlights.attempt;
-    const next = rev+1;
-    await open('trial',{source:'robot',attempt},time);
-    if (next!==rev || !motion) return;
-    inspector.view(highlights.cameras[index]);
-    inspector.showRobot($('robot').checked);
-    inspector.pose(motion.at(attempt,time,highlights.source_moves[index]));
-    readings(highlights.probe[index]);
-    $('angle').add(new Option('Film camera','cut',false,true));
-    $('angle').selectedOptions[0].disabled = true;
-  };
+  $('inspect').onclick = () =>
+    open('trial',{source:'robot',attempt:highlights.attempt,angle:'cut',frame:sampled});
   $('attempt').onchange = () => open('trial',{...view,attempt:$('attempt').value,
     source:view.source==='highlights' ? 'robot' : view.source});
   $('source').onchange = () => open(view.mode,{...view,source:$('source').value});
@@ -587,8 +589,10 @@ async function main() {
   });
   const selected = params.get('view');
   const valid = Object.hasOwn(modes,selected) && (selected!=='trial' || trial);
+  const frame = params.get('frame') ? Number(params.get('frame')) : undefined;
+  const time = params.has('t') ? Number(params.get('t')) : undefined;
   await open(valid ? selected : 'photos',{source:params.get('source'),angle:params.get('at'),
-    preset:params.get('state'),attempt:Number(params.get('attempt'))},Number(params.get('t'))||undefined);
+    preset:params.get('state'),attempt:Number(params.get('attempt')),frame},Number.isFinite(time) ? time : undefined);
   if (selected==='trial' && !trial) history.replaceState(null,'','?'+params+location.hash);
 }
 
