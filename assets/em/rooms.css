@@ -65,6 +65,10 @@ aside summary {font-size:15px}
 #joint-scores th:first-child {width:30%}
 #joint-scores :is(th,td):nth-child(2) {width:19%}
 #joint-scores td:last-child {width:51%}
+#joint-scores.paired th:first-child {width:24%}
+#joint-scores.paired th:nth-child(2) {width:14%}
+#joint-scores.paired #paired-title {width:22%;white-space:normal}
+#pairing {display:block;margin-top:10px;font-weight:450}
 #joint-task {display:block;width:100%;font-size:15px;font-weight:480;margin-top:6px;text-overflow:ellipsis}
 .report {scroll-margin:16px}
 .sheet {border:1px solid var(--edge);background:var(--paper);overflow:hidden;border-radius:10px}
@@ -107,6 +111,8 @@ td small,th small {display:block;color:var(--mute);font-weight:450;margin-top:3p
   #mechanics tr {grid-template-columns:3fr 1fr}
   #joint-scores tr {grid-template-columns:1fr 2fr}
   #joint-scores :is(th,td):nth-child(n) {width:auto}
+  #joint-scores.paired tbody th:first-child {width:auto}
+  #joint-scores.paired td:last-child {display:flex;align-items:baseline;gap:8px;grid-column:1/-1}
   #joint-index button {font-size:13px;padding:6px}
   #joint-task {font-size:13px}
   #robot-controls {gap:6px;padding:0 8px 8px}

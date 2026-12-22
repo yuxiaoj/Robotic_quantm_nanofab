@@ -7,9 +7,9 @@
   <meta name="description" content="Explore the TEAM 0.5 and Helios 5 UX rooms and replay the electron microscopy trials.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./furnished/scene.css">
-  <link rel="stylesheet" href="./em/rooms.css?v=2">
+  <link rel="stylesheet" href="./em/rooms.css?v=3">
   <script type="module" src="../nav.js?v=2"></script>
-  <script type="module" src="./em/rooms.js?v=2"></script>
+  <script type="module" src="./em/rooms.js?v=3"></script>
 </head>
 <body>
 <lab-nav section="em"></lab-nav>
@@ -122,8 +122,8 @@
         <h2 id="joint-title">Direct joint control · 18 instrument tasks</h2>
         <a id="joint-data" download="joint-results.csv">Download scores (CSV)</a>
       </div>
-      <p>Seven models operated the instruments directly using readings and joint targets. Each had up to 120 requests and 30 minutes per task including resets. <strong id="joint-caption"></strong></p>
-      <p class="note">The <a href="#results">two robot room tasks</a> reuse the IDs <code>tem.insert</code> and <code>sem.mount</code>.</p>
+      <p>Seven models read instrument measurements and set the positions of the moving parts directly. Each had up to 120 requests and 30 minutes per task including resets. <strong id="joint-caption"></strong></p>
+      <p><strong>Only two task IDs also have robot replays.</strong> The room versions of <code>tem.insert</code> and <code>sem.mount</code> add physical handling and extra grading requirements. The other 16 have instrument-only results. <a href="#results">All robot replays ↑</a></p>
       <div class="joint-panel">
         <details class="sheet" id="joint-index" open>
           <summary>Browse 10 TEM and 8 SEM tasks</summary>
@@ -132,10 +132,11 @@
         <div class="sheet">
           <table id="joint-scores">
             <caption>
-              <label for="joint-task">Model scores by task</label>
+              <label for="joint-task">Joint-control scores by task</label>
               <select id="joint-task"></select>
+              <span class="note" id="pairing" hidden></span>
             </caption>
-            <thead><tr><th scope="col">Model</th><th scope="col">All tasks</th><th scope="col" id="joint-selected"></th></tr></thead>
+            <thead><tr><th scope="col">Model</th><th scope="col">All 18</th><th scope="col" id="joint-selected"></th><th scope="col" id="paired-title" hidden>Room robot</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>

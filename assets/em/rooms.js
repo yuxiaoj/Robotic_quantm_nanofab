@@ -1,6 +1,6 @@
 import {el, link, wall} from '../furnished/report.js';
 import {asset, json} from '../furnished/loader.js';
-import {best, description, jointResults, modelName, physicsChecks, robotResults, trialID, trialLink} from './results.js?v=2';
+import {best, description, jointResults, modelName, physicsChecks, robotResults, trialID, trialLink} from './results.js?v=3';
 
 const $ = id => document.getElementById(id);
 const video = $('video');
@@ -545,7 +545,7 @@ function controls() {
 try {
   data = await json('./em/catalog.json');
   robotResults(data);
-  jointResults(data.joint);
+  jointResults(data.joint,data.trials);
   physicsChecks(data.rooms);
   controls();
   $('status').hidden = true;

@@ -17,6 +17,11 @@ const actions = {
   dt_load:'Load double-tilt', dt_unload:'Unload double-tilt'
 };
 
+export const difference = {
+  'tem.insert':'The instrument starts with the holder aligned. The robot must also select it, carry it from the bench and align the guide pin.',
+  'sem.mount':'The instrument trial checks that the holder is mounted and the stub seated. The robot must also check the height, remove the gauge and close the chamber.'
+};
+
 export function jointTitle(id) {
   const [station,action] = id.split('.');
   return stations[station]+' · '+actions[action];
@@ -99,7 +104,7 @@ export function robotResults(data) {
   }
 }
 
-export function jointResults(data) {
+export function jointResults(data, roomTrials) {
   const task = document.querySelector('#joint-task');
   const table = document.querySelector('#joint-scores');
   const trials = data.rows.length * data.models.length;
@@ -145,6 +150,15 @@ export function jointResults(data) {
   function select() {
     table.tBodies[0].replaceChildren();
     const result = data.rows[task.selectedIndex];
+    const paired = roomTrials.filter(t=>t.counted && t.task===result.task);
+    const note = document.querySelector('#pairing');
+    table.classList.toggle('paired',paired.length>0);
+    document.querySelector('#paired-title').hidden = note.hidden = !paired.length;
+    if (paired.length) {
+      const wins = paired.filter(t=>t.success).length;
+      note.textContent = difference[result.task]+' '+wins+' of '+paired.length+' room robot trials passed. ';
+      note.append(link('See all '+paired.length+' models ↑','#results'));
+    }
     document.querySelector('#joint-selected').textContent = result.task;
     for (const b of groups.querySelectorAll('button')) {
       b.setAttribute('aria-pressed',b.dataset.task===result.task);
@@ -157,6 +171,12 @@ export function jointResults(data) {
       const reason = details.join(', ').replace(': failed ',' · Unmet goals · ')
         .replace(': wall time',' · Time limit reached').replace(': ',' · ');
       status.append(el('strong',verdict,verdict==='Pass'?'pass':'fail'),el('small',reason));
+      if (paired.length) {
+        const robot = paired.find(t=>modelName(t)===model);
+        const recording = cell(row,'Room robot');
+        if (robot) recording.append(trialLink(robot,'Replay →'));
+        else recording.textContent = 'Joint only';
+      }
     });
   }
   task.onchange = () => {

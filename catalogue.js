@@ -550,14 +550,15 @@ const microscopyTitle = 'Electron microscopy rooms';
 const jointStudyTitle = 'Electron microscopy · Joint control';
 
 async function microscopyTrials() {
-  const [data, {description, modelName, replayPath, jointTitle}] = await Promise.all([
-    json('./assets/em/catalog.json'), import('./assets/em/results.js?v=2')
+  const [data, {best, description, modelName, replayPath, jointTitle}] = await Promise.all([
+    json('./assets/em/catalog.json'), import('./assets/em/results.js?v=3')
   ]);
   const robot = [];
   for (const [id, room] of Object.entries(data.rooms)) {
     for (const t of data.trials.filter(t => t.counted && t.room === id)) {
       robot.push({
         task:t.task, name:description[id][0], room:room.name, agent:modelName(t),
+        milestones:best(t).done.length,
         keywords:[microscopyTitle, 'robot', room.sub, t.model].join(' '), status:t.success ? 'passed' : 'failed',
         replay:new URL(replayPath(t), emRooms).href, goal:emRooms + '?room=' + id + '#results'
       });
@@ -583,18 +584,31 @@ function jointStudyLink(tasks, agent, query = '') {
   return row;
 }
 
-function showMicroscopy(trials, joint) {
+function showMicroscopy(trials, joint, relatedRooms) {
   content.append(make('h2', sections.em + (joint ? ' · Joint control' : ' · Robot trials')));
+  if (relatedRooms) {
+    const recorded = [...new Set(relatedRooms.robot.map(t => t.task))];
+    content.append(make('p', 'Models set instrument joints directly in all ' + relatedRooms.jointTasks +
+      ' tasks. Only ' + recorded.join(' and ') + ' have recordings from separate mobile robot trials.'));
+  }
   for (const task of new Set(trials.map(t => t.task))) {
     const records = trials.filter(t => t.task === task);
     const first = records[0];
     const single = records.length === 1;
     const models = single ? first.agent : records.length + ' models';
-    const label = total(records) + ' passed · ' + (joint ? 'Results →' : single ? 'Replay →' : 'All trials →');
+    const label = total(records) + ' passed · ' + (joint ? 'Joint results →' : single ? 'Replay →' : 'All trials →');
     const action = link(label, single && first.replay ? first.replay : first.goal);
     action.setAttribute('aria-label', [task, models, joint ? 'Joint control' : 'Robot trials', label].join(' · '));
     const item = make('div', '', 'assisted');
     item.append(make('strong', first.name), make('code', task), make('small', models), action);
+    const recording = relatedRooms?.robot
+      .filter(r => r.task === task && records.some(t => t.agent === r.agent))
+      .sort((a, b) => b.milestones - a.milestones)[0];
+    if (recording) {
+      const replay = link('Room robot replay · ' + recording.agent, recording.replay, 'watch');
+      replay.setAttribute('aria-label', replay.textContent + ' · ' + task);
+      item.append(replay);
+    }
     content.append(item);
   }
 }
@@ -632,7 +646,7 @@ function evaluations(data, microscopy, heading) {
           if (section !== 'em') content.append(make('h2', sections.em));
           content.append(jointStudyLink(microscopy.jointTasks, agent.value, search.value.trim()));
         } else {
-          showMicroscopy(filtered, joint);
+          showMicroscopy(filtered, joint, chosen.value === 'em-joint' ? microscopy : null);
           if (chosen.value === 'em' && microscopy.joint.some(r => !agent.value || r.agent === agent.value)) {
             content.append(jointStudyLink(microscopy.jointTasks, agent.value));
           }
