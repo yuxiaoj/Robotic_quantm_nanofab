@@ -92,20 +92,30 @@ class Step:
         self.socket = g.world(g.SEAT+(-25.,0.,2.2))
         self.fixed = np.array([self.seat,self.socket])
         self.catch = g.world(g.SEAT+(1.60,-.14,.32))
-        self.thickness = np.full(m.ngeom,np.inf)
-        self.thickness[monitor.gids==GRID] = g.GRID_T*.001
-        self.thickness[np.isin(monitor.gids,(SPACER,CLIP))] = .00012
+        self.limits = np.full(m.ngeom,np.inf)
+        self.limits[np.isin(monitor.gids,(SPACER,CLIP))] = .00012
+        self.set_grid_limit(5.)
         self.retries = 0
         self.probe = mj.MjData(m)
         self.state_kind = mj.mjtState.mjSTATE_INTEGRATION
         self.start = np.empty(mj.mj_stateSize(m,self.state_kind))
         self.micro = np.flatnonzero((m.geom_priority>=3) & (m.geom_solref[:,0]==.0002))
 
+    def set_grid_limit(self, microns):
+        """Earlier recordings allow compression up to the full grid thickness."""
+        if microns is None:
+            microns = g.GRID_T * 1000.
+        if not 0. < microns <= g.GRID_T * 1000.:
+            raise ValueError("Grid overlap limit exceeds the physical thickness or is nonpositive")
+        self.grid_limit_um = microns
+        self.grid_limit = microns / 1_000_000.
+        self.limits[self.monitor.gids == GRID] = self.grid_limit
+
     def impossible_contact(self,m,d):
-        deep = d.contact.dist < -g.GRID_T*.001
+        deep = d.contact.dist < -self.grid_limit
         if not deep.any():
             return False
-        limits = self.thickness[d.contact.geom[deep]]
+        limits = self.limits[d.contact.geom[deep]]
         return np.any(-d.contact.dist[deep,None]>limits)
 
     def __call__(self,m,d):

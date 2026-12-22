@@ -84,6 +84,8 @@ toggle the pump. A green light means the chip has sealed the central port.
                            furnished=True,mujoco=mujoco.__version__,effort="ultra",continuous=True)
         if self.cell.rigid_impacts:
             self.result["rigid_impacts"] = True
+        if task.startswith("tem_bench."):
+            self.result["grid_limit_um"] = self.cell._physics_step.grid_limit_um
 
     def new_cell(self):
         return Cell(self.mode,self.seed)
@@ -182,7 +184,7 @@ toggle the pump. A green light means the chip has sealed the central port.
         return answer
 
 
-def worker(folder,task,seed,warm,legacy_frames=0,impact_frames=0,legacy_floor=False):
+def worker(folder,task,seed,warm,legacy_frames=0,impact_frames=0,legacy_floor=False,grid_limit_um=None):
     preflight()
     # Native engine warnings otherwise share stdout with the JSON reply stream.
     mujoco.set_mju_user_warning(lambda msg: print(msg,file=sys.stderr,flush=True))
@@ -192,6 +194,9 @@ def worker(folder,task,seed,warm,legacy_frames=0,impact_frames=0,legacy_floor=Fa
         trial.cell._physics_step.enabled = False
         trial.result["rigid_impacts"] = False
     if task.startswith("tem_bench."):
+        if grid_limit_um is not None:
+            trial.cell._physics_step.set_grid_limit(grid_limit_um)
+            trial.result["grid_limit_um"] = grid_limit_um
         trial.result["adaptive_after_frames"] = legacy_frames
         trial.result["impact_after_frames"] = impact_frames
     with gzip.open(folder/"motion.jsonl.gz","wt",compresslevel=2) as trial.record:
@@ -239,6 +244,8 @@ if __name__=="__main__":
                         help="Number of exposures recorded before the improved impact solver")
     parser.add_argument("--legacy-floor",action="store_true",
                         help="Continue a trial recorded before rigid drop contacts were introduced")
+    parser.add_argument("--grid-limit-um",type=float,help="Maximum grid overlap in the recorded run")
     args=parser.parse_args()
     with contextlib.redirect_stdout(sys.stderr):
-        worker(args.folder,args.task,args.seed,args.warm,args.legacy_frames,args.impact_frames,args.legacy_floor)
+        worker(args.folder,args.task,args.seed,args.warm,args.legacy_frames,
+               args.impact_frames,args.legacy_floor,args.grid_limit_um)

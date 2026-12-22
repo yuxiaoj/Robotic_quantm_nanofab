@@ -27,6 +27,14 @@ proportionally to limit how fast a compressed grid separates from a tool.
 Zero indicates that the solver was active from the start. Both optional
 fields allow earlier archives to reproduce their original solver.
 
+The current TEM bench limits overlap with the 20 µm grid to 5 µm.
+The four independent grid follow-ups record this threshold as
+`grid_limit_um`. Older archives use the original 20 µm limit. The
+integrator tries smaller steps and, if needed, stiffer contacts to
+stay within the limit. It rejects a millisecond that still exceeds it.
+The threshold bounds numerical compression of the rigid collision
+shapes. The estimated damage threshold on the grid remains 0.50 N.
+
 The column and SEM rooms use smaller time steps when loose parts strike
 the floor. The SEM applies the same response when a freely falling part
 lands on the preparation table above 0.30 m/s. The solver estimates

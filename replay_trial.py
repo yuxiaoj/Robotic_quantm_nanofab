@@ -57,6 +57,8 @@ def verify_rows(result, rows, number, loads=None, chip=None):
     cell=trial.cell
     if cell.rigid_impacts:
         cell._physics_step.enabled = result.get("rigid_impacts", False)
+    if cell.task.startswith("tem_bench."):
+        cell._physics_step.set_grid_limit(result.get("grid_limit_um"))
     from physical_em import FAMILIES
     from physical_em.inspection import contact_pairs, task_geoms
     selected = task_geoms(cell.m) if cell.task.split(".")[0] in FAMILIES else None
