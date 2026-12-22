@@ -163,7 +163,8 @@ def show(task, seed):
 
 
 if __name__ == "__main__":
-    goals = [task for key in MODULES for task in author(key).GOALS]
+    from physical_em import FAMILIES
+    goals = sorted({task for key in (*MODULES, *FAMILIES) for task in author(key).GOALS})
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=goals, nargs="?", default="tweezer.transfer")
     parser.add_argument("--seed", type=int, default=0)

@@ -141,6 +141,9 @@ def process_job(etch):
 
 @lru_cache(maxsize=4)
 def desktop(software):
+    if software in ("tem","sem"):
+        from physical_em.room import display
+        return display(software)
     if software == "probe":
         image = acquisition()
         image.paste(probe_image(), (31,134))

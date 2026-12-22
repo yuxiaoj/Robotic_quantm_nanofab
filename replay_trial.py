@@ -54,6 +54,9 @@ def verify_rows(result, rows, number, loads=None, chip=None):
         raise ValueError("This recording used MuJoCo "+result["mujoco"])
     trial=Playback(result["task"],result["seed"],measured=loads is not None)
     cell=trial.cell
+    from physical_em import FAMILIES
+    from physical_em.inspection import contact_pairs, task_geoms
+    selected = task_geoms(cell.m) if cell.task.split(".")[0] in FAMILIES else None
     if chip is not None:
         from mobile_lab.handling.drops import ChipContacts
         chip_contacts = ChipContacts(cell)
@@ -75,6 +78,8 @@ def verify_rows(result, rows, number, loads=None, chip=None):
         sig=hashlib.sha256(cell.d.qpos.tobytes()+cell.d.qvel.tobytes()).hexdigest()
         if sig != row["digest"]:
             raise ValueError(f'Pose/velocity hash differs at observation {row["i"]}')
+        if "contacts" in row and contact_pairs(cell,selected) != row["contacts"]:
+            raise ValueError(f'Contact forces differ at observation {row["i"]}')
         for key in expected:
             if actual[key] != expected[key]:
                 raise ValueError(f'Grade {key} differs at observation {row["i"]}')

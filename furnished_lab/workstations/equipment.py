@@ -10,7 +10,8 @@ from rooms.props import FRONT, BACK, screw
 
 def screen_label(monitor, software):
     """Adhesive station tag on the broad trim below the LCD."""
-    title = dict(xetch="XETCH",mla="MLA150",optics="CCD",probe="Probe station")[software]
+    title = dict(xetch="XETCH",mla="MLA150",optics="CCD",probe="Probe station",
+                 tem="TEAM 0.5",sem="Helios")[software]
     monitor.box((-.220,-.02366,.156),(.046,.00032,.0088),"paper",.00014,collide=False)
     monitor.text(title,(-.220,-.02389,.156),.00435,"black",FRONT,font="bold")
 

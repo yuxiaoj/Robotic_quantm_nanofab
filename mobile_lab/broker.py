@@ -14,6 +14,7 @@ import sys
 import time
 
 from .native import ROOT
+from physical_em import FAMILIES, budget
 sys.path.insert(0,str(ROOT/"018_sink_1/partial_pour"))
 from sandbox import client, session
 from retry import note, user_message
@@ -29,7 +30,8 @@ def expire(*_):
 
 
 def worker(folder, task, seed, handle, log):
-    cmd = ["srun","--jobid="+handle,"--exact","-N1","-n1","-c16","--gres=none",
+    cores = 12 if task.split(".")[0] in FAMILIES else 16
+    cmd = ["srun","--jobid="+handle,"--exact","-N1","-n1",f"-c{cores}","--gres=none",
            "--cpu-bind=threads","--resv-ports=0",sys.executable,"-B","-u",
            "-m","mobile_lab.evaluation",str(folder),task,str(seed)]
     env=dict(os.environ,OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",LP_NUM_THREADS="4",MUJOCO_GL="egl")
@@ -88,7 +90,7 @@ def run(warm,out,allocation,previous=None):
     api_events=[]
     turns_continued=[]
     if (start.get("model") != "eos-alpha" or start.get("effort") != "ultra" or
-            start.get("wall_s") != 14400 or not start.get("continuous") or
+            start.get("wall_s") != budget(task) or not start.get("continuous") or
             "reset" in schema["inputSchema"]["properties"]):
         raise ValueError("Expected a continuous EOS-alpha Ultra assignment")
     with (out/"worker.log").open("w") as log, client("eos-alpha") as proc:
@@ -96,7 +98,8 @@ def run(warm,out,allocation,previous=None):
         info=model.start(schema)
         t0=time.time() if previous is None else json.loads((previous/"clock.json").read_bytes())["start"]
         deadline=t0+start["wall_s"]
-        save(out/"clock.json",dict(start=t0,end=deadline,task=task,seed=seed))
+        save(out/"clock.json",dict(start=t0,end=deadline,task=task,seed=seed,
+                                   model=info["model"],effort=info["effort"]))
         signal.signal(signal.SIGALRM,expire)
         def handle(req):
             nonlocal process,reason

@@ -10,6 +10,7 @@ import numpy as np
 
 from .cell import author
 from . import process_demo
+from physical_em import FAMILIES
 
 
 def vector(a):
@@ -161,7 +162,10 @@ def landscape(c):
     robot=m.body("chassis").id
     custom=process_demo if c.task.startswith("fab.") else author(c.task)
     shots=custom.shots(m,d,c.task,c.seed)
-    from furnished_lab import views
+    if c.task.split(".")[0] in FAMILIES:
+        from physical_em import room as views
+    else:
+        from furnished_lab import views
     shots.update(views.shots(c.task,c.seed))
     # Static station views omit the robot so it cannot occlude small workpieces.
     for shot in shots.values():

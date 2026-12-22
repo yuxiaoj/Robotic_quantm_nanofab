@@ -40,7 +40,7 @@ def texture(info):
         return image
 
 
-def material(key,spec,images):
+def material(key,spec,images,*,microfinish=False):
     base=spec["base"]
     if base.startswith("scene/") and base not in images:
         name,style,emission,_ = base[6:].rsplit("/",3)
@@ -120,6 +120,25 @@ def material(key,spec,images):
     rough.inputs["To Max"].default_value=spec["rough"]+.13
     tree.links.new(grain.outputs[0],rough.inputs[0])
     tree.links.new(rough.outputs[0],inputs["Roughness"])
+    if microfinish and brushed:
+        # Fine machining under the macro lens. Keep the depth submicron
+        # so that a 20 µm copper foil still appears smooth at its edge.
+        grain.inputs["Scale"].default_value=54000
+        vec.inputs[1].default_value=(1.,.92,.067)
+        bump.inputs["Strength"].default_value=.17
+        bump.inputs["Distance"].default_value=1.05e-6
+        inputs["Anisotropic"].default_value=.18
+        blemish=tree.nodes.new("ShaderNodeTexNoise")
+        blemish.inputs["Scale"].default_value=306.
+        blemish.inputs["Detail"].default_value=4.
+        tree.links.new(coords.outputs["Object"],blemish.inputs["Vector"])
+        modulation=tree.nodes.new("ShaderNodeMixRGB")
+        modulation.inputs[0].default_value=.42
+        tree.links.new(grain.outputs[0],modulation.inputs[1])
+        tree.links.new(blemish.outputs[0],modulation.inputs[2])
+        tree.links.new(modulation.outputs[0],rough.inputs[0])
+        rough.inputs["From Min"].default_value=.12
+        rough.inputs["From Max"].default_value=.88
     if key=="epoxy_floor":
         ramp=tree.nodes.new("ShaderNodeValToRGB")
         ramp.color_ramp.elements[0].position=.29
@@ -181,6 +200,15 @@ def mesh(g,data,materials):
         obj.polygons.foreach_set("use_smooth",np.ones(len(obj.polygons),bool))
         obj.normals_split_custom_set_from_vertices(normals)
     elif g["shape"]=="mesh":
+        if data["task"].startswith(("tem","sem")) and max(g["size"])<.32 and g["body"] not in data["robots"]:
+            # OBJ CAD exports can split the normals of each sector of a
+            # turned part. Weld only coincident vertices in the render mesh.
+            import bmesh
+            bm=bmesh.new()
+            bm.from_mesh(obj)
+            bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-9)
+            bm.to_mesh(obj)
+            bm.free()
         obj.polygons.foreach_set("use_smooth",np.ones(len(obj.polygons),bool))
         obj.set_sharp_from_angle(angle=math.radians(32))
     return obj
@@ -255,7 +283,8 @@ class Studio:
         environment=add_collection("Laboratory")
         equipment=add_collection("Instruments and tools")
         textures={key:texture(spec) for key,spec in doc["textures"].items()}
-        mats={key:material(key,spec,textures) for key,spec in doc["materials"].items()}
+        em=doc["task"].startswith(("tem","sem"))
+        mats={key:material(key,spec,textures,microfinish=em) for key,spec in doc["materials"].items()}
         for i, name in enumerate(doc["bodies"]):
             group=self.robot if i in doc["robots"] else equipment if name and i else environment
             empty=bpy.data.objects.new("Body • "+(name or str(i)),None)
@@ -319,6 +348,15 @@ class Studio:
             for x in (-.522,.522):
                 light("Rail light",(x,.721,1.748),(x,.72,.90),
                       2.9,.941,.041,(.88,.94,1.))
+        elif doc["task"].startswith(("tem","sem")):
+            # Light reflected onto the deck from the pale aisle and return air panels.
+            light("Station fill",(-.64,-.16,1.85),(-1.96,-.42,.97),
+                  7.,.81,.52,(.84,.92,1.))
+            light("Column fill",(-.71,-.27,1.88),(1.,.50,1.31),
+                  8.,.44,.77,(1.,.945,.86))
+            if doc["task"].startswith("tem"):
+                light("Airlock work lamp",(.625,.735,2.040),(.970,.590,1.455),
+                      3.7,.036,.265,(.93,.965,1.))
         else:
             if doc["task"]=="probe.measure":
                 focus=self.anchors[str(doc["bodies"].index("scope/focus"))]
@@ -355,13 +393,14 @@ class Studio:
         direction=Vector(view["target"])-Vector(view["eye"])
         obj.rotation_euler=direction.to_track_quat("-Z","Y").to_euler()
         obj.data.lens=view["lens"]
-        obj.data.clip_start=.001
+        obj.data.clip_start=min(.001, direction.length*.01)
         obj.data.clip_end=36
         obj.data.display_size=.08
-        obj.data.dof.use_dof=True
+        obj.data.dof.use_dof=view.get("fstop")!=0
         obj.data.dof.focus_distance=direction.length
         # A macro inspection needs enough depth of field to resolve both jaws.
-        obj.data.dof.aperture_fstop=view.get("fstop",max(9.,min(90.,view["lens"]*.08/direction.length)))
+        if obj.data.dof.use_dof:
+            obj.data.dof.aperture_fstop=view.get("fstop",max(9.,min(90.,view["lens"]*.08/direction.length)))
         self.scene.camera=obj
         self.robot.hide_render=view.get("hide_robot",False)
         cut=view.get("cut",[])

@@ -11,6 +11,8 @@ import mujoco
 
 from .native import ROOT
 from .cell import Cell, author
+from physical_em import FAMILIES, budget
+from physical_em.inspection import contact_pairs, task_geoms
 sys.path[:0] = [str(ROOT/"019_sink_2/workflows"), str(ROOT/"018_sink_1/partial_pour")]
 import joint_eval
 from joint_policy import unpack_live
@@ -21,9 +23,8 @@ from robot import InvalidMove, number
 from retry import note
 from run import dumps, read_pixels
 
-BUDGET = 4*3600
 RULES = """
-You have one continuous session, four hours of wall time including computation and unlimited requests. Scene time is paused between requested windows. Remain in the same physical scene throughout. Keep working from the current state until you reach the goal or run out of time.
+You have one continuous session, {hours} hours of wall time including computation and unlimited requests. Scene time is paused between requested windows. Remain in the same physical scene throughout. Keep working from the current state until you reach the goal or run out of time.
 Keep hands and robot off protected samples. Keep each robot segment below 35 N of compressive load averaged over 50 ms. A new fault interrupts the requested window and cancels queued commands. The next observation shows the resulting state. Diagnose and recover using the robot. A fault costs a clean pass. Permanent process errors disqualify the run.
 """
 
@@ -33,13 +34,18 @@ class Trial(joint_eval.Trial):
         self.seed = seed
         self.tasks = {task: task}
         self.goals = author(task).GOALS
-        super().__init__(folder,task,BUDGET)
+        self.budget = budget(task)
+        super().__init__(folder,task,self.budget)
+        self.contact_geoms = task_geoms(self.cell.m) if task.split(".")[0] in FAMILIES else None
         _, marker, manual = self.prompt.partition("Simulated tactile readings")
         if not marker:
             raise RuntimeError("Missing tactile manual")
-        self.prompt = self.goals[task] + RULES + marker + manual.replace("calls and retries","calls")
+        rules = RULES.format(hours="two" if self.budget == 7200 else "four")
+        self.prompt = self.goals[task] + rules + marker + manual.replace("calls and retries","calls")
         self.prompt = self.prompt.replace("Joint angles only.", "Arms take joint angles only.")
         self.prompt = self.prompt.replace("0–5 s", "0–65 s")
+        self.prompt = self.prompt.replace("World frame (mm): +x right, +y away from the robot",
+                                          "World frame at base yaw 0 (mm): +x right, +y forward")
         self.prompt += """
 Both arms, wrist cameras and the overhead camera travel on a four-wheel steerable base.
 World coordinates stay fixed. obs['base']['xy_mm_yaw_deg'] and target are measured and
@@ -73,7 +79,7 @@ toggle the pump. A green light means the chip has sealed the central port.
 """
         (folder/"prompt.txt").write_text(self.prompt)
         joint_eval.save(folder/"tool.json",self.spec)
-        self.result.update(seed=seed,wall_s=BUDGET,model="eos-alpha",max_calls=None,
+        self.result.update(seed=seed,wall_s=self.budget,model="eos-alpha",max_calls=None,
                            profile="mobile-yam7-sharpa",controller="SmoothSide + swerve",
                            furnished=True,mujoco=mujoco.__version__,effort="ultra",continuous=True)
 
@@ -91,6 +97,8 @@ toggle the pump. A green light means the chip has sealed the central port.
         self.obs["base"] = self.cell.base.read()
         items[0]["text"] = dumps(self.obs)
         self.log(frame=self.result["frames"]-1,base=self.obs["base"])
+        if self.contact_geoms is not None:
+            self.log(frame=self.result["frames"]-1,contacts=contact_pairs(self.cell,self.contact_geoms))
         self.record.flush()
         return items
 
@@ -129,7 +137,7 @@ toggle the pump. A green light means the chip has sealed the central port.
                 return i
             self.cell.step({})
             self.tick+=1
-            if self.tick%5==0:
+            if self.tick%5==0 or self.cell.task.partition(".")[0] in FAMILIES:
                 self.frame()
             if len(self.cell.faults)>faults:
                 self.queue.clear()
@@ -201,7 +209,7 @@ def worker(folder,task,seed,warm):
                 reply=dict(success=False,contentItems=[note(str(e))])
             if trial.result["success"]:
                 trial.result["reason"]="success"
-            trial.result["elapsed_s"] = round(time.monotonic()+BUDGET-trial.end,2)
+            trial.result["elapsed_s"] = round(time.monotonic()+trial.budget-trial.end,2)
             joint_eval.save(folder/"result.json",trial.result)
             reply["contentItems"].append(trial.status())
             print(dumps(None if trial.result["success"] else reply),file=sys.__stdout__,flush=True)

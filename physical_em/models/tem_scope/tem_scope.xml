@@ -1,0 +1,95 @@
+<mujoco model="tem_scope">
+  <compiler angle="radian" meshdir="meshes" autolimits="true" />
+  <default>
+    <default class="visual">
+      <geom type="mesh" group="2" contype="0" conaffinity="0" density="0" />
+    </default>
+    <default class="contact">
+      <geom group="3" contype="2" conaffinity="1" rgba=".8 .3 .1 .3" condim="4" friction=".8 .002 .0001" solref=".003 1" solimp=".95 .995 .0001" />
+    </default>
+    <default class="part">
+      <geom group="3" contype="1" conaffinity="1" rgba=".2 .5 .8 .3" condim="4" friction=".6 .002 .0001" solref=".004 1" solimp=".98 .995 .0002" />
+    </default>
+  </default>
+  <asset>
+    <material name="white" rgba="0.860000014 0.860000014 0.839999974 1" metallic="0" roughness="0.5" specular=".3" shininess=".5" />
+    <mesh name="base__white" file="base__white.obj" />
+    <material name="panel" rgba="0.200000003 0.209999993 0.230000004 1" metallic="0" roughness="0.42" specular=".3" shininess=".5" />
+    <mesh name="base__panel" file="base__panel.obj" />
+    <material name="red" rgba="0.779999971 0.119999997 0.100000001 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__red" file="base__red.obj" />
+    <material name="encl" rgba="0.200000003 0.209999993 0.230000004 1" metallic="0" roughness="0.42" specular=".3" shininess=".5" />
+    <mesh name="base__encl" file="base__encl.obj" />
+    <material name="steel" rgba="0.620000005 0.620000005 0.600000024 1" metallic="1" roughness="0.36" specular=".65" shininess=".5" />
+    <mesh name="base__steel" file="base__steel.obj" />
+    <material name="dsteel" rgba="0.219999999 0.219999999 0.230000004 1" metallic="1" roughness="0.36" specular=".65" shininess=".5" />
+    <mesh name="base__dsteel" file="base__dsteel.obj" />
+    <material name="orange" rgba="0.850000024 0.349999994 0.150000006 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__orange" file="base__orange.obj" />
+    <material name="gold" rgba="0.720000029 0.579999983 0.25999999 1" metallic="1" roughness="0.36" specular=".65" shininess=".5" />
+    <mesh name="base__gold" file="base__gold.obj" />
+    <material name="blue" rgba="0.200000003 0.400000006 0.800000012 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__blue" file="base__blue.obj" />
+    <material name="black" rgba="0.0399999991 0.0399999991 0.0399999991 1" metallic="0" roughness="0.4" specular=".3" shininess=".5" />
+    <mesh name="base__black" file="base__black.obj" />
+    <material name="grey" rgba="0.74000001 0.74000001 0.720000029 1" metallic="0" roughness="0.5" specular=".3" shininess=".5" />
+    <mesh name="base__grey" file="base__grey.obj" />
+    <material name="purple" rgba="0.5 0.469999999 0.720000029 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__purple" file="base__purple.obj" />
+    <material name="hose" rgba="0.449999988 0.460000008 0.469999999 1" metallic="0" roughness="0.6" specular=".3" shininess=".5" />
+    <mesh name="base__hose" file="base__hose.obj" />
+    <material name="alu" rgba="0.660000026 0.670000017 0.680000007 1" metallic="1" roughness="0.36" specular=".65" shininess=".5" />
+    <mesh name="base__alu" file="base__alu.obj" />
+    <material name="dewar" rgba="0.600000024 0.660000026 0.720000029 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__dewar" file="base__dewar.obj" />
+    <material name="lamp" rgba="1 .96 .88 1" emission="120" />
+    <mesh name="door__panel" file="door__panel.obj" />
+  </asset>
+  <worldbody>
+    <body name="base" pos="0 0 0">
+      <geom name="visual_base__white" mesh="base__white" material="white" class="visual" />
+      <geom name="visual_base__panel" mesh="base__panel" material="panel" class="visual" />
+      <geom name="visual_base__red" mesh="base__red" material="red" class="visual" />
+      <geom name="visual_base__encl" mesh="base__encl" material="encl" class="visual" />
+      <geom name="visual_base__steel" mesh="base__steel" material="steel" class="visual" />
+      <geom name="visual_base__dsteel" mesh="base__dsteel" material="dsteel" class="visual" />
+      <geom name="visual_base__orange" mesh="base__orange" material="orange" class="visual" />
+      <geom name="visual_base__gold" mesh="base__gold" material="gold" class="visual" />
+      <geom name="visual_base__blue" mesh="base__blue" material="blue" class="visual" />
+      <geom name="visual_base__black" mesh="base__black" material="black" class="visual" />
+      <geom name="visual_base__grey" mesh="base__grey" material="grey" class="visual" />
+      <geom name="visual_base__purple" mesh="base__purple" material="purple" class="visual" />
+      <geom name="visual_base__hose" mesh="base__hose" material="hose" class="visual" />
+      <geom name="visual_base__alu" mesh="base__alu" material="alu" class="visual" />
+      <geom name="visual_base__dewar" mesh="base__dewar" material="dewar" class="visual" />
+      <geom name="base__c1" type="box" pos="-0.47 0 0.5" size="0.00999999978 0.899999976 0.5" class="contact" />
+      <geom name="base__c2" type="box" pos="-0.47 -0.64 1.835" size="0.00999999978 0.25999999 0.86500001" class="contact" />
+      <geom name="base__c3" type="box" pos="-0.47 0.64 1.835" size="0.00999999978 0.25999999 0.86500001" class="contact" />
+      <geom name="base__c4" type="box" pos="-0.47 0 2.4" size="0.00999999978 0.379999995 0.300000012" class="contact" />
+      <geom name="base__c5" type="box" pos="-0.47 0 0.985" size="0.00999999978 0.379999995 0.0149999997" class="contact" />
+      <geom name="base__c6" type="box" pos="0.435 -0.89 1.35" size="0.915000021 0.00999999978 1.35000002" class="contact" />
+      <geom name="base__c7" type="box" pos="0.435 0.89 1.35" size="0.915000021 0.00999999978 1.35000002" class="contact" />
+      <geom name="base__c8" type="box" pos="1.34 0 1.35" size="0.00999999978 0.899999976 1.35000002" class="contact" />
+      <geom name="base__c9" type="box" pos="0.435 0 2.69" size="0.915000021 0.899999976 0.00999999978" class="contact" />
+      <geom name="base__c10" type="box" pos="0.194 0 1.06899999" size="0.170000002 0.170000002 0.419000007" class="contact" />
+      <geom name="base__c11" type="box" pos="0.194 0 2.06600001" size="0.170000002 0.170000002 0.554000007" class="contact" />
+      <geom name="base__c12" type="box" pos="0.194 -0.0910000009 1.5" size="0.170000002 0.0790000009 0.012" class="contact" />
+      <geom name="base__c13" type="box" pos="0.194 0.0910000009 1.5" size="0.170000002 0.0790000009 0.012" class="contact" />
+      <geom name="base__c14" type="box" pos="0.179 0.24 1.87" size="0.104999997 0.0900000036 0.170000002" class="contact" />
+      <geom name="base__c15" type="box" pos="-0.03 0 0.9475" size="0.0299999993 0.699999988 0.327499986" class="contact" />
+      <geom name="base__c20" type="box" pos="0.08 -0.1975 1.515" size="0.0700000003 0.0724999979 0.0599999987" class="contact" />
+      <geom name="base__c21" type="box" pos="0.17 -0.48 1.666" size="0.119999997 0.119999997 0.186000004" class="contact" />
+      <site name="port" pos="0 0 1.5" size=".002" />
+      <geom name="lamp_2.2" type="box" pos="-0.44 0 2.2" size="0.008 0.3 0.012" material="lamp" class="visual" />
+      <geom name="lamp_2.3" type="box" pos="0.05 -0.84 2.3" size="0.3 0.008 0.012" material="lamp" class="visual" />
+      <body name="door" pos="-0.49 0.38 0">
+        <inertial pos="-0.0140000004 -0.379999995 1.54999995" mass="14" diaginertia="2.05096269 1.39346671 0.662013352" />
+        <joint name="door" type="hinge" axis="0 0 1" range="-1.95477 0" damping="1.2" frictionloss=".5" armature=".02" solreflimit=".006 1" />
+        <geom name="visual_door__panel" mesh="door__panel" material="panel" class="visual" />
+        <geom name="door__c22" type="box" pos="-0.002 -0.38 1.55" size="0.00999999978 0.375999987 0.546000004" class="contact" friction=".9 .003 .0001" contype="1" conaffinity="3" />
+        <site name="door_pull" pos="-.090 -.625 1.18" size=".002" />
+      </body>
+    </body>
+  </worldbody>
+  <equality />
+</mujoco>

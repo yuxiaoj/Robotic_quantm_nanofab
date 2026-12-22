@@ -1,4 +1,36 @@
-# Continuous robot trials in the mobile laboratory
+# TEM and SEM with a mobile YAM-7 Duo
+
+This branch builds 20 robot-controlled studies from the contributed TEAM 0.5
+and Helios 5 UX models (stations 023–029) and the Gen 2 continuous laboratory.
+The per-task goals and checks are in `physical_em/tem.py`, `bench.py` and
+`sem.py`. Run from this directory with Python 3.11 or newer.
+
+    python -m pip install -r requirements.txt
+    python -m mobile_lab.viewer tem_bench.st_load
+    python -m mobile_lab.viewer sem_room.mount
+    python replay_trial.py path/to/tem_bench.st_load.zip 1
+
+The interactive viewer needs a display and starts paused. The replay command
+re-executes recorded joint and wheel commands and checks the state hash,
+grade and solved contact forces at every camera exposure. Use MuJoCo 3.5.0.
+The broker gives each agent a single continuous scene. The two tasks
+`tem_room.insert` and `sem_room.mount` have four hours of wall time.
+The other 18 tasks each have two hours. Prompts and observed RGB images
+are in the released trial archives. The additional contact and grade data
+in the archives are available for review after a trial.
+
+The task geometry uses SI units. The bench builders convert local dimensions
+in millimetres to metres. The airlock has a timed valve. SEM threads use
+contact-gated helical constraints. Small parts use idealized rigid bodies
+and finite contact compliance. Friction, thread losses, springs and damage
+limits are estimates. The mechanics report describes the jig measurements
+and the assumptions behind these models.
+
+[Robot trials](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/physical-em.html) ·
+[Mechanics](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/physical-mechanics.html) ·
+[Original study](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-rooms.html)
+
+## Continuous robot trials in the mobile laboratory
 
 The YAM-7 Duo has two Sharpa hands, wrist cameras and a steerable camera
 mast. The two cleanrooms, optical bench and probe station include loose

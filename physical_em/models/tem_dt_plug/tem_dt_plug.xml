@@ -1,0 +1,39 @@
+<mujoco model="tem_dt_plug">
+  <compiler angle="radian" meshdir="meshes" />
+  <default>
+    <default class="visual">
+      <geom type="mesh" group="2" contype="0" conaffinity="0" density="0" />
+    </default>
+    <default class="contact">
+      <geom group="3" contype="2" conaffinity="1" rgba=".8 .3 .1 .3" condim="4" friction=".8 .002 .0001" solref=".003 1" solimp=".95 .995 .0001" />
+    </default>
+  </default>
+  <asset>
+    <material name="white" rgba="0.860000014 0.860000014 0.839999974 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="panel" rgba="0.200000003 0.209999993 0.230000004 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="red" rgba="0.779999971 0.119999997 0.100000001 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="encl" rgba="0.200000003 0.209999993 0.230000004 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="alu" rgba="0.660000026 0.670000017 0.680000007 1" specular="0.65" shininess="0.5" metallic=".80" roughness=".30" />
+    <material name="steel" rgba="0.620000005 0.620000005 0.600000024 1" specular="0.65" shininess="0.5" metallic=".80" roughness=".30" />
+    <material name="dsteel" rgba="0.219999999 0.219999999 0.230000004 1" specular="0.65" shininess="0.5" metallic=".80" roughness=".30" />
+    <material name="orange" rgba="0.850000024 0.349999994 0.150000006 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="gold" rgba="0.720000029 0.579999983 0.25999999 1" specular="0.65" shininess="0.5" metallic=".80" roughness=".30" />
+    <material name="blue" rgba="0.200000003 0.400000006 0.800000012 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="black" rgba="0.0399999991 0.0399999991 0.0399999991 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="grey" rgba="0.74000001 0.74000001 0.720000029 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="purple" rgba="0.5 0.469999999 0.720000029 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="hose" rgba="0.449999988 0.460000008 0.469999999 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="dewar" rgba="0.600000024 0.660000026 0.720000029 1" specular="0.3" shininess="0.5" metallic="0" roughness=".46" />
+    <material name="bronze" rgba="0.519999981 0.400000006 0.219999999 1" specular="0.65" shininess="0.5" metallic=".80" roughness=".30" />
+    <material name="copper" rgba="0.699999988 0.419999987 0.219999999 1" specular="0.65" shininess="0.5" metallic=".80" roughness=".30" />
+    <material name="brass" rgba="0.620000005 0.5 0.239999995 1" specular="0.65" shininess="0.5" metallic=".80" roughness=".30" />
+    <mesh name="plug__steel" file="plug__steel.obj" />
+    <mesh name="plug__black" file="plug__black.obj" />
+  </asset>
+  <worldbody>
+    <body name="plug">
+      <geom name="visual_plug__steel" mesh="plug__steel" material="steel" class="visual" />
+      <geom name="visual_plug__black" mesh="plug__black" material="black" class="visual" />
+    </body>
+  </worldbody>
+</mujoco>

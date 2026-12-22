@@ -1,0 +1,97 @@
+<mujoco model="sem_scope">
+  <compiler angle="radian" meshdir="meshes" autolimits="true" />
+  <default>
+    <default class="visual">
+      <geom type="mesh" group="2" contype="0" conaffinity="0" density="0" />
+    </default>
+    <default class="contact">
+      <geom group="3" contype="2" conaffinity="1" rgba=".8 .3 .1 .3" condim="4" friction=".8 .002 .0001" solref=".003 1" solimp=".95 .995 .0001" />
+    </default>
+    <default class="part">
+      <geom group="3" contype="1" conaffinity="1" rgba=".2 .5 .8 .3" condim="4" friction=".6 .002 .0001" solref=".004 1" solimp=".98 .995 .0002" />
+    </default>
+  </default>
+  <asset>
+    <material name="dark" rgba="0.219999999 0.219999999 0.239999995 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__dark" file="base__dark.obj" />
+    <material name="cab" rgba="0.75999999 0.75999999 0.74000001 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__cab" file="base__cab.obj" />
+    <material name="dsteel" rgba="0.25 0.25 0.25999999 1" metallic="1" roughness="0.36" specular=".65" shininess=".5" />
+    <mesh name="base__dsteel" file="base__dsteel.obj" />
+    <material name="yellow" rgba="0.949999988 0.75999999 0.100000001 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__yellow" file="base__yellow.obj" />
+    <material name="white" rgba="0.899999976 0.899999976 0.879999995 1" metallic="0" roughness="0.5" specular=".3" shininess=".5" />
+    <mesh name="base__white" file="base__white.obj" />
+    <material name="alu" rgba="0.800000012 0.810000002 0.819999993 1" metallic="1" roughness="0.36" specular=".65" shininess=".5" />
+    <mesh name="base__alu" file="base__alu.obj" />
+    <material name="black" rgba="0.0399999991 0.0399999991 0.0399999991 1" metallic="0" roughness="0.4" specular=".3" shininess=".5" />
+    <mesh name="base__black" file="base__black.obj" />
+    <material name="steel" rgba="0.620000005 0.620000005 0.600000024 1" metallic="1" roughness="0.36" specular=".65" shininess=".5" />
+    <mesh name="base__steel" file="base__steel.obj" />
+    <material name="label" rgba="0.959999979 0.959999979 0.939999998 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__label" file="base__label.obj" />
+    <material name="glossy" rgba="0.0299999993 0.0299999993 0.0399999991 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__glossy" file="base__glossy.obj" />
+    <material name="perf" rgba="0.800000012 0.800000012 0.779999971 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__perf" file="base__perf.obj" />
+    <material name="pink" rgba="0.779999971 0.379999995 0.620000005 1" metallic="0" roughness="0.36" specular=".3" shininess=".5" />
+    <mesh name="base__pink" file="base__pink.obj" />
+    <material name="hose" rgba="0.550000012 0.550000012 0.550000012 1" metallic="0" roughness="0.6" specular=".3" shininess=".5" />
+    <mesh name="base__hose" file="base__hose.obj" />
+    <mesh name="door__alu" file="door__alu.obj" />
+    <mesh name="door__white" file="door__white.obj" />
+    <mesh name="door__perf" file="door__perf.obj" />
+    <mesh name="door__steel" file="door__steel.obj" />
+    <mesh name="door__label" file="door__label.obj" />
+    <mesh name="door__yellow" file="door__yellow.obj" />
+    <mesh name="door__black" file="door__black.obj" />
+    <material name="brass" rgba="0.720000029 0.579999983 0.25999999 1" metallic="1" roughness="0.36" specular=".65" shininess=".5" />
+    <mesh name="door__brass" file="door__brass.obj" />
+    <mesh name="door__dsteel" file="door__dsteel.obj" />
+    <mesh name="door__hose" file="door__hose.obj" />
+  </asset>
+  <worldbody>
+    <body name="base" pos="0 0 0">
+      <geom name="visual_base__dark" mesh="base__dark" material="dark" class="visual" />
+      <geom name="visual_base__cab" mesh="base__cab" material="cab" class="visual" />
+      <geom name="visual_base__dsteel" mesh="base__dsteel" material="dsteel" class="visual" />
+      <geom name="visual_base__yellow" mesh="base__yellow" material="yellow" class="visual" />
+      <geom name="visual_base__white" mesh="base__white" material="white" class="visual" />
+      <geom name="visual_base__alu" mesh="base__alu" material="alu" class="visual" />
+      <geom name="visual_base__black" mesh="base__black" material="black" class="visual" />
+      <geom name="visual_base__steel" mesh="base__steel" material="steel" class="visual" />
+      <geom name="visual_base__label" mesh="base__label" material="label" class="visual" />
+      <geom name="visual_base__glossy" mesh="base__glossy" material="glossy" class="visual" />
+      <geom name="visual_base__perf" mesh="base__perf" material="perf" class="visual" />
+      <geom name="visual_base__pink" mesh="base__pink" material="pink" class="visual" />
+      <geom name="visual_base__hose" mesh="base__hose" material="hose" class="visual" />
+      <geom name="base__c1" type="box" pos="0.395 0 0.41" size="0.425000012 0.620000005 0.409999996" class="contact" />
+      <geom name="base__c2" type="box" pos="0.26 0 0.859" size="0.25999999 0.300000012 0.0390000008" class="contact" />
+      <geom name="base__c3" type="box" pos="0.26 0 1.246" size="0.25999999 0.300000012 0.0439999998" class="contact" />
+      <geom name="base__c4" type="box" pos="0.476 0 1.05" size="0.0439999998 0.300000012 0.151999995" class="contact" />
+      <geom name="base__c5" type="box" pos="0.216 -0.246 1.05" size="0.216000006 0.0540000014 0.151999995" class="contact" />
+      <geom name="base__c6" type="box" pos="0.216 0.246 1.05" size="0.216000006 0.0540000014 0.151999995" class="contact" />
+      <geom name="base__c7" type="box" pos="0.2775 -0.0275 1.791" size="0.202500001 0.262499988 0.500999987" class="contact" />
+      <body name="door" pos="0 0 0">
+        <inertial pos="0.0189999994 0 1.05599999" mass="25" diaginertia="1.20630002 1.11430836 1.40800834" />
+        <joint name="door" type="slide" axis="1 0 0" range="-0.319999993 0" damping="25" frictionloss="4" solreflimit=".006 1" />
+        <geom name="visual_door__alu" mesh="door__alu" material="alu" class="visual" />
+        <geom name="visual_door__white" mesh="door__white" material="white" class="visual" />
+        <geom name="visual_door__perf" mesh="door__perf" material="perf" class="visual" />
+        <geom name="visual_door__steel" mesh="door__steel" material="steel" class="visual" />
+        <geom name="visual_door__label" mesh="door__label" material="label" class="visual" />
+        <geom name="visual_door__yellow" mesh="door__yellow" material="yellow" class="visual" />
+        <geom name="visual_door__black" mesh="door__black" material="black" class="visual" />
+        <geom name="visual_door__brass" mesh="door__brass" material="brass" class="visual" />
+        <geom name="visual_door__dsteel" mesh="door__dsteel" material="dsteel" class="visual" />
+        <geom name="visual_door__hose" mesh="door__hose" material="hose" class="visual" />
+        <geom name="door__c8" type="box" pos="-0.014 0 1.05" size="0.0140000004 0.224999994 0.180000007" class="contact" friction=".9 .003 .0001" />
+        <geom name="door__c9" type="box" pos="-0.069 0 1.056" size="0.0410000011 0.300000012 0.233999997" class="contact" friction=".9 .003 .0001" />
+        <geom name="door__c10" type="cylinder" pos="-0.186 -0.07 0.99" size="0.105 0.076" class="contact" friction=".9 .003 .0001" zaxis="1 0 0" />
+        <geom name="door__c27" type="box" pos="0.185 0 0.95" size="0.115000002 0.115000002 0.0260000005" class="contact" friction=".9 .003 .0001" />
+        <geom name="door__c28" type="cylinder" pos="-0.165 0 1.14" size="0.012 0.11" class="contact" friction=".9 .003 .0001" zaxis="0 1 0" />
+        <site name="stage_center" pos="0.185 0 1.008" size=".002" rgba="0 0 0 0" />
+        </body>
+    </body>
+  </worldbody>
+  </mujoco>

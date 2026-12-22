@@ -7,6 +7,7 @@ import numpy as np
 
 from . import base
 import furnished_lab
+import physical_em
 from furnished_lab import architecture, cart_trim
 from .native import document
 from robotics.lab_stands.cell import LinkLoad, SmoothSide
@@ -16,7 +17,10 @@ MODULES = dict(fab="process", screw="assembly", tweezer="handling", probe="probe
 
 
 def author(task):
-    return import_module("mobile_lab."+MODULES[task.split(".")[0]])
+    family = task.split(".")[0]
+    if family in physical_em.FAMILIES:
+        return import_module("physical_em."+physical_em.FAMILIES[family])
+    return import_module("mobile_lab."+MODULES[family])
 
 
 def build(task, seed=0, *, robot=True, visual=True):
@@ -24,8 +28,16 @@ def build(task, seed=0, *, robot=True, visual=True):
     with furnished_lab.visible(visual):
         architecture.shell(root,task)
     with furnished_lab.visible(visual):
-        pose = author(task).build(root,task,seed)
-        furnished_lab.decorate(root,task,seed)
+        station = author(task)
+        if task.split(".")[0] in physical_em.FAMILIES:
+            from physical_em.room import decorate
+            physical_em.register_models()
+            pose = station.build(root,task,seed)
+            station.decorate(root,task,seed)
+            decorate(root,task,seed)
+        else:
+            pose = station.build(root,task,seed)
+            furnished_lab.decorate(root,task,seed)
     spec,meta = base.install(root,pose) if robot else (None,None)
     if robot and visual:
         cart_trim.trim(root)
@@ -75,6 +87,8 @@ class Cell:
         elif task in ("fab.bake_etch", "fab.etch_rinse"):
             from .devices import WaferStep
             self._physics_step = WaferStep(self.m)
+        elif task.split(".")[0] in physical_em.FAMILIES and hasattr(author(task), "Step"):
+            self._physics_step = author(task).Step(self.m, self.d, self.monitor)
         self.protected = np.isin(self.m.geom_bodyid,[self.m.body(n).id for n in self.monitor.samples])
         if robot:
             self.base = base.Drive(self.m,self.d)
