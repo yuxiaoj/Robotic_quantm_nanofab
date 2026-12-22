@@ -36,7 +36,48 @@ def worker(folder, task, seed, handle, log):
     return subprocess.Popen(cmd,text=True,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
 
 
-def run(warm,out,allocation):
+def captures(folder):
+    with (folder/"trace.jsonl").open() as trace:
+        for line in trace:
+            row = json.loads(line)
+            if "digest" in row:
+                yield row["digest"], row["private"], row["ticks"], row["action"]
+            if "base" in row:
+                yield row["base"]
+
+
+def reconnect(old, out, handle, initial):
+    """Reconstruct a closed worker from its own controls before accepting input."""
+    history = []
+    current = initial[1:]
+    with (old/"trace.jsonl").open() as trace:
+        for line in trace:
+            row = json.loads(line)
+            if "request" not in row:
+                continue
+            request = row["request"]
+            reply = handle(request)
+            if reply is None:
+                raise RuntimeError("Unexpected completion during reconstruction")
+            items = reply["contentItems"]
+            history.append(note("Previous robot request: " + json.dumps(request)))
+            if any("imageUrl" in item for item in items):
+                current = items
+            elif items:
+                history.append(items[0])
+    if list(captures(old)) != list(captures(out)):
+        raise RuntimeError("Interrupted worker state mismatch")
+    frontier = json.loads((old/"result.json").read_bytes())
+    restored = json.loads((out/"result.json").read_bytes())
+    for key in ("attempts", "frames", "grade", "moves", "calls"):
+        if frontier[key] != restored[key]:
+            raise RuntimeError("Interrupted worker history mismatch: " + key)
+    return [initial[0], note("Connection restored. Continue the same trial. Your planner "
+                "memory and controls were retained. Recent requests are followed by the current view."),
+            *history[-12:], *current]
+
+
+def run(warm,out,allocation,previous=None):
     start = json.loads((warm/"result.json").read_text())
     task, seed = start["task"],start["seed"]
     schema = json.loads((warm/"tool.json").read_text())
@@ -53,7 +94,7 @@ def run(warm,out,allocation):
     with (out/"worker.log").open("w") as log, client("eos-alpha") as proc:
         model=session.Codex(proc,effort=start["effort"])
         info=model.start(schema)
-        t0=time.time()
+        t0=time.time() if previous is None else json.loads((previous/"clock.json").read_bytes())["start"]
         deadline=t0+start["wall_s"]
         save(out/"clock.json",dict(start=t0,end=deadline,task=task,seed=seed))
         signal.signal(signal.SIGALRM,expire)
@@ -74,6 +115,15 @@ def run(warm,out,allocation):
             return reply
         try:
             signal.setitimer(signal.ITIMER_REAL,deadline-time.time())
+            if previous is not None:
+                frontier = json.loads((previous/"result.json").read_bytes())
+                if frontier.get("reason") != "infrastructure" or frontier["attempts"] != 1:
+                    raise ValueError("Only an interrupted worker is eligible for reconnection")
+                initial = reconnect(previous, out, handle, initial)
+                info["reconnected"] = dict(calls=frontier["calls"], frames=frontier["frames"],
+                    scene_s=frontier["grade"]["time_s"], stopped_wall_s=frontier["elapsed_s"],
+                    resumed_wall_s=round(time.time()-t0, 2), captures_matched=True)
+                save(out/"reconnection.json",info["reconnected"])
             while reason is None:
                 try:
                     model.run(user_message(initial),handle,lambda msg:None)
@@ -132,5 +182,6 @@ if __name__=="__main__":
     p.add_argument("warm",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("allocation_file",type=Path)
+    p.add_argument("--previous",type=Path)
     opts=p.parse_args()
-    run(opts.warm,opts.output,opts.allocation_file)
+    run(opts.warm,opts.output,opts.allocation_file,opts.previous)

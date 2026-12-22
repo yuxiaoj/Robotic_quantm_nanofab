@@ -40,6 +40,9 @@ class Codex:
             self.usage = p['tokenUsage']['total']
         if mode in ('item/started', 'item/completed'):
             kind = p['item']['type']
+            if kind == 'subAgentActivity' and self.effort == 'ultra' and 'id' not in msg:
+                # Ultra may report internal activity. It grants no new tool.
+                return msg
             if kind not in ('userMessage', 'reasoning', 'plan', 'agentMessage', 'dynamicToolCall',
                             'functionCallOutput', 'contextCompaction'):
                 raise RuntimeError('Disallowed Codex item: ' + kind)

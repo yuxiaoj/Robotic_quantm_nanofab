@@ -158,6 +158,16 @@ feedback is excluded. The model gets four hours of wall time, including
 computation, with unlimited requests. Physics advances during requested
 windows. If the model ends its turn early, the same session continues.
 
+The Ultra client can emit internal activity notifications. The runner
+accepts those notifications and validates every tool call against the
+robot interface. If an interrupted client closes the worker, the broker
+can reconstruct the exact interruption state from the worker's own requests.
+It verifies the pose and velocity hashes, commands, camera settings and
+grades at every capture before allowing a new decision. The replacement
+model client sees recent requests and the current view. Reconnection
+uses the original clock. Affected records include the interruption time,
+number of verified captures and time when the agent resumed.
+
 The agent and the simulator are both prevented from resetting the scene.
 After an invalid numerical integration only the invalid step is rejected.
 After a drop the agent must find the same object, wherever it lands.
