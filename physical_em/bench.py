@@ -79,6 +79,7 @@ class Step:
     the thickness of a copper grid. Substeps include the entire robot.
     """
     adaptive = True
+    impact = True
 
     def __init__(self, m, d, monitor):
         m.opt.ccd_tolerance = 1e-11
@@ -128,25 +129,34 @@ class Step:
         if not reason:
             return None
         # Re-solve the entire uncommitted millisecond, including the robot
-        # and tools. First refine only time. For impacts that still compress
-        # the thin disk too far, resolve a faster critically damped contact.
-        # The original limits, damping ratios and friction still apply.
-        original = m.geom_solref[self.micro,0].copy()
+        # and tools. Try refining time alone before refining the response
+        # of the fine contacts. Geometry, force limits and friction persist.
+        original = m.geom_solref[self.micro].copy()
         finer = max(40,count*2)
         tries = ((finer,None),(finer,2*dt/finer),(200,2*dt/200),(1000,2*dt/1000))
+        if self.impact:
+            tries = (tries[0],(max(100,2*finer),None),*tries[1:])
         try:
             for steps,response in tries:
                 mj.mj_setState(m,d,self.start,self.state_kind)
                 d.warning.number[:] = 0
                 if response is not None:
-                    m.geom_solref[self.micro,0] = np.minimum(original,response)
+                    tau = np.minimum(original[:,0],response)
+                    m.geom_solref[self.micro,0] = tau
+                    if self.impact:
+                        # MuJoCo uses k proportional to 1/(tau*zeta)^2 and
+                        # b proportional to 1/tau. Hold k/b constant to
+                        # keep the separation speed for a given compression
+                        # bounded as we resolve a shorter impact.
+                        ratio = np.sqrt(original[:,0]/tau)
+                        m.geom_solref[self.micro,1] = original[:,1]*ratio
                 self.retries += 1
                 reason = self.interval(m,d,dt,steps)
                 if not reason:
                     return None
             return reason
         finally:
-            m.geom_solref[self.micro,0] = original
+            m.geom_solref[self.micro] = original
 
     def interval(self,m,d,dt,count):
         mon = self.monitor

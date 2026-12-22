@@ -180,7 +180,7 @@ toggle the pump. A green light means the chip has sealed the central port.
         return answer
 
 
-def worker(folder,task,seed,warm,legacy_frames=0):
+def worker(folder,task,seed,warm,legacy_frames=0,impact_frames=0):
     preflight()
     # Native engine warnings otherwise share stdout with the JSON reply stream.
     mujoco.set_mju_user_warning(lambda msg: print(msg,file=sys.stderr,flush=True))
@@ -188,6 +188,7 @@ def worker(folder,task,seed,warm,legacy_frames=0):
     trial=Trial(folder,task,seed)
     if task.startswith("tem_bench."):
         trial.result["adaptive_after_frames"] = legacy_frames
+        trial.result["impact_after_frames"] = impact_frames
     with gzip.open(folder/"motion.jsonl.gz","wt",compresslevel=2) as trial.record:
         items=[note(trial.prompt),*trial.capture()]
         if warm:
@@ -204,6 +205,7 @@ def worker(folder,task,seed,warm,legacy_frames=0):
             request=json.loads(row)
             if task.startswith("tem_bench."):
                 trial.cell._physics_step.adaptive = trial.result["frames"] >= legacy_frames
+                trial.cell._physics_step.impact = trial.result["frames"] >= impact_frames
             trial.log(request=request)
             trial.result["calls"]+=1
             try:
@@ -228,6 +230,8 @@ if __name__=="__main__":
     parser.add_argument("--warm",action="store_true")
     parser.add_argument("--legacy-frames",type=int,default=0,
                         help="Number of TEM bench exposures recorded before adaptive contact refinement")
+    parser.add_argument("--impact-frames",type=int,default=0,
+                        help="Number of exposures recorded before the improved impact solver")
     args=parser.parse_args()
     with contextlib.redirect_stdout(sys.stderr):
-        worker(args.folder,args.task,args.seed,args.warm,args.legacy_frames)
+        worker(args.folder,args.task,args.seed,args.warm,args.legacy_frames,args.impact_frames)

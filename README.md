@@ -20,7 +20,12 @@ When an update would compress a part beyond its thickness the adaptive
 integrator retries the uncommitted millisecond with smaller substeps, then,
 if needed, a shorter contact response time. It checks the end pose before
 accepting that millisecond. The friction and overlap thresholds apply to
-every substep.
+every substep. The `impact_after_frames` field marks the start of a
+second refinement. It first tries another reduction of the integration
+step. If it must increase contact stiffness, it increases the damping
+proportionally to limit how fast a compressed grid separates from a tool.
+Zero indicates that the solver was active from the start. Both optional
+fields allow earlier archives to reproduce their original solver.
 
 The broker gives each agent a single continuous scene. The two tasks
 `tem_room.insert` and `sem_room.mount` have four hours of wall time.
