@@ -1,5 +1,8 @@
 .bound {width:min(93%,1360px)}
 .title nav {gap:6px 16px;flex-wrap:wrap}
+.title .collections {display:grid;grid-template-columns:auto auto;gap:2px;padding:3px;border-radius:9px;background:var(--paper);border:1px solid var(--edge)}
+.collections a {padding:7px 12px;text-align:center;border-radius:6px}
+.collections a[aria-current] {color:var(--paper);background:var(--focus)}
 #rooms button span {font-weight:450}
 #panel {grid-template-columns:minmax(0,1fr) clamp(325px,32%,420px);grid-template-rows:auto}
 #viewer {min-width:0;grid-row:1}
@@ -58,7 +61,8 @@ aside summary {font-size:15px}
 #joint-index fieldset {border:0;padding:0;min-width:0;margin:18px 0 0}
 #joint-index legend {font-weight:610;font-size:14px;margin-bottom:5px}
 #joint-index fieldset div {display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:6px}
-#joint-index button {display:flex;align-items:center;justify-content:space-between;gap:3px;text-align:left;font-size:14px}
+#joint-index button {display:grid;grid-template-columns:minmax(32px,24%) 1fr auto;align-items:center;gap:6px;text-align:left;font-size:13px;padding:4px 7px 4px 4px}
+#joint-index button img {width:100%;aspect-ratio:4/3;border-radius:3px}
 #joint-index button span {font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}
 #joint-index button[aria-pressed=true] {background:var(--hover);color:var(--focus);border-color:var(--focus);font-weight:600}
 #joint-scores {table-layout:fixed}
@@ -70,14 +74,26 @@ aside summary {font-size:15px}
 #joint-scores.paired #paired-title {width:22%;white-space:normal}
 #pairing {display:block;margin-top:10px;font-weight:450}
 #joint-scores .instrument-link {display:inline-block;margin-top:5px;font-size:13px}
-#reference-link {display:inline-block;font-size:14px;margin-top:8px}
-#choose-motion {max-width:780px;display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-bottom:16px}
+.task-preview {display:grid;grid-template-columns:min(180px,40%) 1fr;grid-template-rows:auto auto;gap:6px 14px;margin-top:14px;font-size:14px}
+#image-link {grid-area:1/1/3/3;display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid;align-items:end}
+#image-link img {width:100%;grid-row:1/3;align-self:center;aspect-ratio:4/3;border-radius:6px}
+#reference-link {grid-area:2/2;align-self:start;z-index:1}
+#choose-motion {max-width:850px;display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-bottom:16px}
 #choose-motion label {font-size:13px;font-weight:610;min-width:0}
 #choose-motion select {display:block;width:100%;font-size:15px;font-weight:450;text-overflow:ellipsis}
 #instrument {padding-bottom:28px}
+#instrument .control-method {margin:0 0 12px;color:var(--mute);font-size:14px}
+#instrument #tabs a {font-size:14px;border-radius:6px;padding:7px 11px;white-space:nowrap;color:var(--mute)}
+#instrument #tabs a[aria-current] {color:var(--focus)}
+#camera-options,#picture-options {display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 12px 10px}
+#picture-options {padding:12px 14px 0;font-size:14px}
+#picture {flex:1 1 198px;min-width:0;text-overflow:ellipsis}
+#picture-options a {white-space:nowrap}
 #instrument #view {flex:1;min-width:0;font-size:14px}
 #instrument #restore {font-size:14px}
 #instrument #stage {aspect-ratio:5/3}
+#instrument #stage[data-kind=images],#instrument #stage[data-kind=reference] {aspect-ratio:4/3}
+#instrument #strip img {aspect-ratio:4/3}
 #instrument #controls {margin-bottom:6px}
 #instrument #actions {margin-top:9px}
 #instrument #speed {flex:0 0 auto}
@@ -87,6 +103,20 @@ aside summary {font-size:15px}
 #instrument dt {overflow-wrap:anywhere}
 #instrument #measurement {margin:12px 14px 0;font-size:14px;font-variant-numeric:tabular-nums}
 #instrument #manual pre {max-height:300px;overflow:auto;white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif}
+.start-state {margin:12px 0 18px;padding-left:12px;border-left:3px solid var(--edge)}
+.start-state h3 {font-size:14px}
+#initial {color:var(--mute)}
+#settings p {margin-top:10px}
+#positions small {display:block;color:var(--mute);font-size:12px}
+#recordings {margin:8px 0 0;padding:0;list-style:none}
+#recordings a {display:grid;grid-template-columns:1fr 3em auto;gap:6px;padding:6px 0;font-size:14px}
+#recordings a span:last-child {font-weight:500}
+#task-gallery {display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:16px;margin-top:16px}
+#task-gallery a {overflow:hidden;display:flex;flex-direction:column;background:var(--paper);border-radius:8px;border:1px solid var(--edge)}
+#task-gallery a:hover,#task-gallery a[aria-current] {border-color:var(--focus)}
+#task-gallery img {width:100%;aspect-ratio:4/3}
+#task-gallery strong {line-height:1.35;font-size:15px;font-weight:620;margin:12px 14px 6px}
+#task-gallery small {font-weight:480;color:var(--mute);margin:auto 14px 12px}
 #comparison {border-top:1px solid var(--edge);padding:15px 0;font-size:14px}
 #comparison p {margin-bottom:10px}
 #joint-task {display:block;width:100%;font-size:15px;font-weight:480;margin-top:6px;text-overflow:ellipsis}
@@ -117,9 +147,13 @@ td small,th small {display:block;color:var(--mute);font-weight:450;margin-top:3p
   .bars span {width:5px}
 }
 @media(max-width:700px) {
+  .title {padding:14px 0;gap:10px}
+  .title nav.collections {width:100%}
+  .collections a {padding-inline:4px}
   #choose-motion {grid-template-columns:minmax(0,1fr)}
   #choose-motion select {font-size:14px}
   #instrument #stage {aspect-ratio:4/3}
+  #stage[data-kind=images]+#picture-options select {flex-basis:100%}
   #rooms {display:grid;grid-template-columns:1fr 1fr}
   #rooms button {min-width:0}
   aside {padding:18px 16px 6px}
@@ -137,7 +171,16 @@ td small,th small {display:block;color:var(--mute);font-weight:450;margin-top:3p
   #joint-scores.paired tbody th:first-child {width:auto}
   #joint-scores.paired td:last-child {display:flex;align-items:baseline;gap:8px;grid-column:1/-1}
   #joint-index button {font-size:13px;padding:6px}
+  #task-gallery {grid-template-columns:1fr 1fr;gap:10px}
+  #task-gallery strong {font-size:13px;margin:10px}
+  #task-gallery small {margin:auto 10px 10px}
+  #instrument #tabs a {font-size:13px;padding:6px 8px}
   #joint-task {font-size:13px}
   #robot-controls {gap:6px;padding:0 8px 8px}
   #robot-controls select {padding-left:4px}
+}
+@media(max-width:400px) {
+  #instrument #tabs a {font-size:12px;padding-inline:5px}
+  #joint-index fieldset div {grid-template-columns:1fr}
+  #joint-index button {grid-template-columns:52px 1fr auto}
 }

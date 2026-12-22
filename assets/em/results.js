@@ -31,6 +31,22 @@ export function instrumentPath(task,model) {
   return './em-replay.html?'+new URLSearchParams({task,model});
 }
 
+export function imagesPath(task) {
+  return './em-replay.html?'+new URLSearchParams({task,mode:'images'});
+}
+
+// Use the reference image that shows the action, rather than a closed enclosure.
+const covers = {
+  'tem.open':1, 'tem.insert':5, 'tem.remove':2, 'tem_dt.open':1, 'tem_dt.insert':6, 'tem_dt.remove':3,
+  'tem_bench.st_load':5, 'tem_bench.st_unload':7, 'tem_bench.dt_load':1, 'tem_bench.dt_unload':1,
+  'sem.open':1, 'sem.clamp':4, 'sem.mount':8, 'sem.load':13,
+  'sem_disk.open':1, 'sem_disk.clamp':4, 'sem_disk.mount':7, 'sem_disk.load':13
+};
+
+export function thumbnail(task,frame=covers[task]) {
+  return './em/thumbs/'+task+'/'+frame+'.webp';
+}
+
 const models = {
   'openai/gpt-6.3-astra-xhigh': 'GPT-6.3 Astra',
   'openai/gpt-6.2-sol-xhigh': 'GPT-6.2 Sol',
@@ -130,7 +146,12 @@ export function jointResults(data, roomTrials) {
     const passes = r.cells.filter(cell=>cell.startsWith('Pass')).length;
     const score = passes+'/'+data.models.length;
     task.add(new Option(jointTitle(r.task)+' ('+score+')',r.task));
-    const button = el('button',actions[action]);
+    const button = el('button');
+    const thumb = el('img');
+    thumb.alt = '';
+    thumb.loading = 'lazy';
+    thumb.src = thumbnail(r.task);
+    button.append(thumb,actions[action]);
     button.append(el('span',score));
     button.dataset.task = r.task;
     button.title = r.task+' · '+score+' models passed';
@@ -154,6 +175,10 @@ export function jointResults(data, roomTrials) {
   function select() {
     table.tBodies[0].replaceChildren();
     const result = data.rows[task.selectedIndex];
+    document.querySelector('#image-link').href = imagesPath(result.task);
+    const start = document.querySelector('#start-thumb');
+    start.alt = jointTitle(result.task);
+    start.src = thumbnail(result.task);
     document.querySelector('#reference-link').href = instrumentPath(result.task,'reference');
     const paired = roomTrials.filter(t=>t.counted && t.task===result.task);
     const note = document.querySelector('#pairing');

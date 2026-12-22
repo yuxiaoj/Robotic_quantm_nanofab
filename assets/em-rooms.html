@@ -7,19 +7,24 @@
   <meta name="description" content="Explore the TEAM 0.5 and Helios 5 UX rooms and replay the electron microscopy trials.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./furnished/scene.css">
-  <link rel="stylesheet" href="./em/rooms.css?v=4">
+  <link rel="stylesheet" href="./em/rooms.css?v=5">
   <script type="module" src="../nav.js?v=2"></script>
-  <script type="module" src="./em/rooms.js?v=4"></script>
+  <script type="module" src="./em/rooms.js?v=5"></script>
 </head>
 <body>
 <lab-nav section="em"></lab-nav>
 <main id="lab" class="bound">
   <div class="title">
     <h1>Electron microscopy</h1>
+    <nav class="collections" aria-label="Task viewers">
+      <a href="#lab" aria-current="page">2 robot workflows</a>
+      <a id="instrument-viewer" href="./em-replay.html?task=tem_bench.st_load&amp;mode=images">18 instrument tasks</a>
+    </nav>
     <nav aria-label="Results">
-      <a href="#results">2 robot tasks ↓</a>
-      <a href="#joint">18 instrument &amp; tool tasks ↓</a>
+      <a href="#results">Robot scores ↓</a>
+      <a href="#joint">Instrument scores ↓</a>
       <a href="#mechanics">Physics checks ↓</a>
+      <a id="offline-report" href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/em-rooms-v1/em_rooms_page.zip">Offline ZIP (86 MB)</a>
     </nav>
   </div>
   <p id="status" role="status">Loading the TEM and SEM results…</p>
@@ -99,6 +104,7 @@
 
     <section class="report" id="results" aria-labelledby="robot-title">
       <h2 id="robot-title">Robot trials · 2 room tasks</h2>
+      <p>The room simulator defines one graded task per microscope for the YAM-7 Duo with Sharpa hands. In the TEM room, the grid and clamp are fixed to the holder. In the SEM room, the stub is already secured in the four-arm holder. Both robot tasks therefore start after sample preparation. The <a href="#joint">standalone preparation trials</a> let the agent move tools directly.</p>
       <p id="robot-summary"></p>
       <div class="sheet">
         <table id="robot">
@@ -123,9 +129,7 @@
         <h2 id="joint-title">Direct instrument and tool control · 18 tasks</h2>
         <a id="joint-data" download="joint-results.csv">Download scores (CSV)</a>
       </div>
-      <p>Seven models controlled aligned instrument parts and tools through position targets. Each had 120 requests and 30 minutes per task, including resets. <strong id="joint-caption"></strong> Each 3D replay shows the final attempt.</p>
-      <p>In single-tilt TEM loading, the grid starts in the tweezers. The agent commands their height, sideways travel and jaw opening. These controls stand in for a hand holding and squeezing the tweezers. <a href="../?tab=evaluations&amp;study=em-joint&amp;q=sample+preparation">See the 6 sample preparation tasks →</a></p>
-      <p><strong>Room robot</strong> links to separate trials for <code>tem.insert</code> and <code>sem.mount</code>. The YAM-7 Duo with Sharpa hands starts with the sample already in its holder. <a href="#results">All robot replays ↑</a></p>
+      <p><strong id="joint-caption"></strong> Seven models controlled instrument parts and tools directly. Each had 120 requests and 30 minutes per task, including resets. Each 3D replay shows the final attempt. <a href="../?tab=evaluations&amp;study=em-joint&amp;q=sample+preparation">See the 6 sample preparation tasks →</a></p>
       <div class="joint-panel">
         <details class="sheet" id="joint-index" open>
           <summary>Browse 10 TEM and 8 SEM tasks</summary>
@@ -136,7 +140,10 @@
             <caption>
               <label for="joint-task">Direct-control scores by task</label>
               <select id="joint-task"></select>
-              <a id="reference-link">Watch scripted instrument reference →</a>
+              <div class="task-preview">
+                <a id="image-link"><img id="start-thumb" loading="lazy" alt="">Task images &amp; settings →</a>
+                <a id="reference-link">Watch scripted instrument reference →</a>
+              </div>
               <span class="note" id="pairing" hidden></span>
             </caption>
             <thead><tr><th scope="col">Model</th><th scope="col">All 18</th><th scope="col" id="joint-selected"></th><th scope="col" id="paired-title" hidden>Room robot</th></tr></thead>

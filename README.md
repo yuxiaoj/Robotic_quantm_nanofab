@@ -4,9 +4,17 @@
 
 ## Electron microscopy
 
+To use both viewers offline, extract the ZIP and open **em_rooms_page.html** in Chrome or Edge. [Download the offline viewer (86 MB)](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/em-rooms-v1/em_rooms_page.zip)
+
 The TEAM 0.5 TEM and Helios 5 UX SEM results come from `sim_env_contrib/em_rooms_page.html`. Eight models each ran once per room with resets allowed. **0/16 robot trials** met the goal before reaching the spending limit. Both scripted room references passed. [Room scores, cameras and robot replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-rooms.html#results)
 
-Direct control of instrument parts and tools yielded **100/126 passes across 18 tasks**. Each 3D replay uses the final attempt's recorded poses and commands. Six tasks load a TEM grid or secure a SEM stub. The agent can set tool positions directly, including the tweezer jaw opening. The two robot tasks, `tem.insert` and `sem.mount`, start with loaded holders and require additional handling and grading checks. [Instrument and tool replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-rooms.html#joint) · [Sample preparation](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=evaluations&study=em-joint&q=sample+preparation) · [Data and models](https://github.com/yuxiaoj/Robotic_quantm_nanofab/tree/em-media)
+Seven models each tried **18 instrument and tool tasks**, passing **100 of 126 trials**. The viewer has 135 images of the scripted procedures, 18 reference films, starting joint positions and control ranges. Select a model to see its final attempt in 3D and how it scored on each check. Replaying the recorded commands in MuJoCo 4.1.0 reproduced all 126 final grades. [Browse all 18 tasks by image](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-replay.html#browse) · [All scores](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-rooms.html#joint) · [Data and models](https://github.com/yuxiaoj/Robotic_quantm_nanofab/tree/em-media)
+
+Six tasks involve loading a TEM grid or securing a SEM stub. The agent can move tools and set the gap between the tweezer jaws directly. The two YAM-7 Duo tasks, `tem.insert` and `sem.mount`, start after the sample is secured in its holder. [All six preparation tasks](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=evaluations&study=em-joint&q=sample+preparation)
+
+| Load the TEM grid | Secure the SEM stub |
+| --- | --- |
+| [![Loading the single-tilt holder](assets/em/thumbs/tem_bench.st_load/5.webp)](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-replay.html?task=tem_bench.st_load&mode=images&step=5) | [![Fastening the stub in the four-arm holder](assets/em/thumbs/sem.clamp/4.webp)](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-replay.html?task=sem.clamp&mode=images&step=4) |
 
 ## EOS-alpha Ultra trials without resets
 

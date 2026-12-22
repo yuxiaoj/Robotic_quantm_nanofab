@@ -179,6 +179,12 @@ body:has(#gallery:not([hidden])) {background:#f4f7f5}
 #gallery .session>summary strong {font-size:15px}
 #gallery .assisted {padding:15px 21px; display:flex; gap:8px 18px; align-items:baseline; flex-wrap:wrap}
 #gallery .assisted a {margin-left:auto}
+#gallery .assisted:has(.em-preview) {align-items:center}
+#gallery .assisted .em-preview {margin:0}
+#gallery .em-preview img {display:block;width:88px;aspect-ratio:4/3;border-radius:5px}
+@media(max-width:600px) {
+  #gallery .em-preview+strong {flex:1 1 125px}
+}
 #gallery table {border-collapse:collapse; width:100%; text-align:left; font-size:14px}
 #gallery thead {color:var(--muted); background:#f6f9f7}
 #gallery th,#gallery td {border-top:1px solid var(--line); padding:10px 12px; white-space:nowrap}

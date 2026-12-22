@@ -550,8 +550,8 @@ const microscopyTitle = 'Electron microscopy rooms';
 const jointStudyTitle = 'Electron microscopy · Instrument and tool control';
 
 async function microscopyTrials() {
-  const [data, {best, description, modelName, replayPath, jointTitle, instrumentPath}] = await Promise.all([
-    json('./assets/em/catalog.json'), import('./assets/em/results.js?v=4')
+  const [data, {best, description, modelName, replayPath, jointTitle, instrumentPath, imagesPath, thumbnail}] = await Promise.all([
+    json('./assets/em/catalog.json'), import('./assets/em/results.js?v=5')
   ]);
   const robot = [];
   for (const [id, room] of Object.entries(data.rooms)) {
@@ -566,10 +566,11 @@ async function microscopyTrials() {
   }
   const joint = data.joint.rows.flatMap(({task, cells}) => {
     const name = jointTitle(task);
-    const goal = emRooms + '?task=' + encodeURIComponent(task) + '#joint';
+    const goal = new URL(imagesPath(task),emRooms).href;
+    const image = new URL(thumbnail(task),emRooms).href;
     const preparesSample = /\.(st_load|dt_load|clamp|load)$/.test(task);
     return data.joint.models.map((agent, i) => ({
-      task, name, agent, goal, keywords:jointStudyTitle + ' joint control' + (preparesSample ? ' sample preparation' : ''),
+      task, name, agent, goal, image, keywords:jointStudyTitle + ' joint control' + (preparesSample ? ' sample preparation' : ''),
       replay:new URL(instrumentPath(task,agent),emRooms).href,
       status:cells[i].startsWith('Pass') ? 'passed' : 'failed'
     }));
@@ -599,12 +600,21 @@ function showMicroscopy(trials, joint, relatedRooms) {
     const first = records[0];
     const single = records.length === 1;
     const models = single ? first.agent : records.length + ' models';
-    const grouping = joint ? 'Instrument replays →' : 'All trials →';
+    const grouping = joint ? 'Images, settings & replays →' : 'All trials →';
     const individual = joint ? 'Instrument replay →' : 'Replay →';
     const label = total(records) + ' passed · ' + (single ? individual : grouping);
     const action = link(label, single && first.replay ? first.replay : first.goal);
     action.setAttribute('aria-label', [task, models, joint ? 'Joint control' : 'Robot trials', label].join(' · '));
     const item = make('div', '', 'assisted');
+    if (joint) {
+      const visual = link('', first.goal, 'em-preview');
+      const image = make('img');
+      image.src = first.image;
+      image.alt = 'Open task images and settings for ' + first.name;
+      image.loading = 'lazy';
+      visual.append(image);
+      item.append(visual);
+    }
     item.append(make('strong', first.name), make('code', task), make('small', models), action);
     const recording = relatedRooms?.robot
       .filter(r => r.task === task && records.some(t => t.agent === r.agent))

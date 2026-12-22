@@ -1,0 +1,2130 @@
+{
+  "tem.insert": {
+    "summary": "The enclosure door is closed and the airlock is idle. The single-tilt holder is outside the column with its guide pin aligned to the slot.",
+    "positions": {
+      "door": 0.0,
+      "insert": 0.0,
+      "roll": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "rad",
+        "min": -2.0071,
+        "max": 0.0
+      },
+      {
+        "name": "insert",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2142
+      },
+      {
+        "name": "roll",
+        "unit": "rad",
+        "min": -2.2689,
+        "max": 0.1745
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "fully_inserted": true,
+        "turned_in": true,
+        "airlock_respected": true,
+        "door_closed": true
+      },
+      "state": {
+        "door_deg": -0.0,
+        "insert_mm": 214.2,
+        "roll_deg": -120.0,
+        "airlock": "ready",
+        "violation": null
+      },
+      "seconds": 16.048
+    }
+  },
+  "tem.open": {
+    "summary": "The enclosure door is closed and the airlock is idle. The single-tilt holder is outside the column with its guide pin aligned to the slot.",
+    "positions": {
+      "door": 0.0,
+      "insert": 0.0,
+      "roll": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "rad",
+        "min": -2.0071,
+        "max": 0.0
+      },
+      {
+        "name": "insert",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2142
+      },
+      {
+        "name": "roll",
+        "unit": "rad",
+        "min": -2.2689,
+        "max": 0.1745
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "door_open": true
+      },
+      "state": {
+        "door_deg": -97.7,
+        "insert_mm": 0.0,
+        "roll_deg": -0.0,
+        "airlock": "idle",
+        "violation": null
+      },
+      "seconds": 2.44
+    }
+  },
+  "tem.remove": {
+    "summary": "The enclosure door is closed and the airlock is ready. The single-tilt holder is fully inserted at 214.2 mm and turned to −120°.",
+    "positions": {
+      "door": 0.0,
+      "insert": 0.2142,
+      "roll": -2.0943951023931953
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "rad",
+        "min": -2.0071,
+        "max": 0.0
+      },
+      {
+        "name": "insert",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2142
+      },
+      {
+        "name": "roll",
+        "unit": "rad",
+        "min": -2.2689,
+        "max": 0.1745
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "holder_out": true,
+        "airlock_closed": true,
+        "airlock_respected": true
+      },
+      "state": {
+        "door_deg": -100.0,
+        "insert_mm": 1.4,
+        "roll_deg": -0.0,
+        "airlock": "idle",
+        "violation": null
+      },
+      "seconds": 9.632
+    }
+  },
+  "tem_bench.dt_load": {
+    "summary": "The grid, spacer and clip start 6, 9 and 12 mm above their seated positions, respectively. The clip is tilted 25° and the needle is retracted 20 mm.",
+    "positions": {
+      "dt_holder": 0.0,
+      "dt_cradle": 0.0,
+      "dt_grid": 0.006,
+      "dt_spacer": 0.009,
+      "dt_clip": 0.012,
+      "dt_clip_tilt": -0.4363323129985824,
+      "dt_needle": 0.02,
+      "st_holder": 0.0,
+      "st_clamp": 0.0,
+      "st_tool": 0.06,
+      "st_grid_carry": 0.018,
+      "st_grid": 0.01,
+      "st_tw_carry": 0.018,
+      "st_tw_lift": 0.01,
+      "st_tw_grip": 0.0
+    },
+    "controls": [
+      {
+        "name": "dt_holder",
+        "unit": "m",
+        "min": -0.17,
+        "max": 0.0
+      },
+      {
+        "name": "st_holder",
+        "unit": "m",
+        "min": -0.17,
+        "max": 0.0
+      },
+      {
+        "name": "dt_cradle",
+        "unit": "rad",
+        "min": -0.5236,
+        "max": 0.5236
+      },
+      {
+        "name": "st_tool",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.07
+      },
+      {
+        "name": "st_clamp",
+        "unit": "rad",
+        "min": -1.0472,
+        "max": 0.0
+      },
+      {
+        "name": "st_tw_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.045
+      },
+      {
+        "name": "st_tw_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.012
+      },
+      {
+        "name": "st_tw_grip",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.003
+      },
+      {
+        "name": "st_grid_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.045
+      },
+      {
+        "name": "st_grid",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.012
+      },
+      {
+        "name": "dt_grid",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_spacer",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_clip",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_clip_tilt",
+        "unit": "rad",
+        "min": -0.5236,
+        "max": 0.0
+      },
+      {
+        "name": "dt_needle",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.02
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "grid_seated": true,
+        "spacer_seated": true,
+        "clip_latched": true,
+        "needle_clear": true
+      },
+      "state": {
+        "grid_mm": 0.0,
+        "spacer_mm": 0.0,
+        "clip_mm": 0.0,
+        "clip_tilt_deg": 0.0,
+        "needle_mm": 20.0,
+        "latched": true
+      },
+      "seconds": 5.04
+    }
+  },
+  "tem_bench.dt_unload": {
+    "summary": "The grid and spacer are seated in the double-tilt holder. The clip is latched flat and the needle is retracted 20 mm.",
+    "positions": {
+      "dt_holder": 0.0,
+      "dt_cradle": 0.0,
+      "dt_grid": 0.0,
+      "dt_spacer": 0.0,
+      "dt_clip": 0.0,
+      "dt_clip_tilt": 0.0,
+      "dt_needle": 0.02,
+      "st_holder": 0.0,
+      "st_clamp": 0.0,
+      "st_tool": 0.06,
+      "st_grid_carry": 0.018,
+      "st_grid": 0.01,
+      "st_tw_carry": 0.018,
+      "st_tw_lift": 0.01,
+      "st_tw_grip": 0.0
+    },
+    "controls": [
+      {
+        "name": "dt_holder",
+        "unit": "m",
+        "min": -0.17,
+        "max": 0.0
+      },
+      {
+        "name": "st_holder",
+        "unit": "m",
+        "min": -0.17,
+        "max": 0.0
+      },
+      {
+        "name": "dt_cradle",
+        "unit": "rad",
+        "min": -0.5236,
+        "max": 0.5236
+      },
+      {
+        "name": "st_tool",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.07
+      },
+      {
+        "name": "st_clamp",
+        "unit": "rad",
+        "min": -1.0472,
+        "max": 0.0
+      },
+      {
+        "name": "st_tw_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.045
+      },
+      {
+        "name": "st_tw_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.012
+      },
+      {
+        "name": "st_tw_grip",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.003
+      },
+      {
+        "name": "st_grid_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.045
+      },
+      {
+        "name": "st_grid",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.012
+      },
+      {
+        "name": "dt_grid",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_spacer",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_clip",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_clip_tilt",
+        "unit": "rad",
+        "min": -0.5236,
+        "max": 0.0
+      },
+      {
+        "name": "dt_needle",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.02
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "clip_off": true,
+        "spacer_out": true,
+        "grid_out": true,
+        "needle_clear": true
+      },
+      "state": {
+        "grid_mm": 5.95,
+        "spacer_mm": 8.95,
+        "clip_mm": 11.9,
+        "clip_tilt_deg": 20.0,
+        "needle_mm": 20.0,
+        "latched": false
+      },
+      "seconds": 5.84
+    }
+  },
+  "tem_bench.st_load": {
+    "summary": "The single-tilt clamp is closed. The tweezers grip the grid 18 mm to the side of the seat and 10 mm above it.",
+    "positions": {
+      "dt_holder": 0.0,
+      "dt_cradle": 0.0,
+      "dt_grid": 0.006,
+      "dt_spacer": 0.009,
+      "dt_clip": 0.012,
+      "dt_clip_tilt": -0.4363323129985824,
+      "dt_needle": 0.02,
+      "st_holder": 0.0,
+      "st_clamp": 0.0,
+      "st_tool": 0.06,
+      "st_grid_carry": 0.018,
+      "st_grid": 0.01,
+      "st_tw_carry": 0.018,
+      "st_tw_lift": 0.01,
+      "st_tw_grip": 0.0
+    },
+    "controls": [
+      {
+        "name": "dt_holder",
+        "unit": "m",
+        "min": -0.17,
+        "max": 0.0
+      },
+      {
+        "name": "st_holder",
+        "unit": "m",
+        "min": -0.17,
+        "max": 0.0
+      },
+      {
+        "name": "dt_cradle",
+        "unit": "rad",
+        "min": -0.5236,
+        "max": 0.5236
+      },
+      {
+        "name": "st_tool",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.07
+      },
+      {
+        "name": "st_clamp",
+        "unit": "rad",
+        "min": -1.0472,
+        "max": 0.0
+      },
+      {
+        "name": "st_tw_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.045
+      },
+      {
+        "name": "st_tw_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.012
+      },
+      {
+        "name": "st_tw_grip",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.003
+      },
+      {
+        "name": "st_grid_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.045
+      },
+      {
+        "name": "st_grid",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.012
+      },
+      {
+        "name": "dt_grid",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_spacer",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_clip",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_clip_tilt",
+        "unit": "rad",
+        "min": -0.5236,
+        "max": 0.0
+      },
+      {
+        "name": "dt_needle",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.02
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "grid_seated": true,
+        "clamp_closed": true,
+        "tweezers_clear": true,
+        "grid_intact": true
+      },
+      "state": {
+        "tool_mm": 60.0,
+        "prong_in_socket": false,
+        "lever_deg": 0.0,
+        "grid_mm": 0.0,
+        "grid_side_mm": 0.0,
+        "grid_tweezers_mm": [
+          18.0,
+          9.9
+        ],
+        "jaws_mm": 1.15,
+        "grid_held": false,
+        "violation": null
+      },
+      "seconds": 15.736
+    }
+  },
+  "tem_bench.st_unload": {
+    "summary": "The grid sits under the closed single-tilt clamp. The tweezers are 18 mm to the side of the seat and 10 mm above it, with the jaws open 1.2 mm.",
+    "positions": {
+      "dt_holder": 0.0,
+      "dt_cradle": 0.0,
+      "dt_grid": 0.006,
+      "dt_spacer": 0.009,
+      "dt_clip": 0.012,
+      "dt_clip_tilt": -0.4363323129985824,
+      "dt_needle": 0.02,
+      "st_holder": 0.0,
+      "st_clamp": 0.0,
+      "st_tool": 0.06,
+      "st_grid_carry": 0.0,
+      "st_grid": 0.0,
+      "st_tw_carry": 0.018,
+      "st_tw_lift": 0.01,
+      "st_tw_grip": 0.0012
+    },
+    "controls": [
+      {
+        "name": "dt_holder",
+        "unit": "m",
+        "min": -0.17,
+        "max": 0.0
+      },
+      {
+        "name": "st_holder",
+        "unit": "m",
+        "min": -0.17,
+        "max": 0.0
+      },
+      {
+        "name": "dt_cradle",
+        "unit": "rad",
+        "min": -0.5236,
+        "max": 0.5236
+      },
+      {
+        "name": "st_tool",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.07
+      },
+      {
+        "name": "st_clamp",
+        "unit": "rad",
+        "min": -1.0472,
+        "max": 0.0
+      },
+      {
+        "name": "st_tw_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.045
+      },
+      {
+        "name": "st_tw_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.012
+      },
+      {
+        "name": "st_tw_grip",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.003
+      },
+      {
+        "name": "st_grid_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.045
+      },
+      {
+        "name": "st_grid",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.012
+      },
+      {
+        "name": "dt_grid",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_spacer",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_clip",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.015
+      },
+      {
+        "name": "dt_clip_tilt",
+        "unit": "rad",
+        "min": -0.5236,
+        "max": 0.0
+      },
+      {
+        "name": "dt_needle",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.02
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "grid_out": true,
+        "clamp_closed": true,
+        "tweezers_clear": true,
+        "grid_intact": true
+      },
+      "state": {
+        "tool_mm": 60.0,
+        "prong_in_socket": false,
+        "lever_deg": 0.0,
+        "grid_mm": 9.9,
+        "grid_side_mm": 18.0,
+        "grid_tweezers_mm": [
+          18.0,
+          9.9
+        ],
+        "jaws_mm": 0.0,
+        "grid_held": true,
+        "violation": null
+      },
+      "seconds": 16.336
+    }
+  },
+  "sem.clamp": {
+    "summary": "The chamber door is closed, the four-arm holder is in its stand and the height sleeve is on the console. The set screw is backed out and the stub is 30 mm above its seat.",
+    "positions": {
+      "door": 0.0,
+      "gauge_lift": 0.0,
+      "gauge": 0.0,
+      "ride": 0.0,
+      "carry": 0.0,
+      "mount": -0.17039999999999997,
+      "mount_turn": 0.0,
+      "stub": 0.03,
+      "screw_turn": 0.0,
+      "sleeve_ride": -0.095,
+      "sleeve_carry": 0.0,
+      "sleeve_lift": -0.18739999999999998,
+      "height": 0.006,
+      "height_turn": 25.132741228718345,
+      "driver_lift": 0.0,
+      "driver": 0.0,
+      "driver_turn": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "m",
+        "min": -0.32,
+        "max": 0.0
+      },
+      {
+        "name": "ride",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.32
+      },
+      {
+        "name": "carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.42
+      },
+      {
+        "name": "mount",
+        "unit": "m",
+        "min": -0.1704,
+        "max": 0.066
+      },
+      {
+        "name": "mount_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 100.531
+      },
+      {
+        "name": "sleeve_ride",
+        "unit": "m",
+        "min": -0.095,
+        "max": 0.32
+      },
+      {
+        "name": "sleeve_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.35
+      },
+      {
+        "name": "sleeve_lift",
+        "unit": "m",
+        "min": -0.1874,
+        "max": 0.025
+      },
+      {
+        "name": "height_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 37.6991
+      },
+      {
+        "name": "stub",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.03
+      },
+      {
+        "name": "screw_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "driver_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.075
+      },
+      {
+        "name": "driver",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0266
+      },
+      {
+        "name": "driver_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "gauge_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2574
+      },
+      {
+        "name": "gauge",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2988
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "stub_seated": true,
+        "screw_tight": true,
+        "driver_removed": true,
+        "holder_in_stand": true
+      },
+      "state": {
+        "door_mm": 0.0,
+        "in_stand": true,
+        "carry_mm": 0.0,
+        "mount_mm": -170.4,
+        "mount_turns": 0.0,
+        "mounted": false,
+        "turns": 4.0,
+        "height_mm": 6.0,
+        "sleeve_on_stage": false,
+        "sleeve_lift_mm": -187.4,
+        "stub_mm": 0.0,
+        "screw_turns": 1.6,
+        "driver_in_screw": false,
+        "driver_mm": 0.0,
+        "driver_lift_mm": -0.1,
+        "gauge_mm": 0.0,
+        "gauge_lift_mm": -0.1,
+        "gauge_reading_mm": null,
+        "checked": false,
+        "stub_clamped": true,
+        "violation": null
+      },
+      "seconds": 12.624
+    }
+  },
+  "sem.load": {
+    "summary": "The chamber door is closed, the four-arm holder is in its stand and the height sleeve is on the console. The set screw is backed out and the stub is 30 mm above its seat.",
+    "positions": {
+      "door": 0.0,
+      "gauge_lift": 0.0,
+      "gauge": 0.0,
+      "ride": 0.0,
+      "carry": 0.0,
+      "mount": -0.17039999999999997,
+      "mount_turn": 0.0,
+      "stub": 0.03,
+      "screw_turn": 0.0,
+      "sleeve_ride": -0.095,
+      "sleeve_carry": 0.0,
+      "sleeve_lift": -0.18739999999999998,
+      "height": 0.006,
+      "height_turn": 25.132741228718345,
+      "driver_lift": 0.0,
+      "driver": 0.0,
+      "driver_turn": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "m",
+        "min": -0.32,
+        "max": 0.0
+      },
+      {
+        "name": "ride",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.32
+      },
+      {
+        "name": "carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.42
+      },
+      {
+        "name": "mount",
+        "unit": "m",
+        "min": -0.1704,
+        "max": 0.066
+      },
+      {
+        "name": "mount_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 100.531
+      },
+      {
+        "name": "sleeve_ride",
+        "unit": "m",
+        "min": -0.095,
+        "max": 0.32
+      },
+      {
+        "name": "sleeve_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.35
+      },
+      {
+        "name": "sleeve_lift",
+        "unit": "m",
+        "min": -0.1874,
+        "max": 0.025
+      },
+      {
+        "name": "height_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 37.6991
+      },
+      {
+        "name": "stub",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.03
+      },
+      {
+        "name": "screw_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "driver_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.075
+      },
+      {
+        "name": "driver",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0266
+      },
+      {
+        "name": "driver_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "gauge_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2574
+      },
+      {
+        "name": "gauge",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2988
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "holder_mounted": true,
+        "stub_seated": true,
+        "screw_tight": true,
+        "height_checked": true,
+        "below_max": true,
+        "driver_removed": true,
+        "gauge_removed": true,
+        "door_closed": true,
+        "no_collision": true,
+        "sleeve_on_stage": true
+      },
+      "state": {
+        "door_mm": -2.2,
+        "in_stand": false,
+        "carry_mm": 420.0,
+        "mount_mm": 3.0,
+        "mount_turns": 12.0,
+        "mounted": true,
+        "turns": 2.0,
+        "height_mm": 3.0,
+        "sleeve_on_stage": true,
+        "sleeve_lift_mm": 0.0,
+        "stub_mm": 0.0,
+        "screw_turns": 1.6,
+        "driver_in_screw": false,
+        "driver_mm": 0.0,
+        "driver_lift_mm": -0.1,
+        "gauge_mm": 0.0,
+        "gauge_lift_mm": -0.1,
+        "gauge_reading_mm": null,
+        "checked": true,
+        "stub_clamped": true,
+        "violation": null
+      },
+      "seconds": 65.288
+    }
+  },
+  "sem.mount": {
+    "summary": "The chamber door is closed and the four-arm holder rests in its stand with the stub clamped in place. The height sleeve is on the console.",
+    "positions": {
+      "door": 0.0,
+      "gauge_lift": 0.0,
+      "gauge": 0.0,
+      "ride": 0.0,
+      "carry": 0.0,
+      "mount": -0.17039999999999997,
+      "mount_turn": 0.0,
+      "stub": 0.0,
+      "screw_turn": 10.053096491487338,
+      "sleeve_ride": -0.095,
+      "sleeve_carry": 0.0,
+      "sleeve_lift": -0.18739999999999998,
+      "height": 0.006,
+      "height_turn": 25.132741228718345,
+      "driver_lift": 0.0,
+      "driver": 0.0,
+      "driver_turn": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "m",
+        "min": -0.32,
+        "max": 0.0
+      },
+      {
+        "name": "ride",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.32
+      },
+      {
+        "name": "carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.42
+      },
+      {
+        "name": "mount",
+        "unit": "m",
+        "min": -0.1704,
+        "max": 0.066
+      },
+      {
+        "name": "mount_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 100.531
+      },
+      {
+        "name": "sleeve_ride",
+        "unit": "m",
+        "min": -0.095,
+        "max": 0.32
+      },
+      {
+        "name": "sleeve_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.35
+      },
+      {
+        "name": "sleeve_lift",
+        "unit": "m",
+        "min": -0.1874,
+        "max": 0.025
+      },
+      {
+        "name": "height_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 37.6991
+      },
+      {
+        "name": "stub",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.03
+      },
+      {
+        "name": "screw_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "driver_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.075
+      },
+      {
+        "name": "driver",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0266
+      },
+      {
+        "name": "driver_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "gauge_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2574
+      },
+      {
+        "name": "gauge",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2988
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "holder_mounted": true,
+        "stub_seated": true
+      },
+      "state": {
+        "door_mm": -320.0,
+        "in_stand": false,
+        "carry_mm": 420.0,
+        "mount_mm": 6.0,
+        "mount_turns": 8.0,
+        "mounted": true,
+        "turns": 4.0,
+        "height_mm": 6.0,
+        "sleeve_on_stage": true,
+        "sleeve_lift_mm": 0.0,
+        "stub_mm": 0.0,
+        "screw_turns": 1.6,
+        "driver_in_screw": false,
+        "driver_mm": 0.0,
+        "driver_lift_mm": -0.1,
+        "gauge_mm": 0.0,
+        "gauge_lift_mm": -0.1,
+        "gauge_reading_mm": null,
+        "checked": false,
+        "stub_clamped": true,
+        "violation": null
+      },
+      "seconds": 25.32
+    }
+  },
+  "sem.open": {
+    "summary": "The chamber door is closed, the four-arm holder is in its stand and the height sleeve is on the console. The set screw is backed out and the stub is 30 mm above its seat.",
+    "positions": {
+      "door": 0.0,
+      "gauge_lift": 0.0,
+      "gauge": 0.0,
+      "ride": 0.0,
+      "carry": 0.0,
+      "mount": -0.17039999999999997,
+      "mount_turn": 0.0,
+      "stub": 0.03,
+      "screw_turn": 0.0,
+      "sleeve_ride": -0.095,
+      "sleeve_carry": 0.0,
+      "sleeve_lift": -0.18739999999999998,
+      "height": 0.006,
+      "height_turn": 25.132741228718345,
+      "driver_lift": 0.0,
+      "driver": 0.0,
+      "driver_turn": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "m",
+        "min": -0.32,
+        "max": 0.0
+      },
+      {
+        "name": "ride",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.32
+      },
+      {
+        "name": "carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.42
+      },
+      {
+        "name": "mount",
+        "unit": "m",
+        "min": -0.1704,
+        "max": 0.066
+      },
+      {
+        "name": "mount_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 100.531
+      },
+      {
+        "name": "sleeve_ride",
+        "unit": "m",
+        "min": -0.095,
+        "max": 0.32
+      },
+      {
+        "name": "sleeve_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.35
+      },
+      {
+        "name": "sleeve_lift",
+        "unit": "m",
+        "min": -0.1874,
+        "max": 0.025
+      },
+      {
+        "name": "height_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 37.6991
+      },
+      {
+        "name": "stub",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.03
+      },
+      {
+        "name": "screw_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "driver_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.075
+      },
+      {
+        "name": "driver",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0266
+      },
+      {
+        "name": "driver_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "gauge_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2574
+      },
+      {
+        "name": "gauge",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2988
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "door_open": true
+      },
+      "state": {
+        "door_mm": -317.8,
+        "in_stand": true,
+        "carry_mm": 0.0,
+        "mount_mm": -170.4,
+        "mount_turns": 0.0,
+        "mounted": false,
+        "turns": 4.0,
+        "height_mm": 6.0,
+        "sleeve_on_stage": false,
+        "sleeve_lift_mm": -187.4,
+        "stub_mm": 29.97,
+        "screw_turns": 0.0,
+        "driver_in_screw": false,
+        "driver_mm": 0.0,
+        "driver_lift_mm": -0.1,
+        "gauge_mm": 0.0,
+        "gauge_lift_mm": -0.1,
+        "gauge_reading_mm": null,
+        "checked": false,
+        "stub_clamped": false,
+        "violation": null
+      },
+      "seconds": 2.44
+    }
+  },
+  "sem_disk.clamp": {
+    "summary": "The chamber door is closed and the disk and base are in separate stands. The set screw is backed out and the stub is 30 mm above its seat.",
+    "positions": {
+      "door": 0.0,
+      "gauge_lift": 0.0,
+      "gauge": 0.0,
+      "ride": 0.0,
+      "carry": 0.0,
+      "mount": -0.19839999999999997,
+      "mount_turn": 0.0,
+      "stub": 0.03,
+      "screw_turn": 0.0,
+      "base_ride": -0.095,
+      "base_carry": 0.0,
+      "base_lift": -0.17339999999999997,
+      "base_turn": 0.0,
+      "height_turn": 50.26548245743669,
+      "height": 0.006,
+      "wheel": 0.006,
+      "wheel_turn": 50.26548245743669,
+      "driver_lift": 0.0,
+      "driver": 0.0,
+      "driver_turn": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "m",
+        "min": -0.32,
+        "max": 0.0
+      },
+      {
+        "name": "ride",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.32
+      },
+      {
+        "name": "carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.42
+      },
+      {
+        "name": "mount",
+        "unit": "m",
+        "min": -0.1984,
+        "max": 0.0325
+      },
+      {
+        "name": "mount_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 83.7758
+      },
+      {
+        "name": "base_ride",
+        "unit": "m",
+        "min": -0.095,
+        "max": 0.32
+      },
+      {
+        "name": "base_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.35
+      },
+      {
+        "name": "base_lift",
+        "unit": "m",
+        "min": -0.1734,
+        "max": 0.02
+      },
+      {
+        "name": "base_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 37.6991
+      },
+      {
+        "name": "height_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 50.2655
+      },
+      {
+        "name": "wheel_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 50.2655
+      },
+      {
+        "name": "stub",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.03
+      },
+      {
+        "name": "screw_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "driver_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0393
+      },
+      {
+        "name": "driver",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0265
+      },
+      {
+        "name": "driver_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "gauge_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2574
+      },
+      {
+        "name": "gauge",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2807
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "stub_seated": true,
+        "screw_tight": true,
+        "driver_removed": true,
+        "holder_in_stand": true
+      },
+      "state": {
+        "door_mm": 0.0,
+        "in_stand": true,
+        "carry_mm": 0.0,
+        "mount_mm": -198.4,
+        "mount_turns": 0.0,
+        "mounted": false,
+        "turns": 8.0,
+        "height_mm": 6.0,
+        "wheel_turns": 8.0,
+        "wheel_mm": 6.0,
+        "disk_above_wheel_mm": null,
+        "base_in_stage": false,
+        "base_screwed_down": false,
+        "base_lift_mm": -173.4,
+        "base_turns": 0.0,
+        "stub_mm": 0.0,
+        "screw_turns": 1.01,
+        "driver_in_screw": false,
+        "driver_mm": 0.0,
+        "driver_lift_mm": -0.1,
+        "gauge_mm": 0.0,
+        "gauge_lift_mm": -0.1,
+        "gauge_reading_mm": null,
+        "checked": false,
+        "stub_clamped": true,
+        "violation": null
+      },
+      "seconds": 12.624
+    }
+  },
+  "sem_disk.load": {
+    "summary": "The chamber door is closed and the disk and base are in separate stands. The set screw is backed out and the stub is 30 mm above its seat.",
+    "positions": {
+      "door": 0.0,
+      "gauge_lift": 0.0,
+      "gauge": 0.0,
+      "ride": 0.0,
+      "carry": 0.0,
+      "mount": -0.19839999999999997,
+      "mount_turn": 0.0,
+      "stub": 0.03,
+      "screw_turn": 0.0,
+      "base_ride": -0.095,
+      "base_carry": 0.0,
+      "base_lift": -0.17339999999999997,
+      "base_turn": 0.0,
+      "height_turn": 50.26548245743669,
+      "height": 0.006,
+      "wheel": 0.006,
+      "wheel_turn": 50.26548245743669,
+      "driver_lift": 0.0,
+      "driver": 0.0,
+      "driver_turn": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "m",
+        "min": -0.32,
+        "max": 0.0
+      },
+      {
+        "name": "ride",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.32
+      },
+      {
+        "name": "carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.42
+      },
+      {
+        "name": "mount",
+        "unit": "m",
+        "min": -0.1984,
+        "max": 0.0325
+      },
+      {
+        "name": "mount_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 83.7758
+      },
+      {
+        "name": "base_ride",
+        "unit": "m",
+        "min": -0.095,
+        "max": 0.32
+      },
+      {
+        "name": "base_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.35
+      },
+      {
+        "name": "base_lift",
+        "unit": "m",
+        "min": -0.1734,
+        "max": 0.02
+      },
+      {
+        "name": "base_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 37.6991
+      },
+      {
+        "name": "height_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 50.2655
+      },
+      {
+        "name": "wheel_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 50.2655
+      },
+      {
+        "name": "stub",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.03
+      },
+      {
+        "name": "screw_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "driver_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0393
+      },
+      {
+        "name": "driver",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0265
+      },
+      {
+        "name": "driver_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "gauge_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2574
+      },
+      {
+        "name": "gauge",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2807
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "holder_mounted": true,
+        "stub_seated": true,
+        "screw_tight": true,
+        "height_checked": true,
+        "below_max": true,
+        "driver_removed": true,
+        "gauge_removed": true,
+        "door_closed": true,
+        "no_collision": true,
+        "base_screwed_down": true
+      },
+      "state": {
+        "door_mm": -2.2,
+        "in_stand": false,
+        "carry_mm": 420.0,
+        "mount_mm": 8.25,
+        "mount_turns": 7.33,
+        "mounted": true,
+        "turns": 5.0,
+        "height_mm": 3.75,
+        "wheel_turns": 6.0,
+        "wheel_mm": 4.5,
+        "disk_above_wheel_mm": 0.0,
+        "base_in_stage": true,
+        "base_screwed_down": true,
+        "base_lift_mm": 0.0,
+        "base_turns": 6.0,
+        "stub_mm": 0.0,
+        "screw_turns": 1.01,
+        "driver_in_screw": false,
+        "driver_mm": 0.0,
+        "driver_lift_mm": -0.1,
+        "gauge_mm": 0.0,
+        "gauge_lift_mm": -0.1,
+        "gauge_reading_mm": null,
+        "checked": true,
+        "stub_clamped": true,
+        "violation": null
+      },
+      "seconds": 72.584
+    }
+  },
+  "sem_disk.mount": {
+    "summary": "The chamber door is closed and the disk rests in its stand with the stub clamped in place. The base is in a separate stand.",
+    "positions": {
+      "door": 0.0,
+      "gauge_lift": 0.0,
+      "gauge": 0.0,
+      "ride": 0.0,
+      "carry": 0.0,
+      "mount": -0.19839999999999997,
+      "mount_turn": 0.0,
+      "stub": 0.0,
+      "screw_turn": 6.332659207236119,
+      "base_ride": -0.095,
+      "base_carry": 0.0,
+      "base_lift": -0.17339999999999997,
+      "base_turn": 0.0,
+      "height_turn": 50.26548245743669,
+      "height": 0.006,
+      "wheel": 0.006,
+      "wheel_turn": 50.26548245743669,
+      "driver_lift": 0.0,
+      "driver": 0.0,
+      "driver_turn": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "m",
+        "min": -0.32,
+        "max": 0.0
+      },
+      {
+        "name": "ride",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.32
+      },
+      {
+        "name": "carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.42
+      },
+      {
+        "name": "mount",
+        "unit": "m",
+        "min": -0.1984,
+        "max": 0.0325
+      },
+      {
+        "name": "mount_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 83.7758
+      },
+      {
+        "name": "base_ride",
+        "unit": "m",
+        "min": -0.095,
+        "max": 0.32
+      },
+      {
+        "name": "base_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.35
+      },
+      {
+        "name": "base_lift",
+        "unit": "m",
+        "min": -0.1734,
+        "max": 0.02
+      },
+      {
+        "name": "base_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 37.6991
+      },
+      {
+        "name": "height_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 50.2655
+      },
+      {
+        "name": "wheel_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 50.2655
+      },
+      {
+        "name": "stub",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.03
+      },
+      {
+        "name": "screw_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "driver_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0393
+      },
+      {
+        "name": "driver",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0265
+      },
+      {
+        "name": "driver_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "gauge_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2574
+      },
+      {
+        "name": "gauge",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2807
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "holder_mounted": true,
+        "stub_seated": true
+      },
+      "state": {
+        "door_mm": -320.0,
+        "in_stand": false,
+        "carry_mm": 420.0,
+        "mount_mm": 12.0,
+        "mount_turns": 5.33,
+        "mounted": true,
+        "turns": 8.0,
+        "height_mm": 6.0,
+        "wheel_turns": 8.0,
+        "wheel_mm": 6.0,
+        "disk_above_wheel_mm": 0.0,
+        "base_in_stage": true,
+        "base_screwed_down": true,
+        "base_lift_mm": 0.0,
+        "base_turns": 6.0,
+        "stub_mm": 0.0,
+        "screw_turns": 1.01,
+        "driver_in_screw": false,
+        "driver_mm": 0.0,
+        "driver_lift_mm": -0.1,
+        "gauge_mm": 0.0,
+        "gauge_lift_mm": -0.1,
+        "gauge_reading_mm": null,
+        "checked": false,
+        "stub_clamped": true,
+        "violation": null
+      },
+      "seconds": 29.72
+    }
+  },
+  "sem_disk.open": {
+    "summary": "The chamber door is closed and the disk and base are in separate stands. The set screw is backed out and the stub is 30 mm above its seat.",
+    "positions": {
+      "door": 0.0,
+      "gauge_lift": 0.0,
+      "gauge": 0.0,
+      "ride": 0.0,
+      "carry": 0.0,
+      "mount": -0.19839999999999997,
+      "mount_turn": 0.0,
+      "stub": 0.03,
+      "screw_turn": 0.0,
+      "base_ride": -0.095,
+      "base_carry": 0.0,
+      "base_lift": -0.17339999999999997,
+      "base_turn": 0.0,
+      "height_turn": 50.26548245743669,
+      "height": 0.006,
+      "wheel": 0.006,
+      "wheel_turn": 50.26548245743669,
+      "driver_lift": 0.0,
+      "driver": 0.0,
+      "driver_turn": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "m",
+        "min": -0.32,
+        "max": 0.0
+      },
+      {
+        "name": "ride",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.32
+      },
+      {
+        "name": "carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.42
+      },
+      {
+        "name": "mount",
+        "unit": "m",
+        "min": -0.1984,
+        "max": 0.0325
+      },
+      {
+        "name": "mount_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 83.7758
+      },
+      {
+        "name": "base_ride",
+        "unit": "m",
+        "min": -0.095,
+        "max": 0.32
+      },
+      {
+        "name": "base_carry",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.35
+      },
+      {
+        "name": "base_lift",
+        "unit": "m",
+        "min": -0.1734,
+        "max": 0.02
+      },
+      {
+        "name": "base_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 37.6991
+      },
+      {
+        "name": "height_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 50.2655
+      },
+      {
+        "name": "wheel_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 50.2655
+      },
+      {
+        "name": "stub",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.03
+      },
+      {
+        "name": "screw_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "driver_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0393
+      },
+      {
+        "name": "driver",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.0265
+      },
+      {
+        "name": "driver_turn",
+        "unit": "rad",
+        "min": 0.0,
+        "max": 18.8496
+      },
+      {
+        "name": "gauge_lift",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2574
+      },
+      {
+        "name": "gauge",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2807
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "door_open": true
+      },
+      "state": {
+        "door_mm": -317.8,
+        "in_stand": true,
+        "carry_mm": 0.0,
+        "mount_mm": -198.4,
+        "mount_turns": 0.0,
+        "mounted": false,
+        "turns": 8.0,
+        "height_mm": 6.0,
+        "wheel_turns": 8.0,
+        "wheel_mm": 6.0,
+        "disk_above_wheel_mm": null,
+        "base_in_stage": false,
+        "base_screwed_down": false,
+        "base_lift_mm": -173.4,
+        "base_turns": 0.0,
+        "stub_mm": 29.97,
+        "screw_turns": 0.0,
+        "driver_in_screw": false,
+        "driver_mm": 0.0,
+        "driver_lift_mm": -0.1,
+        "gauge_mm": 0.0,
+        "gauge_lift_mm": -0.1,
+        "gauge_reading_mm": null,
+        "checked": false,
+        "stub_clamped": false,
+        "violation": null
+      },
+      "seconds": 2.44
+    }
+  },
+  "tem_dt.insert": {
+    "summary": "The enclosure door is closed and the airlock is idle. The double-tilt holder is outside the column with its guide pin aligned to the slot and its cable unplugged.",
+    "positions": {
+      "door": 0.0,
+      "insert": 0.0,
+      "roll": 0.0,
+      "plug": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "rad",
+        "min": -2.0071,
+        "max": 0.0
+      },
+      {
+        "name": "insert",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2142
+      },
+      {
+        "name": "roll",
+        "unit": "rad",
+        "min": -2.2689,
+        "max": 0.1745
+      },
+      {
+        "name": "plug",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.08
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "fully_inserted": true,
+        "turned_in": true,
+        "airlock_respected": true,
+        "door_closed": true,
+        "cable_connected": true,
+        "cable_in_order": true
+      },
+      "state": {
+        "door_deg": -0.0,
+        "insert_mm": 214.2,
+        "roll_deg": -120.0,
+        "airlock": "ready",
+        "violation": null,
+        "cable": "connected"
+      },
+      "seconds": 17.944
+    }
+  },
+  "tem_dt.open": {
+    "summary": "The enclosure door is closed and the airlock is idle. The double-tilt holder is outside the column with its guide pin aligned to the slot and its cable unplugged.",
+    "positions": {
+      "door": 0.0,
+      "insert": 0.0,
+      "roll": 0.0,
+      "plug": 0.0
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "rad",
+        "min": -2.0071,
+        "max": 0.0
+      },
+      {
+        "name": "insert",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2142
+      },
+      {
+        "name": "roll",
+        "unit": "rad",
+        "min": -2.2689,
+        "max": 0.1745
+      },
+      {
+        "name": "plug",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.08
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "door_open": true
+      },
+      "state": {
+        "door_deg": -97.7,
+        "insert_mm": 0.0,
+        "roll_deg": -0.0,
+        "airlock": "idle",
+        "violation": null,
+        "cable": "free"
+      },
+      "seconds": 2.44
+    }
+  },
+  "tem_dt.remove": {
+    "summary": "The enclosure door is closed and the airlock is ready. The double-tilt holder is fully inserted at 214.2 mm, turned to −120° and connected to the stage by its cable.",
+    "positions": {
+      "door": 0.0,
+      "insert": 0.2142,
+      "roll": -2.0943951023931953,
+      "plug": 0.08
+    },
+    "controls": [
+      {
+        "name": "door",
+        "unit": "rad",
+        "min": -2.0071,
+        "max": 0.0
+      },
+      {
+        "name": "insert",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.2142
+      },
+      {
+        "name": "roll",
+        "unit": "rad",
+        "min": -2.2689,
+        "max": 0.1745
+      },
+      {
+        "name": "plug",
+        "unit": "m",
+        "min": 0.0,
+        "max": 0.08
+      }
+    ],
+    "reference": {
+      "success": true,
+      "checks": {
+        "holder_out": true,
+        "airlock_closed": true,
+        "airlock_respected": true,
+        "cable_disconnected": true,
+        "cable_not_strained": true
+      },
+      "state": {
+        "door_deg": -100.0,
+        "insert_mm": 1.4,
+        "roll_deg": -0.0,
+        "airlock": "idle",
+        "violation": null,
+        "cable": "free"
+      },
+      "seconds": 11.528
+    }
+  }
+}

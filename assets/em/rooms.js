@@ -1,6 +1,6 @@
 import {el, link, wall} from '../furnished/report.js';
 import {asset, json} from '../furnished/loader.js';
-import {best, description, jointResults, modelName, physicsChecks, robotResults, trialID, trialLink} from './results.js?v=4';
+import {best, description, imagesPath, jointResults, modelName, physicsChecks, robotResults, trialID, trialLink} from './results.js?v=5';
 
 const $ = id => document.getElementById(id);
 const video = $('video');
@@ -463,6 +463,9 @@ function render() {
   for (const b of $('rooms').children) current(b,b.dataset.room===selected);
   for (const b of $('tabs').children) current(b,b.dataset.mode===mode);
   [$('task-title').textContent,$('objective').textContent] = description[selected];
+  const task = p.get('task');
+  const available = data.joint.rows.some(r=>r.task===task && task.startsWith(selected));
+  $('instrument-viewer').href = imagesPath(available ? task : selected==='tem' ? 'tem_bench.st_load' : 'sem.clamp');
   $('task-id').textContent = room.task;
   $('goal').textContent = room.goal;
   const trials = data.trials.filter(t=>t.room===selected);

@@ -3,37 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Instrument and tool replay · TEM &amp; SEM · Quantum Lab</title>
+  <title>Instrument tasks · TEM &amp; SEM · Quantum Lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./furnished/scene.css">
-  <link rel="stylesheet" href="./em/rooms.css?v=4">
+  <link rel="stylesheet" href="./em/rooms.css?v=5">
   <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
   <script type="module" src="../nav.js?v=2"></script>
-  <script type="module" src="./em/instrument.js"></script>
+  <script type="module" src="./em/instrument.js?v=5"></script>
 </head>
 <body>
 <lab-nav section="em"></lab-nav>
 <main class="bound" id="instrument">
   <div class="title">
-    <h1>Instrument and tool replay</h1>
-    <a id="back" href="./em-rooms.html#joint">← All 18 tasks and scores</a>
+    <h1>Electron microscopy</h1>
+    <nav class="collections" aria-label="Task viewers">
+      <a id="room-viewer" href="./em-rooms.html">2 robot workflows</a>
+      <a href="#instrument" aria-current="page">18 instrument tasks</a>
+    </nav>
+    <nav aria-label="Instrument results">
+      <a href="#browse">Browse tasks ↓</a>
+      <a id="back" href="./em-rooms.html#joint">All scores →</a>
+      <a id="offline-report" href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/em-rooms-v1/em_rooms_page.zip">Offline ZIP (86 MB)</a>
+    </nav>
   </div>
+  <p class="control-method">The agent moves tools and instrument parts directly. Only the two room workflows use robotic hands.</p>
   <p id="status" role="status">Loading instrument trials…</p>
   <div id="choose-motion" hidden>
     <label>Task<select id="task"></select></label>
-    <label>Recording<select id="record"></select></label>
+    <label id="model-label" hidden>Model<select id="record"></select></label>
   </div>
   <div id="panel" hidden>
     <section id="viewer" aria-label="Instrument motion">
       <div id="toolbar">
-        <select id="view" aria-label="Camera" disabled></select>
-        <button id="restore" disabled>Reset view</button>
+        <nav id="tabs" aria-label="Task views">
+          <a data-mode="images">Task images</a>
+          <a data-mode="reference">Reference</a>
+          <a data-mode="model">Model replay</a>
+        </nav>
         <button id="full-screen" title="Toggle full screen" aria-label="Toggle full screen"></button>
       </div>
+      <div id="camera-options" hidden>
+        <select id="view" aria-label="Camera" disabled></select>
+        <button id="restore" disabled>Reset view</button>
+      </div>
       <div id="stage">
-        <div id="canvas"></div>
+        <img id="photo" alt="" hidden>
+        <div id="canvas" hidden></div>
         <video id="video" controls playsinline hidden></video>
+        <button class="arrow" id="prev" aria-label="Previous image" hidden>‹</button>
+        <button class="arrow" id="next" aria-label="Next image" hidden>›</button>
         <div id="load" role="status">Loading recorded motion…</div>
+      </div>
+      <div id="picture-options" hidden>
+        <select id="picture" aria-label="Reference step"></select>
+        <a id="watch-step">Watch step →</a>
+        <a id="original" target="_blank" rel="noopener">Full image</a>
       </div>
       <div id="controls" hidden>
         <button id="play">Play</button>
@@ -50,20 +74,36 @@
       </div>
       <p id="measurement" hidden></p>
       <p id="hint"></p>
+      <div id="strip" aria-label="Reference images"></div>
     </section>
     <aside>
       <h2 id="task-title"></h2>
       <code id="task-id"></code>
       <p id="objective"></p>
+      <div class="start-state"><h3>Starting state</h3><p id="initial"></p></div>
       <section id="verdict" aria-label="Result"></section>
-      <section id="comparison" hidden></section>
-      <details id="grading" open><summary>Final checks</summary><dl id="checks"></dl></details>
+      <details id="grading" hidden open><summary>Final checks</summary><dl id="checks"></dl></details>
+      <details id="score-list">
+        <summary id="score-count"></summary>
+        <ul id="recordings" aria-label="Model scores and replays"></ul>
+      </details>
+      <details id="settings">
+        <summary>Starting positions &amp; evaluation settings</summary>
+        <p>Each model ran once with 30 minutes and 120 requests, including resets. It received readings and set instrument and tool positions directly. A pass requires meeting every check at the end of the final attempt.</p>
+        <p>Joint positions at reset (0 s) and available control ranges</p>
+        <dl id="positions"></dl>
+      </details>
       <details id="manual"><summary>Original prompt and controls</summary><pre></pre></details>
-      <details id="joints"><summary>Current joint positions</summary><dl></dl></details>
-      <details id="state"><summary>Final measurements</summary><dl id="metrics"></dl></details>
+      <details id="joints" hidden><summary>Current joint positions</summary><dl></dl></details>
+      <details id="state" hidden><summary>Final measurements</summary><dl id="metrics"></dl></details>
+      <section id="comparison" hidden></section>
       <details><summary>Downloads</summary><ul id="downloads"></ul></details>
     </aside>
   </div>
+  <section id="browse" class="report" aria-labelledby="task-gallery-title" hidden>
+    <h2 id="task-gallery-title">All instrument tasks</h2>
+    <div id="task-gallery"></div>
+  </section>
 </main>
 </body>
 </html>

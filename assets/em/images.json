@@ -1,0 +1,848 @@
+{
+  "tem.open": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Open the enclosure door",
+      "t": 0.0,
+      "match": 2.5,
+      "step": 1
+    }
+  ],
+  "tem.insert": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Open the enclosure door",
+      "t": 0.0,
+      "match": 2.4,
+      "step": 1
+    },
+    {
+      "title": "Push the holder in to the airlock stop",
+      "t": 2.5,
+      "match": 6.0,
+      "step": 2
+    },
+    {
+      "title": "Wait for the airlock pump",
+      "t": 6.1,
+      "match": 8.6,
+      "step": 3
+    },
+    {
+      "title": "Turn the holder 120° counter-clockwise",
+      "t": 9.2,
+      "match": 11.1,
+      "step": 4
+    },
+    {
+      "title": "Let the holder travel in to the end",
+      "t": 11.2,
+      "match": 13.1,
+      "step": 5
+    },
+    {
+      "title": "Close the enclosure door",
+      "t": 13.2,
+      "match": 15.6,
+      "step": 6
+    },
+    {
+      "title": "Done",
+      "t": 15.7,
+      "match": 16.8,
+      "step": 7
+    }
+  ],
+  "tem.remove": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Open the enclosure door",
+      "t": 0.0,
+      "match": 2.4,
+      "step": 1
+    },
+    {
+      "title": "Pull the holder back to the airlock stop",
+      "t": 2.5,
+      "match": 4.4,
+      "step": 2
+    },
+    {
+      "title": "Turn the holder back",
+      "t": 4.5,
+      "match": 6.4,
+      "step": 3
+    },
+    {
+      "title": "Pull the holder out",
+      "t": 6.5,
+      "match": 10.1,
+      "step": 4
+    }
+  ],
+  "tem_dt.open": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Open the enclosure door",
+      "t": 0.0,
+      "match": 2.5,
+      "step": 1
+    }
+  ],
+  "tem_dt.insert": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Open the enclosure door",
+      "t": 0.0,
+      "match": 2.4,
+      "step": 1
+    },
+    {
+      "title": "Push the holder in to the airlock stop",
+      "t": 2.5,
+      "match": 6.0,
+      "step": 2
+    },
+    {
+      "title": "Plug the cable into the socket on the stage while the airlock pumps",
+      "t": 6.1,
+      "match": 8.0,
+      "step": 3
+    },
+    {
+      "title": "Wait for the airlock pump",
+      "t": 8.1,
+      "match": 9.8,
+      "step": 4
+    },
+    {
+      "title": "Turn the holder 120° counter-clockwise",
+      "t": 11.2,
+      "match": 13.1,
+      "step": 5
+    },
+    {
+      "title": "Let the holder travel in to the end",
+      "t": 13.2,
+      "match": 15.0,
+      "step": 6
+    },
+    {
+      "title": "Close the enclosure door",
+      "t": 15.1,
+      "match": 17.5,
+      "step": 7
+    },
+    {
+      "title": "Done",
+      "t": 17.6,
+      "match": 18.8,
+      "step": 8
+    }
+  ],
+  "tem_dt.remove": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Open the enclosure door",
+      "t": 0.0,
+      "match": 2.4,
+      "step": 1
+    },
+    {
+      "title": "Unplug the cable",
+      "t": 2.5,
+      "match": 4.4,
+      "step": 2
+    },
+    {
+      "title": "Pull the holder back to the airlock stop",
+      "t": 4.5,
+      "match": 6.3,
+      "step": 3
+    },
+    {
+      "title": "Turn the holder back",
+      "t": 6.5,
+      "match": 8.4,
+      "step": 4
+    },
+    {
+      "title": "Pull the holder out",
+      "t": 8.5,
+      "match": 12.1,
+      "step": 5
+    }
+  ],
+  "tem_bench.st_load": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Put one tweezers prong into the socket of the lever",
+      "t": 0.0,
+      "match": 1.44,
+      "step": 1
+    },
+    {
+      "title": "Pry the lever up: it stays up",
+      "t": 1.5,
+      "match": 2.76,
+      "step": 2
+    },
+    {
+      "title": "Take the tweezers away",
+      "t": 2.82,
+      "match": 4.14,
+      "step": 3
+    },
+    {
+      "title": "Bring the grid over its seat with the tweezers",
+      "t": 4.32,
+      "match": 5.76,
+      "step": 4
+    },
+    {
+      "title": "Lower the grid to just above the seat",
+      "t": 5.82,
+      "match": 7.2,
+      "step": 5
+    },
+    {
+      "title": "Open the tweezers: the grid settles in its seat",
+      "t": 7.32,
+      "match": 8.04,
+      "step": 6
+    },
+    {
+      "title": "Take the tweezers away",
+      "t": 8.16,
+      "match": 10.32,
+      "step": 7
+    },
+    {
+      "title": "Put one tweezers prong into the socket of the lever",
+      "t": 10.44,
+      "match": 11.82,
+      "step": 8
+    },
+    {
+      "title": "Push the lever down: the ring holds the grid",
+      "t": 11.94,
+      "match": 13.14,
+      "step": 9
+    },
+    {
+      "title": "Take the tweezers away",
+      "t": 13.26,
+      "match": 14.76,
+      "step": 10
+    }
+  ],
+  "tem_bench.st_unload": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Put one tweezers prong into the socket of the lever",
+      "t": 0.0,
+      "match": 1.44,
+      "step": 1
+    },
+    {
+      "title": "Pry the lever up: it stays up",
+      "t": 1.5,
+      "match": 2.7,
+      "step": 2
+    },
+    {
+      "title": "Take the tweezers away",
+      "t": 2.82,
+      "match": 4.2,
+      "step": 3
+    },
+    {
+      "title": "Bring the open tweezers to the grid",
+      "t": 4.32,
+      "match": 5.7,
+      "step": 4
+    },
+    {
+      "title": "Lower the tips to the rim of the grid",
+      "t": 5.82,
+      "match": 7.2,
+      "step": 5
+    },
+    {
+      "title": "Close the tweezers on the rim of the grid",
+      "t": 7.32,
+      "match": 8.1,
+      "step": 6
+    },
+    {
+      "title": "Lift the grid out of the seat",
+      "t": 8.16,
+      "match": 9.3,
+      "step": 7
+    },
+    {
+      "title": "Carry the grid away with the tweezers",
+      "t": 9.48,
+      "match": 10.86,
+      "step": 8
+    },
+    {
+      "title": "Put one tweezers prong into the socket of the lever",
+      "t": 10.98,
+      "match": 12.36,
+      "step": 9
+    },
+    {
+      "title": "Push the lever down: the ring holds the grid",
+      "t": 12.48,
+      "match": 13.74,
+      "step": 10
+    },
+    {
+      "title": "Take the tweezers away",
+      "t": 13.8,
+      "match": 15.06,
+      "step": 11
+    }
+  ],
+  "tem_bench.dt_load": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Place the grid in the cup",
+      "t": 0.0,
+      "match": 1.02,
+      "step": 1
+    },
+    {
+      "title": "Put the spacer on the grid",
+      "t": 1.14,
+      "match": 2.16,
+      "step": 2
+    },
+    {
+      "title": "Bring the clip in tilted, rear claws first",
+      "t": 2.28,
+      "match": 3.54,
+      "step": 3
+    },
+    {
+      "title": "Press the front claw down until it snaps in",
+      "t": 3.6,
+      "match": 4.44,
+      "step": 4
+    }
+  ],
+  "tem_bench.dt_unload": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Poke the release hole with the needle",
+      "t": 0.0,
+      "match": 1.08,
+      "step": 1
+    },
+    {
+      "title": "Take the needle away",
+      "t": 1.14,
+      "match": 2.04,
+      "step": 2
+    },
+    {
+      "title": "Lift the clip off",
+      "t": 2.1,
+      "match": 3.18,
+      "step": 3
+    },
+    {
+      "title": "Take the spacer out",
+      "t": 3.24,
+      "match": 4.26,
+      "step": 4
+    },
+    {
+      "title": "Take the grid out",
+      "t": 4.32,
+      "match": 5.16,
+      "step": 5
+    }
+  ],
+  "sem.open": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Pull the chamber door open",
+      "t": 0.0,
+      "match": 2.601,
+      "step": 1
+    }
+  ],
+  "sem.clamp": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "First: put the stub into the cross holder",
+      "t": 0.0,
+      "match": 1.691,
+      "step": 1
+    },
+    {
+      "title": "Bring the hex driver to the set screw in the end of the arm",
+      "t": 1.951,
+      "match": 3.771,
+      "step": 2
+    },
+    {
+      "title": "Push the hex into the socket of the set screw",
+      "t": 3.901,
+      "match": 5.721,
+      "step": 3
+    },
+    {
+      "title": "Fix the stub: tighten the set screw from the side",
+      "t": 5.851,
+      "match": 8.841,
+      "step": 4
+    },
+    {
+      "title": "Draw the hex driver back",
+      "t": 9.231,
+      "match": 10.661,
+      "step": 5
+    },
+    {
+      "title": "Put the hex driver back on the console",
+      "t": 10.921,
+      "match": 13.001,
+      "step": 6
+    }
+  ],
+  "sem.mount": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Pull the chamber door open",
+      "t": 0.0,
+      "match": 2.341,
+      "step": 1
+    },
+    {
+      "title": "Pick up the height sleeve",
+      "t": 2.471,
+      "match": 5.331,
+      "step": 2
+    },
+    {
+      "title": "Carry the height sleeve to the stage",
+      "t": 5.461,
+      "match": 9.621,
+      "step": 3
+    },
+    {
+      "title": "Put the height sleeve on the stage, over the center hole",
+      "t": 9.751,
+      "match": 11.181,
+      "step": 4
+    },
+    {
+      "title": "Lift the loaded cross holder out of its stand",
+      "t": 11.441,
+      "match": 14.301,
+      "step": 5
+    },
+    {
+      "title": "Carry the cross holder to the stage",
+      "t": 14.431,
+      "match": 17.161,
+      "step": 6
+    },
+    {
+      "title": "Lower its stem through the sleeve onto the stage hole",
+      "t": 17.291,
+      "match": 18.721,
+      "step": 7
+    },
+    {
+      "title": "Screw the stem into the stage until the cross sits on the sleeve",
+      "t": 19.241,
+      "match": 25.611,
+      "step": 8
+    }
+  ],
+  "sem.load": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "First: put the stub into the cross holder",
+      "t": 0.0,
+      "match": 1.821,
+      "step": 1
+    },
+    {
+      "title": "Push the hex into the socket of the set screw",
+      "t": 3.901,
+      "match": 5.721,
+      "step": 3
+    },
+    {
+      "title": "Draw the hex driver back",
+      "t": 9.231,
+      "match": 10.661,
+      "step": 5
+    },
+    {
+      "title": "Put the hex driver back on the console",
+      "t": 10.921,
+      "match": 12.741,
+      "step": 6
+    },
+    {
+      "title": "Pick up the height sleeve",
+      "t": 15.341,
+      "match": 18.071,
+      "step": 8
+    },
+    {
+      "title": "Put the height sleeve on the stage, over the center hole",
+      "t": 22.621,
+      "match": 23.921,
+      "step": 10
+    },
+    {
+      "title": "Carry the cross holder to the stage",
+      "t": 27.171,
+      "match": 29.901,
+      "step": 12
+    },
+    {
+      "title": "Lower its stem through the sleeve onto the stage hole",
+      "t": 30.031,
+      "match": 31.721,
+      "step": 13
+    },
+    {
+      "title": "Pick up the MAX gauge",
+      "t": 38.481,
+      "match": 40.821,
+      "step": 15
+    },
+    {
+      "title": "Stand the gauge on the stage plate, beside the holder",
+      "t": 43.941,
+      "match": 45.241,
+      "step": 17
+    },
+    {
+      "title": "Lift the gauge off",
+      "t": 46.281,
+      "match": 47.581,
+      "step": 19
+    },
+    {
+      "title": "Screw the cross down onto the sleeve again",
+      "t": 51.741,
+      "match": 55.511,
+      "step": 21
+    },
+    {
+      "title": "Stand the gauge on the stage plate, beside the holder",
+      "t": 55.641,
+      "match": 56.941,
+      "step": 22
+    },
+    {
+      "title": "Take the gauge away",
+      "t": 58.501,
+      "match": 61.361,
+      "step": 24
+    },
+    {
+      "title": "Push the chamber door closed",
+      "t": 63.831,
+      "match": 66.301,
+      "step": 26
+    }
+  ],
+  "sem_disk.open": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Pull the chamber door open",
+      "t": 0.0,
+      "match": 2.601,
+      "step": 1
+    }
+  ],
+  "sem_disk.clamp": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "First: put the stub into the disk",
+      "t": 0.0,
+      "match": 1.691,
+      "step": 1
+    },
+    {
+      "title": "Bring the hex driver to the set screw in the rim of the disk",
+      "t": 1.951,
+      "match": 3.771,
+      "step": 2
+    },
+    {
+      "title": "Push the hex into the socket of the set screw",
+      "t": 3.901,
+      "match": 5.721,
+      "step": 3
+    },
+    {
+      "title": "Fix the stub: tighten the set screw from the side",
+      "t": 5.851,
+      "match": 8.841,
+      "step": 4
+    },
+    {
+      "title": "Draw the hex driver back",
+      "t": 9.231,
+      "match": 10.791,
+      "step": 5
+    },
+    {
+      "title": "Put the hex driver back on the console",
+      "t": 10.921,
+      "match": 12.611,
+      "step": 6
+    }
+  ],
+  "sem_disk.mount": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "Pull the chamber door open",
+      "t": 0.0,
+      "match": 2.341,
+      "step": 1
+    },
+    {
+      "title": "Pick up the base",
+      "t": 2.471,
+      "match": 5.331,
+      "step": 2
+    },
+    {
+      "title": "Carry the base to the stage",
+      "t": 5.461,
+      "match": 9.621,
+      "step": 3
+    },
+    {
+      "title": "Lower the base onto the center hole of the stage",
+      "t": 9.751,
+      "match": 10.921,
+      "step": 4
+    },
+    {
+      "title": "Screw the base into the stage until the cone sits on the plate",
+      "t": 11.441,
+      "match": 15.731,
+      "step": 5
+    },
+    {
+      "title": "Lift the loaded disk off its stand",
+      "t": 15.861,
+      "match": 18.721,
+      "step": 6
+    },
+    {
+      "title": "Carry the disk to the stage",
+      "t": 18.851,
+      "match": 21.711,
+      "step": 7
+    },
+    {
+      "title": "Lower the disk onto the top end of the rod",
+      "t": 21.841,
+      "match": 23.531,
+      "step": 8
+    },
+    {
+      "title": "Screw the disk down until it sits on the knurled wheel",
+      "t": 23.661,
+      "match": 30.031,
+      "step": 9
+    }
+  ],
+  "sem_disk.load": [
+    {
+      "title": "Start",
+      "t": 0,
+      "match": 0,
+      "step": 0
+    },
+    {
+      "title": "First: put the stub into the disk",
+      "t": 0.0,
+      "match": 1.691,
+      "step": 1
+    },
+    {
+      "title": "Push the hex into the socket of the set screw",
+      "t": 3.901,
+      "match": 5.721,
+      "step": 3
+    },
+    {
+      "title": "Draw the hex driver back",
+      "t": 9.231,
+      "match": 10.791,
+      "step": 5
+    },
+    {
+      "title": "Pull the chamber door open",
+      "t": 12.871,
+      "match": 15.211,
+      "step": 7
+    },
+    {
+      "title": "Carry the base to the stage",
+      "t": 18.201,
+      "match": 22.491,
+      "step": 9
+    },
+    {
+      "title": "Screw the base into the stage until the cone sits on the plate",
+      "t": 24.181,
+      "match": 28.471,
+      "step": 11
+    },
+    {
+      "title": "Carry the disk to the stage",
+      "t": 31.591,
+      "match": 34.451,
+      "step": 13
+    },
+    {
+      "title": "Screw the disk down until it sits on the knurled wheel",
+      "t": 36.531,
+      "match": 42.511,
+      "step": 15
+    },
+    {
+      "title": "Pick up the MAX gauge",
+      "t": 43.031,
+      "match": 45.241,
+      "step": 16
+    },
+    {
+      "title": "Stand the gauge on the stage plate, beside the holder",
+      "t": 48.361,
+      "match": 49.531,
+      "step": 18
+    },
+    {
+      "title": "Lift the gauge off",
+      "t": 50.831,
+      "match": 52.131,
+      "step": 20
+    },
+    {
+      "title": "Turn the knurled wheel down the rod: the seat of the disk goes down",
+      "t": 56.161,
+      "match": 59.021,
+      "step": 22
+    },
+    {
+      "title": "Stand the gauge on the stage plate, beside the holder",
+      "t": 63.051,
+      "match": 64.221,
+      "step": 24
+    },
+    {
+      "title": "Take the gauge away",
+      "t": 65.911,
+      "match": 68.771,
+      "step": 26
+    },
+    {
+      "title": "Push the chamber door closed",
+      "t": 71.241,
+      "match": 73.711,
+      "step": 28
+    }
+  ]
+}
