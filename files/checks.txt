@@ -1,0 +1,48 @@
+== python -m em_rooms.check_tem
+frames 1430 time 28.6
+    0.02 s  Open the enclosure door
+    2.92 s  Draw the holder out of its tube
+    5.32 s  Lift the holder
+    6.52 s  Carry the holder to the column
+   11.92 s  Bring the tip to the port
+   14.32 s  Guide the pin into the slot
+   16.72 s  Push to the airlock stop
+   18.12 s  Wait for the airlock
+   21.52 s  Turn the holder
+   23.92 s  The vacuum draws the holder in
+   25.52 s  Close the enclosure door
+milestones {'door_open': 1.92, 'holder_taken': 5.58, 'at_port': 14.66, 'pin_in_slot': 16.32, 'airlock_stop': 17.9, 'airlock_pumped': 20.92, 'turned': 23.58, 'inserted': 24.3, 'door_closed': 28.06}
+holder touched [('bench/base', 'bench/base__c21', 'bench/st_holder'), ('bench/base', 'bench/base__c29', 'bench/st_holder')] deepest contact mm 0.226
+score {'success': True, 'failure': None, 'milestones': ['door_open', 'holder_taken', 'at_port', 'pin_in_slot', 'airlock_stop', 'airlock_pumped', 'turned', 'inserted', 'door_closed'], 'door_deg': -0.1, 'holder': 'st_holder', 'pin': 'in', 'travel_mm': 214.3, 'roll_deg': -119.6, 'airlock': 'ready', 'pump_left_s': 0.0}
+display {'TEAM 0.5': {'airlock': 'ready', 'pump_left_s': 0.0}}
+other holder moved mm [ 0.08 -0.01 -0.04]
+1 rolled 30 deg, pushed: {'holder': 'st_holder', 'pin': 'out', 'travel_mm': 121.4, 'roll_deg': 30.0, 'airlock': 'idle', 'pump_left_s': 0.0} OK
+2 roll 0, pushed: {'holder': 'st_holder', 'pin': 'stop', 'travel_mm': 165.6, 'roll_deg': -0.0, 'airlock': 'pumping', 'pump_left_s': 1.6} OK
+3 turned early: {'holder': 'st_holder', 'pin': 'stop', 'travel_mm': 165.2, 'roll_deg': -119.8, 'airlock': 'pumping', 'pump_left_s': 1.2} turned_before_airlock_pumped OK
+4 at the stop, pumped: {'holder': 'st_holder', 'pin': 'stop', 'travel_mm': 165.2, 'roll_deg': -0.0, 'airlock': 'ready', 'pump_left_s': 0.0} OK
+5 turned, let go (drawn in): {'holder': 'st_holder', 'pin': 'in', 'travel_mm': 214.3, 'roll_deg': -119.9, 'airlock': 'ready', 'pump_left_s': 0.0} OK
+6 pulled while turned (held at the stop): {'holder': 'st_holder', 'pin': 'stop', 'travel_mm': 164.6, 'roll_deg': -120.0, 'airlock': 'ready', 'pump_left_s': 0.0} OK
+7 turned back, pulled out: {'holder': None, 'pin': 'out', 'travel_mm': -0.0, 'roll_deg': 0.0, 'airlock': 'idle', 'pump_left_s': 0.0} holder at -120.0 mm None OK
+8 beside the axis by 8 mm: {'holder': None, 'pin': 'out', 'travel_mm': 0.0, 'roll_deg': 0.0, 'airlock': 'idle', 'pump_left_s': 0.0} OK
+9 double-tilt holder pushed in: {'holder': 'dt_holder', 'pin': 'stop', 'travel_mm': 165.6, 'roll_deg': 0.0, 'airlock': 'ready', 'pump_left_s': 0.0} wrong_holder OK
+robot scene, 2 s idle: {'success': False, 'failure': None, 'milestones': [], 'holder': None, 'airlock': 'idle'} protected geoms 2 display {'TEAM 0.5': {'airlock': 'idle', 'pump_left_s': 0.0}}
+CHECKS {'reference': True, 'rules': True, 'robot': True}
+
+== python -m em_rooms.check_sem
+frames 2274 time 45.48
+    0.02 s  Pull the chamber door open
+    2.92 s  Set the height sleeve on the stage
+    9.12 s  Put the holder through the sleeve
+   15.82 s  Screw the holder into the stage
+   27.40 s  Check the sample height with the MAX gauge
+   35.70 s  Take the gauge away
+   42.40 s  Push the door shut
+milestones {'door_open': 2.46, 'sleeve_on_stage': 8.66, 'thread_caught': 15.88, 'holder_seated': 26.98, 'height_checked': 35.2, 'gauge_removed': 38.02, 'door_closed': 45.12}
+deepest contact mm 0.347
+score {'success': True, 'failure': None, 'milestones': ['door_open', 'sleeve_on_stage', 'thread_caught', 'holder_seated', 'height_checked', 'gauge_removed', 'door_closed'], 'door_mm': -1.3, 'thread_engaged': True, 'turns': 16.47, 'depth_mm': 12.35, 'seated': True, 'gauge_clear_mm': 5.3}
+thread relative (height, radial, tilt, yaw) [-0.0125   0.       0.       2.75057]
+push: want not engaged, stem end on the plug; stem end -0.20 mm above the mouth, {'failure': None, 'thread_engaged': False, 'turns': 0.0, 'depth_mm': 0.0, 'seated': False, 'door_mm': -318.6} milestones ['door_open', 'sleeve_on_stage'] OK
+no_sleeve: want engaged, not seated; stem end -14.08 mm above the mouth, {'failure': None, 'thread_engaged': True, 'turns': 18.57, 'depth_mm': 13.93, 'seated': False, 'door_mm': -318.6} milestones ['door_open', 'thread_caught'] OK
+gauge_left: want failure; stem end -12.50 mm above the mouth, {'failure': 'gauge_left_on_stage', 'thread_engaged': True, 'turns': 16.47, 'depth_mm': 12.35, 'seated': True, 'door_mm': -97.6} milestones ['door_open', 'sleeve_on_stage', 'thread_caught', 'holder_seated', 'height_checked'] OK
+robot scene, 2 s idle: {'success': False, 'failure': None, 'milestones': [], 'thread_engaged': False} protected geoms 1
+CHECKS {'reference': True, 'rules': True, 'robot': True}
