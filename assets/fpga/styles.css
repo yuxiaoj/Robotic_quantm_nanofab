@@ -1,0 +1,108 @@
+:root {--ink:#192f2b; --green:#075e4d; --muted:#536861; --line:#d6e0da; --mint:#e5f4ed}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; background:#f6f8f6; color:var(--ink); font:15px/1.5 'Instrument Sans',system-ui,sans-serif}
+main {width:min(93%,1360px); margin:auto; padding-bottom:40px}
+header,nav,.row,.transport,.sensors,.run,.views {display:flex; align-items:center; gap:14px}
+header,.row,.run {justify-content:space-between; flex-wrap:wrap}
+header {margin:24px 0 20px}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {line-height:1.22; letter-spacing:-.035em}
+h1 {font-size:clamp(26px,2.6vw,36px)}
+h2 {font-size:23px}
+h3 {font-size:18px; margin:14px 0 6px}
+header p {margin-top:4px}
+p,figcaption,footer,#limits,#status {color:var(--muted)}
+a {text-decoration:none; color:var(--green); font-weight:620}
+a:hover {text-decoration:underline}
+nav {gap:10px 22px; flex-wrap:wrap}
+button,select {font:inherit; font-size:14px; font-weight:560; color:var(--ink); background:white; border-radius:7px; border:1px solid var(--line); padding:8px 12px}
+button,select,summary,input[type=range] {cursor:pointer}
+button:hover {background:#f0f7f4}
+button:disabled {opacity:.55; cursor:wait}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible {outline:3px solid #319680; outline-offset:2px}
+.workspace {display:grid; grid-template-columns:minmax(0,1fr) clamp(345px,30%,398px); gap:18px}
+.panel {border:1px solid var(--line); background:white; border-radius:13px; overflow:hidden}
+.player {display:flex; flex-direction:column}
+#stage {flex:1; min-height:clamp(350px,31vw,478px); position:relative; background:#dce0df}
+#stage canvas,#poster {display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.views,#hint {position:absolute; border-radius:8px; font-size:12px; background:#fffffff2; box-shadow:0 1px 6px #0d262114}
+.views {top:14px; left:14px; padding:3px; gap:0}
+.views button {border:0; padding:6px 12px; font-size:13px; border-radius:6px; background:transparent}
+.views button[aria-pressed=true],#run,#play {background:var(--green); color:white; border-color:var(--green)}
+#run:hover,#play:hover {background:#034c3d}
+#hint {bottom:12px; right:14px; padding:4px 9px; pointer-events:none}
+.transport {padding:14px 18px}
+#play {min-width:98px}
+#scrub {flex:1; min-width:30px; accent-color:var(--green); margin:0}
+#speed {padding:7px 6px}
+#clock,.sensors,#summary,td {font-variant-numeric:tabular-nums}
+#clock {font-size:14px; min-width:77px; text-align:right}
+.sensors {border-top:1px solid var(--line); padding:12px 18px; gap:8px 22px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+.sensors b {margin-left:4px; color:var(--ink)}
+#progress {margin-left:auto}
+#green::before,#red::before {content:''; display:inline-block; background:#c7d2cd; border-radius:50%; width:10px; height:10px; margin-right:6px}
+#green.on::before {background:#1fbe67; box-shadow:0 0 6px #31d97c}
+#red.on::before {background:#eb493c; box-shadow:0 0 6px #fb7758}
+.tasks {display:flex; flex-direction:column; padding:21px; gap:15px}
+.tasks h2,.logic h2 {font-size:19px}
+#total,.tasks p,#status,nav,.logic {font-size:14px}
+#choices {display:grid; gap:7px}
+#choices button {display:flex; align-items:center; justify-content:space-between; gap:5px; padding:12px 13px; text-align:left}
+#choices small {color:var(--green); font-size:13px; font-variant-numeric:tabular-nums}
+#choices button[aria-pressed=true] {background:var(--mint); border-color:#4b9886; color:var(--green); font-weight:680}
+.goal {border-top:1px solid var(--line); padding:14px 0 2px; flex:1}
+.goal p {margin-top:6px}
+#limits,#status {font-size:13px}
+.run {gap:10px}
+#seed {padding:9px 5px; margin-left:3px}
+#run {flex:1; padding:10px}
+#status {min-height:20px}
+.logic {grid-column:1/-1; padding:18px 22px 14px}
+#scope {width:100%; height:156px; display:block; margin:10px 0; cursor:crosshair; touch-action:pan-y}
+#source {color:var(--muted); font-size:13px}
+#results,#models {scroll-margin-top:20px; margin-top:36px; display:grid; gap:15px; grid-template-columns:minmax(0,1fr)}
+#results p {max-width:960px}
+.table-wrap {overflow:auto}
+table {font-size:14px; border-collapse:collapse; width:100%; white-space:nowrap; text-align:left}
+caption {padding:14px 18px; font-weight:650; text-align:left; font-size:16px}
+td,th {padding:8px 18px; border-top:1px solid var(--line)}
+th {background:#f0f5f2; font-size:13px; color:var(--muted)}
+td button {padding:4px 12px; font-size:13px; color:var(--green)}
+.pass,summary {color:var(--green); font-weight:620}
+#error,.fail {color:#9c3214}
+#faults {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 32px; margin-top:10px}
+#faults div {display:flex; justify-content:space-between; padding:6px 0; gap:10px; border-bottom:1px solid var(--line); font-size:14px}
+.stills {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
+.stills img {width:100%; aspect-ratio:1.5; display:block; object-fit:cover; border-radius:10px}
+figcaption {font-size:14px}
+figcaption h3 {color:var(--ink)}
+footer {margin-top:8px; border-top:1px solid var(--line); padding-top:15px; font-size:13px}
+@media(max-width:950px) {
+  .workspace {grid-template-columns:minmax(0,1fr)}
+  #choices {grid-template-columns:1fr 1fr}
+  #stage {min-height:clamp(300px,55vw,480px)}
+  .run {justify-content:flex-start}
+  #run {max-width:260px}
+  #faults {grid-template-columns:1fr}
+}
+@media(max-width:640px) {
+  header {margin:16px 0; gap:8px}
+  .workspace {gap:12px}
+  .stills,#choices {grid-template-columns:1fr}
+  #stage {min-height:clamp(250px,70vw,355px)}
+  .transport {padding:10px; gap:8px}
+  #play {font-size:12px; min-width:73px; padding:8px 3px}
+  #clock {font-size:12px; min-width:61px}
+  #speed {font-size:12px; padding:7px 2px; width:65px}
+  .views {top:10px; left:10px}
+  .views button {padding:5px 9px}
+  #hint {font-size:11px; bottom:8px; right:8px}
+  .sensors {padding:10px; gap:6px 12px; font-size:12px}
+  .sensors b {margin:0}
+  .tasks,.logic {padding:14px; gap:12px}
+  #choices button {padding:9px 12px}
+  .row {gap:6px}
+  #summary,nav,.row a {font-size:13px}
+  td,th {padding:8px 12px}
+}

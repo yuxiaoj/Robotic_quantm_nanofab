@@ -2,6 +2,10 @@
 
 [Standalone instruments](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=instruments) · [Lab rooms, Gen 1](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=gen1) · [Lab rooms, Gen 2](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=gen2) · [TEM & SEM](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/em-rooms.html) · [Evaluations and replays](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=evaluations)
 
+## iCEBreaker FPGA bench
+
+The XYZ test head presses a spring-loaded switch, times a pulse, scans three keypad inputs and diagnoses an open lead. The four reference policies passed **20/20 recorded trials** across five seeds per task. Each seed 0 replay uses the saved logic capture and MuJoCo motion checked against that capture. Select **Run in MuJoCo** to execute the policy in the browser. [Interactive bench](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/fpga.html) · [Results](https://yuxiaoj.github.io/Robotic_quantm_nanofab/?tab=evaluations&study=fpga) · [Open-lead replay](https://yuxiaoj.github.io/Robotic_quantm_nanofab/assets/fpga.html?task=fpga.find_open&play=1) · [Task and model sources](fpga/) · [Blender, MuJoCo and Gymnasium downloads](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/fpga-v1.0.0)
+
 ## Electron microscopy
 
 To use both viewers offline, extract the ZIP and open **em_rooms_page.html** in Chrome or Edge. [Download the offline viewer (86 MB)](https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/download/em-rooms-v1/em_rooms_page.zip)
@@ -86,7 +90,7 @@ Replaying the joint commands from each successful trial in the first furnished r
 
 A task ID identifies a goal. The same ID can have a standalone model, a furnished model, a scripted demonstration and several robot trials. The task guide counts that ID once and shows the available versions.
 
-The live gallery contains **38 goals at 15 stations**. Twelve stations have furnished versions. They include instruments 007–012, both plasma systems numbered 011, and the five Nanolab stations 016–020. A new Newport table with an OptiCool cryostat completes the **13 rooms**.
+The live gallery contains **42 goals at 16 stations**, including the four FPGA tasks. Twelve stations have furnished versions. They include instruments 007–012, both plasma systems numbered 011, and the five Nanolab stations 016–020. A new Newport table with an OptiCool cryostat completes the **13 rooms**.
 
 | Origin of the furnished-room goals | Count | Examples |
 | --- | ---: | --- |

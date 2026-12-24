@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iCEBreaker FPGA bench · Quantum Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./fpga/styles.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+<script type="module" src="../nav.js?v=3"></script>
+<script type="module" src="./fpga/app.js"></script>
+</head>
+<body>
+<lab-nav section="instruments"></lab-nav>
+<main>
+  <header id="bench">
+    <div><h1>iCEBreaker FPGA bench</h1><p>V1.0e board · Saleae Logic 8 · XYZ test head</p></div>
+    <nav aria-label="Bench sections"><a href="#results">Results</a><a href="#models">Models</a><a href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/tree/main/fpga">GitHub →</a></nav>
+  </header>
+  <noscript>Enable JavaScript for the 3D model, playback and simulation. The studio views and downloads are below.</noscript>
+  <p id="error" role="alert" hidden></p>
+  <div class="workspace">
+    <section class="panel player" aria-label="Simulation and playback">
+      <div id="stage">
+        <img id="poster" src="./fpga/detail.webp" alt="iCEBreaker board with the analyzer leads connected at J23">
+        <div class="views" aria-label="Camera views" role="group">
+          <button data-view="board" aria-pressed="true">Board</button>
+          <button data-view="switch" aria-pressed="false">Switch</button>
+          <button data-view="bench" aria-pressed="false">Full bench</button>
+        </div>
+        <span id="hint">Loading 3D model…</span>
+      </div>
+      <div class="transport">
+        <button id="play" disabled>Play</button>
+        <input type="range" min="0" max="1" value="0" step="any" id="scrub" aria-label="Replay time in milliseconds">
+        <output id="clock" for="scrub">0 ms</output>
+        <select id="speed" aria-label="Playback speed">
+          <option value=".025">0.025×</option><option value=".05">0.05×</option><option value=".1">0.1×</option>
+          <option value=".25">0.25×</option><option value="1">1×</option>
+        </select>
+      </div>
+      <div class="sensors"><span>Force <b id="force">0 N</b></span><span>Travel <b id="travel">0 mm</b></span>
+        <span id="green">D4</span><span id="red">D8</span><span id="progress"></span></div>
+    </section>
+    <aside class="panel tasks">
+      <div class="row"><h2>Tasks</h2><a href="#results" id="total"></a></div>
+      <div id="choices" role="group" aria-label="Select task"></div>
+      <div class="goal"><strong id="order"></strong><p id="instruction"></p><p id="limits"></p></div>
+      <div class="run"><label>Seed <select id="seed"></select></label><button id="run" disabled>Run in MuJoCo</button></div>
+      <div id="status" role="status">Loading reference traces…</div>
+    </aside>
+    <section class="panel logic">
+      <div class="row"><h2>Logic capture</h2><span id="summary"></span></div>
+      <canvas id="scope" aria-label="Digital signals on CH0 through CH3. Use the playback slider to seek."></canvas>
+      <div class="row"><span id="source"></span><a id="capture" download>Download VCD</a></div>
+    </section>
+  </div>
+  <section id="results">
+    <div class="row"><h2>Reference policy results</h2><a href="../?tab=evaluations&amp;study=fpga">All FPGA tasks →</a></div>
+    <p id="results-note"></p>
+    <div class="table-wrap panel"><table><caption id="caption"></caption><thead><tr><th>Seed</th><th>Grade</th><th>Steps</th><th>Time</th><th>Return</th><th>Browser run</th></tr></thead><tbody id="episodes"></tbody></table></div>
+    <p>These scores come from the recorded state-based reference policy. The seed 0 demonstrations use reconstructed MuJoCo motion synchronized to the original signal captures. Run any listed seed locally in MuJoCo 4.0.1 to compare it with the recorded grade.</p>
+    <details><summary id="fault-title">Grader checks</summary><div id="faults"></div></details>
+    <nav><a href="./fpga/validation.json">Validation data</a><a href="./fpga/rgb-evaluation.json">RGB capture test</a><a href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/blob/main/fpga/task.py">Grading code →</a></nav>
+  </section>
+  <section id="models">
+    <div class="row"><h2>Models and fixture</h2><a href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/releases/tag/fpga-v1.0.0">Download models &amp; runtime →</a></div>
+    <div class="stills">
+      <figure><a href="./fpga/detail.webp"><img loading="lazy" src="./fpga/detail.webp" alt="Studio close-up of the iCEBreaker PCB, keypad and J23 header"></a>
+        <figcaption><h3>iCEBreaker V1.0e</h3>The 73 × 37 × 1.6 mm PCB follows the KiCad drawing, with 558 pads and 325 drill locations. A populated J23 header feeds the analyzer.</figcaption></figure>
+      <figure><a href="./fpga/contact.webp"><img loading="lazy" src="./fpga/contact.webp" alt="The fixture pressing the blue user button"></a>
+        <figcaption><h3>Spring-loaded switches</h3>The head presses the cap through physical contact. Each switch closes at 0.20 mm and releases at 0.06 mm. The spring and damping values are estimates.</figcaption></figure>
+      <figure><a href="./fpga/room.webp"><img loading="lazy" src="./fpga/room.webp" alt="Mounted board, Logic 8, six harness wires and two USB cables"></a>
+        <figcaption><h3>Saleae Logic 8</h3>Four signal leads and two grounds connect the mounted fixture. The electrical model uses Verilog truth vectors. Both USB cables and the harness are fixed.</figcaption></figure>
+    </div>
+    <nav><a href="./fpga/bench.xml" download>MuJoCo model</a><a href="./fpga/icebreaker_v10e.glb" download>Board GLB</a><a href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/tree/main/fpga#hardware-references-and-measurement-limits">CAD sources &amp; assumptions →</a><a href="https://github.com/yuxiaoj/Robotic_quantm_nanofab/tree/main/fpga#run-a-policy">Run in Gymnasium →</a></nav>
+    <footer>PCB artwork © 2019 Piotr Esden-Tempski and 1BitSquared. Adapted PCB drawing and geometry under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<mujoco model="iCEBreaker V1.0e">
+  <compiler angle="radian" inertiafromgeom="false" fusestatic="false" />
+  <option timestep="0.000025" integrator="implicitfast" cone="elliptic" iterations="100" tolerance="1e-10" />
+  <default>
+    <default class="contact">
+      <geom group="3" contype="2" conaffinity="1" rgba=".8 .3 .1 .3" condim="4" friction=".8 .002 .0001" solref=".003 1" solimp=".95 .995 .0001" />
+    </default>
+  </default>
+  <worldbody>
+    <geom type="box" pos="0 0 -0.02" size="1.05 0.55 0.02" conaffinity="3" />
+    <body name="dut/base" pos="0 -0.09 0" euler="0 0 0.0">
+      <geom name="dut/base__Main" type="box" pos="-0.0115 0 0.0018" size="0.025 0.0185 0.0008" class="contact" />
+      <geom name="dut/base__Keys" type="box" pos="0.026 0 0.0018" size="0.0105 0.0103 0.0008" class="contact" />
+      <geom name="dut/base__North" type="box" pos="0.026 0.0154 0.0018" size="0.0105 0.0031 0.0008" class="contact" />
+      <geom name="dut/base__South" type="box" pos="0.026 -0.0154 0.0018" size="0.0105 0.0031 0.0008" class="contact" />
+      <geom name="dut/base__Collar" type="cylinder" pos="0.0105 0.0155 0.0005" size="0.00235 0.0005" zaxis="0 0 1" class="contact" />
+      <geom name="dut/base__Collar_2" type="cylinder" pos="-0.0335 -0.0155 0.0005" size="0.00235 0.0005" zaxis="0 0 1" class="contact" />
+      <geom name="dut/base__Collar_3" type="cylinder" pos="0.0105 -0.0155 0.0005" size="0.00235 0.0005" zaxis="0 0 1" class="contact" />
+      <geom name="dut/base__Collar_4" type="cylinder" pos="-0.0335 0.0155 0.0005" size="0.00235 0.0005" zaxis="0 0 1" class="contact" />
+      <geom name="dut/base__Collar_5" type="cylinder" pos="0.0255 -0.0075 0.0005" size="0.00235 0.0005" zaxis="0 0 1" class="contact" />
+      <geom name="dut/base__Collar_6" type="cylinder" pos="0.0255 0.0075 0.0005" size="0.00235 0.0005" zaxis="0 0 1" class="contact" />
+      <geom name="dut/base__Square_post" type="box" pos="0.00892 0.00635 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_2" type="box" pos="0.00892 0.00381 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_3" type="box" pos="0.00892 0.00127 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_4" type="box" pos="0.00892 -0.00127 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_5" type="box" pos="0.00892 -0.00381 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_6" type="box" pos="0.00892 -0.00635 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_7" type="box" pos="0.01146 0.00635 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_8" type="box" pos="0.01146 0.00381 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_9" type="box" pos="0.01146 0.00127 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_10" type="box" pos="0.01146 -0.00127 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_11" type="box" pos="0.01146 -0.00381 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__Square_post_12" type="box" pos="0.01146 -0.00635 0.00575" size="0.0003175 0.0003175 0.00535" class="contact" />
+      <geom name="dut/base__PMOD2_strip" type="box" pos="0.01019 0 0.00387" size="0.00254 0.00762 0.00127" class="contact" />
+      <geom name="dut/base__Receptacle_shield" type="box" pos="-0.035 0 0.00273" size="0.0031 0.00382 0.00011" class="contact" />
+      <geom name="dut/base__Receptacle_shield_2" type="box" pos="-0.035 0 0.00519" size="0.0031 0.00382 0.00011" class="contact" />
+      <geom name="dut/base__Side_fold" type="box" pos="-0.035 -0.0037 0.00396" size="0.0031 0.00011 0.00115" class="contact" />
+      <geom name="dut/base__Side_fold_2" type="box" pos="-0.035 0.0037 0.00396" size="0.0031 0.00011 0.00115" class="contact" />
+      <geom name="dut/base__Insulator" type="box" pos="-0.0329 0 0.00395" size="0.0007 0.0035 0.00112" class="contact" />
+      <geom name="dut/base__Tongue" type="box" pos="-0.03472 0 0.0037" size="0.0023 0.002375 0.000275" class="contact" />
+      <geom name="dut/base__U5_package" type="box" euler="0 0 0.0" pos="-0.0035 -0.0114 0.00365" size="0.00265 0.00265 0.00095" class="contact" />
+      <geom name="dut/base__C25" type="box" euler="0 0 0.7853981633974483" pos="0 0.0058 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C39" type="box" euler="0 0 -1.5707963267948966" pos="-0.0261 -0.0113 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C38" type="box" euler="0 0 -2.356194490192345" pos="-0.010374999 -0.0027322 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C13" type="box" euler="0 0 3.141592653589793" pos="-0.0293 -0.00175 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R18" type="box" euler="0 0 1.5707963267948966" pos="0.0274 0 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R17" type="box" euler="0 0 3.141592653589793" pos="0.0229 0.003 0.002895" size="0.00051 0.00102 0.000225" class="contact" />
+      <geom name="dut/base__R16" type="box" euler="0 0 0.0" pos="0.0289 -0.003 0.002895" size="0.00051 0.00102 0.000225" class="contact" />
+      <geom name="dut/base__D6" type="box" euler="0 0 1.5707963267948966" pos="0.0229 0 0.00281" size="0.0008 0.0004 0.00017" class="contact" />
+      <geom name="dut/base__D10" type="box" euler="0 0 1.5707963267948966" pos="0.0289 0 0.00281" size="0.0008 0.0004 0.00017" class="contact" />
+      <geom name="dut/base__D7" type="box" euler="0 0 3.141592653589793" pos="0.0259 0.003 0.00281" size="0.0008 0.0004 0.00017" class="contact" />
+      <geom name="dut/base__D8" type="box" euler="0 0 1.5707963267948966" pos="0.0259 0 0.00281" size="0.0008 0.0004 0.00017" class="contact" />
+      <geom name="dut/base__D9" type="box" euler="0 0 3.141592653589793" pos="0.0259 -0.003 0.00281" size="0.0008 0.0004 0.00017" class="contact" />
+      <geom name="dut/base__C17" type="box" euler="0 0 1.5707963267948966" pos="-0.0264 0.0071 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C21" type="box" euler="0 0 1.5707963267948966" pos="-0.0214 0.0071 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C19" type="box" euler="0 0 -1.5707963267948966" pos="-0.0188 -0.0061 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R2" type="box" euler="0 0 3.141592653589793" pos="-0.0264 0.0094 0.002895" size="0.00051 0.00102 0.000225" class="contact" />
+      <geom name="dut/base__C4" type="box" euler="0 0 0.0" pos="-0.0293 0.00575 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__U4_package" type="box" euler="0 0 0.0" pos="-0.02215 0 0.003175" size="0.0045 0.0045 0.000475" class="contact" />
+      <geom name="dut/base__C10" type="box" euler="0 0 1.5707963267948966" pos="-0.0184 0.0071 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__U3_package" type="box" euler="0 0 3.141592653589793" pos="-0.0139 -0.0095 0.00325" size="0.00146 0.0008 0.00055" class="contact" />
+      <geom name="dut/base__C18" type="box" euler="0 0 -1.5707963267948966" pos="-0.0248 -0.0061 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C5" type="box" euler="0 0 3.141592653589793" pos="-0.0221 -0.0072 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__R3" type="box" euler="0 0 -1.5707963267948966" pos="-0.0261 -0.0094 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C2" type="box" euler="0 0 -1.5707963267948966" pos="-0.0248 -0.0096 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__R14" type="box" euler="0 0 0.0" pos="-0.0295 -0.006 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R13" type="box" euler="0 0 3.141592653589793" pos="-0.0352 -0.0119 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R9" type="box" euler="0 0 3.141592653589793" pos="-0.0293 -0.00475 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C14" type="box" euler="0 0 3.141592653589793" pos="-0.0293 -0.00375 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__L1" type="box" euler="0 0 0.0" pos="-0.0293 -0.00275 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__L2" type="box" euler="0 0 0.0" pos="-0.0293 0.00475 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C12" type="box" euler="0 0 3.141592653589793" pos="-0.0293 0.00375 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R19" type="box" euler="0 0 0.7853981633974483" pos="-0.0083 -0.0048 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C36" type="box" euler="0 0 -2.356194490192345" pos="-0.009 -0.0041 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C37" type="box" euler="0 0 -2.356194490192345" pos="-0.0097 -0.0034 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C27" type="box" euler="0 0 -0.7853981633974483" pos="-0.0104 0.0013 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C29" type="box" euler="0 0 2.356194490192345" pos="0.0024 -0.0033 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C26" type="box" euler="0 0 0.7853981633974483" pos="0.0032 0.0026 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C24" type="box" euler="0 0 0.7853981633974483" pos="0.0024 0.0037 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__C28" type="box" euler="0 0 0.7853981633974483" pos="0.0007 0.0051 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__U1_package" type="box" euler="0 0 1.5707963267948966" pos="-0.0238 0.0082 0.00325" size="0.00146 0.0008 0.00055" class="contact" />
+      <geom name="dut/base__U2_package" type="box" euler="0 0 3.141592653589793" pos="-0.0221 -0.0096 0.00325" size="0.00146 0.0008 0.00055" class="contact" />
+      <geom name="dut/base__U6_package" type="box" euler="0 0 0.7853981633974483" pos="-0.0043 0 0.00315" size="0.0035 0.0035 0.00045" class="contact" />
+      <geom name="dut/base__R6" type="box" euler="0 0 0.0" pos="-0.0238 0.0105 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R8" type="box" euler="0 0 3.141592653589793" pos="-0.0293 0.00125 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R10" type="box" euler="0 0 0.7853981633974483" pos="0.0014 0.0044 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R12" type="box" euler="0 0 1.5707963267948966" pos="-0.0085 -0.01045 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R15" type="box" euler="0 0 0.0" pos="-0.0295 -0.0105 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__D3" type="box" euler="0 0 1.5707963267948966" pos="-0.0098 -0.01075 0.00281" size="0.0008 0.0004 0.00017" class="contact" />
+      <geom name="dut/base__D4" type="box" euler="0 0 3.141592653589793" pos="-0.0295 -0.0075 0.00281" size="0.0008 0.0004 0.00017" class="contact" />
+      <geom name="dut/base__D5" type="box" euler="0 0 3.141592653589793" pos="-0.0295 -0.0091 0.00281" size="0.0008 0.0004 0.00017" class="contact" />
+      <geom name="dut/base__C15" type="box" euler="0 0 3.141592653589793" pos="-0.0139 -0.0071 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__C8" type="box" euler="0 0 -1.5707963267948966" pos="-0.0165 -0.0096 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__C22" type="box" euler="0 0 3.141592653589793" pos="-0.0006 -0.008 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C20" type="box" euler="0 0 0.0" pos="-0.016 0.0013 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C11" type="box" euler="0 0 3.141592653589793" pos="-0.0139 -0.0116 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C16" type="box" euler="0 0 0.0" pos="-0.016 -0.0017 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C30" type="box" euler="0 0 0.7853981633974483" pos="-0.0014 0.0072 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C31" type="box" euler="0 0 -0.7853981633974483" pos="0.0017 -0.004 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C1" type="box" euler="0 0 1.5707963267948966" pos="-0.0214 0.009 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C3" type="box" euler="0 0 3.141592653589793" pos="-0.0221 -0.0117 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C23" type="box" euler="0 0 0.7853981633974483" pos="-0.0007 0.0065 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C35" type="box" euler="0 0 -0.7853981633974483" pos="0.0041 -0.0016 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__U7_package" type="box" euler="0 0 1.5707963267948966" pos="-0.0295 0.00805 0.00325" size="0.0015 0.000835 0.00055" class="contact" />
+      <geom name="dut/base__C9" type="box" euler="0 0 3.141592653589793" pos="-0.0293 -0.0005 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__C6" type="box" euler="0 0 3.141592653589793" pos="-0.0293 0.0025 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__R1" type="box" euler="0 0 -1.5707963267948966" pos="-0.0326 0.0072 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R5" type="box" euler="0 0 -1.5707963267948966" pos="-0.0336 0.0072 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__C7" type="box" euler="0 0 1.5707963267948966" pos="-0.01965 0.0071 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__R4" type="box" euler="0 0 0.0" pos="0.0039 0.0006 0.002895" size="0.00051 0.00102 0.000225" class="contact" />
+      <geom name="dut/base__R24" type="box" euler="0 0 1.5707963267948966" pos="-0.0043 0.0082 0.002895" size="0.00051 0.00102 0.000225" class="contact" />
+      <geom name="dut/base__R21" type="box" euler="0 0 2.356194490192345" pos="-0.0069 0.0063 0.002895" size="0.00051 0.00102 0.000225" class="contact" />
+      <geom name="dut/base__R23" type="box" euler="0 0 2.356194490192345" pos="-0.009394454 0.003633794 0.002895" size="0.00051 0.00102 0.000225" class="contact" />
+      <geom name="dut/base__R20" type="box" euler="0 0 -2.356194490192345" pos="-0.0115 -0.0015 0.002895" size="0.00051 0.00102 0.000225" class="contact" />
+      <geom name="dut/base__R25" type="box" euler="0 0 0.0" pos="-0.016 0.0003 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R26" type="box" euler="0 0 -2.356194490192345" pos="-0.0076 -0.0055 0.00291" size="0.0005 0.00025 0.00024" class="contact" />
+      <geom name="dut/base__R11" type="box" euler="0 0 -1.5707963267948966" pos="-0.0036 -0.0076 0.002895" size="0.00051 0.00102 0.000225" class="contact" />
+      <geom name="dut/base__C33" type="box" euler="0 0 1.5707963267948966" pos="0.0051 0.01175 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__C32" type="box" euler="0 0 1.5707963267948966" pos="-0.0178 0.01175 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__C34" type="box" euler="0 0 0.0" pos="0.0067 -0.0051 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__SW1_barrel" type="box" euler="0 0 -1.5707963267948966" pos="-0.0346 -0.0083 0.00341" size="0.0021 0.0016 0.00081" class="contact" />
+      <geom name="dut/base__SW1_retainer" type="box" euler="0 0 -1.5707963267948966" pos="-0.0346 -0.0083 0.004275" size="0.002065 0.00157 7.5e-05" class="contact" />
+      <geom name="dut/base__SW4_barrel" type="box" euler="0 0 0.0" pos="0.0329 -0.0069 0.00341" size="0.0021 0.0016 0.00081" class="contact" />
+      <geom name="dut/base__SW4_retainer" type="box" euler="0 0 0.0" pos="0.0329 -0.0069 0.004275" size="0.002065 0.00157 7.5e-05" class="contact" />
+      <geom name="dut/base__SW3_barrel" type="box" euler="0 0 0.0" pos="0.0329 0 0.00341" size="0.0021 0.0016 0.00081" class="contact" />
+      <geom name="dut/base__SW3_retainer" type="box" euler="0 0 0.0" pos="0.0329 0 0.004275" size="0.002065 0.00157 7.5e-05" class="contact" />
+      <geom name="dut/base__SW2_barrel" type="box" euler="0 0 0.0" pos="0.0329 0.0068 0.00341" size="0.0021 0.0016 0.00081" class="contact" />
+      <geom name="dut/base__SW2_retainer" type="box" euler="0 0 0.0" pos="0.0329 0.0068 0.004275" size="0.002065 0.00157 7.5e-05" class="contact" />
+      <geom name="dut/base__R27" type="box" euler="0 0 1.5707963267948966" pos="0.0178 0.017 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__Q1_package" type="box" euler="0 0 3.141592653589793" pos="0.0204 0.0169 0.00325" size="0.00146 0.0008 0.00055" class="contact" />
+      <geom name="dut/base__R29" type="box" euler="0 0 -1.5707963267948966" pos="0.0235 -0.0166 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__R28" type="box" euler="0 0 1.5707963267948966" pos="0.0235 -0.0139 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__R7" type="box" euler="0 0 3.141592653589793" pos="0.0235 0.0169 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <geom name="dut/base__D1" type="box" euler="0 0 -1.5707963267948966" pos="-0.0349 0.0072 0.00281" size="0.0008 0.0004 0.00017" class="contact" />
+      <geom name="dut/base__R22" type="box" euler="0 0 -0.7853981633974483" pos="0.0003 -0.0053 0.002895" size="0.00051 0.00102 0.000225" class="contact" />
+      <geom name="dut/base__D2" type="box" euler="0 0 -0.7853981633974483" pos="0.0034 -0.0026 0.002995" size="0.0008 0.0004 0.000325" class="contact" />
+      <site name="dut/J27_1" pos="0.00892 -0.01143 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J27_2" pos="0.01146 -0.01143 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J25_1" pos="-0.0241 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J25_2" pos="-0.0241 -0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J25_3" pos="-0.02156 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J25_4" pos="-0.02156 -0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J25_5" pos="-0.01902 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J25_6" pos="-0.01902 -0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J25_7" pos="-0.01648 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J25_8" pos="-0.01648 -0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_1" pos="-0.00632 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_2" pos="-0.00378 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_3" pos="-0.00124 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_4" pos="0.0013 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_5" pos="0.00384 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_6" pos="0.00638 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_7" pos="-0.00632 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_8" pos="-0.00378 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_9" pos="-0.00124 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_10" pos="0.0013 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_11" pos="0.00384 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J22_12" pos="0.00638 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_1" pos="0.02035 0.00635 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_2" pos="0.02035 0.00381 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_3" pos="0.02035 0.00127 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_4" pos="0.02035 -0.00127 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_5" pos="0.02035 -0.00381 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_6" pos="0.02035 -0.00635 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_7" pos="0.01781 0.00635 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_8" pos="0.01781 0.00381 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_9" pos="0.01781 0.00127 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_10" pos="0.01781 -0.00127 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_11" pos="0.01781 -0.00381 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J24_12" pos="0.01781 -0.00635 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_1" pos="0.00892 0.00635 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_2" pos="0.00892 0.00381 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_3" pos="0.00892 0.00127 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_4" pos="0.00892 -0.00127 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_5" pos="0.00892 -0.00381 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_6" pos="0.00892 -0.00635 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_7" pos="0.01146 0.00635 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_8" pos="0.01146 0.00381 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_9" pos="0.01146 0.00127 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_10" pos="0.01146 -0.00127 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_11" pos="0.01146 -0.00381 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J23_12" pos="0.01146 -0.00635 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J26_1" pos="-0.0114 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J26_2" pos="-0.0114 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J20_1" pos="-0.0114 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J20_2" pos="-0.00886 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J20_3" pos="-0.00632 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J20_4" pos="-0.00378 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J20_5" pos="-0.00124 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J20_6" pos="0.0013 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J20_7" pos="0.00384 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J28_1" pos="0.00384 -0.00889 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J28_2" pos="0.00384 -0.01143 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_1" pos="-0.02918 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_2" pos="-0.02664 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_3" pos="-0.0241 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_4" pos="-0.02156 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_5" pos="-0.01902 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_6" pos="-0.01648 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_7" pos="-0.02918 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_8" pos="-0.02664 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_9" pos="-0.0241 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_10" pos="-0.02156 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_11" pos="-0.01902 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J21_12" pos="-0.01648 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J32_1" pos="0.02289 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J32_2" pos="0.02035 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J32_3" pos="0.01781 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J34_1" pos="0.01781 -0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J34_2" pos="0.01781 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J34_3" pos="0.02035 -0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J34_4" pos="0.02035 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J31_1" pos="0.0267 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J31_2" pos="0.0267 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J31_3" pos="0.02924 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J31_4" pos="0.02924 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J31_5" pos="0.03178 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J31_6" pos="0.03178 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J31_7" pos="0.03432 0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J31_8" pos="0.03432 0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J33_1" pos="0.0267 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J33_2" pos="0.0267 -0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J33_3" pos="0.02924 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J33_4" pos="0.02924 -0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J33_5" pos="0.03178 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J33_6" pos="0.03178 -0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J33_7" pos="0.03432 -0.01651 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/J33_8" pos="0.03432 -0.01397 0.00265" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="dut/P1_usb" pos="-0.0381 0 0.00396" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <body name="dut/D6" pos="0.0229 0 0.00309" euler="0 0 0">
+        <site name="dut/D6_light" pos="0 0 0.00016" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/D10" pos="0.0289 0 0.00309" euler="0 0 0">
+        <site name="dut/D10_light" pos="0 0 0.00016" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/D7" pos="0.0259 0.003 0.00309" euler="0 0 0">
+        <site name="dut/D7_light" pos="0 0 0.00016" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/D8" pos="0.0259 0 0.00309" euler="0 0 0">
+        <site name="dut/D8_light" pos="0 0 0.00016" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/D9" pos="0.0259 -0.003 0.00309" euler="0 0 0">
+        <site name="dut/D9_light" pos="0 0 0.00016" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/D3" pos="-0.0098 -0.01075 0.00309" euler="0 0 0">
+        <site name="dut/D3_light" pos="0 0 0.00016" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/D4" pos="-0.0295 -0.0075 0.00309" euler="0 0 0">
+        <site name="dut/D4_light" pos="0 0 0.00016" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/D5" pos="-0.0295 -0.0091 0.00309" euler="0 0 0">
+        <site name="dut/D5_light" pos="0 0 0.00016" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/SW1_cap" pos="-0.0346 -0.0083 0.00465" euler="0 0 0" gravcomp="1">
+        <joint name="dut/SW1" type="slide" axis="0 0 -1" damping="1.8" frictionloss="0" range="0 0.00022" stiffness="20000" springref="0" />
+        <inertial mass="0.00012" pos="0 0 0" diaginertia="2.73e-11 2.73e-11 3.84e-11" />
+        <geom name="dut/SW1_cap__Plunger" type="cylinder" priority="2" solref=".00025 1" solimp=".999 .9999 .00001" pos="0 0 0" size="0.0008 0.00045" zaxis="0 0 1" class="contact" />
+        <site name="dut/SW1_top" pos="0 0 0.00045" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/SW4_cap" pos="0.0329 -0.0069 0.00465" euler="0 0 0" gravcomp="1">
+        <joint name="dut/SW4" type="slide" axis="0 0 -1" damping="1.8" frictionloss="0" range="0 0.00022" stiffness="20000" springref="0" />
+        <inertial mass="0.00012" pos="0 0 0" diaginertia="2.73e-11 2.73e-11 3.84e-11" />
+        <geom name="dut/SW4_cap__Plunger" type="cylinder" priority="2" solref=".00025 1" solimp=".999 .9999 .00001" pos="0 0 0" size="0.0008 0.00045" zaxis="0 0 1" class="contact" />
+        <site name="dut/SW4_top" pos="0 0 0.00045" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/SW3_cap" pos="0.0329 0 0.00465" euler="0 0 0" gravcomp="1">
+        <joint name="dut/SW3" type="slide" axis="0 0 -1" damping="1.8" frictionloss="0" range="0 0.00022" stiffness="20000" springref="0" />
+        <inertial mass="0.00012" pos="0 0 0" diaginertia="2.73e-11 2.73e-11 3.84e-11" />
+        <geom name="dut/SW3_cap__Plunger" type="cylinder" priority="2" solref=".00025 1" solimp=".999 .9999 .00001" pos="0 0 0" size="0.0008 0.00045" zaxis="0 0 1" class="contact" />
+        <site name="dut/SW3_top" pos="0 0 0.00045" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/SW2_cap" pos="0.0329 0.0068 0.00465" euler="0 0 0" gravcomp="1">
+        <joint name="dut/SW2" type="slide" axis="0 0 -1" damping="1.8" frictionloss="0" range="0 0.00022" stiffness="20000" springref="0" />
+        <inertial mass="0.00012" pos="0 0 0" diaginertia="2.73e-11 2.73e-11 3.84e-11" />
+        <geom name="dut/SW2_cap__Plunger" type="cylinder" priority="2" solref=".00025 1" solimp=".999 .9999 .00001" pos="0 0 0" size="0.0008 0.00045" zaxis="0 0 1" class="contact" />
+        <site name="dut/SW2_top" pos="0 0 0.00045" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+      <body name="dut/D1" pos="-0.0349 0.0072 0.00309" euler="0 0 0">
+        <site name="dut/D1_light" pos="0 0 0.00016" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      </body>
+    </body>
+    <body name="logic/base" pos="0.017 0.115 0" euler="0 0 0.0">
+      <geom name="logic/base__Core" type="box" pos="0 0 0.006" size="0.02649 0.019 0.00308" class="contact" />
+      <geom name="logic/base__Corner" type="cylinder" pos="-0.019 -0.019 0.006" size="0.0075 0.00308" zaxis="0 0 1" class="contact" />
+      <geom name="logic/base__Corner_2" type="cylinder" pos="-0.019 0.019 0.006" size="0.0075 0.00308" zaxis="0 0 1" class="contact" />
+      <geom name="logic/base__Front_cheek" type="box" pos="-0.01595 -0.0227 0.006" size="0.00305 0.00378 0.00308" class="contact" />
+      <geom name="logic/base__Rear_cheek" type="box" pos="-0.01165 0.0227 0.006" size="0.00735 0.00378 0.00308" class="contact" />
+      <geom name="logic/base__Corner_3" type="cylinder" pos="0.019 -0.019 0.006" size="0.0075 0.00308" zaxis="0 0 1" class="contact" />
+      <geom name="logic/base__Corner_4" type="cylinder" pos="0.019 0.019 0.006" size="0.0075 0.00308" zaxis="0 0 1" class="contact" />
+      <geom name="logic/base__Front_cheek_2" type="box" pos="0.01595 -0.0227 0.006" size="0.00305 0.00378 0.00308" class="contact" />
+      <geom name="logic/base__Rear_cheek_2" type="box" pos="0.01165 0.0227 0.006" size="0.00735 0.00378 0.00308" class="contact" />
+      <geom name="logic/base__Port_divider" type="box" pos="0 -0.0227 0.006" size="0.0011 0.00378 0.00308" class="contact" />
+      <geom name="logic/base__Cover" type="box" pos="0 0 0.00146" size="0.019 0.0265 0.00146" class="contact" />
+      <geom name="logic/base__Cover_sides" type="box" pos="0 0 0.00146" size="0.0265 0.019 0.00146" class="contact" />
+      <geom name="logic/base__Cover_2" type="box" pos="0 0 0.01054" size="0.019 0.0265 0.00146" class="contact" />
+      <geom name="logic/base__Cover_sides_2" type="box" pos="0 0 0.01054" size="0.0265 0.019 0.00146" class="contact" />
+      <geom name="logic/base__Insulator" type="box" pos="-0.007 -0.02 0.006" size="0.0059 0.00125 0.003075" class="contact" />
+      <geom name="logic/base__CH0" type="cylinder" pos="-0.01081 -0.0235 0.00727" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__GND0" type="cylinder" pos="-0.01081 -0.0235 0.00473" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__CH1" type="cylinder" pos="-0.00827 -0.0235 0.00727" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__GND1" type="cylinder" pos="-0.00827 -0.0235 0.00473" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__CH2" type="cylinder" pos="-0.00573 -0.0235 0.00727" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__GND2" type="cylinder" pos="-0.00573 -0.0235 0.00473" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__CH3" type="cylinder" pos="-0.00319 -0.0235 0.00727" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__GND3" type="cylinder" pos="-0.00319 -0.0235 0.00473" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__Insulator_2" type="box" pos="0.007 -0.02 0.006" size="0.0059 0.00125 0.003075" class="contact" />
+      <geom name="logic/base__CH4" type="cylinder" pos="0.00319 -0.0235 0.00727" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__GND4" type="cylinder" pos="0.00319 -0.0235 0.00473" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__CH5" type="cylinder" pos="0.00573 -0.0235 0.00727" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__GND5" type="cylinder" pos="0.00573 -0.0235 0.00473" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__CH6" type="cylinder" pos="0.00827 -0.0235 0.00727" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__GND6" type="cylinder" pos="0.00827 -0.0235 0.00473" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__CH7" type="cylinder" pos="0.01081 -0.0235 0.00727" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__GND7" type="cylinder" pos="0.01081 -0.0235 0.00473" size="0.000375 0.0024" zaxis="0 1 0" class="contact" />
+      <geom name="logic/base__USB_surround" type="box" pos="0 0.0227 0.00407" size="0.0043 0.00378 0.00115" class="contact" />
+      <geom name="logic/base__USB_surround_2" type="box" pos="0 0.0227 0.00793" size="0.0043 0.00378 0.00115" class="contact" />
+      <site name="logic/CH0" pos="-0.01081 -0.0265 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/GND0" pos="-0.01081 -0.0265 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/CH1" pos="-0.00827 -0.0265 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/GND1" pos="-0.00827 -0.0265 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/CH2" pos="-0.00573 -0.0265 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/GND2" pos="-0.00573 -0.0265 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/CH3" pos="-0.00319 -0.0265 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/GND3" pos="-0.00319 -0.0265 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/CH4" pos="0.00319 -0.0265 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/GND4" pos="0.00319 -0.0265 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/CH5" pos="0.00573 -0.0265 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/GND5" pos="0.00573 -0.0265 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/CH6" pos="0.00827 -0.0265 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/GND6" pos="0.00827 -0.0265 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/CH7" pos="0.01081 -0.0265 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/GND7" pos="0.01081 -0.0265 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/usb" pos="0 0.0265 0.006" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="logic/status" pos="0.019 -0.019 0.012" size=".0006" group="4" rgba=".1 .8 .4 1" />
+    </body>
+    <body name="loom/base" pos="0.01 0 0" euler="0 0 0.0">
+      <geom name="loom/base__Polarized_housing" type="box" pos="0 0.08225 0.006" size="0.005225 0.00625 0.00264" class="contact" />
+      <geom name="loom/base__Ground_parking_block" type="box" pos="-0.01175 -0.0655 0.00055" size="0.00385 0.00205 0.00055" class="contact" />
+      <geom name="loom/base__CH0" type="capsule" pos="-0.03668819158 -0.0647934192 0.02979610347" size="0.00072 0.005244907825" zaxis="-0.859723611 0.509427904 -0.0368581518" class="contact" />
+      <geom name="loom/base__CH0_2" type="capsule" pos="-0.0455111709 -0.059153304 0.02924210251" size="0.00072 0.005248744719" zaxis="-0.8218742686 0.5655090805 -0.06871802189" class="contact" />
+      <geom name="loom/base__CH0_3" type="capsule" pos="-0.05367868763 -0.0529512208 0.02838584364" size="0.00072 0.005055154016" zaxis="-0.7623325613 0.6397174824 -0.09803371197" class="contact" />
+      <geom name="loom/base__CH0_4" type="capsule" pos="-0.06069075004 -0.0462484752 0.02728557956" size="0.00072 0.004730110226" zaxis="-0.6677125362 0.7333603307 -0.1278381569" class="contact" />
+      <geom name="loom/base__CH0_5" type="capsule" pos="-0.06612098505 -0.0391063728 0.02598819534" size="0.00072 0.004374227833" zaxis="-0.519378781 0.8397429992 -0.1583583821" class="contact" />
+      <geom name="loom/base__CH0_6" type="capsule" pos="-0.06964317459 -0.0315862192 0.02453301406" size="0.00072 0.004116248073" zaxis="-0.303749529 0.9345710782 -0.1852380185" class="contact" />
+      <geom name="loom/base__CH0_7" type="capsule" pos="-0.07105149868 -0.02374932 0.0229550641" size="0.00072 0.004075516404" zaxis="-0.03877194062 0.9790103645 -0.2000885874" class="contact" />
+      <geom name="loom/base__CH0_8" type="capsule" pos="-0.07027321363 -0.0156569808 0.0212876995" size="0.00072 0.004293227601" zaxis="0.2180878399 0.9555436564 -0.1984288657" class="contact" />
+      <geom name="loom/base__CH0_9" type="capsule" pos="-0.06737296841 -0.0073705072 0.0195645051" size="0.00072 0.004703507672" zaxis="0.4175489054 0.8895716754 -0.1852434774" class="contact" />
+      <geom name="loom/base__CH0_10" type="capsule" pos="-0.06254848828 0.0010487952 0.0178204634" size="0.00072 0.005184711272" zaxis="0.55172516 0.816862305 -0.1683309911" class="contact" />
+      <geom name="loom/base__CH0_11" type="capsule" pos="-0.05611789659 0.0095396208 0.0160924062" size="0.00072 0.005620253079" zaxis="0.6352126814 0.7571955106 -0.1521834685" class="contact" />
+      <geom name="loom/base__CH0_12" type="capsule" pos="-0.0484994717 0.018040664 0.01441881931" size="0.00072 0.005923039595" zaxis="0.6834951552 0.7167625224 -0.1381515812" class="contact" />
+      <geom name="loom/base__CH0_13" type="capsule" pos="-0.04018511062 0.0264906192 0.01283910891" size="0.00072 0.006037933981" zaxis="0.7065317754 0.6963544837 -0.1261082207" class="contact" />
+      <geom name="loom/base__CH0_14" type="capsule" pos="-0.03170916705 0.0348281808 0.01139247241" size="0.00072 0.005939279567" zaxis="0.7088319894 0.6958788778 -0.1153680989" class="contact" />
+      <geom name="loom/base__CH0_15" type="capsule" pos="-0.02361462166 0.0429920432 0.01011654104" size="0.00072 0.00562909649" zaxis="0.690091926 0.7160728559 -0.1049418822" class="contact" />
+      <geom name="loom/base__CH0_16" type="capsule" pos="-0.01641871028 0.0509209008 0.009045976146" size="0.00072 0.005137079154" zaxis="0.6445914572 0.7587997544 -0.0934065632" class="contact" />
+      <geom name="loom/base__CH0_17" type="capsule" pos="-0.01058016979 0.058553448 0.008211203839" size="0.00072 0.004523225755" zaxis="0.5587214278 0.8256348461 -0.07846952997" class="contact" />
+      <geom name="loom/base__CH0_18" type="capsule" pos="-0.006470159664 0.0658283792 0.007637463958" size="0.00072 0.003884264518" zaxis="0.4074869181 0.9114720131 -0.05633099409" class="contact" />
+      <geom name="loom/base__CH0_19" type="capsule" pos="-0.004348686343 0.0726843888 0.007344329738" size="0.00072 0.003359908558" zaxis="0.1603276797 0.9868159038 -0.02212254799" class="contact" />
+      <geom name="loom/base__CH1" type="capsule" pos="-0.04334136074 -0.0634538288 0.03136600342" size="0.00072 0.005119911261" zaxis="-0.8011961426 0.5981861801 0.01606346804" class="contact" />
+      <geom name="loom/base__CH1_2" type="capsule" pos="-0.0510975631 -0.05705439776 0.0313704188" size="0.00072 0.00494903057" zaxis="-0.7383565649 0.6742271709 -0.0157259375" class="contact" />
+      <geom name="loom/base__CH1_3" type="capsule" pos="-0.057731922 -0.05013837344 0.03105226631" size="0.00072 0.004663738928" zaxis="-0.6390172644 0.7674643662 -0.05153040293" class="contact" />
+      <geom name="loom/base__CH1_4" type="capsule" pos="-0.06283494293 -0.04276901216 0.03040748828" size="0.00072 0.004362892133" zaxis="-0.4865605591 0.8687145417 -0.0927031137" class="contact" />
+      <geom name="loom/base__CH1_5" type="capsule" pos="-0.06609374618 -0.03500957024 0.0294362566" size="0.00072 0.00416741265" zaxis="-0.2725892807 0.9524696529 -0.1360023692" class="contact" />
+      <geom name="loom/base__CH1_6" type="capsule" pos="-0.06731159452 -0.026923304 0.02814766421" size="0.00072 0.004180531891" zaxis="-0.01958036014 0.9847866891 -0.1726609003" class="contact" />
+      <geom name="loom/base__CH1_7" type="capsule" pos="-0.06642012314 -0.01857346976 0.02656312252" size="0.00072 0.00442821919" zaxis="0.2198011559 0.9558926283 -0.1948248832" class="contact" />
+      <geom name="loom/base__CH1_8" type="capsule" pos="-0.06348350357 -0.01002332384 0.0247183286" size="0.00072 0.004843300965" zaxis="0.405362353 0.891384589 -0.2027680381" class="contact" />
+      <geom name="loom/base__CH1_9" type="capsule" pos="-0.05869427976 -0.00133612256 0.02266375559" size="0.00072 0.005313444197" zaxis="0.5318456028 0.8224340519 -0.2018476781" class="contact" />
+      <geom name="loom/base__CH1_10" type="capsule" pos="-0.05236113814 0.00742487776 0.02046371288" size="0.00072 0.005731763741" zaxis="0.6118901354 0.7660893014 -0.1967171687" class="contact" />
+      <geom name="loom/base__CH1_11" type="capsule" pos="-0.04488937994 0.0161964208 0.01819411222" size="0.00072 0.006017535833" zaxis="0.6588325559 0.7279558081 -0.1897893694" class="contact" />
+      <geom name="loom/base__CH1_12" type="capsule" pos="-0.03675532289 0.02491525024 0.01593915735" size="0.00072 0.006119185214" zaxis="0.6813829593 0.7089717223 -0.181869073" class="contact" />
+      <geom name="loom/base__CH1_13" type="capsule" pos="-0.02847624073 0.03351810976 0.01378724242" size="0.00072 0.006012851677" zaxis="0.6834649937 0.7092358949 -0.1728006012" class="contact" />
+      <geom name="loom/base__CH1_14" type="capsule" pos="-0.02057772919 0.04194174304 0.01182639407" size="0.00072 0.005701223377" zaxis="0.6645833111 0.729510627 -0.1616887992" class="contact" />
+      <geom name="loom/base__CH1_15" type="capsule" pos="-0.01356054918 0.05012289376 0.01013962077" size="0.00072 0.005213785773" zaxis="0.6191742893 0.7714255735 -0.1467166797" class="contact" />
+      <geom name="loom/base__CH1_16" type="capsule" pos="-0.007869030396 0.0579983056 0.008800538878" size="0.00072 0.004609314" zaxis="0.5344128609 0.8359951524 -0.1245592203" class="contact" />
+      <geom name="loom/base__CH1_17" type="capsule" pos="-0.003863020708 0.06550472224 0.007869627436" size="0.00072 0.003981470673" zaxis="0.387478179 0.9175133462 -0.08960982324" class="contact" />
+      <geom name="loom/base__CH1_18" type="capsule" pos="-0.001795143851 0.07257888736 0.007391424277" size="0.00072 0.003463312232" zaxis="0.1516305248 0.9878152506 -0.03506015874" class="contact" />
+      <geom name="loom/base__CH2" type="capsule" pos="0.04792576494 -0.05910598624 0.03612247996" size="0.00072 0.004807050713" zaxis="0.7084533486 0.7048440556 -0.03589860949" class="contact" />
+      <geom name="loom/base__CH2_2" type="capsule" pos="0.05410756274 -0.05208332256 0.03558143624" size="0.00072 0.004588287535" zaxis="0.6050681444 0.7921130775 -0.08030823722" class="contact" />
+      <geom name="loom/base__CH2_3" type="capsule" pos="0.05885950077 -0.04460033184 0.03465467958" size="0.00072 0.004361930118" zaxis="0.4529443044 0.8823039471 -0.1279890701" class="contact" />
+      <geom name="loom/base__CH2_4" type="capsule" pos="0.06188967875 -0.03672124576 0.03335639068" size="0.00072 0.004231400452" zaxis="0.2492003746 0.9525304838 -0.17488525" class="contact" />
+      <geom name="loom/base__CH2_5" type="capsule" pos="0.06301460773 -0.028510296 0.03170726691" size="0.00072 0.004278702701" zaxis="0.01646816919 0.9770278826 -0.2124742717" class="contact" />
+      <geom name="loom/base__CH2_6" type="capsule" pos="0.06217062595 -0.02003171424 0.02973889564" size="0.00072 0.004520232105" zaxis="-0.2023002705 0.9508737208 -0.234336868" class="contact" />
+      <geom name="loom/base__CH2_7" type="capsule" pos="0.05941778557 -0.01134973216 0.02749645878" size="0.00072 0.004898716581" zaxis="-0.3752811931 0.8948899344 -0.2415285311" class="contact" />
+      <geom name="loom/base__CH2_8" type="capsule" pos="0.05493596594 -0.00252858144 0.02503971464" size="0.00072 0.00531973937" zaxis="-0.4969084463 0.8341270598 -0.2394035173" class="contact" />
+      <geom name="loom/base__CH2_9" type="capsule" pos="0.04901345774 0.00636750624 0.022442311" size="0.00072 0.005690816394" zaxis="-0.5762063907 0.7834990292 -0.2326273125" class="contact" />
+      <geom name="loom/base__CH2_10" type="capsule" pos="0.04202873521 0.0152742992 0.01978958852" size="0.00072 0.005939930614" zaxis="-0.6238520288 0.7488376766 -0.2237203169" class="contact" />
+      <geom name="loom/base__CH2_11" type="capsule" pos="0.03442656178 0.02412756576 0.01717512826" size="0.00072 0.006020106795" zaxis="-0.6472535771 0.7317515901 -0.2135472248" class="contact" />
+      <geom name="loom/base__CH2_12" type="capsule" pos="0.02668993063 0.03286307424 0.0146963761" size="0.00072 0.005909431013" zaxis="-0.649824913 0.7327754145 -0.2019103124" class="contact" />
+      <geom name="loom/base__CH2_13" type="capsule" pos="0.01930960297 0.04141659296 0.01244973474" size="0.00072 0.005610591031" zaxis="-0.6309909513 0.7527251472 -0.1877638731" class="contact" />
+      <geom name="loom/base__CH2_14" type="capsule" pos="0.01275315833 0.04972389024 0.01052554754" size="0.00072 0.005151240034" zaxis="-0.5855313375 0.7928312975 -0.1690313182" class="contact" />
+      <geom name="loom/base__CH2_15" type="capsule" pos="0.007435501435 0.0577207344 0.009003405224" size="0.00072 0.00458593964" zaxis="-0.5018479535 0.8532122416 -0.1420475356" class="contact" />
+      <geom name="loom/base__CH2_16" type="capsule" pos="0.003692678806 0.06534289376 0.007948186036" size="0.00072 0.004000015024" zaxis="-0.360343198 0.927341397 -0.1009490618" class="contact" />
+      <geom name="loom/base__CH2_17" type="capsule" pos="0.0017606503 0.07252613664 0.007407194136" size="0.00072 0.003511023582" zaxis="-0.1397456578 0.9894161287 -0.03907525337" class="contact" />
+      <geom name="loom/base__CH3" type="capsule" pos="0.05234941752 -0.05910598624 0.02947369041" size="0.00072 0.004918887248" zaxis="0.7188043681 0.6888186187 -0.09407013799" class="contact" />
+      <geom name="loom/base__CH3_2" type="capsule" pos="0.05876687931 -0.05208332256 0.02842778475" size="0.00072 0.004674797009" zaxis="0.6164426256 0.7774546259 -0.1247509282" class="contact" />
+      <geom name="loom/base__CH3_3" type="capsule" pos="0.06369859337 -0.04460033184 0.02716067317" size="0.00072 0.004413780104" zaxis="0.4644476775 0.8719392604 -0.1549525118" class="contact" />
+      <geom name="loom/base__CH3_4" type="capsule" pos="0.06684136344 -0.03672124576 0.02570940571" size="0.00072 0.004245969917" zaxis="0.2573735039 0.9492620057 -0.1807222288" class="contact" />
+      <geom name="loom/base__CH3_5" type="capsule" pos="0.068004626 -0.028510296 0.02410787025" size="0.00072 0.004263412746" zaxis="0.01652722929 0.9805318156 -0.1956635104" class="contact" />
+      <geom name="loom/base__CH3_6" type="capsule" pos="0.06712231064 -0.02003171424 0.02238965505" size="0.00072 0.004490383398" zaxis="-0.2121818274 0.9571944172 -0.1968698043" class="contact" />
+      <geom name="loom/base__CH3_7" type="capsule" pos="0.06425687817 -0.01134973216 0.02059007681" size="0.00072 0.004869733294" zaxis="-0.3927637517 0.9002160683 -0.188009749" class="contact" />
+      <geom name="loom/base__CH3_8" type="capsule" pos="0.05959528251 -0.00252858144 0.0187473475" size="0.00072 0.005301537295" zaxis="-0.5185177034 0.8369909167 -0.1748873828" class="contact" />
+      <geom name="loom/base__CH3_9" type="capsule" pos="0.05343711032 0.00636750624 0.01690290667" size="0.00072 0.005687238653" zaxis="-0.5994528185 0.7839919145 -0.1612854501" class="contact" />
+      <geom name="loom/base__CH3_10" type="capsule" pos="0.04617564349 0.0152742992 0.01510099906" size="0.00072 0.005950411654" zaxis="-0.6473897643 0.7475186758 -0.1486684981" class="contact" />
+      <geom name="loom/base__CH3_11" type="capsule" pos="0.03827303431 0.02412756576 0.01338762416" size="0.00072 0.006041383692" zaxis="-0.6704380626 0.7291744648 -0.1371765436" class="contact" />
+      <geom name="loom/base__CH3_12" type="capsule" pos="0.03023115344 0.03286307424 0.01180902427" size="0.00072 0.005936817407" zaxis="-0.6723311539 0.7293951394 -0.1263073636" class="contact" />
+      <geom name="loom/base__CH3_13" type="capsule" pos="0.02255994204 0.04141659296 0.01040990634" size="0.00072 0.005638922759" zaxis="-0.652554443 0.7489432185 -0.1151379799" class="contact" />
+      <geom name="loom/base__CH3_14" type="capsule" pos="0.01574525695 0.04972389024 0.009231609739" size="0.00072 0.005175671264" zaxis="-0.6057148579 0.789088818 -0.1022171625" class="contact" />
+      <geom name="loom/base__CH3_15" type="capsule" pos="0.0102182291 0.0577207344 0.008310435412" size="0.00072 0.004602771091" zaxis="-0.5196971172 0.8500922081 -0.08519474211" class="contact" />
+      <geom name="loom/base__CH3_16" type="capsule" pos="0.006328060543 0.06534289376 0.00767634185" size="0.00072 0.004007793716" zaxis="-0.373802096 0.9255415279 -0.06037278438" class="contact" />
+      <geom name="loom/base__CH3_17" type="capsule" pos="0.004319969426 0.07252613664 0.007352190092" size="0.00072 0.003512057897" zaxis="-0.1452053015 0.9891247417 -0.02340226" class="contact" />
+      <geom name="loom/base__GND0" type="capsule" pos="-0.05313091681 -0.06115757472 0.01682519288" size="0.00072 0.005072086973" zaxis="-0.7135413329 0.6781570148 -0.1759597387" class="contact" />
+      <geom name="loom/base__GND0_2" type="capsule" pos="-0.05970188914 -0.05402827168 0.0150412179" size="0.00072 0.004808475016" zaxis="-0.6138804134 0.7673184675 -0.1854001283" class="contact" />
+      <geom name="loom/base__GND0_3" type="capsule" pos="-0.06475655568 -0.04643165152 0.01329512844" size="0.00072 0.004518497901" zaxis="-0.4653842845 0.8646653304 -0.1891331124" class="contact" />
+      <geom name="loom/base__GND0_4" type="capsule" pos="-0.06798507502 -0.03843292128 0.01165092865" size="0.00072 0.004316593677" zaxis="-0.2607800301 0.9479098721 -0.1829225252" class="contact" />
+      <geom name="loom/base__GND0_5" type="capsule" pos="-0.06919261277 -0.030097288 0.0101570026" size="0.00072 0.004302718648" zaxis="-0.01902432548 0.9863279167 -0.1636927482" class="contact" />
+      <geom name="loom/base__GND0_6" type="capsule" pos="-0.06831145198 -0.02148995872 0.008846312973" size="0.00072 0.00450939802" zaxis="0.2135577975 0.9676319856 -0.1344671244" class="contact" />
+      <geom name="loom/base__GND0_7" type="capsule" pos="-0.06540511632 -0.01267614048 0.0077370766" size="0.00072 0.004882136033" zaxis="0.3980467852 0.9115642109 -0.1030021665" class="contact" />
+      <geom name="loom/base__GND0_8" type="capsule" pos="-0.0606642469 -0.00372104032 0.006833932136" size="0.00072 0.005317801185" zaxis="0.5260728585 0.8471019362 -0.07527056042" class="contact" />
+      <geom name="loom/base__GND0_9" type="capsule" pos="-0.05439449185 0.00531013472 0.006129584559" size="0.00072 0.005712920514" zaxis="0.6077809363 0.7923189809 -0.05322561395" class="contact" />
+      <geom name="loom/base__GND0_10" type="capsule" pos="-0.0469971696 0.0143521776 0.005606880994" size="0.00072 0.005987059509" zaxis="0.6556003106 0.7542245928 -0.03651706864" class="contact" />
+      <geom name="loom/base__GND0_11" type="capsule" pos="-0.0389439208 0.02333988128 0.005241245365" size="0.00072 0.006087930429" zaxis="0.6780844116 0.7345872644 -0.02414708374" class="contact" />
+      <geom name="loom/base__GND0_12" type="capsule" pos="-0.0307469417 0.03220803872 0.005003376794" size="0.00072 0.005990739698" zaxis="0.6791896469 0.733806091 -0.01516720968" class="contact" />
+      <geom name="loom/base__GND0_13" type="capsule" pos="-0.02292666919 0.04089144288 0.004862100109" size="0.00072 0.005697122519" zaxis="0.6584769966 0.752548829 -0.008849007412" class="contact" />
+      <geom name="loom/base__GND0_14" type="capsule" pos="-0.01597894815 0.04932488672 0.004787247262" size="0.00072 0.005235159842" zaxis="0.6105442838 0.7919683611 -0.004668237131" class="contact" />
+      <geom name="loom/base__GND0_15" type="capsule" pos="-0.0103437439 0.0574431632 0.004752446507" size="0.00072 0.004661192292" zaxis="0.5232367981 0.8521844351 -0.002222990756" class="contact" />
+      <geom name="loom/base__GND0_16" type="capsule" pos="-0.006377365869 0.06518106528 0.004737702001" size="0.00072 0.004063709125" zaxis="0.3758809147 0.9266673485 -0.001078502122" class="contact" />
+      <geom name="loom/base__GND0_17" type="capsule" pos="-0.004329947583 0.07247338592 0.004731659641" size="0.00072 0.003564737734" zaxis="0.1458585798 0.9893053411 -0.0004655717341" class="contact" />
+      <geom name="loom/base__GND1" type="capsule" pos="-0.04865717227 -0.06115757472 0.02419670245" size="0.00072 0.004969942536" zaxis="-0.7013232495 0.6920947949 -0.1707351591" class="contact" />
+      <geom name="loom/base__GND1_2" type="capsule" pos="-0.05498621361 -0.05402827168 0.02243581351" size="0.00072 0.004746712181" zaxis="-0.5990472937 0.7773025916 -0.1922056737" class="contact" />
+      <geom name="loom/base__GND1_3" type="capsule" pos="-0.05985632333 -0.04643165152 0.02058419431" size="0.00072 0.004500435686" zaxis="-0.4503129881 0.8681356102 -0.2087073912" class="contact" />
+      <geom name="loom/base__GND1_4" type="capsule" pos="-0.06296925642 -0.03843292128 0.01870839996" size="0.00072 0.004335842492" zaxis="-0.2505461047 0.9437016606 -0.2159949656" class="contact" />
+      <geom name="loom/base__GND1_5" type="capsule" pos="-0.06413744119 -0.030097288 0.01686152615" size="0.00072 0.004341204842" zaxis="-0.01885566864 0.9775837985 -0.209700693" class="contact" />
+      <geom name="loom/base__GND1_6" type="capsule" pos="-0.06329563338 -0.02148995872 0.01508498723" size="0.00072 0.004543459189" zaxis="0.2032953502 0.9603778923 -0.1906444455" class="contact" />
+      <geom name="loom/base__GND1_7" type="capsule" pos="-0.06050488397 -0.01267614048 0.01341017523" size="0.00072 0.004893441638" zaxis="0.3815484927 0.9094581706 -0.1652470381" class="contact" />
+      <geom name="loom/base__GND1_8" type="capsule" pos="-0.05594857137 -0.00372104032 0.01185999578" size="0.00072 0.00529852276" zaxis="0.507542847 0.8501840766 -0.1399546154" class="contact" />
+      <geom name="loom/base__GND1_9" type="capsule" pos="-0.04992074731 0.00531013472 0.01045028479" size="0.00072 0.005664049941" zaxis="0.5894363157 0.7991552701 -0.1179647576" class="contact" />
+      <geom name="loom/base__GND1_10" type="capsule" pos="-0.04280752882 0.0143521776 0.009191117352" size="0.00072 0.005915031018" zaxis="0.6381406545 0.7634089333 -0.09991649349" class="contact" />
+      <geom name="loom/base__GND1_11" type="capsule" pos="-0.03506270526 0.02333988128 0.008088026931" size="0.00072 0.006002045688" zaxis="0.6614747703 0.7450986534 -0.08531778815" class="contact" />
+      <geom name="loom/base__GND1_12" type="capsule" pos="-0.02717909338 0.03220803872 0.007143158586" size="0.00072 0.005901462706" zaxis="0.663125445 0.7449070677 -0.07333556175" class="contact" />
+      <geom name="loom/base__GND1_13" type="capsule" pos="-0.01965744008 0.04089144288 0.006356384189" size="0.00072 0.005614820267" zaxis="0.6426284459 0.7635797187 -0.06304517283" class="contact" />
+      <geom name="loom/base__GND1_14" type="capsule" pos="-0.01297482687 0.04932488672 0.005726409912" size="0.00072 0.005168936734" zaxis="0.5947780264 0.8021148591 -0.05339337204" class="contact" />
+      <geom name="loom/base__GND1_15" type="capsule" pos="-0.007554561381 0.0574431632 0.005251906773" size="0.00072 0.004617463763" zaxis="0.5080484908 0.8602548334 -0.04299247105" class="contact" />
+      <geom name="loom/base__GND1_16" type="capsule" pos="-0.003739447646 0.06518106528 0.004932693572" size="0.00072 0.004043972787" zaxis="0.3633106145 0.9311898865 -0.02984615146" class="contact" />
+      <geom name="loom/base__GND1_17" type="capsule" pos="-0.001770114704 0.07247338592 0.004770998274" size="0.00072 0.003562134535" zaxis="0.1403974777 0.990028323 -0.01150946808" class="contact" />
+      <geom name="loom/base__GND2" type="capsule" pos="-0.01283562864 -0.065278128 0.01622339749" size="0.00072 0.00176805993" zaxis="0.3757629201 0.1254889589 0.9181801289" class="contact" />
+      <geom name="loom/base__GND2_2" type="capsule" pos="-0.01022150127 -0.064408752 0.01894649456" size="0.00072 0.002330268021" zaxis="0.8367089046 0.2778667493 0.4719197799" class="contact" />
+      <geom name="loom/base__GND2_3" type="capsule" pos="-0.005158520427 -0.06271528 0.02071672139" size="0.00072 0.003351988181" zaxis="0.9287696355 0.3120440597 0.2000386688" class="contact" />
+      <geom name="loom/base__GND2_4" type="capsule" pos="0.002040119174 -0.060252048 0.02171078249" size="0.00072 0.00433634929" zaxis="0.9421323071 0.3268334503 0.07460972948" class="contact" />
+      <geom name="loom/base__GND2_5" type="capsule" pos="0.01093415897 -0.057073392 0.02208156967" size="0.00072 0.005121289814" zaxis="0.9389480399 0.343935232 0.009226842694" class="contact" />
+      <geom name="loom/base__GND2_6" type="capsule" pos="0.02098322686 -0.053233648 0.0219600138" size="0.00072 0.005640060724" zaxis="0.9291465319 0.3684981602 -0.02993038828" class="contact" />
+      <geom name="loom/base__GND2_7" type="capsule" pos="0.03158007806 -0.048787152 0.02145709344" size="0.00072 0.005866075909" zaxis="0.9131160972 0.4037015607 -0.05695649987" class="contact" />
+      <geom name="loom/base__GND2_8" type="capsule" pos="0.04208803775 -0.04378824 0.0206659483" size="0.00072 0.005802439285" zaxis="0.8878251194 0.453390009 -0.07876583654" class="contact" />
+      <geom name="loom/base__GND2_9" type="capsule" pos="0.05188029297 -0.038291248 0.0196640388" size="0.00072 0.005481629474" zaxis="0.846592037 0.5228780992 -0.09940028275" class="contact" />
+      <geom name="loom/base__GND2_10" type="capsule" pos="0.06037856481 -0.032350512 0.01851529014" size="0.00072 0.004969720063" zaxis="0.7762143396 0.6186489301 -0.1215104945" class="contact" />
+      <geom name="loom/base__GND2_11" type="capsule" pos="0.06708873109 -0.026020368 0.01727216038" size="0.00072 0.004375512066" zaxis="0.6519461637 0.74405737 -0.1460986987" class="contact" />
+      <geom name="loom/base__GND2_12" type="capsule" pos="0.07163116112 -0.019355152 0.0159775766" size="0.00072 0.003861379026" zaxis="0.4376238925 0.8829964572 -0.1697132441" class="contact" />
+      <geom name="loom/base__GND2_13" type="capsule" pos="0.07376385652 -0.0124092 0.01466669166" size="0.00072 0.00362378019" zaxis="0.1222104148 0.9758781755 -0.1809043977" class="contact" />
+      <geom name="loom/base__GND2_14" type="capsule" pos="0.07339694416 -0.005236848 0.01336842531" size="0.00072 0.003780104654" zaxis="-0.2142205346 0.9618738984 -0.1700240166" class="contact" />
+      <geom name="loom/base__GND2_15" type="capsule" pos="0.07059761045 0.002107568 0.01210676686" size="0.00072 0.004253693283" zaxis="-0.467724759 0.8718146216 -0.1455088154" class="contact" />
+      <geom name="loom/base__GND2_16" type="capsule" pos="0.06558516705 0.009569712 0.01090183181" size="0.00072 0.004855056189" zaxis="-0.6226263136 0.7731552126 -0.120695861" class="contact" />
+      <geom name="loom/base__GND2_17" type="capsule" pos="0.05871655793 0.017095248 0.009770680002" size="0.00072 0.005414189807" zaxis="-0.7103044999 0.6966552955 -0.100692188" class="contact" />
+      <geom name="loom/base__GND2_18" type="capsule" pos="0.05046321855 0.02462984 0.008727918223" size="0.00072 0.005816622963" zaxis="-0.7577620244 0.6468990725 -0.08554708882" class="contact" />
+      <geom name="loom/base__GND2_19" type="capsule" pos="0.0413807411 0.032119152 0.007786123276" size="0.00072 0.005994895604" zaxis="-0.7798069839 0.6216194987 -0.07409633381" class="contact" />
+      <geom name="loom/base__GND2_20" type="capsule" pos="0.03207325182 0.039508848 0.006956133248" size="0.00072 0.005918509713" zaxis="-0.7827355274 0.6189314841 -0.06518367984" class="contact" />
+      <geom name="loom/base__GND2_21" type="capsule" pos="0.02315473881 0.046744592 0.006247262701" size="0.00072 0.005588971852" zaxis="-0.7668468022 0.6392216842 -0.05780675116" class="contact" />
+      <geom name="loom/base__GND2_22" type="capsule" pos="0.01520976013 0.053772048 0.00566750241" size="0.00072 0.00503894185" zaxis="-0.7261630694 0.6856328377 -0.05093926317" class="contact" />
+      <geom name="loom/base__GND2_23" type="capsule" pos="0.008756001173 0.06053688 0.005223765226" size="0.00072 0.00433601588" zaxis="-0.6445238114 0.763366208 -0.04314033996" class="contact" />
+      <geom name="loom/base__GND2_24" type="capsule" pos="0.004211033768 0.066984752 0.004922236718" size="0.00072 0.003594871627" zaxis="-0.4868885749 0.8728834643 -0.03184294773" class="contact" />
+      <geom name="loom/base__GND2_25" type="capsule" pos="0.001865365922 0.073061328 0.004768882704" size="0.00072 0.002998627281" zaxis="-0.1985461568 0.9800057575 -0.01296683469" class="contact" />
+      <geom name="loom/base__GND3" type="capsule" pos="-0.009326593058 -0.065278128 0.01551250341" size="0.00072 0.001155580617" zaxis="0.582743369 0.1920004513 0.7896492845" class="contact" />
+      <geom name="loom/base__GND3_2" type="capsule" pos="-0.006676786259 -0.064408752 0.01696567842" size="0.00072 0.002148893577" zaxis="0.9197290539 0.301319715 0.2516046437" class="contact" />
+      <geom name="loom/base__GND3_3" type="capsule" pos="-0.001544622211 -0.06271528 0.01773649909" size="0.00072 0.003332546367" zaxis="0.9469528236 0.3138645002 0.06906102647" class="contact" />
+      <geom name="loom/base__GND3_4" type="capsule" pos="0.005752036833 -0.060252048 0.01794312069" size="0.00072 0.004376779748" zaxis="0.9461053766 0.3238143296 -0.00537552136" class="contact" />
+      <geom name="loom/base__GND3_5" type="capsule" pos="0.01476598963 -0.057073392 0.01769482511" size="0.00072 0.005186493632" zaxis="0.9395669384 0.3396113299 -0.04333720024" class="contact" />
+      <geom name="loom/base__GND3_6" type="capsule" pos="0.02494812882 -0.053233648 0.01709203686" size="0.00072 0.005713911964" zaxis="0.9291499903 0.3637353906 -0.06615784993" class="contact" />
+      <geom name="loom/base__GND3_7" type="capsule" pos="0.03568127695 -0.048787152 0.01622618226" size="0.00072 0.005938568014" zaxis="0.9133627623 0.3987735755 -0.08214681936" class="contact" />
+      <geom name="loom/base__GND3_8" type="capsule" pos="0.04631829958 -0.04378824 0.0151794437" size="0.00072 0.005865852173" zaxis="0.8886953843 0.4484886292 -0.09528097075" class="contact" />
+      <geom name="loom/base__GND3_9" type="capsule" pos="0.05622210072 -0.038291248 0.0140244679" size="0.00072 0.005529427812" zaxis="0.8483419162 0.5183581552 -0.1077998893" class="contact" />
+      <geom name="loom/base__GND3_10" type="capsule" pos="0.06480498745 -0.032350512 0.0128240896" size="0.00072 0.004996578463" zaxis="0.7789413045 0.6153234704 -0.1209440819" class="contact" />
+      <geom name="loom/base__GND3_11" type="capsule" pos="0.07156493046 -0.026020368 0.01163113125" size="0.00072 0.004378414159" zaxis="0.655009224 0.7435641951 -0.134444056" class="contact" />
+      <geom name="loom/base__GND3_12" type="capsule" pos="0.07611644194 -0.019355152 0.01048833462" size="0.00072 0.003842770042" zaxis="0.438124009 0.8872724525 -0.1442045343" class="contact" />
+      <geom name="loom/base__GND3_13" type="capsule" pos="0.07821413079 -0.0124092 0.009428471859" size="0.00072 0.003596263433" zaxis="0.115141465 0.9833450931 -0.1406231524" class="contact" />
+      <geom name="loom/base__GND3_14" type="capsule" pos="0.07776745506 -0.005236848 0.008474672109" size="0.00072 0.003763250693" zaxis="-0.2287263982 0.9661817128 -0.119067765" class="contact" />
+      <geom name="loom/base__GND3_15" type="capsule" pos="0.07484574454 0.002107568 0.007640986633" size="0.00072 0.004260128709" zaxis="-0.4837778108 0.8704976429 -0.09051454858" class="contact" />
+      <geom name="loom/base__GND3_16" type="capsule" pos="0.06967317817 0.009569712 0.006933199975" size="0.00072 0.004886335679" zaxis="-0.6367983762 0.7682059208 -0.06593550907" class="contact" />
+      <geom name="loom/base__GND3_17" type="capsule" pos="0.0626140316 0.017095248 0.006349879537" size="0.00072 0.005466067057" zaxis="-0.7221894471 0.690043492 -0.0477742781" class="contact" />
+      <geom name="loom/base__GND3_18" type="capsule" pos="0.05414912198 0.02462984 0.005883640817" size="0.00072 0.005882784583" zaxis="-0.7678971764 0.6396236249 -0.03486466475" class="contact" />
+      <geom name="loom/base__GND3_19" type="capsule" pos="0.04484493007 0.032119152 0.005522592065" size="0.00072 0.006068367054" zaxis="-0.7888148826 0.6140933742 -0.02569841909" class="contact" />
+      <geom name="loom/base__GND3_20" type="capsule" pos="0.0353173397 0.039508848 0.00525191081" size="0.00072 0.005992225528" zaxis="-0.7911538216 0.6113174451 -0.01914711235" class="contact" />
+      <geom name="loom/base__GND3_21" type="capsule" pos="0.02619227315 0.046744592 0.005055496442" size="0.00072 0.005656157962" zaxis="-0.7751364887 0.6316287529 -0.01444099564" class="contact" />
+      <geom name="loom/base__GND3_22" type="capsule" pos="0.01806569571 0.053772048 0.004917638249" size="0.00072 0.005093517775" zaxis="-0.7347148232 0.6782864324 -0.01102924208" class="contact" />
+      <geom name="loom/base__GND3_23" type="capsule" pos="0.01146550259 0.06053688 0.004824637334" size="0.00072 0.004373201839" zaxis="-0.6535051931 0.7568751962 -0.00842020923" class="contact" />
+      <geom name="loom/base__GND3_24" type="capsule" pos="0.006817682861 0.066984752 0.004766323743" size="0.00072 0.00361257246" zaxis="-0.4954667722 0.8686065219 -0.005948757151" class="contact" />
+      <geom name="loom/base__GND3_25" type="capsule" pos="0.004418886622 0.073061328 0.004737416713" size="0.00072 0.003001098307" zaxis="-0.2028879296 0.9791988463 -0.002471333027" class="contact" />
+      <site name="loom/port_CH0" pos="-0.00381 0.0885 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/tip_CH0" pos="0.00146 -0.08365 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/port_CH1" pos="-0.00127 0.0885 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/tip_CH1" pos="0.00146 -0.08873 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/port_CH2" pos="0.00127 0.0885 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/tip_CH2" pos="-0.00108 -0.09127 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/port_CH3" pos="0.00381 0.0885 0.00727" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/tip_CH3" pos="0.00146 -0.09127 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/port_GND0" pos="-0.00381 0.0885 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/tip_GND0" pos="-0.00108 -0.09381 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/port_GND1" pos="-0.00127 0.0885 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/tip_GND1" pos="0.00146 -0.09381 0.0111" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/port_GND2" pos="0.00127 0.0885 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/tip_GND2" pos="-0.0135 -0.0655 0.0011" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/port_GND3" pos="0.00381 0.0885 0.00473" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="loom/tip_GND3" pos="-0.01 -0.0655 0.0011" size=".0006" group="4" rgba=".1 .8 .4 1" />
+    </body>
+    <body name="power/base" pos="-0.1906 -0.09 0" euler="0 0 0.0">
+      <geom name="power/base__Feedthrough" type="box" pos="-0.1625 0 0.006" size="0.01 0.012 0.006" class="contact" />
+      <geom name="power/base__PVC_grip" type="box" pos="-0.13925 0 0.006" size="0.01325 0.0077 0.00375" class="contact" />
+      <geom name="power/base__Boot" type="cylinder" pos="-0.122 0 0.006" size="0.00236 0.004" zaxis="1 0 0" class="contact" />
+      <geom name="power/base__PVC_grip_2" type="box" pos="0.14385 0 0.00396" size="0.00865 0.00525 0.0035" class="contact" />
+      <geom name="power/base__Boot_2" type="cylinder" pos="0.1302 0 0.00396" size="0.00236 0.005" zaxis="1 0 0" class="contact" />
+      <geom name="power/base__Jacket" type="capsule" pos="-0.1134125 6.814834742e-05 0.005787710866" size="0.00175 0.005092383246" zaxis="0.9990410686 0.01338240744 -0.04168757998" class="contact" />
+      <geom name="power/base__Jacket_2" type="capsule" pos="-0.1032375 0.0003360975399 0.005158692285" size="0.00175 0.005108447911" zaxis="0.995899359 0.03911184933 -0.0815765286" class="contact" />
+      <geom name="power/base__Jacket_3" type="capsule" pos="-0.0930625 0.0008537356301 0.004316010496" size="0.00175 0.00511518447" zaxis="0.9945877866 0.06213602795 -0.08327213701" class="contact" />
+      <geom name="power/base__Jacket_4" type="capsule" pos="-0.0828875 0.001585786438 0.003535027757" size="0.00175 0.005116666464" zaxis="0.9942997136 0.08095379389 -0.06938705106" class="contact" />
+      <geom name="power/base__Jacket_5" type="capsule" pos="-0.0727125 0.00248236191 0.002915748295" size="0.00175 0.005117143425" zaxis="0.9942070365 0.09426390268 -0.05163995671" class="contact" />
+      <geom name="power/base__Jacket_6" type="capsule" pos="-0.0625375 0.00348236191 0.002469999266" size="0.00175 0.005116986191" zaxis="0.9942375864 0.1011607362 -0.03547009065" class="contact" />
+      <geom name="power/base__Jacket_7" type="capsule" pos="-0.0523625 0.00451763809 0.002171807631" size="0.00175 0.005115097495" zaxis="0.994604698 0.1011980887 -0.022813186" class="contact" />
+      <geom name="power/base__Jacket_8" type="capsule" pos="-0.0421875 0.00551763809 0.001984467251" size="0.00175 0.005110804291" zaxis="0.9954401911 0.09438082194 -0.01382340332" class="contact" />
+      <geom name="power/base__Jacket_9" type="capsule" pos="-0.0320125 0.006414213562 0.001873504249" size="0.00175 0.005104493547" zaxis="0.9966708653 0.08114684808 -0.007897804741" class="contact" />
+      <geom name="power/base__Jacket_10" type="capsule" pos="-0.0218375 0.00714626437 0.001811630039" size="0.00175 0.005097464232" zaxis="0.9980452571 0.06235203049 -0.004229537678" class="contact" />
+      <geom name="power/base__Jacket_11" type="capsule" pos="-0.0116625 0.00766390246 0.001779558917" size="0.00175 0.005091432717" zaxis="0.9992275814 0.03924255826 -0.00206448863" class="contact" />
+      <geom name="power/base__Jacket_12" type="capsule" pos="-0.0014875 0.007931851653 0.001765043875" size="0.00175 0.005087957987" zaxis="0.9999099861 0.01339404681 -0.0007869240206" class="contact" />
+      <geom name="power/base__Jacket_13" type="capsule" pos="0.0086875 0.007931851653 0.001761471693" size="0.00175 0.00508795643" zaxis="0.9999102921 -0.0133940509 8.483845616e-05" class="contact" />
+      <geom name="power/base__Jacket_14" type="capsule" pos="0.0188625 0.00766390246 0.00176670953" size="0.00175 0.005091424135" zaxis="0.9992292657 -0.0392426244 0.0009439759838" class="contact" />
+      <geom name="power/base__Jacket_15" type="capsule" pos="0.0290375 0.00714626437 0.001782489159" size="0.00175 0.005097430449" zaxis="0.9980518716 -0.06235244372 0.002152740983" class="contact" />
+      <geom name="power/base__Jacket_16" type="capsule" pos="0.0392125 0.006414213562 0.001814350381" size="0.00175 0.005104377085" zaxis="0.9966936054 -0.08114869954 0.004092129832" class="contact" />
+      <geom name="power/base__Jacket_17" type="capsule" pos="0.0493875 0.00551763809 0.001871954809" size="0.00175 0.005110447864" zaxis="0.9955096177 -0.09438740451 0.007184625644" class="contact" />
+      <geom name="power/base__Jacket_18" type="capsule" pos="0.0595625 0.00451763809 0.001969346475" size="0.00175 0.005114126211" zaxis="0.9947935953 -0.1012173085 0.0118641989" class="contact" />
+      <geom name="power/base__Jacket_19" type="capsule" pos="0.0697375 0.00348236191 0.002124400651" size="0.00175 0.00511463712" zaxis="0.9946942238 -0.1012071977 0.01845275898" class="contact" />
+      <geom name="power/base__Jacket_20" type="capsule" pos="0.0799125 0.00248236191 0.00235618923" size="0.00175 0.005112163007" zaxis="0.995175622 -0.09435573732 0.02687891849" class="contact" />
+      <geom name="power/base__Jacket_21" type="capsule" pos="0.0900875 0.001585786438 0.002678214442" size="0.00175 0.005107671888" zaxis="0.9960506687 -0.08109635298 0.03614480394" class="contact" />
+      <geom name="power/base__Jacket_22" type="capsule" pos="0.1002625 0.0008537356301 0.003084325458" size="0.00175 0.00510222862" zaxis="0.9971132966 -0.06229380705 0.04341146469" class="contact" />
+      <geom name="power/base__Jacket_23" type="capsule" pos="0.1104375 0.0003360975399 0.003522519988" size="0.00175 0.005096031321" zaxis="0.9983258893 -0.0392071462 0.04252315162" class="contact" />
+      <geom name="power/base__Jacket_24" type="capsule" pos="0.1206125 6.814834742e-05 0.00384960965" size="0.00175 0.005089153808" zaxis="0.9996750329 -0.01339089955 0.02169129757" class="contact" />
+      <site name="power/host" pos="-0.1525 0 0.006" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="power/micro_b" pos="0.1525 0 0.00396" size=".0006" group="4" rgba=".1 .8 .4 1" />
+    </body>
+    <body name="data/base" pos="0.017 0.294 0" euler="0 0 -1.5707963267948966">
+      <geom name="data/base__Feedthrough" type="box" pos="-0.1625 0 0.006" size="0.01 0.012 0.006" class="contact" />
+      <geom name="data/base__PVC_grip" type="box" pos="-0.13925 0 0.006" size="0.01325 0.0077 0.00375" class="contact" />
+      <geom name="data/base__Boot" type="cylinder" pos="-0.122 0 0.006" size="0.00236 0.004" zaxis="1 0 0" class="contact" />
+      <geom name="data/base__PVC_grip_2" type="box" pos="0.14385 0 0.006" size="0.00865 0.00525 0.0035" class="contact" />
+      <geom name="data/base__Boot_2" type="cylinder" pos="0.1302 0 0.006" size="0.00236 0.005" zaxis="1 0 0" class="contact" />
+      <geom name="data/base__Jacket" type="capsule" pos="-0.1134125 6.814834742e-05 0.005787710866" size="0.00175 0.005092383246" zaxis="0.9990410686 0.01338240744 -0.04168757998" class="contact" />
+      <geom name="data/base__Jacket_2" type="capsule" pos="-0.1032375 0.0003360975399 0.005158692285" size="0.00175 0.005108447911" zaxis="0.995899359 0.03911184933 -0.0815765286" class="contact" />
+      <geom name="data/base__Jacket_3" type="capsule" pos="-0.0930625 0.0008537356301 0.004316010496" size="0.00175 0.00511518447" zaxis="0.9945877866 0.06213602795 -0.08327213697" class="contact" />
+      <geom name="data/base__Jacket_4" type="capsule" pos="-0.0828875 0.001585786438 0.003535027762" size="0.00175 0.005116666464" zaxis="0.9942997136 0.0809537939 -0.06938705009" class="contact" />
+      <geom name="data/base__Jacket_5" type="capsule" pos="-0.0727125 0.00248236191 0.002915748371" size="0.00175 0.005117143421" zaxis="0.9942070372 0.09426390274 -0.05163994376" class="contact" />
+      <geom name="data/base__Jacket_6" type="capsule" pos="-0.0625375 0.00348236191 0.002469999945" size="0.00175 0.005116986172" zaxis="0.9942375901 0.1011607366 -0.03546998596" class="contact" />
+      <geom name="data/base__Jacket_7" type="capsule" pos="-0.0523625 0.00451763809 0.002171811912" size="0.00175 0.005115097426" zaxis="0.9946047116 0.1011980901 -0.0228125872" class="contact" />
+      <geom name="data/base__Jacket_8" type="capsule" pos="-0.0421875 0.00551763809 0.001984488198" size="0.00175 0.005110804103" zaxis="0.9954402277 0.09438082542 -0.01382074256" class="contact" />
+      <geom name="data/base__Jacket_9" type="capsule" pos="-0.0320125 0.006414213562 0.001873588572" size="0.00175 0.005104493154" zaxis="0.996670942 0.08114685433 -0.007888054034" class="contact" />
+      <geom name="data/base__Jacket_10" type="capsule" pos="-0.0218375 0.00714626437 0.001811920525" size="0.00175 0.005097463573" zaxis="0.9980453862 0.06235203855 -0.004198858697" class="contact" />
+      <geom name="data/base__Jacket_11" type="capsule" pos="-0.0116625 0.00766390246 0.001780439768" size="0.00175 0.00509143184" zaxis="0.9992277536 0.03924256502 -0.00197925233" class="contact" />
+      <geom name="data/base__Jacket_12" type="capsule" pos="-0.0014875 0.007931851653 0.001767444453" size="0.00175 0.005087957248" zaxis="0.9999101312 0.01339404875 -0.0005735280114" class="contact" />
+      <geom name="data/base__Jacket_13" type="capsule" pos="0.0086875 0.007931851653 0.001767444453" size="0.00175 0.005087957248" zaxis="0.9999101312 -0.01339404875 0.0005735280114" class="contact" />
+      <geom name="data/base__Jacket_14" type="capsule" pos="0.0188625 0.00766390246 0.001780439768" size="0.00175 0.00509143184" zaxis="0.9992277536 -0.03924256502 0.00197925233" class="contact" />
+      <geom name="data/base__Jacket_15" type="capsule" pos="0.0290375 0.00714626437 0.001811920525" size="0.00175 0.005097463573" zaxis="0.9980453862 -0.06235203855 0.004198858697" class="contact" />
+      <geom name="data/base__Jacket_16" type="capsule" pos="0.0392125 0.006414213562 0.001873588572" size="0.00175 0.005104493154" zaxis="0.996670942 -0.08114685433 0.007888054034" class="contact" />
+      <geom name="data/base__Jacket_17" type="capsule" pos="0.0493875 0.00551763809 0.001984488198" size="0.00175 0.005110804103" zaxis="0.9954402277 -0.09438082542 0.01382074256" class="contact" />
+      <geom name="data/base__Jacket_18" type="capsule" pos="0.0595625 0.00451763809 0.002171811912" size="0.00175 0.005115097426" zaxis="0.9946047116 -0.1011980901 0.0228125872" class="contact" />
+      <geom name="data/base__Jacket_19" type="capsule" pos="0.0697375 0.00348236191 0.002469999945" size="0.00175 0.005116986172" zaxis="0.9942375901 -0.1011607366 0.03546998596" class="contact" />
+      <geom name="data/base__Jacket_20" type="capsule" pos="0.0799125 0.00248236191 0.002915748371" size="0.00175 0.005117143421" zaxis="0.9942070372 -0.09426390274 0.05163994376" class="contact" />
+      <geom name="data/base__Jacket_21" type="capsule" pos="0.0900875 0.001585786438 0.003535027762" size="0.00175 0.005116666464" zaxis="0.9942997136 -0.0809537939 0.06938705009" class="contact" />
+      <geom name="data/base__Jacket_22" type="capsule" pos="0.1002625 0.0008537356301 0.004316010496" size="0.00175 0.00511518447" zaxis="0.9945877866 -0.06213602795 0.08327213697" class="contact" />
+      <geom name="data/base__Jacket_23" type="capsule" pos="0.1104375 0.0003360975399 0.005158692285" size="0.00175 0.005108447911" zaxis="0.995899359 -0.03911184933 0.0815765286" class="contact" />
+      <geom name="data/base__Jacket_24" type="capsule" pos="0.1206125 6.814834742e-05 0.005787710866" size="0.00175 0.005092383246" zaxis="0.9990410686 -0.01338240744 0.04168757998" class="contact" />
+      <site name="data/host" pos="-0.1525 0 0.006" size=".0006" group="4" rgba=".1 .8 .4 1" />
+      <site name="data/micro_b" pos="0.1525 0 0.006" size=".0006" group="4" rgba=".1 .8 .4 1" />
+    </body>
+    <body name="carriage" pos="0 -0.09 .014" gravcomp="1">
+      <inertial mass=".020" pos="0 0 .016" diaginertia=".000002 .000002 .00000013" />
+      <joint name="x" type="slide" axis="1 0 0" range="-.040 .040" />
+      <joint name="y" type="slide" axis="0 1 0" range="-.016 .016" />
+      <joint name="z" type="slide" axis="0 0 1" range="-.010 .020" />
+      <geom name="tip" type="sphere" size=".00065" pos="0 0 .00065" rgba=".92 .91 .85 1" friction=".4 .00001 .000001" />
+      <geom name="shaft" type="cylinder" size=".00056 .005" pos="0 0 .00565" rgba=".72 .74 .78 1" />
+      <geom name="ferrule" type="cylinder" size=".0012 .002" pos="0 0 .0125" rgba=".72 .51 .21 1" />
+      <geom name="collet" type="cylinder" size=".0023 .003" pos="0 0 .0175" rgba=".20 .23 .26 1" />
+      <geom name="holder" type="cylinder" size=".003 .006" pos="0 0 .0265" rgba=".58 .61 .65 1" />
+      <geom name="band" type="cylinder" size=".00305 .00055" pos="0 0 .024" rgba=".16 .21 .38 1" />
+      <site name="tcp" pos="0 0 0" size=".0002" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="x" joint="x" kp="12000" kv="31" ctrlrange="-.039 .039" forcerange="-5 5" />
+    <position name="y" joint="y" kp="12000" kv="31" ctrlrange="-.015 .015" forcerange="-5 5" />
+    <position name="z" joint="z" kp="32000" kv="51" ctrlrange="-.0093 .018" forcerange="-7 7" />
+  </actuator>
+</mujoco>

@@ -139,7 +139,56 @@ function outcome(status) {
   return make('span', status.charAt(0).toUpperCase() + status.slice(1), status.replace(' ', '-'));
 }
 
-function instruments(catalogue) {
+const fpgaURL = './assets/fpga.html';
+const fpgaName = 'iCEBreaker FPGA bench';
+const fpgaPolicy = 'XYZ reference policy';
+
+async function loadFPGA() {
+  const [bench, results] = await Promise.all([
+    json('./assets/fpga/bench.json'), json('./assets/fpga/validation.json')
+  ]);
+  return bench.tasks.map(task => {
+    const episodes = results.policies[task.id].episodes;
+    return {
+      task:task.id, name:task.title, agent:fpgaPolicy, room:fpgaName,
+      keywords:['V1.0e Saleae Logic 8', ...task.sequence].join(' '),
+      url:fpgaURL + '?task=' + task.id,
+      score:episodes.filter(e => e.is_success).length + '/' + episodes.length
+    };
+  });
+}
+
+function fpgaInstrument(records) {
+  const tasks = records.filter(r => matches(r.room, r.task, r.name, r.keywords));
+  if (!tasks.length) return;
+  const card = cover(fpgaName, 'fpga/detail.webp', fpgaURL, 'Live 3D');
+  const info = make('div', '', 'card-info');
+  info.append(make('p', 'Press switches with an XYZ test head and diagnose a broken lead with a Saleae Logic 8.'),
+    link('Models', fpgaURL + '#models'), link('Reference results', scores('', 'fpga')));
+  card.append(info);
+  const list = taskList(card, tasks, tasks.length);
+  for (const r of tasks) {
+    const row = taskRow(r.task, r.name, r.url, 'Open live FPGA test');
+    const actions = make('div', '', 'result');
+    actions.append(link('Live 3D', r.url), watch(r.url + '&play=1', r.task), link('Scores', scores(r.task, 'fpga')));
+    row.append(actions);
+    list.append(row);
+  }
+  content.append(card);
+}
+
+function fpgaTrials(records) {
+  content.append(make('h2', fpgaName + ' · ' + fpgaPolicy));
+  for (const r of records) {
+    const row = make('div', '', 'assisted');
+    row.append(make('strong', r.name), make('code', r.task), make('small', r.score + ' passed'),
+      link('Results', r.url + '#results'), watch(r.url + '&play=1', r.task), link('Run in MuJoCo →', r.url));
+    content.append(row);
+  }
+}
+
+function instruments(catalogue, fpga) {
+  fpgaInstrument(fpga);
   const stations = Object.entries(catalogue);
   for (const tool of ['soft', 'steel']) {
     stations.push([tool, {title:tool === 'soft' ? 'Soft-tip tweezers' : 'Steel tweezers', tasks:[]}]);
@@ -667,8 +716,9 @@ function showRobotMicroscopy(trials, expand) {
   }
 }
 
-function evaluations(data, microscopy, heading) {
+function evaluations(data, microscopy, heading, fpga) {
   const groups = studies(data);
+  groups.fpga = {title:fpgaName + ' · Reference policy', section:'instruments', records:fpga};
   groups['em-robot'] = {title:emRobotTitle, section:'em', records:microscopy?.mobile || []};
   groups.em = {title:microscopyTitle, section:'em', records:microscopy?.robot || []};
   groups['em-joint'] = {title:jointStudyTitle, section:'em', records:microscopy?.joint || []};
@@ -678,11 +728,16 @@ function evaluations(data, microscopy, heading) {
   const chosen = select('Evaluation', 'study', choices);
   const agents = {'':'All agents', 'EOS-alpha':'EOS-alpha', 'Fable 5.2':'Fable 5.2'};
   for (const trial of [...groups.em.records, ...groups['em-joint'].records]) agents[trial.agent] = trial.agent;
+  agents[fpgaPolicy] = fpgaPolicy;
   const agent = select('Agent', 'agent', agents);
   const emResults = link('TEM & SEM robot results →', './?tab=evaluations&study=em-robot');
-  heading.append(emResults);
+  heading.append(emResults, link('FPGA results →', scores('', 'fpga')));
   return () => {
     emResults.hidden = Boolean(chosen.value);
+    if (chosen.value === 'fpga' && !fpga.length) {
+      content.append(make('p', 'Unable to load FPGA results.'));
+      return;
+    }
     if (groups[chosen.value]?.section === 'em' && !microscopy) {
       emResults.hidden = false;
       content.append(make('p', 'Unable to load electron microscopy trials.'));
@@ -695,6 +750,11 @@ function evaluations(data, microscopy, heading) {
         (!agent.value || agent.value === r.agent) &&
         matches(r.task, r.key, r.name, r.room, r.agent, r.keywords, r.layout && 'Layout ' + r.layout));
       if (!filtered.length) continue;
+      if (id === 'fpga') {
+        fpgaTrials(filtered);
+        section = 'fpga';
+        continue;
+      }
       if (id === 'em-robot') {
         showRobotMicroscopy(filtered, Boolean(chosen.value || search.value.trim()));
         section = 'em';
@@ -764,10 +824,13 @@ export async function browse(section) {
   let render;
   try {
     if (section === 'instruments') {
-      const [catalogue] = await Promise.all([json('./catalog.json'), loadRooms()]);
-      note.textContent = 'Run 38 live tasks on 15 instruments in MuJoCo. Earlier bench recordings cover 11 additional tasks.';
+      const [catalogue, fpga] = await Promise.all([json('./catalog.json'), loadFPGA().catch(() => []), loadRooms()]);
+      const tasks = Object.values(catalogue).reduce((n, station) => n + station.tasks.length, fpga.length);
+      const stations = Object.keys(catalogue).length + (fpga.length ? 1 : 0);
+      note.textContent = `Run ${tasks} live tasks on ${stations} instruments in MuJoCo. Earlier bench recordings cover 11 additional tasks.`;
+      heading.append(link('FPGA bench →', fpgaURL));
       heading.append(link('Robot floor stands →', './robot/'));
-      render = () => instruments(catalogue);
+      render = () => instruments(catalogue, fpga);
     } else if (section === 'gen1') {
       await loadRooms();
       note.textContent = 'The 44 task replays show EOS-alpha in the earlier rooms. The revised models add 125 loose objects.';
@@ -785,13 +848,13 @@ export async function browse(section) {
         gen2(data, version.value);
       };
     } else {
-      const [data, microscopy] = await Promise.all([
-        loadGen2(), microscopyTrials().catch(() => null), loadRooms()
+      const [data, microscopy, fpga] = await Promise.all([
+        loadGen2(), microscopyTrials().catch(() => null), loadFPGA().catch(() => []), loadRooms()
       ]);
       search.placeholder = 'Station, task name, ID or model';
       note.textContent = 'Counts show how many graded trials passed. Final scores include any retries allowed by each study’s time and spending limits.';
       heading.append(link('Compare standalone with Gen 1 →', './assets/tasks.html#results'));
-      render = evaluations(data, microscopy, heading);
+      render = evaluations(data, microscopy, heading, fpga);
     }
   } finally {
     loading.remove();

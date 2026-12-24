@@ -14,6 +14,7 @@
   <noscript>
   <h1>Standalone instruments</h1>
   <p>Enable JavaScript to use the instrument controls and browse robot trials.</p>
+  <p><a href="./assets/fpga.html">iCEBreaker FPGA bench, studio views and model downloads</a></p>
   <div class="grid"><!-- fab cards -->
 <article class="card"><a href="./?scene=mla"><img loading="lazy" decoding="async" width="720" height="600" src="./assets/mla/card.jpg?v=20" alt="Heidelberg MLA150"></a><div class="caption"><div class="tag">4 tasks · live physics</div><h2><a href="./?scene=mla">Heidelberg MLA150</a></h2><p>Maskless aligner · write head, vacuum chuck &amp; interlocked window</p><div class="links"><a href="./?scene=mla">Live 3D →</a><a href="./?scene=mla&amp;still=overview">10 stills</a></div></div></article>
 <article class="card"><a href="./?scene=etcher_2"><img loading="lazy" decoding="async" width="720" height="600" src="./assets/etcher_2/card.jpg?v=20" alt="XACTIX XETCH X3"></a><div class="caption"><div class="tag">4 tasks · live physics</div><h2><a href="./?scene=etcher_2">XACTIX XETCH X3</a></h2><p>XeF₂ etcher · pump, lift lid &amp; swinging microscope</p><div class="links"><a href="./?scene=etcher_2">Live 3D →</a><a href="./?scene=etcher_2&amp;still=overview">11 stills</a></div></div></article>
@@ -101,7 +102,7 @@ try {
     destination.hash = location.hash;
     location.replace(destination);
   } else {
-    const {browse} = await import('./catalogue.js?v=7');
+    const {browse} = await import('./catalogue.js?v=8');
     await browse(section);
   }
 } catch (error) {
